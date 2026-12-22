@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="פסיכולוגיה">
+<link rel="manifest" href="./manifest.webmanifest?v=4">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=4">
+<title>חוברת אינטראקטיבית | פרק 10 — מוטיבציה</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a5f;
+    --primary-soft: #eff6ff;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --primary-soft: #1e3a5f;
+    --success: #34d399;
+    --success-bg: #064e3b;
+    --danger: #f87171;
+    --danger-bg: #7f1d1d;
+    --warn: #fbbf24;
+    --warn-bg: #78350f;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: "Noto Sans Hebrew", "Heebo", "Assistant", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.7;
+    direction: rtl;
+  }
+  button { touch-action: manipulation; font-family: inherit; }
+
+  /* Banner shown ONLY if JS is blocked (e.g. Google Drive Preview) */
+  .js-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border-bottom: 2px solid #f59e0b;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 100%);
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(15,23,42,0.18);
+  }
+  .topbar-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 10px 16px 0 16px;
+  }
+  .topbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  .brand { min-width: 0; flex: 1; }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand small {
+    display: block;
+    opacity: 0.88;
+    font-size: 0.78rem;
+  }
+  .controls {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    min-height: 36px;
+    padding: 4px 9px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.28); }
+
+  /* Desktop Tabs in Topbar */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: transparent;
+    color: rgba(255,255,255,0.84);
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 10px 14px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    color: #fff;
+    border-bottom-color: #fde047;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px 8px 0 0;
+  }
+  .badge-count {
+    background: rgba(255,255,255,0.22);
+    padding: 1px 6px;
+    border-radius: 99px;
+    font-size: 0.76rem;
+    margin-right: 4px;
+  }
+
+  /* Mobile Bottom Nav Bar */
+  .mobile-nav {
+    display: none;
+  }
+
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 18px 16px 70px 16px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Tab 1: Study layout */
+  .study-grid {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 104px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    max-height: calc(100vh - 124px);
+    overflow-y: auto;
+  }
+  .toc-details > summary {
+    list-style: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 0;
+  }
+  .toc-details > summary::-webkit-details-marker { display: none; }
+  .progress-wrap { margin: 8px 0 10px 0; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #2563eb);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .toc-ul { list-style: none; padding: 0; margin: 0; }
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+  .toc-item:hover { background: var(--surface-2); }
+  .toc-item.lvl3 { padding-right: 18px; font-size: 0.82rem; color: var(--muted); }
+  .toc-item a { color: inherit; text-decoration: none; flex: 1; }
+  .toc-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
+  .toc-item.done a { text-decoration: line-through; opacity: 0.65; }
+
+  .study-main {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-input {
+    flex: 1 1 220px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.94rem;
+  }
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    min-height: 36px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .id-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .id-item {
+    background: var(--surface-2);
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 0.88rem;
+  }
+  .id-item strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+  }
+
+  .study-content { min-width: 0; overflow-wrap: break-word; }
+  .study-content h2 {
+    font-size: 1.38rem;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 6px;
+    margin: 26px 0 12px 0;
+  }
+  .study-content h3 {
+    font-size: 1.14rem;
+    color: var(--primary);
+    margin: 20px 0 8px 0;
+  }
+  .study-content h4 { font-size: 1.02rem; margin: 16px 0 6px 0; }
+  .study-content ul, .study-content ol { padding-right: 20px; }
+  .study-content li { margin-bottom: 6px; }
+  .quote-box {
+    background: var(--surface-2);
+    border-right: 4px solid var(--muted);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-style: italic;
+    margin: 14px 0;
+  }
+  .diagram-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    white-space: pre-wrap;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .callout {
+    background: var(--c-bg);
+    border: 1px solid var(--border);
+    border-right: 5px solid var(--c-border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin: 16px 0;
+  }
+  [data-theme="dark"] .callout { background: var(--surface-2); }
+  .callout-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(128,128,128,0.2);
+  }
+  .callout-badge {
+    background: var(--c-border);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .callout-title { font-weight: 700; color: var(--c-title); }
+  [data-theme="dark"] .callout-title { color: var(--text); }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: right;
+    border-bottom: 1px solid #1e3a5f;
+  }
+  td {
+    padding: 8px 10px;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    vertical-align: top;
+  }
+  td:last-child { border-left: none; }
+  tbody tr:nth-child(even) { background: var(--surface-2); }
+  .scroll-hint {
+    display: none;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .hidden-by-filter { display: none !important; }
+
+  /* Tab 2: Flashcards (CSS Grid auto-height — never clips text on mobile!) */
+  .fc-wrap { max-width: 680px; margin: 0 auto; text-align: center; }
+  .fc-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .fc-stage { perspective: 1000px; margin: 14px 0; cursor: pointer; }
+  .fc-card {
+    display: grid;
+    transition: transform 0.4s;
+    transform-style: preserve-3d;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    grid-area: 1 / 1;
+    min-height: 240px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .fc-term-he { font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+  .fc-term-en { font-size: 1rem; color: var(--muted); direction: ltr; }
+  .fc-hint { margin-top: 18px; font-size: 0.84rem; color: var(--muted); }
+  .fc-def { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+  .fc-cue {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.88rem;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn {
+    min-height: 44px;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+  .btn-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+
+  /* Tab 3: MCQ Quiz */
+  .quiz-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .quiz-meta { font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+  .quiz-q { font-weight: 700; font-size: 1rem; margin: 0 0 12px 0; }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    text-align: right;
+    background: var(--bg);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+  .opt-btn.correct { background: var(--success-bg); border-color: var(--success); font-weight: 700; }
+  .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border-right: 4px solid var(--primary);
+    font-size: 0.91rem;
+  }
+  .feedback.is-ok { border-right-color: var(--success); }
+  .feedback.is-bad { border-right-color: var(--danger); }
+
+  /* Tab 4: Open Questions */
+  .open-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: 5px solid #7c3aed;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .open-textarea {
+    width: 100%;
+    min-height: 110px;
+    margin: 10px 0;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .reveal-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .reveal-box.open { display: block; }
+  .rubric-panel { background: var(--warn-bg); }
+  .model-panel { background: var(--success-bg); }
+  .rubric-check { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 7px; font-size: 0.92rem; }
+  .rubric-check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+
+  /* Mobile Responsive Rules (<= 820px) */
+  @media (max-width: 820px) {
+    .topbar-inner { padding: 8px 12px; }
+    .topbar-row { padding-bottom: 0; }
+    .tabs { display: none; }
+    .mobile-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+      box-shadow: 0 -2px 12px rgba(15,23,42,0.1);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .mnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 4px 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mnav-btn .mnav-ico { font-size: 1.2rem; line-height: 1.1; }
+    .mnav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .container { padding: 12px 10px 84px 10px; }
+    .study-grid { grid-template-columns: 1fr; gap: 12px; }
+    .sidebar {
+      position: static;
+      max-height: none;
+      padding: 10px 12px;
+    }
+    .study-main { padding: 14px 13px; border-radius: 12px; }
+    .chip-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: 100%;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .scroll-hint { display: block; }
+    .fc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .fc-actions .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="js-warning" id="jsWarning">
+  <strong>⚠️ שמת לב שהכפתורים לא לחיצים?</strong> התצוגה המקדימה של Google Drive חוסמת הרצת JavaScript מטעמי אבטחה. כדי להשתמש בכרטיסיות, בבוחן ובחיפוש — פתחי את החוברת דרך <strong>הקישור החי בדפדפן</strong> או הורידי את הקובץ ופתחי אותו ישירות בכרום/ספארי.
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <div class="brand">
+        <small>מבוא לפסיכולוגיה (10136) • חוברת אינטראקטיבית</small>
+        <h1>פרק 10 — מוטיבציה</h1>
+      </div>
+      <div class="controls">
+        <a href="./index.html" class="icon-btn" style="text-decoration:none;display:inline-flex;align-items:center;" title="חזרה לכל הפרקים">🏠 פרקים</a>
+        <button class="icon-btn" id="fontDownBtn" aria-label="הקטנת גופן">א-</button>
+        <button class="icon-btn" id="fontUpBtn" aria-label="הגדלת גופן">א+</button>
+        <button class="icon-btn" id="themeBtn" aria-label="מצב כהה">🌙</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="study">📖 לימוד מעמיק</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 כרטיסיות <span class="badge-count">32</span></button>
+      <button class="tab-btn" data-tab="quiz">✅ בוחן <span class="badge-count">14</span></button>
+      <button class="tab-btn" data-tab="open">✍️ שאלות פתוחות <span class="badge-count">5</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: STUDY -->
+  <section class="tab-panel active" id="tab-study">
+    <div class="study-grid">
+      <aside class="sidebar">
+        <details class="toc-details" id="tocDetails" open>
+          <summary>
+            <span>📑 תוכן עניינים והתקדמות</span>
+            <span id="progPct">0%</span>
+          </summary>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+          </div>
+          <ul class="toc-ul" id="tocList"></ul>
+        </details>
+      </aside>
+      <article class="study-main">
+        <div class="id-grid">
+          <div class="id-item"><strong>עמודי חובה בספר</strong>כרך ב׳, פרק 11: עמ׳ 559–562 (עד תיאוריית ההיפוך), עמ׳ 564–580</div>
+          <div class="id-item"><strong>מדריך למידה ומצגת</strong>מדריך למידה: עמ׳ 135–144 • מצגת פרק 10 (17 שקפים; שקפים 1–16 עוסקים במוטיבציה ואכילה, שקף 17 הנחיה למפגש הבא)</div>
+          <div class="id-item"><strong>למידה עצמית (חובה!)</strong>סעיף 10.1 ('הגדרת המוטיבציה ותפקידיה', עמ׳ 559–561) מוגדר במצגת (שקף 2) כלמידה עצמית ונכלל במלואו בבחינה; סעיף 10.2.3 ('הגישה הקוגניטיבית' ותיאוריית הציפיות של ורום, ספר עמ׳ 566–567 ומדריך עמ׳ 136–137) מוגדר לקריאה עצמית לפני התרגול במפגש.</div>
+          <div class="id-item"><strong>מה ירד מהבחינה</strong>שלושה נושאים מהספר ירדו ואינם נכללים בבחינה: (1) תיאוריית ההיפוך ומצבי מוטיבציית-על של מייקל אפטר (עמ׳ 562–564 עד 'התנהגויות אינסטינקטיביות ולמידה'); (2) התנהגויות מיניות (עמ׳ 580 בתחתית ואילך); (3) מניע ההישג ומוטיבציה אישית/בעבודה מהספר (עמ׳ 581 ואילך). בקורס מתמקדים בתחום האכילה בלבד (מדריך עמ׳ 135)!</div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" class="search-input" id="studySearch" placeholder="חיפוש בפרק (למשל: אינטרוספקציה, ניבוי, פרויד)...">
+          <div class="chip-row" id="filterChips">
+            <button class="chip active" data-filter="all">הכול</button>
+            <button class="chip" data-filter="definition">📘 הגדרות</button>
+            <button class="chip" data-filter="exam-focus">⚠️ מוקשים</button>
+            <button class="chip" data-filter="experiment">🔬 מחקרים</button>
+            <button class="chip" data-filter="study-guide">🧭 מדריך למידה</button>
+          </div>
+        </div>
+
+        <div class="study-content" id="studyContent">
+          <h2 id="sec-1">מבוא ומפת הפרק: מה באמת מזיז אותנו מהמיטה בבוקר?</h2>
+<p>השעון המעורר צלצל הבוקר. רצית עוד כמה דקות מתחת לשמיכה, ובכל זאת קמת. למה? אולי הרעב שלף אותך אל המטבח, אולי חיכתה לך מטלה שצריך להגיש, ואולי ציפית לפגוש מישהו יקר ללבך (ספר עמ' 559). מדריך הלמידה (עמ' 135) מחדד את התהייה עוד יותר: האם היית יכולה לחיות כל חייך בבטלה מוחלטת, מבלי לעשות דבר? ברור שלא — לכל הפחות היית חייבת לדאוג לצרכים הפיזיולוגיים שלך כדי לשרוד. אך גם אילו היו מספקים לך מזון, מים ומחסה בלי שתצטרכי לנקוף אצבע — האם היית יכולה לחיות בבידוד מוחלט ובשעמום אינסופי? שאלה זו חושפת את לב הפרק: <strong>בני אדם אינם פועלים רק כדי לשרוד ביולוגית</strong>. מניעים אותנו כוחות רבים — מגוף רעב ורמת סוכר בדם ועד סקרנות, ציפייה להצלחה, צורך באהבה, רצון במימוש עצמי ונורמות תרבותיות.</p>
+<p>פרק 10 הוא אחד הפרקים הקומפקטיים אך <strong>עתירי-הנקודות</strong> ביותר בקורס. במבחני האוניברסיטה הפתוחה מופיעות עליו שאלות חוזרות ונשנות — הן בחלק א' (למשל על <strong>הומיאוסטזיס ודחפים</strong>, <strong>מדרג הצרכים של אברהם מסלו</strong>, ו<strong>ההיפותלמוס כמרכז הרעב והשובע</strong>), הן בחלק ב' (מושגים כמו <strong>אכילה מרוסנת</strong>, <strong>שובע ייחודי לחוש</strong> ו<strong>מודל המרכז הכפול</strong>) והן בחלק ג' (יישום <strong>תיאוריית הציפיות של ורום</strong> או ניתוח מקרה אכילה לפי הגישות השונות). החדשות הטובות הן שמבנה הפרק הגיוני, אינטואיטיבי וקרוב מאוד לחיי היומיום שלנו.</p>
+<p>במדריך זה נתקדם בדיוק לפי סדר <strong>מדריך הלמידה</strong> (עמ' 135–144), בשילוב מלא של <strong>ספר הקורס</strong> (כרך ב', פרק 11: עמ' 559–562, 564–580) ו<strong>מצגת המפגש</strong> (שקפים 1–16):</p>
+<ol>
+<li><strong>הגדרת המוטיבציה וחמשת תפקידיה (סעיף 10.1 — למידה עצמית חובה!):</strong> הגדרת המושג, מקורו הלטיני, חמש המטרות שלשמן פסיכולוגים משתמשים בו, ופתרון מפורט של <strong>שאלה למחשבה 1</strong>.</li>
+<li><strong>מקורות המוטיבציה — שאלה של גישה (סעיף 10.2):</strong> ארבע תחנות תיאורטיות שמחברות את הפרק לכל הגישות שלמדת בפרק 1: הגישה הביולוגית והביהביוריסטית (דחפים, הומאוסטזיס ותמריצים — סעיף 10.2.1); אינסטינקטים ולמידה בין הגישה הביולוגית, הפסיכואנליטית והאבולוציונית (ג'יימס, פרויד, הביקורת האנתרופולוגית והביהביוריסטית — סעיף 10.2.2); הגישה הקוגניטיבית (רוטר, היידר ודואק, ו<strong>תיאוריית הציפיות של ורום</strong> ממדריך הלמידה — סעיף 10.2.3); והגישה ההומניסטית (<strong>מדרג הצרכים של אברהם מסלו</strong>, כולל ההבחנה הקריטית בין צורכי חסר לצורכי גדילה — סעיף 10.2.4) ופתרון <strong>שאלה למחשבה 2 (טבלה 1)</strong>.</li>
+<li><strong>אכילה כמקרה בוחן של מוטיבציה (סעיף 10.3):</strong> הפיזיולוגיה של האכילה (תגובות היקפיות, ניסוי קאנון ווֶושברן, שובע ייחודי לחוש, ותגובות מרכזיות — מודל המרכז הכפול וביקורתו), הפסיכולוגיה והתרבות של האכילה (הפרדוקס הצרפתי, BMI, גנטיקה — RMR, לפטין ו-GAD2, אכילה מרוסנת וניסוי העוגיות), הפרעות אכילה ודימוי גוף (אנורקסיה ובולימיה נרבוזה, מחקר ורמונט–גאנה), ופתרון <strong>שאלה למחשבה 3 ושאלה 15 (טבלה 2)</strong>.</li>
+<li><strong>מיומנות הלמידה של הפרק (סעיף 10.4):</strong> חיזוק המוטיבציה להשקיע זמן בלמידה באמצעות תיאוריית ורום, הבחנה בין חשוב לדחוף, ניהול זמן וחיזוקים עצמיים.</li>
+</ol>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>גבולות החומר בפרק 10 — מה חובה, מה למידה עצמית ומה ירד!</span></div><div class='callout-body'><p>לפני שאת צוללת לפרק, בדקי היטב את גבולות הסילבוס הרשמיים כדי לא לבזבז זמן על עמודים שירדו מהבחינה — ומצד שני לא לפספס חומר שנמצא רק במדריך הלמידה:</p>
+<ul>
+<li><strong>חומר חובה בספר הקורס (כרך ב', פרק 11):</strong> עמ' <strong>559–562</strong> (עד הכותרת "תיאוריית ההיפוך"), עמ' <strong>564–568</strong> ("התנהגויות אינסטינקטיביות ולמידה", "ציפיות והגישה הקוגניטיבית למוטיבציה" ו"מדרג הצרכים"), ועמ' <strong>569–580</strong> ("אכילה" במלואו, כולל "הפסיכולוגיה בחיינו" בעמ' 576 ושאלות "בחנו את עצמכם" בעמ' 580).</li>
+<li><strong>חומר חובה ייחודי למדריך הלמידה (לא מופיע בספר — וחובה לבחינה!):</strong></li>
+</ul>
+<ol>
+<li><strong>תיאוריית הציפיות של ורום (Vroom, 1964)</strong> בעמ' <strong>136–137</strong> במדריך (ציפייה × תכליתיות × ערך + דוגמת המוזיקאי והמלגה).</li>
+<li><strong>ההבחנה בין צורכי חסר לצורכי גדילה והקשר להומאוסטזיס</strong> במדרג של מסלו (עמ' <strong>138</strong> במדריך).</li>
+<li><strong>טבלאות החיבור לשבע הגישות</strong> (טבלה 1 עמ' 138 וטבלה 2 עמ' 140) ו<strong>מיומנות הלמידה</strong> (עמ' 141–142).</li>
+</ol>
+<ul>
+<li><strong>ירד / אינו נכלל בבחינה (לא ללמוד כחומר חובה!):</strong></li>
+</ul>
+<ol>
+<li><strong>תיאוריית ההיפוך (Reversal Theory — מייקל אפטר, טבלה 11.1, מצבי מוטיבציית-על וניסוי הצנחנים, ספר עמ' 562–564 עד "התנהגויות אינסטינקטיביות ולמידה"):</strong> מדריך הלמידה (עמ' 136) מורה לקרוא עמ' 561–562 <strong>עד</strong> "תיאוריית ההיפוך" ומדלג ישר לעמ' 564.</li>
+<li><strong>התנהגויות מיניות (עמ' 580 בתחתית ואילך) ומניע ההישג / מוטיבציה אישית ועבודה (עמ' 581 ואילך):</strong> מדריך הלמידה (עמ' 135) מצהיר במפורש כי מבין שלושת התחומים בספר — אכילה, התנהגות מינית ומניע ההישג — <strong>הקורס מתמקד באכילה בלבד</strong>.</li>
+</ol>
+<ul>
+<li><strong>למידה עצמית חובה (נכלל במלואו בבחינה!):</strong> במצגת המפגש (שקף 2) מוגדר סעיף <strong>10.1</strong> (<em>הגדרת המוטיבציה ותפקידיה</em>) כ<strong>למידה עצמית</strong>, וסעיף <strong>10.2.3</strong> (<em>הגישה הקוגניטיבית ותיאוריית ורום</em>) כ<strong>קריאה עצמית לפני תרגול</strong>. אל תדלגי עליהם — הם חביבי הבחינות!</li>
+</ul></div></div>
+<hr class='divider'>
+<h2 id="sec-2">10.1 הגדרת המוטיבציה וחמשת תפקידיה (למידה עצמית חובה!)</h2>
+<p><em>(ספר הקורס עמ' 559–561 עד "מקורות המוטיבציה"; מדריך למידה עמ' 135–136 ו-143; מצגת שקף 2)</em></p>
+<h3 id="sec-3">מהי מוטיבציה? (תשובה לשאלה 1 במדריך)</h3>
+<p>בחיי היומיום אנחנו אומרות "אין לי מוטיבציה ללמוד היום" או "יש לה מוטיבציה מטורפת", כאילו מדובר במן כפתור של "חשק". בפסיכולוגיה, המושג מדויק ורחב הרבה יותר: הוא מתאר מערכת שלמה של תהליכים שמפעילים אותנו, מכוונים אותנו למטרה מסוימת ושומרים עלינו בתנועה גם כשהדרך נהיית קשה.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>מוטיבציה / הנעה | Motivation</span></div><div class='callout-body'><p><strong>מוטיבציה (Motivation):</strong> מונח כללי לכל התהליכים המעורבים ב<strong>התחלת</strong> פעילויות פיזיות ופסיכולוגיות, ב<strong>הכוונתן</strong> וב<strong>התמדה</strong> בהן (ספר עמ' 559).</p>
+<ul>
+<li><strong>מקור השם:</strong> המילה הלטינית <strong><code>movere</code></strong>, שפירושה <strong>"לנוע"</strong> (ספר עמ' 560). כל האורגניזמים "נעים" — מתקרבים לגירויים ולפעילויות מסוימים ומתרחקים מאחרים, בהתאם לתכתיבי המאוויים והסלידות שלהם.</li>
+<li><strong>טווח ההסבר של תיאוריות המוטיבציה:</strong> הן מסבירות הן את <strong>דפוסי התנועה הכלליים של כל מין</strong> (למשל מדוע כל בני האדם אוכלים או מחפשים קשר חברתי) והן את <strong>ההעדפות האישיות והתפקוד הייחודי של פרטים</strong> בתוך המין (למשל מדוע אדם אחד מתעקש לרוץ מרתון ואחר מעדיף קריאה בבית).</li>
+<li><strong>שלוש אבני היסוד בהגדרה למבחן:</strong></li>
+</ul>
+<ol>
+<li><strong>התחלה</strong> — מה גורם לפעילות להתניע מלכתחילה (למשל לצאת מהמיטה או לפתוח ספר)?</li>
+<li><strong>הכוונה</strong> — לאיזה יעד הפעילות מנותבת (למשל ללמוד לפסיכולוגיה במקום לצפות בסדרה)?</li>
+<li><strong>התמדה (ושימור)</strong> — מה גורם לנו להמשיך בפעילות לאורך זמן למרות מאמץ, קושי או פיתויים מתחרים (ועד מתי)?</li>
+</ol></div></div>
+<p>שימי לב לנקודה חשובה שמופיעה כבר בעמוד הפתיחה של הספר (עמ' 559): <strong>לא תמיד קל להפריד בין פיזיולוגיה לפסיכולוגיה</strong>. אפילו דחף שנראה לנו ביולוגי לחלוטין, כמו רעב, מתחרה יום-יום בצרכים פסיכולוגיים כמו הצורך בשליטה עצמית או בקבלה חברתית. הרעיון הזה ילווה אותנו לאורך הפרק כולו — ויגיע לשיאו בסעיף 10.3 על אכילה.</p>
+<h3 id="sec-4">חמשת תפקידיהם של מושגי המוטיבציה (תשובה לשאלה 2 במדריך)</h3>
+<p>מדוע פסיכולוגים בכלל זקוקים למושג "מוטיבציה" כשהם חוקרים ומנבאים התנהגות? בספר הקורס (עמ' 560–561) מוצגות <strong>חמש מטרות בסיסיות</strong> (חמישה תפקידים) של מושג המוטיבציה. במבחן את חייבת להכיר את כולן בשמן המדויק ולדעת לזהות איזה תפקיד בא לידי ביטוי בכל תיאור מקרה!</p>
+<h4 id="sec-5">1. לקשר בין ביולוגיה להתנהגות</h4>
+<p>כאורגניזמים ביולוגיים יש לנו מנגנונים פנימיים מורכבים המווסתים את תפקוד הגוף ועוזרים לנו לשרוד. מדוע קמת מהמיטה הבוקר? אולי היית רעבה, צמאה או שהיה לך קר. בכל אחד מן המקרים הללו, <strong>מצבים פנימיים של חסך</strong> מעוררים תגובות גופניות המניעות אותנו לפעול התנהגותית כדי להשיב לגוף את <strong>שיווי המשקל (ההומאוסטזיס)</strong> שלו. מושג המוטיבציה משמש כאן כ"גשר" המחבר בין מה שקורה בתוך הביולוגיה של הגוף (ירידה בנוזלים, ירידה בסוכר, קור) לבין ההתנהגות הגלויה (הליכה למטבח, שתייה, לבישת סוודר).</p>
+<h4 id="sec-6">2. להסביר שונות התנהגותית</h4>
+<p>למה את מצליחה בביצוע מטלה ביום אחד ונכשלת בדיוק באותה מטלה ביום אחר (<strong>שונות תוך-אישית</strong>)? ומדוע הישגיו של ילד אחד במטלה תחרותית טובים לעין ערוך מאלה של ילד אחר בעל יכולת וידע זהים פחות או יותר (<strong>שונות בין-אישית</strong>)? הספר (עמ' 560) נותן כלל זהב: <strong>פסיכולוגים משתמשים בהסברי מוטיבציה כאשר אי-אפשר לתלות את השונות בתפקודם של בני אדם בהבדלים ביכולת, במיומנות, באימון או במזל</strong>. אם את קמת מוקדם הבוקר כדי להספיק ללמוד עוד קצת, וחברתך בעלת אותה יכולת לא קמה — ההסבר הסביר לשונות ביניכן הוא הבדל במוטיבציה.</p>
+<h4 id="sec-7">3. להקיש על מצבים פרטיים מתוך התנהגויות פומביות</h4>
+<p>את רואה אדם זר יושב על ספסל בגן ומגחך לעצמו (ספר עמ' 560). אינך יכולה להיכנס לתוך ראשו, ובכל זאת — פסיכולוגים והדיוטות כאחד עוברים כמעט אוטומטית מצפייה בהתנהגות גלויה ("פומבית") למסקנה על <strong>סיבה פנימית ("מצב פרטי")</strong> שגרמה לה (אולי הוא נזכר בבדיחה, אולי הוא שמח לאיד, אולי הוא מאזין לפודקאסט מצחיק). אנו עושות זאת גם כלפי ההתנהגויות שלנו עצמנו: פעמים רבות אנו מנסות להבין אם פעולה שביצענו נובעת מ<strong>מוטיבציה פנימית</strong> (עניין, סקרנות, הנאה מהפעולה עצמה) או מ<strong>מוטיבציה חיצונית</strong> (רצון לרצות אחרים, להרוויח תגמול חיצוני או להימנע מעונש).</p>
+<h4 id="sec-8">4. לייחס אחריות לפעולות</h4>
+<p>אחריות אישית היא אבן יסוד ב<strong>משפטים, בדת ובאתיקה</strong> (ספר עמ' 560). כדי להטיל על אדם אחריות למעשיו, אנו מניחות מראש את קיומן של שתי עובדות: שיש לו <strong>מוטיבציה פנימית</strong> (כוונה) ושיש לו <strong>יכולת לשלוט על פעולותיו</strong>. לכן, תיאוריה של מוטיבציה חייבת לדעת להפריד בין הסיבות השונות להתנהגות. שימי לב לשלושת המקרים הקלאסיים שמפרט הספר (עמ' 560), שבהם מקובל <strong>להפחית</strong> ממידת אחריותו של אדם:</p>
+<ol>
+<li><strong>היעדר כוונה לתוצאה השלילית:</strong> האדם לא התכוון שתוצאות פעולותיו יהיו שליליות (למשל פגיעה בשוגג לעומת פגיעה בזדון).</li>
+<li><strong>כוחות חיצוניים חזקים:</strong> כוחות חיצוניים חזקים דיים עוררו או כפו את ההתנהגות (למשל איום באקדח או נסיבות כוח עליון).</li>
+<li><strong>פגיעה בשיפוט ובשליטה העצמית:</strong> הפעולות הושפעו מ<strong>סמים, מאלכוהול או מרגשות עזים</strong> (שפגעו ביכולת השליטה והבחירה המודעת).</li>
+</ol>
+<h4 id="sec-9">5. להסביר התמדה על אף מצוקה</h4>
+<p>למה אורגניזם מבצע התנהגויות במצבים שבהם <strong>קל ונעים הרבה יותר שלא לבצע אותן</strong>? (ספר עמ' 561). מוטיבציה היא הכוח שגורם לנו להגיע בזמן לעבודה או לשיעור גם כשאנו מותשות לחלוטין, ומסייעת לנו להמשיך להתאמץ במשחק ספורט כמיטב יכולתנו גם כשאנו בצד המפסיד וברור שכבר אין סיכוי לנצח. במילים אחרות, כשאדם מתגבר על עייפות, כאב, פיתוי או ייאוש וממשיך לפעול — תפקיד מושג המוטיבציה הוא להסביר את ההתמדה הזאת.</p>
+<div class='table-wrap'><table><thead><tr><th>#</th><th>תפקיד מושג המוטיבציה</th><th>הליבה ההסברית</th><th>דוגמה מספר הקורס (עמ' 560–561)</th><th>דוגמה ממדריך הלמידה (שאלה למחשבה 1)</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>לקשר בין ביולוגיה להתנהגות</strong></td><td>חסך גופני פנימי מניע פעולה להשבת שיווי משקל</td><td>קימה מהמיטה בגלל רעב, צמא או קור</td><td>דני מתעורר עם יובש בגרון וקם למזוג כוס מים</td></tr><tr><td><strong>2</strong></td><td><strong>להסביר שונות התנהגותית</strong></td><td>שוני בתפקוד (בין אנשים או באותו אדם בזמנים שונים) שאינו מוסבר ביכולת/אימון/מזל</td><td>ילד מצליח יותר מילד זהה ביכולתו; הצלחה ביום אחד וכישלון באחר</td><td>אלונה מגישה מטלות בחלק מהשבועות ולא באחרים — תלוי במוטיבציה</td></tr><tr><td><strong>3</strong></td><td><strong>להקיש על מצבים פרטיים מהתנהגויות פומביות</strong></td><td>הסקת מניע/כוונה פנימית (פנימית או חיצונית) מתוך התנהגות נצפית</td><td>צפייה באדם מגחך על ספסל בגן והשערה מדוע; סטודנט חולף בריצה</td><td>יעל משקיעה בלימודים (מניע פנימי — סקרנות); מיכל מבלה (מניע חיצוני — חברתי)</td></tr><tr><td><strong>4</strong></td><td><strong>לייחס אחריות לפעולות</strong></td><td>הנחת מוטיבציה פנימית ושליטה קובעת אחריות משפטית/מוסרית</td><td>3 סייגים המפחיתים אחריות: חוסר כוונה, לחץ חיצוני, סמים/אלכוהול/רגש עז</td><td>ניצן דיבר בטלפון בנהיגה ושבר יד בתאונה — לו הייתה לו מוטיבציה היה נמנע</td></tr><tr><td><strong>5</strong></td><td><strong>להסביר התמדה על אף מצוקה</strong></td><td>ביצוע והתמדה בפעולה למרות קושי, תשישות, ויתור או היעדר סיכוי</td><td>הגעה לכיתה כשמותשים; משחק במלוא המרץ גם בצד המפסיד</td><td>נועה אוהבת עוגות קצפת אך מתאפקת ונמנעת מהן כדי לרדת 10 ק"ג</td></tr></tbody></table></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון וניתוח מלא של שאלה למחשבה 1 (מדריך עמ' 135–136 ו-143)</span></div><div class='callout-body'><p>השאלה מבקשת להתאים לכל אחד מחמישה מקרים את <strong>תפקיד המוטיבציה</strong> הבא בו לידי ביטוי. הנה הפתרון הרשמי והנימוק שיעזור לך לזהות מקרים דומים במבחן:</p>
+<ul>
+<li><strong>א. דני התעורר באמצע הלילה, שכן חש יובש בגרונו. הוא ניגש אל הכיור ומזג לעצמו כוס מים.</strong><ul><li><em>התפקיד:</em> <strong>לקשר בין ביולוגיה להתנהגות</strong>.</li><li><em>הנימוק:</em> מצב ביולוגי פנימי של חסך בנוזלים (המתבטא ביובש בגרון) הניע התנהגות גלויה (קימה ומזיגת מים) כדי להשיב את האיזון הגופני.</li></ul></li>
+<li><strong>ב. לאחר שנועה החליטה להפחית 10 קילוגרמים ממשקל גופה, היא נמנעת מלאכול עוגות קצפת שהיא מאוד אוהבת עם סיום הארוחה.</strong><ul><li><em>התפקיד:</em> <strong>להסביר התמדה על אף מצוקה</strong>.</li><li><em>הנימוק:</em> נועה רוצה מאוד לאכול את העוגות (ויתור וקשיים רגשיים/פיתוי חזק — קל יותר להיכנע), אך בזכות המוטיבציה החזקה שלה לרזות היא מתמידה בהחלטתה ונמנעת מהן.</li></ul></li>
+<li><strong>ג. אלונה לא הספיקה להגיש את המטלה שהייתה אמורה להגיש. לטענתה הייתה עמוסה באותו השבוע ולכן לא עמדה בכל היעדים שהציבה לעצמה.</strong><ul><li><em>התפקיד:</em> <strong>להסביר שונות התנהגותית</strong>.</li><li><em>הנימוק:</em> אלונה יודעת ומסוגלת להגיש מטלות — לעיתים היא מגישה ולעיתים לא. השונות בהתנהגותה משבוע לשבוע אינה נובעת מהבדל ביכולת אלא מהבדל ב<strong>מוטיבציה</strong> (וסדרי העדיפויות המוטיבציוניים) שלה באותו שבוע.</li></ul></li>
+<li><strong>ד. ניצן שוחח בטלפון הנייד שלו בזמן נהיגה ובשל כך התנגש רכבו בתמרור. בעקבות התאונה נשברה ידו.</strong><ul><li><em>התפקיד:</em> <strong>לייחס אחריות לפעולות</strong>.</li><li><em>הנימוק:</em> אנו מייחסים לניצן אחריות אישית לתאונה, משום שאנו מניחים שיש לו יכולת שליטה על מעשיו: אילו הייתה לו מוטיבציה מספקת לשמור על החוק והבטיחות, הוא היה נמנע מלשוחח בטלפון בזמן נהיגה והתאונה הייתה נמנעת.</li></ul></li>
+<li><strong>ה. יעל ומיכל הן תאומות זהות הלומדות בכיתה ז'. יעל משקיעה רבות בלימודיה ומגיעה להישגים גבוהים, ואילו מיכל מעדיפה לצפות בטלוויזיה ולבלות עם חברותיה והישגיה נמוכים מאלה של אחותה.</strong><ul><li><em>התפקיד:</em> <strong>להקיש על מצבים פרטיים מתוך התנהגויות פומביות</strong> <em>(ובמבט משלים, שימי לב גם לרמז של תאומות זהות!)</em></li><li><em>הנימוק המדויק מתשובת המדריך (עמ' 143):</em> מתוך ההתנהגויות הגלויות של השתיים אנו מסיקים על מניעיהן הפנימיים הפרטיים — יעל שמשקיעה בלימודים מונעת, כפי הנראה, מ<strong>מוטיבציה פנימית</strong> (סקרנות ועניין), ואילו מיכל שמבלה עם חברותיה מונעת, כפי הנראה, מ<strong>מוטיבציה חיצונית</strong> (רצון להיות "בסדר" מבחינה חברתית).</li></ul></li>
+</ul></div></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>איך לא להתבלבל בין תפקיד 2, תפקיד 3 ותפקיד 5? (+ פתרון "בחנו את עצמכם" עמ' 568)</span></div><div class='callout-body'><p>סטודנטיות רבות מתבלבלות במבחן בין <strong>שונות התנהגותית (2)</strong> לבין <strong>הקשה על מצבים פרטיים (3)</strong> — בדיוק כמו במקרה של יעל ומיכל! איך מזהים במדויק?</p>
+<ul>
+<li>אם השאלה שואלת <em>"למה אדם א' מצליח יותר מאדם ב' למרות יכולת זהה?"</em> או <em>"למה אותו אדם הצליח אתמול ונכשל היום?"</em> ← <strong>להסביר שונות התנהגותית</strong>.</li>
+<li>אם השאלה מדגישה שאנו <strong>צופות בהתנהגות גלויה ומנחשות/מפרשות מהו המניע הפנימי הנסתר</strong> (למשל מוטיבציה פנימית מול חיצונית, או למה הוא רץ/מגחך) ← <strong>להקיש על מצבים פרטיים מתוך התנהגויות פומביות</strong>. כך בדיוק עונים גם על שאלה 1 ב"בחנו את עצמכם" בספר (עמ' 568): <em>"אתם יושבים על ספסל ורואים סטודנט חולף על פניכם בריצה. איזה מתפקידי מושג המוטיבציה אפשר ליישם על האופן שבו אתם מפרשים את המצב?"</em> ← <strong>להקיש על מצבים פרטיים מתוך התנהגויות פומביות</strong> (אולי הוא מאחר למבחן, אולי הוא בורח ממישהו, ואולי הוא מתאמן לריצה).</li>
+<li>אם השאלה מדגישה <strong>קושי, ויתור, עייפות, כאב או הימנעות מפיתוי</strong> ובכל זאת המשך הפעולה ← <strong>להסביר התמדה על אף מצוקה</strong>.</li>
+</ul></div></div>
+<hr class='divider'>
+<h2 id="sec-10">10.2 מקורות המוטיבציה — שאלה של גישה</h2>
+<p>לאחר שהבנו <em>מהי</em> מוטיבציה ו<em>למה</em> פסיכולוגים משתמשים במושג, עוברים לשאלה העמוקה יותר: <strong>מהם מקורות המוטיבציה? מאין מגיע הכוח שמניע אותנו?</strong> הספר פותח את הדיון בסיפורו המפורסם של רוכב האופניים <strong>לאנס ארמסטרונג</strong> (ספר עמ' 561): בשנת 1996 הוא אובחן כחולה בסרטן האשכים שהתפשט לריאות ולמוח; לאחר טיפולי כימותרפיה מפרכים שב להתאמן, וב-1999 ניצח בטור דה-פראנס (ובהמשך זכה שבע פעמים ברציפות עד 2005). מה הניע התמדה קיצונית כזו? האם זה כוח <strong>פנימי</strong> הטמון באדם (דחף, אופי, מחשבות), כוח <strong>חיצוני</strong> תלוי-מצב (תהילה, כסף, תמיכת הסביבה), או <strong>שילוב</strong> בין השניים?</p>
+<p>במדריך הלמידה אנו בוחנות את השאלה הזו דרך <strong>הגישות השונות בפסיכולוגיה</strong> שלמדת בפרק 1 — הביולוגית והביהביוריסטית (10.2.1), הביולוגית-אבולוציונית והפסיכואנליטית (10.2.2), הקוגניטיבית (10.2.3) וההומניסטית (10.2.4).</p>
+<hr class='divider'>
+<h3 id="sec-11">10.2.1 הגישה הביולוגית והגישה הביהביוריסטית: דחפים, הומאוסטזיס ותמריצים</h3>
+<p><em>(ספר עמ' 561–562 עד "תיאוריית ההיפוך"; מדריך עמ' 136; מצגת שקפים 3–4)</em></p>
+<h4 id="sec-12">קלארק האל: דחפים, הומאוסטזיס והפחתת מתח (תשובה לשאלה 3 במדריך)</h4>
+<p>הצורות הבסיסיות ביותר של מוטיבציה הן אלה שאנו חשות ישירות בגוף: כשאנחנו רעבות אנחנו אוכלות, וכשאנחנו צמאות אנחנו שותות. התיאורטיקן <strong>קלארק האל (Clark Hull, 1943, 1952)</strong> פיתח את <strong>תיאוריית הפחתת הדחף / הפחתת המתח</strong>, המסבירה כיצד צרכים ביולוגיים פנימיים מניעים ומחזקים התנהגות.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>דחפים, הומאוסטזיס והפחתת מתח | Drives, Homeostasis &amp; Tension Reduction</span></div><div class='callout-body'><p>לפי <strong>קלארק האל (Hull, 1943, 1952)</strong> (ספר עמ' 561–562):</p>
+<ul>
+<li><strong>הומאוסטזיס / איזון (Homeostasis):</strong> מצב של <strong>שיווי משקל ואיזון פנימי</strong> במצבו הביולוגי של האורגניזם — כגון חום גוף תקין, רמת נוזלים ואספקת אנרגיה (נלמד גם בפרק 3 בהקשר של <strong>ההיפותלמוס</strong> בתוך המערכת הלימבית).</li>
+<li><strong>דחפים (Drives):</strong> <strong>מצבים פנימיים</strong> (תחושות מתח ואי-נוחות) המתעוררים בתגובה לצרכיו הפיזיולוגיים של בעל החיים, כאשר <strong>מחסור כלשהו מפר את ההומאוסטזיס</strong> ויוצר מתח.</li>
+<li><strong>הפחתת מתח (Tension Reduction):</strong> הדחפים מפעילים ומניעים את האורגניזם לפעול במטרה להפחית את המתח. ברגע שהדחפים מסופקים (או מופחתים) וההומאוסטזיס מושב על כנו — <strong>האורגניזם מפסיק לפעול</strong>.</li>
+<li><strong>החיבור ללמידה וחיזוק (הגשר לביהביוריזם):</strong> התגובות וההתנהגויות שהובילו את בעל החיים אל המטרה (למשל מציאת מזון ואכילתו) <strong>מקבלות חיזוק</strong>, משום שהן נקשרות ל<strong>הפחתת המתח</strong> שהאכילה מייצרת! לכן בפעם הבאה שיתעורר רעב, גוברת הסבירות שההתנהגות הזו תחזור על עצמה.</li>
+</ul></div></div>
+<p>כך נראה מעגל המוטיבציה של קלארק האל באופן ויזואלי:</p>
+<pre class='diagram-box'>┌──────────────────────────────────┐
+│  1. מצב איזון (הומאוסטזיס)        │  ◄── הגוף מאוזן (שובע, טמפ&#x27; תקינה) ← אין פעולה
+└────────────────┬─────────────────┘
+                 │  מחסור ביולוגי (למשל שעות ללא מזון) מפר את האיזון
+                 ▼
+┌──────────────────────────────────┐
+│  2. התעוררות דחף (Drive) ומתח     │  ◄── תחושת רעב פנימית ואי-נוחות
+└────────────────┬─────────────────┘
+                 │  הדחף מפעיל התנהגות מכוונת-מטרה
+                 ▼
+┌──────────────────────────────────┐
+│  3. פעולה להפחתת המתח            │  ◄── חיפוש מזון ואכילה (התנהגות שמקבלת חיזוק!)
+└────────────────┬─────────────────┘
+                 │  הדחף מסופק והמתח יורד
+                 ▼
+┌──────────────────────────────────┐
+│  4. השבת ההומאוסטזיס והפסקה      │  ◄── האיזון שב על כנו ← הפעולה נעצרת
+└──────────────────────────────────┘</pre>
+<p><em>(שים לב: זו בדיוק התשובה לשאלה 2 ב"בחנו את עצמכם" בספר עמ' 568: "מתי מגיע אורגניזם להומאוסטזיס?" — כאשר צרכיו הביולוגיים מאוזנים במצב שיווי משקל, למשל לאחר שדחפים שהתעוררו ממחסור סופקו והמתח הופחת).</em></p>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>מוקש מבחן אמיתי (בחינה 2 של האו״פ, חלק א׳, שאלה 17!): הומאוסטזיס ≠ דחף!</span></div><div class='callout-body'><p>בבחינת אמת של הקורס נשאלה השאלה הבאה כמעט מילה במילה:</p>
+<blockquote class='quote-box'><em>"בהקשר להומאוסטזיס ומוטיבציה ניתן לומר ש..."</em> - א. מצב בו קיים איזון בין מצבי הגוף השונים. <strong>(התשובה הנכונה!)</strong> - ב. העדר נוחות בתחושה הפנימית המעוררת פעולה. <em>(מוקש! זה תיאור של <strong>דחף</strong>, לא של הומאוסטזיס!)</em> - ג. העדר איזון הקשור לתחושת מתח. <em>(מוקש! זו <strong>הפרת</strong> ההומאוסטזיס היוצרת דחף!)</em> - ד. צרכים פנימיים של האורגניזם. <em>(מוקש! צרכים הם הגורם לדחף, לא ההומאוסטזיס!)</em></blockquote>
+<p><strong>כלל ברזל למבחן:</strong> <strong>הומאוסטזיס</strong> = <em>מצב האיזון עצמו</em> (שקט, שיווי משקל). <strong>דחף</strong> = <em>מצב המתח הפנימי</em> שנוצר כאשר ההומאוסטזיס <strong>מופר</strong> ודוחף לפעולה!</p></div></div>
+<h4 id="sec-13">הביקורת על תיאוריית הפחתת המתח ועליית התמריצים (תשובה לשאלה 4 במדריך)</h4>
+<p>האם הפחתת מתח ודחפים ביולוגיים יכולים להסביר <em>כל</em> התנהגות מוּנעת? מצגת הקורס (שקף 4) מעלה שאלות פשוטות מחיי היומיום שלנו שמוכיחות שלא: האם עבדת אי פעם משמרת לילה למרות עייפות? האם צמת משיקולים דתיים או בריאותיים (כלומר <em>יצרת</em> מתח ביולוגי בכוונה במקום להפחיתו)? האם למדת או בילית עד השעות המאוחרות של הלילה כשגופך התחנן לשינה? וגם שני ניסויים קלאסיים בספר (עמ' 562) ערערו לחלוטין על הבלעדיות של תיאוריית הפחתת המתח.</p>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>החולדות הסקרניות והקופים השובבים (Berlyne, 1960; Fowler, 1965; Zimbardo &amp; Montgomery, 1957; Harlow et al., 1950)</span></div><div class='callout-body'><ol>
+<li><strong>מחקרי החולדות המורעבות בסביבה חדשה (ספר עמ' 562):</strong> חוקרים מנעו מקבוצות של חולדות אוכל ושתייה למשך שעות. לפי תיאוריית הפחתת המתח של האל, הניבוי חד-משמעי: ברגע שתהיה להן הזדמנות, הן יתנפלו על האוכל והמים כדי להפחית את הדחף הביולוגי. <strong>הממצא המפתיע:</strong> כאשר הניחו את החולדות בסביבה <strong>חדשה</strong> שבה היה שפע של אוכל ושתייה, החולדות העדיפו בראש ובראשונה <strong>לחקור את הסביבה</strong>! רק לאחר שסיפקו את סקרנותן, הן התפנו לאכול ולשתות.</li>
+<li><strong>מחקרי הקופים הצעירים של הארלו ועמיתיו (Harlow et al., 1950):</strong> קופים צעירים השקיעו זמן רב ואנרגיה רבה במשחק ובעיסוק באביזרים ובעצמים חדשים בסביבתם — ככל הנראה אך ורק מתוך ההנאה שבהשתובבות ובחקירה — <strong>מבלי שקיבלו שום תגמול הקשור לצרכים פיזיולוגיים</strong> (בלי אוכל, מים או הפחתת מתח גופני).</li>
+</ol>
+<ul>
+<li><strong>המסקנה הקריטית:</strong> העובדה שהחולדות והקופים היו קשובים לעצמים מושכים בסביבתם <em>יותר</em> מאשר למצבם הביולוגי הפנימי מוכיחה שהתנהגות אינה מונעת רק על-ידי דחפים פנימיים — אלא גם על-ידי <strong>תמריצים חיצוניים</strong>!</li>
+</ul></div></div>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>תמריצים | Incentives</span></div><div class='callout-body'><p><strong>תמריצים (Incentives):</strong> <strong>גירויים חיצוניים או תגמולים</strong> בסביבה, <strong>שאינם מתקשרים ישירות לצרכים ביולוגיים</strong>, ואשר מושכים ומעוררים את ההתנהגות של האורגניזם (ספר עמ' 562).</p>
+<ul>
+<li><strong>דוגמאות אנושיות מספר הקורס (עמ' 562):</strong></li>
+</ul>
+<ol>
+<li>מדוע אנו נשארות ערות בשעות לילה מאוחרות וגולשות באינטרנט במקום ללכת לישון?</li>
+<li>מדוע אנו צופות בסרט אימה אף שאנו יודעות שיגרום לנו לחרדה ופחד (כלומר <em>מעלה</em> מתח במקום להפחיתו)?</li>
+<li>מדוע אנו אוכלות במסיבה "ג'אנק פוד" גם כשאנו כבר שבעות לחלוטין?</li>
+</ol>
+<ul>
+<li>בכל אחד מהמקרים הללו, גירויים מושכים בסביבה (המסך, הריגוש מהסרט, מראה וריח החטיפים במסיבה) פועלים כ<strong>תמריצים</strong> המניעים את התנהגותנו ללא מחסור ביולוגי!</li>
+</ul></div></div>
+<div class='table-wrap'><table><thead><tr><th>ממד להשוואה</th><th>דחפים (Drives — קלארק האל)</th><th>תמריצים (Incentives)</th></tr></thead><tbody><tr><td><strong>מקור הכוח המניע</strong></td><td><strong>פנימי</strong> (מחסור פיזיולוגי בגוף)</td><td><strong>חיצוני</strong> (גירוי או תגמול בסביבה)</td></tr><tr><td><strong>מנגנון הפעולה</strong></td><td>"דוחף מאחור" — מחסור מפר הומאוסטזיס ויוצר מתח שיש להפחיתו</td><td>"מושך מלפנים" — גירוי מפתה/מעניין מעורר התנהגות גם ללא מחסור</td></tr><tr><td><strong>קשר לצרכים ביולוגיים</strong></td><td>קשר ישיר (רעב, צמא, קור, עייפות)</td><td>אינו קשור ישירות לצרכים ביולוגיים (סקרנות, חטיף במסיבה, כסף, סרט)</td></tr><tr><td><strong>מתי הפעולה נעצרת?</strong></td><td>כשהדחף מסופק וההומאוסטזיס מושב על כנו</td><td>כשהגירוי החיצוני נעלם, מושג או מאבד מאטרקטיביותו</td></tr></tbody></table></div>
+<p><strong>מסקנת הסיכום של סעיף 10.2.1 (ספר עמ' 562, מצגת שקף 4):</strong> הבסיס להתנהגויות הוא <strong>שילוב של מקורות פנימיים (דחפים) ומקורות חיצוניים (תמריצים) של מוטיבציה</strong>. גם חולדה רעבה מושפעת מהלחץ הביולוגי לאכול — וגם מהתמריץ של סביבה חדשה לחקירה.</p>
+<blockquote class='quote-box'><em>תזכורת גבולות החומר:</em> מייד אחרי סעיף "דחפים ותמריצים" מופיע בספר (עמ' 562–564) הסעיף <strong>"תיאוריית ההיפוך" (מייקל אפטר, מצבי מוטיבציית-על)</strong>. סעיף זה <strong>ירד מהקורס</strong> לפי מדריך הלמידה (עמ' 136), ולכן אנו מדלגות עליו ישירות לסעיף 10.2.2!</blockquote>
+<hr class='divider'>
+<h3 id="sec-14">10.2.2 אינסטינקטים ולמידה: בין הגישה הביולוגית, הפסיכואנליטית והאבולוציונית</h3>
+<p><em>(ספר עמ' 564–566; מדריך עמ' 136; מצגת שקפים 5–7)</em></p>
+<p>כעת אנו עוברות למסורת אחרת בחקר מקורות המוטיבציה — מסורת ששואלת: עד כמה ההתנהגות שלנו ושל בעלי החיים "מתוכנתת מראש" בתוך הגנים שלנו?</p>
+<h4 id="sec-15">מהם אינסטינקטים וכיצד הם מניעים התנהגות? (תשובה לשאלה 5 במדריך)</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>אינסטינקטים | Instincts</span></div><div class='callout-body'><p><strong>אינסטינקטים (Instincts):</strong> <strong>נטיות קיימות מראש החיוניות להישרדותו של המין</strong> (ספר עמ' 564, מצגת שקף 5). אינסטינקטים מספקים אוסף של התנהגויות המהוות חלק מ<strong>המטען הגנטי</strong> של כל בעל חיים — דפוסים מולדים, בלתי-נלמדים וייחודיים למין, המופעלים ומכוונים את בעל החיים לפעול לצורכי הישרדות והתרבות.</p></div></div>
+<p>בספר הקורס (עמ' 564–565) מובאות דוגמאות מרהיבות מעולם החי שממחישות את עוצמת המטען הגנטי ללא שום למידה מוקדמת:</p>
+<ul>
+<li><strong>דגי האלתית (סלמון):</strong> שוחים אלפי קילומטרים בחזרה בדיוק לאותו ערוץ נחל שבו בקעו מן הביצים, מזנקים מעל מפלים, מקיימים חיזור והזדווגות טקסיים, טומנים את הביצים ומתים — והדגים הצעירים שוחים לאוקיינוס וחוזרים על הדרמה שנים אחר כך בלי שראו אי פעם את הוריהם עושים זאת.</li>
+<li><strong>דבורים</strong> מעבירות זו לזו מידע על מיקום מזון; <strong>נמלי הגדוד</strong> יוצאות למסעות ציד מתואמים; <strong>ציפורים</strong> (כגון <strong>פרוש אורג אפריקני</strong>, עמ' 565) בונות קנים מורכבים; ו<strong>עכבישים</strong> טווים קורים מסובכים — בדיוק כפי שעשו אבות אבותיהם.</li>
+</ul>
+<h4 id="sec-16">וויליאם ג'יימס (1890): אינסטינקטים אנושיים וייעודיים</h4>
+<p>תיאוריות מוקדמות בפסיכולוגיה נטו להעריך הערכת-יתר את משקלם של האינסטינקטים בבני אדם. בשנת <strong>1890</strong> טען הפסיכולוג הפונקציונליסט <strong>וויליאם ג'יימס (William James)</strong> כי <strong>בני אדם נשענים על התנהגויות אינסטינקטיביות אפילו יותר מבעלי חיים אחרים</strong> (אף שאינסטינקטים אנושיים אינם פועלים לרוב בדפוסים נוקשים וקבועים כמו אצל בעלי חיים; ספר עמ' 564–565, מצגת שקף 5). לדברי ג'יימס:</p>
+<ul>
+<li>בנוסף לאינסטינקטים הביולוגיים המשותפים לנו ולבעלי חיים, יש לבני אדם <strong>אינסטינקטים חברתיים מולדים</strong> רבים — כגון <strong>אהדה, צניעות, חברתיות ואהבה</strong>.</li>
+<li>האינסטינקטים של בני אדם ושל בעלי חיים כאחד הם <strong>ייעודיים (Purposive)</strong> — כלומר יש להם <strong>תפקיד הסתגלותי</strong>, והם נועדו לשרת מטרות ותפקידים חשובים בהסתגלותו של האורגניזם לסביבתו (חיבור מובהק לגישה האבולוציונית-פונקציונליסטית!).</li>
+</ul>
+<h4 id="sec-17">זיגמונד פרויד (1915) והאנרגיה הנפשית (תשובה לשאלה 6 במדריך)</h4>
+<p>בעוד הגישה הביולוגית-אבולוציונית מדגישה את ההסתגלות וההישרדות של המין, <strong>הגישה הפסיכואנליטית</strong> של <strong>זיגמונד פרויד (Sigmund Freud, 1915)</strong> מציעה מנגנון פנימי-דינמי של אינסטינקטים ומתח (ספר עמ' 565, מצגת שקף 6):</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>אנרגיה נפשית ואינסטינקטים לפי פרויד | Psychic Energy &amp; Freud's Instincts</span></div><div class='callout-body'><p>לפי <strong>פרויד (1915)</strong>, בני אדם חווים מצבי דחף הנובעים מ<strong>שני סוגי אינסטינקטים עיקריים</strong>:</p>
+<ol>
+<li><strong>אינסטינקטים של חיים (Life Instincts):</strong> לרבות <strong>מיניות</strong> (ושמירה על החיים).</li>
+<li><strong>אינסטינקטים של מוות (Death Instincts):</strong> לרבות <strong>תוקפנות</strong>.</li>
+</ol>
+<ul>
+<li><strong>כיצד אנרגיה נפשית (Psychic Energy) מניעה התנהגות?</strong> הדחפים האינסטינקטיביים מכוונים <strong>אנרגיה נפשית</strong> לסיפוק צרכים גופניים. כאשר אי-אפשר לפרוק אנרגיה זו, <strong>נוצר מתח פנימי</strong> — ומתח זה דוחף את האדם לפעולות שיפחיתו ויפרקו אותו.</li>
+<li><strong>פעולה מתחת לסף המודעות ופשרה עם החברה:</strong> אינסטינקט החיים ואינסטינקט המוות פועלים לרוב <strong>מתחת לסף המודעוּת</strong>, אך יש להם השפעה עמוקה על המחשבות המוּדעות, על הרגשות ועל ההחלטות כבדות המשקל בחיינו. ומכיוון ש<strong>החברה אוסרת לבטא אינסטינקטים בצורתם הגולמית</strong> (מצגת שקף 6, וראי טבלה 1 במדריך עמ' 138: <em>"דחפים ביולוגיים המתנגשים עם צורכי החברה"</em>), הפתרון הוא <strong>מציאת פשרה</strong> בין הדחפים האינסטינקטיביים לבין דרישות החברה (נושא שנרחיב בו בפרק 12 על אישיות).</li>
+</ul></div></div>
+<p><em>(הערת חיבור לבחינת אמת: בבחינה 1, שאלה 4, נשאל על פרויד כי "ליבידו הוא אנרגיה נפשית שמקורה בסתמי" — כאן בפרק 10 את לומדת לראשונה את מושג ה<strong>אנרגיה הנפשית</strong> שמניעה את ההתנהגות מתוך הדחפים האינסטינקטיביים, וזה גם המענה המדויק לשאלה 3 ב"בחנו את עצמכם" בספר עמ' 568: שני האינסטינקטים העיקריים אצל פרויד הם <strong>אינסטינקטים של חיים</strong> ו<strong>אינסטינקטים של מוות</strong>!)</em></p>
+<h4 id="sec-18">הביקורת הכפולה על תיאוריות האינסטינקטים והסינתזה בין תורשה לסביבה (תשובות לשאלות 7, 8 ו-9 במדריך)</h4>
+<p>עד שנות ה-20 של המאה ה-20 הפך מושג האינסטינקט ל"תשובת קסם" מופרזת: פסיכולוגים חיברו רשימות של <strong>למעלה מ-10,000 אינסטינקטים אנושיים</strong> (Bernard, 1924; ספר עמ' 565) — לכל התנהגות פשוט הצמידו תווית של "אינסטינקט" בלי להסביר דבר. באותה תקופה עלו שתי ביקורות עוצמתיות שמוטטו את הרעיון שהאינסטינקטים לבדם מסבירים את ההתנהגות האנושית:</p>
+<ol>
+<li><strong>האתגר האנתרופולוגי (תשובה לשאלה 7 במדריך):</strong> אנתרופולוגיות שהשוו בין תרבויות שונות — ובראשן <strong>רות בנדיקט (Benedict, 1959)</strong> ו<strong>מרגרט מיד (Mead, 1939)</strong> — גילו <strong>שונות התנהגותית עצומה בין תרבויות</strong> (למשל בהתנהגות תוקפנית, בתפקידי מגדר ובהורות). אילו ההתנהגות האנושית הייתה מוכתבת על-ידי אינסטינקטים מולדים אוניברסליים, היינו מצפות לדמיון רחב בין כל בני האדם בכל מקום; התצפיות הבין-תרבותיות סתרו הנחה זו והוכיחו את כוחה של התרבות.</li>
+<li><strong>האתגר הביהביוריסטי — ומדוע המונח "מוטיבציה" הוא חסר משמעות בעיני הביהביוריזם? (תשובה לשאלה 8 במדריך!):</strong><ul><li>את המכה הקשה ביותר לרעיונות האינסטינקט הנחיתו ראיות אמפיריות מן <strong>הגישה הביהביוריסטית</strong> (כפי שלמדת בפרק 6 על למידה), שהראו כי התנהגויות ורגשות מרכזיים הם <strong>נלמדים</strong> ולאו דווקא מולדים, ושבעלי חיים ובני אדם רגישים ביותר לקשרים בין גירויים, תגובות וחיזוקים בסביבה.</li><li><strong>שימי לב לנקודת מבחן חדה זו (ספר עמ' 565):</strong> מדוע, לפי הגישה הביהביוריסטית, המונח "מוטיבציה" מיותר או חסר משמעות? משום שאם נרצה להסביר מדוע בעל חיים א' מבצע התנהגות מסוימת ובעל חיים ב' אינו מבצע אותה, <strong>די לנו לדעת שהתנהגותו של בעל חיים א' קיבלה חיזוקים ואילו התנהגותו של בעל חיים ב' לא קיבלה חיזוקים</strong>. במצב כזה אין צורך להמציא מושג פנימי, נסתר ובלתי-נצפה בשם "מוטיבציה" (לפי הביהביוריזם זו תהיה טעות לומר שבעל חיים אחד "מוּנע" והשני אינו "מוּנע" — רק היסטוריית החיזוקים החיצונית שונה!).</li></ul></li>
+<li><strong>השילוב המנצח — תורשה וסביבה (תשובה לשאלה 9 במדריך, ספר עמ' 565, מצגת שקף 7):</strong><ul><li>מצד שני, גם הביהביוריזם הטהור אינו מספיק! כפי שלמדת בפרק 6 (מגבלות ביולוגיות על למידה), סוג ההתנהגויות שבעלי חיים מוכנים ומסוגלים ללמוד בקלות נקבע בחלקו על-ידי <strong>אינסטינקטים ייחודיים למין</strong>.</li><li>לכן, כל בעל חיים מציג <strong>צירוף של התנהגויות אינסטינקטיביות והתנהגויות נלמדות</strong>. כדי להסביר ולנבא התנהגות אנושית (או של בעל חיים) בצורה הטובה ביותר, עלינו לדעת <strong>שני דברים משלימים</strong>:</li></ul></li>
+<li><strong>תולדות המין (<code>species</code> / מטען גנטי — תורשה):</strong> אילו התנהגויות ונטיות הסתגלותיות הן חלק מהמטען הביולוגי המולד של האורגניזם.</li>
+<li><strong>ההיסטוריה האישית (סביבה ולמידה):</strong> באילו מערכות ייחודיות של קישורים סביבתיים, התנסויות וחיזוקים התנסה הפרט לאורך חייו.<ul><li>במובן זה, המוטיבציה טמונה ב<strong>השפעות ההיסטוריה</strong> (האבולוציונית והאישית) על ההתנהגות בהווה.</li></ul></li>
+</ol>
+<hr class='divider'>
+<h3 id="sec-19">10.2.3 הגישה הקוגניטיבית למוטיבציה: ציפיות, ייחוסים ותיאוריית הציפיות של ורום</h3>
+<p><em>(ספר עמ' 566–567; מדריך עמ' 136–137; מצגת שקפים 2 ו-8 — חומר לקריאה עצמית לפני תרגול!)</em></p>
+<p>האם די לדעת על דחפים ביולוגיים, אינסטינקטים והיסטוריית חיזוקים כדי להסביר מדוע בני אדם פועלים כפי שהם פועלים? חוקרי <strong>הגישה הקוגניטיבית</strong> משיבים ב"לא" נחרץ! בני אדם חושבים, מפרשים את המציאות ומדמיינים את העתיד — ו<strong>המחשבות והציפיות שלנו</strong> הן שמניעות אותנו.</p>
+<h4 id="sec-20">הקוסם מארץ עוץ והפרשנות הסובייקטיבית של המציאות (ספר עמ' 566)</h4>
+<p>הספר פותח את הסעיף הקוגניטיבי באנלוגיה מקסימה ל<strong>"הקוסם מארץ עוץ"</strong>: דורותי, האריה, הדחליל ואיש הפח עומדים בקשיים עצומים כדי להגיע לעיר הברקת, משום שהם תולים <strong>ציפייה (Expectation)</strong> בקוסם שיעניק להם בית, אומץ, שכל ולב. בסוף המסע חושף בפניהם הקוסם ה"פסיכולוג הקוגניטיבי" כי הכוח היה תמיד בידיהם — והמסע כולו הונע על-ידי <strong>ציפייה לעתיד</strong>, כלומר רעיון מחשבתי על הסיכוי לקבל בעתיד את חפצם.</p>
+<p>מכאן נגזרים העקרונות של הגישה הקוגניטיבית למוטיבציה (ספר עמ' 566):</p>
+<ul>
+<li><strong>פירוש סובייקטיבי במקום מציאות אובייקטיבית:</strong> מוטיבציה אנושית משמעותית אינה נובעת מן המציאות האובייקטיבית בעולם החיצון, אלא מ<strong>הפירוש הסובייקטיבי</strong> שאנו נותנות לה.</li>
+<li><strong>תלות התגמול בתפיסת הקשר:</strong> אפילו השפעתו המחזקת של תגמול יורדת לטמיון אם האדם אינו תופס שהתגמול הוא תוצאה של פעולותיו.</li>
+<li><strong>מבט לעבר, להווה ולעתיד:</strong> פעולותינו בהווה מושפעות ממה שאנו סבורות שגרם להצלחותינו ולכישלונותינו בעבר, ממה שאנו מאמינות שיש בכוחנו לעשות בהווה, ומ<strong>הציפייה שלנו מן התוצאות העתידיות</strong> של פעולותינו.</li>
+</ul>
+<h4 id="sec-21">ג'וליאן רוטר, פסטינגר ולבין, ופריץ היידר (ספר עמ' 566–567)</h4>
+<p>לפני שנעבור למודל המרכזי של מדריך הלמידה (ורום), חשוב לשלוט בשלושת התורמים הקוגניטיביים שמופיעים בספר הקורס (עמ' 566–567):</p>
+<ol>
+<li><strong>ג'וליאן רוטר ותיאוריית הלמידה החברתית (Julian Rotter, 1954; ספר עמ' 566):</strong><ul><li>לפי רוטר, הסבירות שנבצע התנהגות מסוימת (למשל לשבת ללמוד למבחן במקום לצאת למסיבה) נקבעת על-ידי שילוב של שני גורמים קוגניטיביים:</li></ul></li>
+<li><strong>ציפייה (Expectation):</strong> האמונה שלנו שנצליח להשיג מטרה מסוימת (למשל ציון טוב) בעקבות הפעילות.</li>
+<li><strong>ערך אישי (Personal Value):</strong> מידת החשיבות והערך שאנו מייחסות למטרה זו.</li>
+<li><strong>פער בין ציפיות למציאות (Festinger, 1957; Lewin, 1936; ספר עמ' 566):</strong><ul><li>כאשר אנו מגלות פער בין ההתנהגות שלנו לבין הסטנדרטים או הערכים של קבוצה שאנו משתייכות אליה, הכרה זו בפער מניעה אותנו לבצע <strong>התנהגויות מתקנות</strong> (למשל לשנות סגנון לבוש או מוזיקה) כדי להקטין את הפער ולהשיג התאמה טובה יותר.</li></ul></li>
+<li><strong>פריץ היידר (Fritz Heider, 1958) וקרול דואק (Dweck, 1975) — ייחוס פנימי מול חיצוני (ספר עמ' 567):</strong><ul><li>כיצד הציפיות שלנו מתחברות להבחנה בין כוחות פנימיים לחיצוניים? <strong>פריץ היידר</strong> הניח שאנו מייחסות תוצאות של התנהגות (למשל ציון נמוך במבחן) לאחד משני סוגי גורמים:</li><li><strong>נטיות פנימיות (Dispositional Forces):</strong> גורמים שבתוך האדם — כגון חוסר מאמץ או חוסר יכולת.</li><li><strong>גורמים מצביים חיצוניים (Situational Forces):</strong> גורמים שמחוץ לאדם — כגון מבחן לא הוגן או מורה מוטה.</li><li><strong>השפעת הייחוס על המוטיבציה (Dweck, 1975):</strong> לפרשנות הסובייקטיבית הזו יש השלכה ישירה על מה שנעשה בפעם הבאה! אם קיבלת ציון נמוך ותייחסי אותו ל<strong>חוסר השקעה (פנימי וניתן לשינוי)</strong> — סביר להניח ש<strong>תתאמצי יותר בפעם הבאה</strong>. לעומת זאת, אם תייחסי אותו ל<strong>חוסר צדק (מצבי חיצוני)</strong> או ל<strong>חוסר יכולת קבוע</strong> — את עלולה <strong>לוותר ולהרים ידיים</strong>! <em>(זו גם התשובה לשאלה 4 ב"בחנו את עצמכם" בספר עמ' 568: ההבחנה של היידר היא בין נטיות פנימיות לבין גורמים מצביים חיצוניים).</em></li></ul></li>
+</ol>
+<h4 id="sec-22">ליבת הסעיף במדריך הלמידה: תיאוריית הציפיות של ויקטור ורום (Vroom, 1964)</h4>
+<p>מדריך הלמידה (עמ' 136–137) מרחיב את רעיון הציפייה והערך של רוטר לתוך אחד המודלים המפורסמים והנבחנים ביותר בפסיכולוגיה ארגונית ובקורס שלנו: <strong>תיאוריית הציפיות (Expectancy Theory)</strong> של <strong>ויקטור ורום (Vroom, 1964)</strong>, שנחקרה בעיקר בהקשר של מוטיבציה בעבודה אך ישימה גם ללימודים ולכל תחום בחיים.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>תיאוריית הציפיות של ורום | Vroom's Expectancy Theory (1964)</span></div><div class='callout-body'><p>לפי <strong>ויקטור ורום (1964)</strong> (מדריך עמ' 136–137), המוטיבציה של בני אדם תלויה בשילוב של <strong>שלוש קוגניציות</strong> הקשורות זו בזו ב<strong>מכפלה</strong>:</p>
+<p><strong>מוטיבציה = ציפייה (<code>Expectancy</code>) × תכליתיות (<code>Instrumentality</code>) × ערך (<code>Valence</code>)</strong></p>
+<ol>
+<li><strong>ציפייה (<code>Expectancy</code> — קשר מאמץ ← ביצוע):</strong> תפיסת האדם שלפיה <strong>מאמציו יניבו רמת ביצוע מסוימת</strong>.<ul><li><em>גבוהה:</em> העובד/הסטודנט מאמין שאם יתאמץ ויתאמן, הוא יצליח לבצע היטב.</li><li><em>נמוכה:</em> הוא מאמין שהמשימה קשה מדי או שאין לו יכולת, ולכן גם אם יתאמץ — הביצוע לא ישתפר.</li></ul></li>
+<li><strong>תכליתיות (<code>Instrumentality</code> — קשר ביצוע ← תוצאה):</strong> המידה שבה האדם מאמין ש<strong>לביצוע הטוב שלו אכן יהיו תוצאות (תגמולים)</strong>.<ul><li><em>גבוהה:</em> הוא מאמין שביצוע מעולה יוביל באמת לקבלת הפרס, הבונוס, הקידום או הציון.</li><li><em>נמוכה:</em> הוא סבור שאין קשר בין איכות הביצוע לתוצאה (למשל בגלל פוליטיקה ארגונית, פרוטקציה או מבחן לא הוגן).</li></ul></li>
+<li><strong>ערך (<code>Valence</code> — חשיבות התוצאה ומידת רציותה):</strong> המידה שבה האדם תופס את <strong>התוצאות עצמן כבעלות ערך ורצויות בעבורו</strong>.<ul><li><em>גבוה:</em> התוצאה (המלגה, התואר, הבונוס) חשובה ומשמעותית מאוד לאדם.</li><li><em>נמוך:</em> התוצאה אינה חשובה או אינה מעניינת אותו כלל.</li></ul></li>
+</ol>
+<p><strong>משמעות נוסחת המכפלה (קריטי למבחן!):</strong> כיוון שמדובר ב<strong>מכפלה</strong> ולא בחיבור, כל אחת משלוש הקוגניציות תורמת למוטיבציה — אך <strong>אם אפילו קוגניציה אחת היא אפס (ציפייה = 0, או תכליתיות = 0, או ערך = 0), המוטיבציה הכוללת מתאפסת ואין מוטיבציה כלל!</strong></p></div></div>
+<div class='table-wrap'><table><thead><tr><th>מרכיב בתיאוריית ורום</th><th>השאלה הפנימית של האדם</th><th>הקשר שנבחן</th><th>דוגמת המוזיקאי והמלגה (מדריך עמ' 137)</th><th>כיצד מעלים אותו?</th></tr></thead><tbody><tr><td><strong>ציפייה (<code>Expectancy</code>)</strong></td><td>"אם אתאמץ — האם אצליח לבצע היטב?"</td><td><strong>מאמץ ← ביצוע</strong></td><td>גבוהה: "אם אתאמן הרבה אנגן את היצירה המורכבת היטב"; נמוכה: "היצירה קשה מדי, אימון לא יעזור"</td><td>הדרכה, הכשרה, שיפור מיומנויות, משאבים, פירוק משימות והעלאת תחושת מסוגלות</td></tr><tr><td><strong>תכליתיות (<code>Instrumentality</code>)</strong></td><td>"אם אבצע היטב — האם באמת אקבל את התוצאה?"</td><td><strong>ביצוע ← תוצאה</strong></td><td>גבוהה: "ביצוע מצוין יזכה אותי במלגת הצטיינות"; נמוכה: "יש פוליטיקה במלגות, אין קשר לביצוע"</td><td>שקיפות, קריטריונים ברורים והוגנים, קיום הבטחות והצמדה אמינה של תגמול לביצוע</td></tr><tr><td><strong>ערך (<code>Valence</code>)</strong></td><td>"האם התוצאה הזו בכלל חשובה ורצויה לי?"</td><td><strong>משמעות ורציות התוצאה</strong></td><td>גבוה: "המלגה חשובה לי מאוד"; נמוך: "המלגה אינה חשובה בעיניי"</td><td>התאמת התגמול להעדפות האדם (כסף, הכרה, גמישות, קידום, עניין אישי)</td></tr></tbody></table></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון שאלה 10 במדריך (עמ' 137) + תרגיל היועצת הארגונית מהמצגת (שקף 8)</span></div><div class='callout-body'><p><strong>התרחיש במצגת (שקף 8) ובשאלה 10 במדריך:</strong> את יועצת ארגונית. ראש צוות של 10 עובדים פונה אלייך ומתלונן שתפוקת הצוות ירדה והעובדים מגלים מוטיבציה נמוכה (מתקשים לעמוד בזמנים, חסרי התלהבות). הציעי <strong>שלוש דרכים שונות</strong> להעלאת המוטיבציה — כל דרך מתמקדת בקוגניציה אחרת בתיאוריית הציפיות של ורום:</p>
+<ol>
+<li><strong>העלאת הציפייה (Expectancy — חיזוק האמונה שמאמץ מוביל לביצוע טוב):</strong> להעניק לעובדים הכשרה מקצועית, כלים טכנולוגיים טובים יותר, ליווי וחניכה, ויעדים ברורים וברי-השגה (במקום עומס בלתי-אפשרי). כך יאמינו העובדים שהשקעת מאמץ אכן תאפשר להם לעמוד במשימות באיכות גבוהה.</li>
+<li><strong>העלאת התכליתיות (Instrumentality — חיזוק האמונה שביצוע טוב מוביל לתוצאה):</strong> לקבוע מנגנון הערכה שקוף והוגן ולעמוד בהבטחות — להבהיר במפורש אילו הישגים וביצועים יזכו בבונוס, בקידום או בהערכה פומבית, ולנטרל תחושה של "פוליטיקה ארגונית" או חוסר צדק. כך העובדים יאמינו שביצוע מצוין באמת משתלם.</li>
+<li><strong>העלאת הערך (Valence — התאמת התוצאה למה שבאמת חשוב לעובדים):</strong> לברר עם אנשי הצוות מהם התגמולים שבעלי ערך אמיתי עבורם (למשל יום עבודה מהבית, מענק כספי, קורס העשרה, אופק קידום או ימי חופשה נוספים) ולהציע תגמולים רצויים באמת — ולא פרס סמלי שאין לו ערך בעיניהם.</li>
+</ol></div></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>המוקש הקלאסי בתיאוריית ורום: ציפייה מול תכליתיות!</span></div><div class='callout-body'><p>בשאלות רב-ברירה, תלמידות מתבלבלות לעיתים קרובות בין <strong>ציפייה</strong> לבין <strong>תכליתיות</strong> כי שתיהן נשמעות כמו "אני מצפה למשהו". הנה טריק זיכרון בלתי-מנוצח:</p>
+<ul>
+<li><strong>ציפייה (<code>Expectancy</code>) = "אני ומאמציי ← הביצוע שלי"</strong>: האם <em>אני מסוגלת</em> לבצע אם אתאמץ? (שאלה של <strong>יכולת וקושי המשימה</strong>).</li>
+<li><strong>תכליתיות (<code>Instrumentality</code>) = "הביצוע שלי ← התגמול מהמערכת"</strong>: האם הביצוע שלי הוא <em>כלי תכליתי</em> להשיג את הפרס, או ש<em>המערכת לא הוגנת/פוליטית</em>? (שאלה של <strong>אמון בהוגנות התגמול</strong>).</li>
+<li><strong>ערך (<code>Valence</code>) = "האם אכפת לי בכלל מהפרס?"</strong>: גם אם אצליח וגם אם אקבל את הפרס — האם הפרס שווה משהו בעיניי?</li>
+</ul></div></div>
+<hr class='divider'>
+<h3 id="sec-23">10.2.4 הגישה ההומניסטית: מדרג הצרכים של אברהם מסלו</h3>
+<p><em>(ספר עמ' 567–568; מדריך עמ' 137–138 ו-143; מצגת שקף 9)</em></p>
+<p>אם הגישה הפסיכואנליטית מציגה את האדם כמי שנאבק בדחפים לא-מודעים, והביהביוריסטית רואה בו יצור המגיב לחיזוקי הסביבה, הרי ש<strong>הגישה ההומניסטית</strong> (שהכרת בפרק 1) מציגה תמונה אופטימית ומכבדת בהרבה: לפי <strong>אברהם מסלו (Abraham Maslow, 1970)</strong>, בני אדם <strong>אינם</strong> מוּנעים על-ידי כוחות פנימיים בלתי-נשלטים או על-ידי סביבתם בלבד — יש להם <strong>יכולת בחירה</strong>, ויש בהם <strong>נטייה טבעית ומולדת להתפתחות חיובית, לצמיחה ולמימוש עצמי</strong> (מדריך עמ' 137–138, ספר עמ' 567–568).</p>
+<h4 id="sec-24">חמשת השלבים במדרג הצרכים ועקרון המדרג (תשובה לשאלה 11 במדריך)</h4>
+<p>מסלו מיפה את המניעים הבסיסיים של האדם וארגן אותם ב<strong>מדרג (היררכיה / פירמידה)</strong>, החל מהצרכים הפרימיטיביים וההישרדותיים ביותר בתחתית ועד לצרכים המתקדמים ביותר בפסגה (תרשים 11.1 בספר עמ' 567).</p>
+<p><strong>עקרון המדרג:</strong> צרכים ברמה <strong>נמוכה</strong> שולטים במוטיבציה של הפרט כל עוד אינם מסופקים; כאשר צרכים בסיסיים דוחקים, הצרכים הגבוהים יותר נמצאים <strong>"בהמתנה"</strong> ולא סביר שישפיעו על ההתנהגות. רק לאחר שצורך מסוים <strong>סופק באופן סביר ומשביע רצון</strong>, מתפנה תשומת הלב והמוטיבציה של הפרט לשלב הבא מעליו במדרג!</p>
+<pre class='diagram-box'>                         ▲
+                        ╱ ╲
+                       ╱ 5 ╲   מימוש עצמי (Self-Actualization)         ┐
+                      ╱─────╲  מיצוי הפוטנציאל במלואו                 │ צורכי גדילה
+                     ╱   4   ╲ צורכי הערכה (Esteem Needs)              │ (לא הומאוסטטיים!)
+                    ╱─────────╲ הערכה עצמית, מסוגלות והערכת הזולת      ┘
+                   ╱     3     ╲ צורכי היקשרות (Attachment Needs)      ┐
+                  ╱─────────────╲ שייכות, חיבור, לאהוב ולהיות נאהב     │
+                 ╱       2       ╲ צורכי ביטחון (Safety Needs)         │ צורכי חסר
+                ╱─────────────────╲ הגנה מסכנה, יציבות, ביטחון         │ (פועלים לפי
+               ╱         1         ╲ צרכים ביולוגיים (Biological)      │  הומאוסטזיס!)
+              ╱─────────────────────╲ רעב, צמא, שינה, צרכי גוף בסיסיים ┘</pre>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>חמשת שלבי מדרג הצרכים של אברהם מסלו | Maslow's Hierarchy of Needs (1970)</span></div><div class='callout-body'><p>מהתחתית אל הפסגה (ספר עמ' 567–568, תרשים 11.1):</p>
+<ol>
+<li><strong>צרכים ביולוגיים (<code>Biological Needs</code>):</strong> הצרכים הפיזיולוגיים הבסיסיים ביותר להישרדות — רעב, צמא, שינה וכדומה. יש לספקם לפני שצרכים אחרים יוכלו לפעול.</li>
+<li><strong>צורכי ביטחון (<code>Safety Needs</code>):</strong> משסופקו הצרכים הביולוגיים באופן סביר, מניעים אותנו הצורך בביטחון, ביציבות ובהיעדר סכנה.</li>
+<li><strong>צורכי היקשרות (<code>Attachment Needs</code>):</strong> כשאנו חדלות להיות מוטרדות מסכנה, מניעים אותנו הצורך להשתייך, להתחבר לאחרים, <strong>לאהוב ולהיות נאהב</strong> <em>(שימי לב: זו בדיוק התשובה לשאלה 5 ב"בחנו את עצמכם" עמ' 568 — "למה התכוון אברהם מסלו בצורכי היקשרות?")</em>.</li>
+<li><strong>צורכי הערכה (<code>Esteem Needs</code>):</strong> כשאנו שבעות, בטוחות ובעלות תחושת שייכות חברתית, אנו שואפות <strong>לאהוב את עצמנו, לראות את עצמנו כבעלות יכולת והשפעה</strong>, ולעשות מה שנחוץ כדי <strong>לזכות בהערכתם של אחרים</strong>.</li>
+<li><strong>מימוש עצמי (<code>Self-Actualization</code>):</strong> בראש המדרג ניצבים אנשים שבעים, מוגנים, אהובים ובטוחים, שהתעלו מעל הצרכים הבסיסיים בחיפוש אחר <strong>מיצוי הפוטנציאל שלהם במלואו</strong>. לפי הספר (עמ' 568), אדם המממש את עצמו מאופיין ב: <strong>מודעות עצמית, קבלה עצמית, תגובתיות לחברה, יצירתיות, ספונטניות ופתיחות לחידושים ולאתגרים</strong>.</li>
+</ol></div></div>
+<h4 id="sec-25">הבחנת הזהב במדריך הלמידה: צורכי חסר מול צורכי גדילה ועקרון ההומאוסטזיס! (תשובה לשאלה 12 במדריך)</h4>
+<p>בעמוד <strong>138</strong> במדריך הלמידה מופיעה מסגרת "שימו לב!" שהיא אחד הפריטים החשובים ביותר למבחן — ואינה מנוסחת במילים אלה בספר הקורס. קראי אותה בריכוז מלא:</p>
+<div class='table-wrap'><table><thead><tr><th>ממד להשוואה</th><th>צורכי חסר (Deficiency Needs)</th><th>צורכי גדילה (Growth Needs)</th></tr></thead><tbody><tr><td><strong>אילו שלבים במדרג?</strong></td><td><strong>שלושת הצרכים התחתונים:</strong> ביולוגיים (1), ביטחון (2), היקשרות (3)</td><td><strong>שני הצרכים העליונים:</strong> הערכה (4), מימוש עצמי (5)</td></tr><tr><td><strong>האם פועלים לפי עקרון ההומאוסטזיס?</strong></td><td><strong>כן!</strong> פועלים לפי הומאוסטזיס (איזון)</td><td><strong>לא!</strong> אינם פועלים לפי עקרון ההומאוסטזיס</td></tr><tr><td><strong>מה קורה כשאינם מסופקים?</strong></td><td>מובילים לתחושת חסך גופנית ו/או רגשית מטרידה שממקדת את המוטיבציה בהם</td><td>האדם אינו מרגיש שממצה את מלוא הפוטנציאל, אך הדבר תלוי בסיפוק הצרכים שמתחת</td></tr><tr><td><strong>מה קורה מרגע שסופקו?</strong></td><td><strong>מפסיקים להטריד</strong> וחדלים להיות המוקד שהמוטיבציה מכוונת אליו — ואפשר לעבור לשלב הבא (כמו הפחתת מתח!)</td><td><strong>אינם חדלים מלהיות כוח מניע!</strong> להפך: <strong>ככל שהם מסופקים יותר, כך הם מגבירים את השקעת המוטיבציה בהמשך מימושם!</strong></td></tr><tr><td><strong>דוגמה ממחישה</strong></td><td>אכלת ארוחה משביעה ← הרעב נרגע ומפסיק להניע אותך לאכול עוד</td><td>חווית הצלחה מקצועית או פרץ יצירתיות ← את לא "נרגעת ומפסיקה", אלא רוצה לצמוח וליצור עוד!</td></tr></tbody></table></div>
+<h4 id="sec-26">הביקורת על התיאוריה של מסלו (תשובה לשאלה 13 במדריך)</h4>
+<p>עיקר הביקורת על מסלו נמתחה על <strong>נוקשותו של עקרון המדרג</strong> — כלומר הטענה ההכרחית שחובה לספק קודם צרכים נמוכים כדי שצרכים גבוהים יפעלו (ספר עמ' 568, מדריך עמ' 137). בפועל, חיי היומיום וההיסטוריה מלאים בדוגמאות הסותרות את המדרג הקשיח:</p>
+<ul>
+<li><strong>דוגמאות מספר הקורס (עמ' 568):</strong></li>
+</ul>
+<ol>
+<li>דילגת על ארוחה (צורך <strong>ביולוגי</strong>) כדי לעזור לחברה במצוקה (צורך <strong>היקשרות</strong>).</li>
+<li>יצאת למסע רגלי מסוכן במדבר — כלומר סיכנת את צורך ה<strong>ביטחון</strong> — כדי לחזק את ההערכה העצמית שלך (צורך <strong>הערכה</strong>).</li>
+</ol>
+<ul>
+<li><strong>דוגמאות נוספות מחיי היומיום ומההיסטוריה:</strong> שובתי רעב הפועלים למען אידיאל מוסרי או פוליטי ומוותרים על מזון וביטחון; אמנים, מדענים או הוגים שממשיכים ליצור ולממש את עצמם גם בתנאי עוני, רעב או סכנה; או חיילים והורים המסכנים את חייהם וביטחונם למען אהוביהם וערכיהם.</li>
+</ul>
+<p>למרות הביקורת הזו, מדגיש הספר (עמ' 568) כי המדרג של מסלו עדיין שימושי מאוד כמסגרת המסייעת להשליט סדר בהיבטים השונים של חוויות המוטיבציה שלנו.</p>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>שתי שאלות אמת מבחינות האו״פ על אברהם מסלו!</span></div><div class='callout-body'><ol>
+<li><strong>בחינה 2, חלק א', שאלה 24:</strong> <em>"מהו ההיבט החשוב ביותר בתיאוריה של אברהם מסלו?"</em><ul><li>התשובה הנכונה: <strong>ארגון היררכי של המניעים</strong> (מדרג הצרכים!).</li><li>המסיח המסוכן: <em>"ראיית מניעים פסיכולוגיים כמבוססים על עקרון של הפחתת דחף"</em> — שגוי! זו התיאוריה של קלארק האל, לא של מסלו (אצל מסלו צורכי הגדילה כלל אינם מבוססים על הפחתת דחף!).</li></ul></li>
+<li><strong>בחינה 1, חלק א', שאלה 21:</strong> <em>"אחת הטענות העיקריות של התיאוריה ההומניסטית לחקר האישיות טוענת שבני האדם שואפים ל:"</em><ul><li>התשובה הנכונה: <strong>מימוש עצמי</strong>.</li><li><strong>המסיח הקטלני ביותר בשאלה:</strong> <em>"מימוש עצמי + הומאוסטזיס (תשובות ב' ו-ג' נכונות)"</em>! מי שלא למדה את ההבחנה בעמ' 138 במדריך נופלת בזה! זכרי: שאיפת העל ההומניסטית היא <strong>מימוש עצמי</strong>, שהוא <strong>צורך גדילה</strong> — ולכן <strong>אינו</strong> פועל לפי עקרון ההומאוסטזיס!</li></ul></li>
+</ol></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון מלא של שאלה למחשבה 2 — טבלה 1 (מדריך עמ' 138 ו-143): 7 הגישות ומקורות המוטיבציה</span></div><div class='callout-body'><p>טבלה זו ממדריך הלמידה מחברת את כל פרק 10 אל שבע הגישות שלמדת בפרק 1 — והיא משמשת גם כבסיס לשאלות אינטגרציה בחלק ג' של הבחינה! שימי לב לניסוח המדויק של תשובת המדריך (עמ' 143):</p>
+<div class='table-wrap'><table><thead><tr><th>הגישה הפסיכולוגית</th><th>כוחות המעצבים את ההתנהגות (מפרק 1)</th><th>מקורות המוטיבציה ("מה מניע התנהגות?" — תשובה 2 במדריך)</th></tr></thead><tbody><tr><td><strong>פסיכודינמית</strong></td><td>אינסטינקטים מולדים, דחפים ביולוגיים המתנגשים עם צורכי החברה</td><td><strong>אינסטינקטים ודחפים — אנרגיה נפשית</strong> (דחף החיים/מיניות ודחף המוות/תוקפנות, ופשרה עם החברה)</td></tr><tr><td><strong>ביהביוריסטית</strong></td><td>גירויי סביבה מעצבים את ההתנהגות</td><td><strong>חיזוקים</strong> (וגירויים/תמריצים חיצוניים בסביבה; ללא צורך במונח הפנימי "מוטיבציה")</td></tr><tr><td><strong>הומניסטית</strong></td><td>נטייה מולדת להתפתחות חיובית ולמימוש עצמי, בשילוב תנאים חברתיים המאפשרים או מונעים צמיחה</td><td><strong>נטייה טבעית הקיימת תמיד אצל כולם; בכל שלב/מצב מופנית המוטיבציה למימוש צרכים שונים</strong> (לפי מדרג מסלו)</td></tr><tr><td><strong>קוגניטיבית</strong></td><td>החשיבה היא המעצבת המרכזית של ההתנהגות</td><td><strong>מחשבות — דוגמת הציפייה להצליח, התכליתיות והחשיבות (הערך) של המטרה</strong> (רוטר, ורום, ייחוסי היידר)</td></tr><tr><td><strong>ביולוגית</strong></td><td>גנים, מבנים מוחיים ופעילות מערכת העצבים</td><td><strong>דחפים הנוצרים כאשר מחסור כלשהו מפר את האיזון (ההומאוסטזיס) במערכת הגופנית</strong> (לדוגמה, רעב — קלארק האל)</td></tr><tr><td><strong>אבולוציונית</strong></td><td>תהליכי הסתגלות לסביבה כחלק מהבררה הטבעית; האדם פועל לשרוד ולהתאים עצמו לסביבתו</td><td><strong>אינסטינקטים</strong> (נטיות מולדות ייעודיות החיוניות להישרדות המין)</td></tr><tr><td><strong>חברתית-תרבותית</strong></td><td>הסביבה החברתית-תרבותית משפיעה על ההתנהגות</td><td><strong>תגמולים חברתיים וסנקציות חברתיות</strong> (ונורמות תרבותיות שנראה בהרחבה בסעיף 10.3!)</td></tr></tbody></table></div></div></div>
+<hr class='divider'>
+<h2 id="sec-27">10.3 אכילה: מקרה בוחן של יחסי הגומלין בין ביולוגיה, קוגניציה ותרבות</h2>
+<p><em>(ספר עמ' 569–580; מדריך עמ' 138–140 ו-144; מצגת שקפים 10–16)</em></p>
+<p>הרעב הוא, ללא ספק, אחד המניעים המשפיעים ביותר על חיינו: אנו אוכלות כל יום, ובלי מזון לא נשרוד (מדריך עמ' 138–139). אך האם אכילה היא עניין ביולוגי בלבד? הספר פותח בניסוי מחשבתי נהדר (עמ' 569): נניח שאנחנו מציעות משולש פיצה לסטודנט הלומד בקורס "מבוא לפסיכולוגיה". מה הסבירות שהוא יאכל אותו? כדי לנבא, תזדקקי מיד גם ל<strong>מידע פנימי</strong> (האם הוא רעב? האם הוא שומר על דיאטה?) וגם ל<strong>מידע חיצוני</strong> (האם הפיצה חמה וטעימה? האם יושבים לידו חברים שאוכלים איתו?). האכילה היא אם כן שדה המפגש המושלם בין <strong>פיזיולוגיה</strong>, <strong>קוגניציה ופסיכולוגיה</strong> ו<strong>חברה ותרבות</strong> — ובדיוק לפי שלוש הרמות הללו מאורגן הסעיף כולו!</p>
+<hr class='divider'>
+<h3 id="sec-28">10.3.1 הפיזיולוגיה של האכילה: ארבע המשימות, תגובות היקפיות ותגובות מרכזיות</h3>
+<p><em>(ספר עמ' 569–572; מצגת שקפים 10–13)</em></p>
+<p>כדי שנוכל לווסת את צריכת המזון ביעילות ולשמור על ההומאוסטזיס האנרגטי שלנו, ציידה אותנו האבולוציה במנגנונים המבצעים <strong>ארבע משימות חיוניות</strong> (Logue, 1991; ספר עמ' 569, מצגת שקף 10):</p>
+<ol>
+<li><strong>לאתר צורך פנימי במזון</strong> (לזהות שחסרה אנרגיה).</li>
+<li><strong>ליזום התנהגות אכילה ולארגן אותה</strong> (להתחיל לאכול).</li>
+<li><strong>לנטר את כמות המזון הנאכל ואת איכותו</strong> (מה וכמה אכלנו).</li>
+<li><strong>לגלות מתי נצרך מזון די הצורך ולעצור את האכילה</strong> (תחושת שובע והפסקה).</li>
+</ol>
+<p>חוקרים חילקו את המנגנונים המבצעים משימות אלה לשתי רמות: <strong>תגובות היקפיות (Peripheral)</strong> — באברי הגוף עצמם (הקיבה והפה), ו<strong>תגובות מרכזיות (Central)</strong> — במערכת העצבים המרכזית (במוח, ובפרט בהיפותלמוס).</p>
+<h4 id="sec-29">א. תגובות היקפיות (Peripheral Responses): קיבה, פה ושובע ייחודי לחוש</h4>
+<h4 id="sec-30">1. האם התכווצויות בקיבה הן הגורם לרעב? (ניסוי קאנון ווֶושברן והפרכתו)</h4>
+<p>מניין מגיעה תחושת הרעב? התשובה האינטואיטיבית ביותר היא "מהבטן המקרקרת". הפיזיולוג החלוץ <strong>וולטר קאנון (Walter Cannon, 1934)</strong> טען שפעילות הקיבה בבטן ריקה היא <strong>הגורם היחיד לרעב</strong>, וערך לשם כך את אחד הניסויים המפורסמים (והאמיצים!) בתולדות הפסיכולוגיה:</p>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי הבלון בקיבה של קאנון ווֶושברן (Cannon &amp; Washburn, 1912; ספר עמ' 569–570)</span></div><div class='callout-body'><ul>
+<li><strong>ההליך:</strong> סטודנט אמיץ בשם <strong>א"ל וֶושברן (Washburn)</strong> אימן את עצמו לבלוע <strong>בלון לא מנופח</strong> המחובר לשפופרת גומי, שקצהּ השני חובר למכשיר רישום המודד שינויים בלחץ האוויר. קאנון ניפח את הבלון בתוך קיבתו של וֶושברן. בכל פעם שקיבתו של הסטודנט התכווצה, השתחרר אוויר מהבלון והפעיל את מכשיר הרישום. במקביל דיווח וֶושברן בכל פעם שחש כאבי רעב ("צביטות רעב").</li>
+<li><strong>הממצא:</strong> נמצא <strong>מתאם גבוה</strong> בין דיווחיו של וֶושברן על כאבי בטן מחמת רעב לבין פרקי הזמן שבהם המכשיר רשם <strong>התכווצויות חזקות של הקיבה</strong> (ולא תקופות שבהן הבטן התנפחה). קאנון סבר שהוכיח כי התכווצויות בקיבה גורמות לתחושת רעב.</li>
+<li><strong>ההפרכה — שלוש ראיות שהתכווצויות קיבה אינן תנאי הכרחי לרעב (ספר עמ' 569–570, מצגת שקף 11):</strong></li>
+</ul>
+<ol>
+<li><strong>הזרקת סוכר לדם:</strong> הזרקת גלוקוזה ישירות למחזור הדם מפסיקה מיד את התכווצויות הקיבה — <strong>אך אינה מפסיקה את רעבונו</strong> של בעל חיים שקיבתו ריקה!</li>
+<li><strong>מטופלים אנושיים ללא קיבה (Janowitz &amp; Grossman, 1950):</strong> חולים שקיבתם הוסרה כליל בניתוח <strong>עדיין חווים תחושות וכאבי רעב</strong>!</li>
+<li><strong>חולדות ללא קיבה (Penick et al., 1963):</strong> חולדות שקיבתן הוסרה <strong>עדיין לומדות להתמצא במבוך</strong> כאשר מתגמלים אותן במזון (כלומר המוטיבציה הרעבה שלהן שרירה וקיימת!).</li>
+</ol>
+<ul>
+<li><strong>המסקנה למבחן:</strong> תחושות שמקורן בקיבה עשויות למלא תפקיד <em>חלקי</em> בחוויית הרעב היומיומית, אך התכווצויות בבטן <strong>אינן תנאי הכרחי לרעב</strong> ואינן מספקות הסבר מלא למנגנון זיהוי הצורך במזון.</li>
+</ul></div></div>
+<h4 id="sec-31">2. אותות שובע היקפיים — קיבה מלאה, תחושת המזון בפה ושובע ייחודי לחוש</h4>
+<p>אם קיבה ריקה אינה תנאי הכרחי לרעב, מה לגבי השאלה ההפוכה: <strong>האם בטן "מלאה" גורמת לנו להפסיק לאכול?</strong> (ספר עמ' 570, מצגת שקף 12):</p>
+<ul>
+<li><strong>התנפחות הקיבה — רגישות למקור הלחץ (Logue, 1991):</strong> מחקרים הראו שהתנפחות הקיבה הנגרמת בעקבות <strong>אכילה ממשית</strong> (ולא בשל בלון מנופח!) אכן מאותתת לפרט להפסיק לאכול. כלומר, הגוף אינו טיפש — הוא רגיש ל<em>מקור</em> הלחץ בקיבה ולא רק לנפח מכני.</li>
+<li><strong>תחושת המזון בפה:</strong> גם הטעם, הלעיסה והמרקם בפה משמשים מקור היקפי ל<strong>רמזי תחושת שובע (<code>Satiety</code>)</strong> — רמזים המבשרים לגוף שקיבלנו די מזון.</li>
+<li><strong>הרכב המזון:</strong> מזון <strong>עתיר בקלוריות ובחלבונים</strong> יוצר תחושת שובע גדולה ומהירה יותר ממזון דל-קלוריות ודל בחלבונים (Johnson &amp; Vickers, 1993; Vandewaters &amp; Vickers, 1996).</li>
+</ul>
+<p>וכאן נכנס אחד המושגים האהובים ביותר במבחני האו"פ (מופיע בשאלה 14 ובשאלה למחשבה 3 במדריך, ובשאלה 1 ב"בחנו את עצמכם" עמ' 580):</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>שובע ייחודי לחוש | Sensory-Specific Satiety</span></div><div class='callout-body'><p><strong>שובע ייחודי לחוש (<code>Sensory-Specific Satiety</code> — Raynor &amp; Epstein, 2001; ספר עמ' 570):</strong> הירידה ההדרגתית בהנאה ובהתלהבות שלנו מטעמו של מזון מסוים — אפילו המאכל האהוב עלינו ביותר — ככל שאנו אוכלות ממנו עוד ועוד במהלך אותה ארוחה, <strong>בעוד שטעם חדש או שונה מעורר מחדש את התיאבון והעניין במזון</strong>.</p>
+<ul>
+<li><strong>שימי לב למשמעות המילה "ייחודי"!</strong> תחושת השובע כאן חלה על <strong>טעמים ייחודיים</strong> (הגירוי החושי הספציפי) ולא על עצם המזון או הקיבה כולה.</li>
+<li><strong>הגישה הפסיכולוגית (תשובה 3 במדריך עמ' 144):</strong> <strong>אבולוציונית / ביולוגית</strong> — מבחינה הישרדותית, ירידה בהנאה ממזון חד-גוני מעודדת אותנו לחפש <strong>גיוון תזונתי</strong> ולקבל כך את כל אבות המזון והוויטמינים הנחוצים לגוף!</li>
+</ul></div></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי האננס והמלפפונים (Romer et al., 2006; ספר עמ' 570)</span></div><div class='callout-body'><ul>
+<li><strong>ההליך והממצא:</strong> משתתפים אכלו מאכלים מסוימים כגון <strong>אננס</strong> או <strong>מלפפונים</strong> עד שהגיעו לתחושת שובע ואיבדו בהם עניין. אולם כאשר הוכנס <strong>שינוי קל בטעם</strong> — למשל הוספת <strong>קצפת בטעם וניל</strong> לאננס או <strong>מלח ופלפל</strong> למלפפונים — גילו המשתתפים מיד <strong>עניין מחודש</strong> וחזרו לאכול!</li>
+<li><strong>ההשלכה היומיומית (תשובה לשאלה בעמ' 570):</strong> מדוע בני אדם אוכלים הרבה יותר בארוחת חג, בבופה או בארוחה רבת-מנות? משום ש<strong>מגוון גדול של טעמים</strong> מפעיל שוב ושוב עניין חושי חדש ועלול <strong>לפעול נגד סימנים גופניים אחרים</strong> שכבר מאותתים לנו שאכלנו די צורכנו! (זהו ההסבר המדעי לתופעת "הקיבה הנוספת לקינוח"!).</li>
+</ul></div></div>
+<h4 id="sec-32">ב. תגובות מרכזיות (Central Responses): ההיפותלמוס, מודל המרכז הכפול וביקורתו</h4>
+<p>כל האותות ההיקפיים מהקיבה, מהפה וממחזור הדם מתנקזים בסופו של דבר אל המוח — ובמרכז הבמה ניצב <strong>ההיפותלמוס (Hypothalamus)</strong>, מבנה מוחי קטן במערכת הלימבית שלמדת עליו בפרק 3.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>מודל המרכז הכפול | Dual-Center Model (LH &amp; VMH)</span></div><div class='callout-body'><p>התיאוריות המוקדמות על שליטת המוח באכילה צמחו מתצפיות על שני אזורים נפרדים בהיפותלמוס, והולידו את <strong>מודל המרכז הכפול (<code>Dual-Center Model</code>; ספר עמ' 571, מצגת שקף 13)</strong>:</p>
+<ol>
+<li><strong>היפותלמוס צדי (<code>LH — Lateral Hypothalamus</code>) = "מרכז הרעב" (מתחיל אכילה):</strong><ul><li><strong>גירוי</strong> של ה-LH ← בעל החיים צורך <strong>כמות גדולה</strong> של מזון (מתחיל לאכול).</li><li><strong>פגיעה / הרס</strong> של ה-LH ← בעל החיים צורך <strong>פחות מזון</strong> (מפסיק לאכול / יורד במשקל).</li></ul></li>
+<li><strong>היפותלמוס גחוני-מדיאלי (<code>VMH — Ventromedial Hypothalamus</code>) = "מרכז השובע" (מפסיק אכילה):</strong><ul><li><strong>גירוי</strong> של ה-VMH ← בעל החיים צורך <strong>פחות מזון</strong> (מפסיק לאכול).</li><li><strong>פגיעה / הרס</strong> של ה-VMH ← בעל החיים צורך <strong>כמות גדולה</strong> של מזון (אכילת-יתר והשמנה, כי "הבלם" נהרס!).</li></ul></li>
+</ol></div></div>
+<p>כדי שלא תתבלבלי לעולם במבחן בין <strong>גירוי</strong> ל<strong>פגיעה</strong> בכל אחד משני האזורים, שמרי את טבלת ה-2×2 הזו בראש:</p>
+<div class='table-wrap'><table><thead><tr><th>האזור בהיפותלמוס</th><th>כינוי במודל הקלאסי</th><th>תוצאת <strong>גירוי</strong> (הפעלה)</th><th>תוצאת <strong>פגיעה / הרס</strong> (כיבוי)</th></tr></thead><tbody><tr><td><strong>היפותלמוס צדי (LH)</strong></td><td>"מרכז הרעב" ("דוושת הגז")</td><td><strong>עלייה</strong> באכילה (אכילת יתר)</td><td><strong>ירידה</strong> באכילה (הפחתה/הימנעות)</td></tr><tr><td><strong>היפותלמוס גחוני-מדיאלי (VMH)</strong></td><td>"מרכז השובע" ("דוושת הבלם")</td><td><strong>ירידה</strong> באכילה (עצירת אכילה)</td><td><strong>עלייה</strong> באכילה (אכילת יתר — אין בלם!)</td></tr></tbody></table></div>
+<h4 id="sec-33">הביקורת המודרנית: מדוע מודל המרכז הכפול לא אושש? (תשובה לשאלה 2 ב"בחנו את עצמכם" עמ' 580!)</h4>
+<p>נתונים מאוחרים יותר <strong>לא איששו</strong> את התמונה הפשטנית של "מתג הפעלה" ו"מתג כיבוי" (Martin et al., 1991; Rolls, 1994; ספר עמ' 571, מצגת שקף 13):</p>
+<ul>
+<li><strong>הממצא הסותר:</strong> עכברים וחולדות שנגרמה להם <strong>פגיעה בהיפותלמוס הגחוני-מדיאלי (VMH)</strong> אינם אוכלים בלי הבחנה כל דבר! הם <strong>מפריזים באכילה אך ורק כשהמזון טעים להם</strong>, ואילו כאשר המזון <strong>אינו טעים</strong> — הם <strong>נמנעים ממנו באופן מוחלט</strong> (ואף יותר מחולדות בריאות)!</li>
+<li><strong>הסברו של פאולי (<code>Powley, 1977</code>):</strong> מכאן שה-VMH אינו "מרכז פשוט" שמאותת "אכול עוד" או "אל תאכל עוד" — האות תלוי ב<strong>סוג המזון</strong>. למעשה, הרס ההיפותלמוס הגחוני-מדיאלי גורם ל<strong>הגזמה בתגובות רפלקס רגילות למזון</strong>:<ul><li>אם הרפלקס הרגיל למזון טעים הוא לאכול אותו ← התגובה המוגזמת היא <strong>אכילת-יתר</strong>.</li><li>אם הרפלקס הרגיל למזון לא טעים הוא דחייה/הקאה ← התגובה המוגזמת היא <strong>הימנעות מוחלטת מאכילה</strong>.</li></ul></li>
+</ul>
+<h4 id="sec-34">כיצד מווסת ההיפותלמוס את האכילה בפועל? איתותים ממחזור הדם (Woods et al., 1998)</h4>
+<p>אם כך, באיזה מידע משתמשים ה-LH וה-VMH כדי לבצע את תפקידם? חלק ניכר מהמידע החשוב מגיע ישירות מ<strong>מחזור הדם</strong>, המנטר את שני מקורות האנרגיה של חילוף החומרים: <strong>סוכר (גלוקוזה בדם)</strong> ו<strong>שומן</strong> (ספר עמ' 571):</p>
+<ul>
+<li><strong>התנעת אכילה (LH):</strong> כאשר רמת הגלוקוזה המאוחסנת <strong>נמוכה</strong> או בלתי-זמינה לחילוף החומרים, נשלחים אותות מ<strong>תאי קולטנים בכבד</strong> אל <strong>ההיפותלמוס הצדי (LH)</strong>, שבו נוירונים המתפקדים כ<strong>גלאי גלוקוזה</strong> משנים את פעילותם. במקביל, נוירוני היפותלמוס אחרים מזהים שינויים ברמות <strong>חומצות השומן החופשיות</strong> וברמות <strong>האינסולין</strong> במחזור הדם. יחד, נוירונים אלה מפעילים מערכות תיאבון ב-LH ומעוררים התנהגות אכילה.</li>
+<li><strong>עצירת אכילה (VMH):</strong> אותות המדווחים על <strong>רמה גבוהה</strong> של גלוקוזה או חומצות שומן בדם משמשים את <strong>ההיפותלמוס הגחוני-מדיאלי (VMH)</strong> לעצירת התנהגויות האכילה.</li>
+</ul>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>שאלת אמת מבחינה 1 של האו״פ (חלק א׳, שאלה 10) + מוקש ה-LH/VMH!</span></div><div class='callout-body'><ul>
+<li><strong>בבחינה 1, שאלה 10 נשאל ישירות:</strong> <em>"מרכז הרעב והשובע נמצא ב:"</em> [מוח קטן / תלמוס / <strong>היפותלמוס</strong> / מוח מוארך]. תשובה חד-משמעית: <strong>היפותלמוס</strong>!</li>
+<li><strong>מוקש מתקדם בשאלות המשך:</strong> אם שואלות אותך מה יקרה לחולדה שעברה <strong>פגיעה ב-VMH</strong> והונח לפניה מזון <em>מר ולא טעים</em> — אל תעני אוטומטית "היא תזלול ממנו בהגזמה"! לפי הביקורת המודרנית (פאולי, 1977), חולדות עם פגיעה ב-VMH <strong>מפריזות רק במזון טעים ונמנעות לחלוטין ממזון לא טעים</strong>!</li>
+</ul></div></div>
+<hr class='divider'>
+<h3 id="sec-35">10.3.2 הפסיכולוגיה של האכילה: השפעת התרבות, השמנה, גנטיקה ואכילה מרוסנת</h3>
+<p><em>(ספר עמ' 572–576; מצגת שקפים 14–15)</em></p>
+<p>אילו אכלנו אך ורק בתגובה לרמת הגלוקוזה ולפעילות ההיפותלמוס, כולנו היינו אוכלות רק כשאנו רעבות ומפסיקות מיד כששבענו. בפועל, כמעט בכל יום אנו אוכלות בלי שום קשר לרעב פיזיולוגי (או נמנעות מאוכל למרות רעב!). מהם הגורמים התרבותיים, הגנטיים והפסיכולוגיים שמשפיעים על האכילה שלנו?</p>
+<h4 id="sec-36">א. השפעת התרבות על אכילה (ספר עמ' 572–573, מצגת שקף 14)</h4>
+<p>התרבות והחברה קובעות במידה רבה <strong>מתי</strong> אנחנו אוכלות, <strong>מה</strong> אנחנו אוכלות ו<strong>כמה</strong> אנחנו אוכלות — ולעיתים כוחן גובר לחלוטין על אותות הגוף:</p>
+<ol>
+<li><strong>זמני ארוחות קבועים:</strong> אנשים בעולם המערבי (כגון בארצות-הברית) אוכלים לרוב <strong>שלוש ארוחות ביום בזמנים קבועים</strong> — הרגל הנשען על נורמות חברתיות יותר מאשר על רעב גופני אמיתי.</li>
+<li><strong>בחירת סוג המזון לפי נורמות וערכים:</strong> לו הציעו לך ארוחת דגים משובחת בחינם, תשובתך תלויה בנורמות ובבחירות התרבותיות/ערכיות שלך (למשל צמחונות הנמנעת מבשר, אכילת דגים או טבעונות גמורה; ספר עמ' 572).</li>
+<li><strong>התערבות ממשלתית ואילוצים כלכליים:</strong><ul><li>ממשלות (כגון ממשלת ארצות-הברית) משפיעות על האכילה בשתי דרכים: הן קובעות ומפקחות מה נחשב <strong>"גודל מנה"</strong> ומהו המידע התזונתי שעל היצרנים לסמן, והן מפרסמות <strong>המלצות תזונה</strong> (כגון <em>"מדריך תזונה לאמריקנים"</em> של משרד החקלאות האמריקני, 2005 — המלצות המשתנות עם התקדמות המחקר המדעי).</li><li><strong>מחסומים כלכליים (Epstein et al., 2006; Horgen &amp; Brownell, 2002):</strong> בתרבות המערבית, <strong>מזון לא בריא זול יותר ממזון בריא</strong>. במחקר שנערך בחנות מזון בעיר <strong>אלבמה</strong> הוזילו החוקרים את מחירי מוצרי המזון הבריא — ו<strong>צריכת המזון הבריא עלתה</strong>!</li><li><strong>הדוגמה הישראלית (הערת שוליים עמ' 573):</strong> בשנת 2009 היה בישראל ניסיון ממשלתי לבטל את הפטור ממע"מ על פירות וירקות. מומחי תזונה התנגדו בטענה שהייקור יסכן את בריאות הציבור וידחוף שכבות חלשות לאכול מזון עתיר קלוריות וזול יותר — וההצעה אכן נפלה.</li></ul></li>
+</ol>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>"הפרדוקס הצרפתי" וגודל המנות (Rozin et al., 2003; ספר עמ' 573)</span></div><div class='callout-body'><ul>
+<li><strong>התעלומה (הפרדוקס):</strong> הצרפתים אוכלים בממוצע מזון <strong>המכיל יותר שומן</strong> מן המזון של האמריקנים — ובכל זאת הסבירות שצרפתים יהיו בעלי משקל יתר נמוכה בהרבה: <strong>מספר בעלי משקל היתר בצרפת הוא כשליש ממספרם בארצות-הברית!</strong></li>
+<li><strong>המחקר של רוזין ועמיתיו (2003):</strong> החוקרים השוו את גודל המנות במסעדות ב<strong>פילדלפיה</strong> (ארה"ב) לעומת <strong>פריז</strong> (צרפת), וכן ניתחו מרשמים בספרי בישול בשתי המדינות.</li>
+<li><strong>הממצאים:</strong></li>
+</ul>
+<ol>
+<li>בממוצע, <strong>מנות המזון בפילדלפיה היו גדולות ב-25%</strong> מהמנות בפריז!</li>
+<li>במרשמים אמריקניים השתמשו ביותר <strong>בשר</strong>, ואילו במרשמים צרפתיים השתמשו ביותר <strong>ירקות</strong>.</li>
+</ol>
+<ul>
+<li><strong>המסקנה (וקישור לשאלה למחשבה 3 במדריך):</strong> הגישה ה<strong>חברתית-תרבותית</strong> מסבירה היטב כיצד נורמות תרבותיות של "גודל מנה" ושל הרכב הארוחה מעצבות את כמות המזון שאנו צורכות — ואת שיעורי ההשמנה באוכלוסייה.</li>
+</ul></div></div>
+<h4 id="sec-37">ב. השמנה, מדד מסת הגוף (BMI) ותרומת הגנטיקה (ספר עמ' 573 ו-576)</h4>
+<p>כדי להגדיר מדעית מיהו בעל <strong>משקל יתר (<code>Overweight</code>)</strong> ומיהו <strong>כבד משקל (<code>Obese</code>)</strong>, משתמשים החוקרים ב<strong>מדד מסת הגוף (<code>BMI — Body Mass Index</code>)</strong> (ספר עמ' 573):</p>
+<p><strong>BMI = משקל הגוף (בק״ג) ÷ [הגובה (במטרים)]²</strong></p>
+<ul>
+<li><strong>דוגמת הספר (עמ' 573):</strong> אדם השוקל 69.8 ק"ג וגובהו 1.70 מ' ← <code>69.8 ÷ (1.70)² = 24.2</code> (משקל תקין).</li>
+<li><strong>ערכי הסף (חובה להכיר):</strong><ul><li><strong>25 עד 29.9:</strong> בעלי <strong>משקל יתר (<code>Overweight</code>)</strong>.</li><li><strong>30 ומעלה:</strong> <strong>כבדי משקל (<code>Obese</code>)</strong>.</li></ul></li>
+<li><strong>שכיחות (ארה"ב מול ישראל, עמ' 573):</strong> בארה"ב (Ogden et al., 2006) כ-<strong>71%</strong> מהגברים ו-<strong>62%</strong> מהנשים הם בעלי משקל יתר או כבדי משקל (ובקרב ילדים ומתבגרים: 18.2% מהבנים ו-16.0% מהבנות). בישראל (הערת שוליים עמ' 573, בני 25–64): <strong>56.3%</strong> מהגברים ו-<strong>49.7%</strong> מהנשים הם בעלי משקל יתר או כבדי משקל (ובכיתות ז'–י"ב: 7.7% מהבנים ו-4.1% מהבנות כבדי משקל).</li>
+</ul>
+<p><strong>מדוע בני אדם מגיעים למשקל יתר?</strong> כמו בכל פרק בקורס, התשובה היא שילוב בין <strong>"תורשה" (מולד)</strong> לבין <strong>"סביבה" (פסיכולוגיה ותרבות)</strong>. במסגרת <strong>"הפסיכולוגיה בחיינו"</strong> (ספר עמ' 576) מפורטות הראיות הביולוגיות והגנטיות החזקות לתרומת התורשה:</p>
+<div class='callout callout-deep-dive' data-callout='deep-dive' style='--c-bg:#f0f9ff;--c-border:#0284c7;--c-title:#075985;'><div class='callout-header'><span class='callout-icon'>🔗</span><span class='callout-badge'>העמקה וחיבור לקורס</span><span class='callout-title'>הפסיכולוגיה בחיינו: מהי תרומת הגנטיקה להשמנה? (ספר עמ' 576 — עתיר מושגים למבחן!)</span></div><div class='callout-body'><ol>
+<li><strong>מחקרי תאומים זהים (Allison et al., 1994; Stunkard et al., 1990):</strong> הראו דמיון רב במשקלם הכולל של תאומים זהים, מה שמעיד על נטייה גנטית מולדת למשקל נמוך או גבוה.</li>
+<li><strong>קצב חילוף החומרים במנוחה (<code>Resting Metabolic Rate — RMR</code>; Bouchard et al., 1989):</strong> הקצב שבו הגוף שורף קלוריות כדי לשמור על תפקודיו הבסיסיים במנוחה. לקצב זה יש <strong>מרכיב תורשתי גבוה</strong>: אנשים השורפים מטבעם פחות קלוריות בפעילויות יומיומיות שגרתיות נמצאים בסיכון גבוה יותר לעלות במשקל. <em>(מופיע בשאלה 14 ובשאלה למחשבה 3 במדריך — גישה ביולוגית!)</em></li>
+<li><strong>ההורמון לפטין (<code>Leptin</code>; Zhang et al., 1994; Jo et al., 2005):</strong> חוקרים בודדו גן השולט בייצור ההורמון <strong>לפטין</strong>, המשדר למוח כי כמות השומן שאוחסנה בגוף מספקת וכי יש <strong>להפסיק לאכול</strong>.<ul><li><em>חיבור חשוב לפרק 5:</em> בפרק 5 למדת של<strong>קנבינואידים</strong> במוח יש תפקיד ב<strong>גירוי התיאבון</strong> (Kirkham, 2005). <strong>לפטין פועל בניגוד לקנבינואידים</strong> — תפקידו הוא שליטה ובקרה (עצירת התיאבון)! אם הלפטין אינו זמין כדי לאזן את הקנבינואידים, הפרט ימשיך לאכול.</li><li><em>גבולות ההסבר הגנטי:</em> אמנם התגלו אוכלוסיות קטנות של כבדי משקל עם <strong>מוטציה בגן הלפטין</strong> (Jackson et al., 1997; Montague et al., 1997), אך מוטציות אלה <strong>נדירות ביותר</strong> ואינן מסבירות את רוב מקרי ההשמנה (וגם ניסויים מוקדמים במתן לפטין כתרופה לא הראו השפעה רבה על הרזיה).</li></ul></li>
+<li><strong>הגן <code>GAD2</code> והנוירוטרנסמיטר גאבא (<code>GABA</code>; Boutin &amp; Frougel, 2005):</strong> גן זה אינו "גן ישיר להשמנה", אלא יש לו <strong>השפעה עקיפה</strong> דרך ויסות כמות הנוירוטרנסמיטר <strong>גאבא (GABA)</strong> בהיפותלמוס. ככל שזמין יותר גאבא — <strong>התיאבון מתגבר</strong>! לכן בעלי גרסת <code>GAD2</code> המאפשרת זמינות גבוהה של גאבא נמצאים בסיכון מוגבר לאכילת יתר.</li>
+<li><strong>אזהרת החוקרים (Campfield et al., 1998):</strong> גם תרופות גנטיות חדשניות יהיו יעילות רק כ<strong>משלימות</strong> — ולא כתחליף — לשינויים בסגנון החיים! כלומר, <strong>התורשה אינה "גורמת" לבדה להשמנה — הסביבה ואורח החיים מכריעים!</strong></li>
+</ol></div></div>
+<h4 id="sec-38">ג. הפסיכולוגיה של השמנה ודיאטת הרזיה: משכטר אל אכילה מרוסנת (ספר עמ' 574–575)</h4>
+<p>מעבר לגנים ולתרבות, <strong>הדרך שבה הפרט חושב על אוכל ודפוסי האכילה שלו</strong> קובעת את משקלו:</p>
+<ol>
+<li><strong>תיאוריית האותות החיצוניים של סטנלי שכטר (<code>Schachter, 1971a</code>):</strong><ul><li>מחקרים מוקדמים התמקדו במידת הקשב של בעלי משקל יתר לאותות הרעב <strong>הפנימיים</strong> לעומת אותות אוכל <strong>חיצוניים</strong> בסביבה. לפי שכטר, כאשר אוכל זמין ובולט, בעלי משקל יתר <strong>מתעלמים מאותות גופם הפנימיים</strong> ונשלטים על-ידי הגירויים החיצוניים.</li><li><strong>הביקורת על שכטר:</strong> התברר שאין די בתיאוריה זו, משום ש<strong>המשקל כשלעצמו אינו מנבא תמיד דפוסי אכילה</strong> — לא לכל האנשים בעלי משקל יתר יש אותו מבנה פסיכולוגי!</li></ul></li>
+<li><strong>אכילה מרוסנת מול אכילה לא מרוסנת — פוליווי והרמן (<code>Polivy &amp; Herman, 1999</code>):</strong><br>פריצת הדרך הפסיכולוגית הגיעה מג'נט פוליווי ופיטר הרמן, שהראו שהממד הקריטי אינו <em>משקל הגוף</em> אלא <strong>האם האדם הוא אכלן מרוסן או לא מרוסן</strong>!</li>
+</ol>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>אכילה מרוסנת מול אכילה לא מרוסנת | Restrained vs. Unrestrained Eating</span></div><div class='callout-body'><p>לפי <strong>ג'נט פוליווי ופיטר הרמן (<code>Polivy &amp; Herman, 1999</code>; ספר עמ' 574–575, שאלה 14 במדריך):</strong></p>
+<ul>
+<li><strong>אכילה מרוסנת (<code>Restrained Eating</code>):</strong> דפוס קוגניטיבי-התנהגותי שבו האדם <strong>מגביל כל הזמן באופן מודע את כמות המזון</strong> שהוא מרשה לעצמו לאכול — הוא <strong>"תמיד בדיאטה"</strong> ועסוק ללא הרף במחשבות על אוכל.<ul><li><strong>חשוב למבחן:</strong> אמנם סביר יותר שכבדי משקל ידווחו על מחשבות כאלה, אך <strong>כל אחד יכול להיות אכלן מרוסן, ללא קשר למשקלו</strong>!</li></ul></li>
+<li><strong>אכילה לא מרוסנת (<code>Unrestrained Eating</code>):</strong> דפוס שבו האדם אינו עסוק בהגבלה קוגניטיבית תמידית ובדיאטה כרונית, אלא אוכל בצורה חופשית יותר בהתאם לצרכיו.</li>
+<li><strong>הפרדוקס של האכלן המרוסן ("אכילה נטולת עכבות"):</strong> מדוע אנשים ש"תמיד בדיאטה" בכל זאת עולים במשקל? משום שכאשר נסיבות החיים גורמות לאכלן המרוסן <strong>לשחרר את הרסן (להיות נטול עכבות)</strong> — למשל בעקבות <strong>לחץ בנוגע ליכולותיו ולדימוי העצמי שלו</strong> (Greeno &amp; Wing, 1994; Tanofsky-Kraff et al., 2000), או אפילו בגלל <strong>עצם הציפייה לדיאטה קפדנית</strong> — הוא נכנע לתשוקה ו<strong>אוכל בהגזמה (התקפי זלילה)</strong> מזון עתיר קלוריות! כך, באופן פרדוקסלי, <strong>התוצאות הפסיכולוגיות של דיאטה מתמשכת מגבירות את הסיכון לעלות במשקל במקום לרדת בו!</strong></li>
+<li><strong>הגישה הפסיכולוגית (תשובה 3 במדריך עמ' 144):</strong> <strong>קוגניטיבית</strong> (הכול סובב סביב מחשבות על "אוכל מותר ואסור", כללי דיאטה והציפייה המחשבתית לדיאטה!).</li>
+</ul></div></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי העוגיות והדיאטה הצפויה (Urbszat et al., 2002; ספר עמ' 574–575, תרשים 11.2)</span></div><div class='callout-body'><ul>
+<li><strong>המשתתפות:</strong> סטודנטיות במכללה שסווגו לפי הערכה עצמית כ<strong>אכלניות מרוסנות (17 נשים)</strong> וכ<strong>אכלניות לא מרוסנות (24 נשים)</strong>.</li>
+<li><strong>סיפור הכיסוי (והתשובה לשאלת "חשיבה ביקורתית" בספר עמ' 580!):</strong> לסטודנטיות נאמר שהן משתתפות במחקר הבוחן <em>"השפעת חסך באוכל על תפיסת טעם"</em>. <strong>מדוע הסתירו החוקרים את מטרת המחקר האמיתית וטענו שזהו מבחן טעם?</strong> משום שאילו ידעו הסטודנטיות שהחוקרים מודדים בפועל את <em>כמות העוגיות שהן אוכלות</em>, הן היו חשות מבוכה או פיקוח (רצייה חברתית) ומפעילות ריסון מלאכותי, מה שהיה הורס את התוקף של המדידה!</li>
+<li><strong>המניפולציה:</strong> בתחילת הניסוי התבקשה <strong>מחצית</strong> מכל קבוצה לבצע דיאטה דלת-קלוריות מאושרת למשך <strong>שבוע ימים</strong> (קבוצת "ציפייה לדיאטה"), והמחצית השנייה לא התבקשה לכך ("ללא ציפייה לדיאטה"). מיד לאחר מכן עברו כולן "מבחן טעם" עם שלוש צלחות עוגיות — והחוקרים שקלו בסתר את <strong>כמות הגרמים הכוללת</strong> של העוגיות שנאכלו.</li>
+<li><strong>התוצאות המדהימות (תרשים 11.2):</strong><ul><li>בקרב <strong>האכלניות הלא מרוסנות:</strong> <strong>לא היה הבדל</strong> בכמות העוגיות שאכלו, בין שציפו לדיאטה ובין שלא ציפו לה.</li><li>בקרב <strong>האכלניות המרוסנות:</strong> אלה שציפו לדיאטה קפדנית אכלו <strong>פי שניים ויותר</strong> עוגיות (בגרמים) לעומת האכלניות המרוסנות שלא ציפו לדיאטה!</li></ul></li>
+<li><strong>המסקנה:</strong> אכלנים מרוסנים עלולים לשבור את הדיאטה ולהתדרדר לאכילת יתר ולו רק בשל <strong>עצם המחשבה שלא יוכלו לאכול "אוכל אסור"</strong> בעתיד הקרוב!</li>
+</ul></div></div>
+<hr class='divider'>
+<h3 id="sec-39">10.3.3 הפרעות אכילה ודימוי גוף: בין פסיכולוגיה, מגדר ותרבות</h3>
+<p><em>(ספר עמ' 576–580; מצגת שקף 16)</em></p>
+<p>אותם כוחות פסיכולוגיים ותרבותיים שדוחפים אנשים לדיאטות כרוניות עלולים, במצבים קיצוניים, להוביל ל<strong>הפרעות אכילה (<code>Eating Disorders</code>)</strong> המסכנות את הבריאות ואף את החיים. מחקרים על דימוי גוף חושפים עובדה מטרידה: <strong>קבוצת האנשים התופסים עצמם כבעלי משקל יתר גדולה מהקבוצה שבאמת בעלת משקל יתר במציאות</strong> (Brownell &amp; Rodin, 1994; ספר עמ' 576). כאשר הפער בין תפיסת דימוי הגוף לבין המשקל הממשי נעשה גדול מדי, גדל הסיכון להתפתחות הפרעת אכילה.</p>
+<h4 id="sec-40">אנורקסיה נרבוזה ובולימיה נרבוזה (DSM-IV-TR, 2000; ספר עמ' 576–577)</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>אנורקסיה נרבוזה ובולימיה נרבוזה | Anorexia Nervosa &amp; Bulimia Nervosa</span></div><div class='callout-body'><p>לפי מדריך האבחון הפסיכיאטרי <strong><code>DSM-IV-TR</code> (2000)</strong> <em>(הערת שוליים עמ' 577: <code>Diagnostic &amp; Statistical Manual of Mental Disorders</code>, המגדיר וממיין מעל 200 הפרעות נפש — יילמד בפרק 14)</em>:</p>
+<ol>
+<li><strong>אנורקסיה נרבוזה (<code>Anorexia Nervosa</code>):</strong> מאובחנת כאשר אדם שוקל <strong>פחות מ-85% ממשקלו המצופה</strong>, ועדיין מביע <strong>פחד עז מהשמנה</strong> (למרות תת-המשקל החמור!). הלוקים באנורקסיה עלולים להרעיב את עצמם, ובחלק מהמקרים גם להיתפס להתקפי זלילה שלאחריהם התרוקנות להפחתת הקלוריות הנספגות.<ul><li><em>שכיחות:</em> כ-<strong>0.5%</strong> בקרב נשים בשנות ההתבגרות המאוחרות ובבגרות המוקדמת (Hoek &amp; Van Hoeken, 2003).</li><li><em>סכנה:</em> תוצאות רפואיות חמורות, ובמקרים הקיצוניים — <strong>הרעבה למוות</strong>.</li></ul></li>
+<li><strong>בולימיה נרבוזה (<code>Bulimia Nervosa</code>):</strong> התנהגות המאופיינת ב<strong>התקפי זלילה</strong> (אכילת כמויות מזון גדולות), ובעקבותיהם <strong>פעולות לריקון הגוף (פיצוי) מקלוריות עודפות</strong> — באמצעות <strong>הקאה יזומה</strong>, <strong>שימוש לרעה בחומרים משלשלים</strong>, <strong>צום</strong> ועוד <em>(תשובה מלאה לשאלה 4 ב"בחנו את עצמכם" עמ' 580!)</em>.<ul><li><em>שכיחות:</em> כ-<strong>1%</strong> בקרב נשים באותה קבוצת גיל.</li><li><em>סכנה:</em> תוצאות רפואיות חמורות מאוד (גם ללא תת-המשקל הקיצוני המאפיין אנורקסיה).</li></ul></li>
+<li><strong>פער מגדרי בולט בשתי ההפרעות:</strong> שיעור הנשים הלוקות באנורקסיה ובבולימיה <strong>גבוה פי עשרה (10×) בערך</strong> משיעור הגברים!</li>
+</ol></div></div>
+<div class='table-wrap'><table><thead><tr><th>מאפיין להשוואה</th><th>אנורקסיה נרבוזה (Anorexia Nervosa)</th><th>בולימיה נרבוזה (Bulimia Nervosa)</th></tr></thead><tbody><tr><td><strong>קריטריון אבחוני מרכזי</strong></td><td>משקל גוף <strong>מתחת ל-85%</strong> מהמשקל המצופה + <strong>פחד עז מהשמנה</strong></td><td><strong>התקפי זלילה</strong> + <strong>פעולות ריקון/פיצוי</strong> (הקאה יזומה, משלשלים, צום)</td></tr><tr><td><strong>האם ייתכנו זלילה וריקון?</strong></td><td>כן — חלק מהלוקים באנורקסיה חווים גם זלילה וריקון</td><td>זהו המאפיין המרכזי והמגדיר של ההפרעה</td></tr><tr><td><strong>שכיחות בנשים צעירות</strong></td><td>כ-<strong>0.5%</strong></td><td>כ-<strong>1%</strong></td></tr><tr><td><strong>יחס נשים : גברים</strong></td><td>גבוה פי ~<strong>10</strong> אצל נשים</td><td>גבוה פי ~<strong>10</strong> אצל נשים</td></tr><tr><td><strong>סיכון רפואי</strong></td><td>חמור מאוד — עד הרעבה למוות</td><td>תוצאות רפואיות חמורות מאוד</td></tr></tbody></table></div>
+<h4 id="sec-41">מדוע רוב הלוקים בהפרעות אכילה הן נשים? תורשה מול תרבות ותקשורת</h4>
+<p>קיימות ראיות שלפיהן נטייה מוקדמת להפרעות אכילה עשויה לעבור בחלקה ב<strong>תורשה</strong> (Kortegaard et al., 2001), אך חלק הארי של המחקר מצביע על <strong>כוחות חברה, תרבות ואמצעי תקשורת</strong> (Durkin &amp; Paxton, 2002; Wertheim et al., 1997; ספר עמ' 577–578):</p>
+<ul>
+<li><strong>תקשורת ומודלים נשיים:</strong> כתבי עת המכוונים לנשים שמים דגש כבד על ירידה במשקל, בעוד שבכתבי עת לגברים אין נוהגים כך (Andersen &amp; DiDomenico, 1992). לכן נשים מקבלות הרבה יותר מסרים המעודדים אותן לתפוס עצמן כבעלות משקל עודף. הספר אף ממחיש בתמונות (עמ' 577) את השינוי ההיסטורי באידיאל הרזון בתקשורת — מהדמות המלאה יותר של <strong>מרלין מונרו</strong> בעבר ועד הרזון הקיצוני של <strong>ניקול ריצ'י</strong> בימינו.</li>
+</ul>
+<p>הראיה החזקה ביותר לכוחה של התרבות בעיצוב דימוי הגוף מגיעה משורה של מחקרים <strong>בין-תרבותיים ותוך-תרבותיים</strong> (ספר עמ' 578–580):</p>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>מחקר שיפוט גודל הגוף: ארצות-הברית (ורמונט) מול גאנה (Cogan et al., 1996; תרשימים 11.3–11.4, עמ' 578–579)</span></div><div class='callout-body'><p><em>(הערה חשובה: בשקף 16 במצגת נפלה טעות דפוס וכתוב "גינאה", אך בספר עמ' 578–579 ובמדריך הלמידה עמ' 139 ו-144 המדינה היא <strong>גאנה</strong> — Ghana!)</em></p>
+<ul>
+<li><strong>המדגם וההליך:</strong> 219 סטודנטים מ<strong>אוניברסיטת ורמונט (ארה"ב)</strong> ו-349 סטודנטים מ<strong>אוניברסיטת גאנה</strong> נשאלו על הרגלי דיאטה, והתבקשו לבחור מתוך סדרת איורי דמויות (תרשים 11.3: נשים F1–F12 וגברים M1–M12) את הדמות המייצגת את <strong>הגוף הנשי האידיאלי</strong> ואת <strong>הגוף הגברי האידיאלי</strong>.</li>
+<li><strong>ממצא 1 — שמירה על דיאטת הרזיה:</strong><ul><li>בקרב <strong>גברים:</strong> אחוז דומה ונמוך בשתי הארצות (<strong>5.3%</strong> בארה"ב מול <strong>6.1%</strong> בגאנה).</li><li>בקרב <strong>נשים:</strong> פער דרמטי — <strong>43.5%</strong> מהנשים בארה"ב שמרו אי פעם על דיאטת הרזיה, לעומת <strong>13.3%</strong> בלבד מהנשים בגאנה!</li></ul></li>
+<li><strong>ממצא 2 — הגוף האידיאלי (תרשים 11.4):</strong><ul><li><strong>הגוף הגברי האידיאלי:</strong> דירוג <strong>עקבי ודומה</strong> בשתי התרבויות, אצל גברים ונשים כאחד (בין M5 ל-M6, קרוב יותר ל-M5).</li><li><strong>הגוף הנשי האידיאלי:</strong> פער של <strong>כמעט נקודה שלמה</strong>! סטודנטים בארה"ב (גברים ונשים) בחרו דמות נשית <strong>רזה יותר</strong> (רזה במקצת מ-F5), ואילו הסטודנטים בגאנה בחרו דמות מלאה יותר (קרובה ל-F6) — והדירוג של <strong>הגברים הגנאים</strong> היה אף מלא יותר מזה של הנשים הגנאיות!</li></ul></li>
+<li><strong>ההסבר התרבותי:</strong> בגאנה (ובארצות אפריקניות נוספות) לא כל אחד יכול להרשות לעצמו משקל עודף, ולכן <strong>"שומן מתקשר לעושר, לשפע ולשגשוג"</strong> — במיוחד אצל נשים ובעיקר בעיני גברים גנאים.</li>
+</ul></div></div>
+<p><strong>הבדלים תוך-תרבותיים בתוך ארצות-הברית וסיכון מוגבר בקמפוס (ספר עמ' 579–580):</strong></p>
+<ul>
+<li><strong>לבנים מול אפרו-אמריקנים:</strong> במחקרי מכללה בארה"ב, סטודנטים <strong>לבנים</strong> היו שבעי רצון מגופם פחות מעמיתיהם השחורים ובחרו דמויות אידיאליות רזות יותר (Aruguete et al., 2005). במחקר נוסף (Hebl &amp; Heatherton, 1998), <strong>רק הנשים הלבנות</strong> (ולא השחורות) דירגו דוגמניות שמנות במקום נמוך יותר במשיכה, באינטליגנציה ובפופולריות.</li>
+<li><strong>הפער האתני בשכיחות הפרעות אכילה (Striegel-Moore et al., 2003):</strong> במחקר גדול של כ-2,000 נשים בנות 21 (985 לבנות ו-1,061 אפרו-אמריקניות):<ul><li><strong>אנורקסיה נרבוזה:</strong> <strong>1.5%</strong> מהנשים הלבנות, לעומת <strong>0% (אף לא אחת!)</strong> מהנשים האפרו-אמריקניות.</li><li><strong>בולימיה נרבוזה:</strong> <strong>2.3%</strong> מהנשים הלבנות, לעומת <strong>0.4%</strong> בלבד מהנשים האפרו-אמריקניות.</li><li>עוד נמצא כי הפרעות אכילה שכיחות פחות בקרב אמריקניות-אסיאתיות (לעומת לבנות), אך שכיחות בקרב נשים <strong>היספניות</strong> בדומה לנשים לבנות.</li></ul></li>
+<li><strong>אזהרת הסיום — תרבות התיכון והאוניברסיטה (Rand &amp; Kuldau; ספר עמ' 580):</strong> נשים בתיכון ובמוסדות להשכלה גבוהה נוטות לסבול מאנורקסיה ומבולימיה <strong>יותר</strong> מנשים שאינן לומדות, משום שהן חוות מתח חברתי חד בין הרצון להיראות מושכות (רזות) לבין הרצון ליהנות מאכילה ושתייה עם חברים במסיבות — מתח שחלקן "פותרות" באופן מסוכן באמצעות התקפי זלילה והתרוקנות.</li>
+</ul>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון מלא של שאלה 14, שאלה למחשבה 3 ושאלה 15 — טבלה 2 (מדריך עמ' 139–140 ו-144)</span></div><div class='callout-body'><p>כאן מרוכזים כל תרגילי הסיכום של סעיף 10.3 במדריך הלמידה:</p>
+<p><strong>א. פתרון שאלה 14 (ארבעת מונחי החובה של סעיף האכילה):</strong></p>
+<ol>
+<li><strong>שובע ייחודי לחוש:</strong> ירידה בהנאה מטעמו של מזון מסוים שאכלנו ממנו הרבה במהלך ארוחה, בעוד שמזון בטעם חדש מעורר שוב את התיאבון (מעודד גיוון תזונתי אבולוציוני).</li>
+<li><strong>מודל המרכז הכפול:</strong> מודל ביולוגי מוקדם שטען לקיומם של שני מרכזים מנוגדים בהיפותלמוס — ההיפותלמוס הצדי (LH) כ"מרכז הרעב" וההיפותלמוס הגחוני-מדיאלי (VMH) כ"מרכז השובע" (מודל שהופרך מאוחר יותר כפשטני מדי).</li>
+<li><strong>אכילה מרוסנת:</strong> דפוס קוגניטיבי שבו האדם מגביל כל הזמן את כמות האוכל ("תמיד בדיאטה") ועסוק תמידית באוכל — אך בעת לחץ או ציפייה לדיאטה עלול לאבד עכבות ולעבור לאכילת יתר.</li>
+<li><strong>קצב חילוף החומרים במנוחה (<code>RMR</code>):</strong> הקצב התורשתי-ביולוגי שבו הגוף שורף קלוריות כדי לקיים את תפקודיו הבסיסיים במנוחה; קצב נמוך מעלה את הסיכון לעלייה במשקל.</li>
+</ol>
+<p><strong>ב. פתרון שאלה למחשבה 3 (התאמת מונחים וממצאים לגישה הפסיכולוגית — מדריך עמ' 139 ו-144):</strong></p>
+<div class='table-wrap'><table><thead><tr><th>המונח / הממצא (מדריך עמ' 139)</th><th>הגישה הפסיכולוגית (תשובה 3 במדריך עמ' 144)</th><th>נימוק קצר</th></tr></thead><tbody><tr><td><strong>שובע ייחודי לחוש</strong></td><td><strong>אבולוציונית / ביולוגית</strong></td><td>מנגנון פיזיולוגי-הסתגלותי המעודד גיוון תזונתי להישרדות</td></tr><tr><td><strong>מודל המרכז הכפול</strong></td><td><strong>ביולוגית</strong></td><td>ממוקד במבנים מוחיים (LH ו-VMH בהיפותלמוס)</td></tr><tr><td><strong>מנות המזון של האמריקנים גדולות יותר משל הצרפתים</strong></td><td><strong>חברתית-תרבותית</strong></td><td>נורמות תרבותיות שונות של "גודל מנה" (הפרדוקס הצרפתי)</td></tr><tr><td><strong>אמריקנים אוכלים שלוש ארוחות ביום בזמנים קבועים</strong></td><td><strong>חברתית-תרבותית</strong></td><td>תזמון הארוחות נקבע לפי מוסכמות חברתיות ולא רק לפי רעב גופני</td></tr><tr><td><strong>אכילה מרוסנת</strong></td><td><strong>קוגניטיבית</strong></td><td>מבוססת על מחשבות, כללים תודעתיים ("אסור/מותר") וציפייה לדיאטה</td></tr><tr><td><strong>קצב חילוף החומרים במנוחה</strong></td><td><strong>ביולוגית</strong></td><td>מאפיין גנטי-פיזיולוגי תורשתי של שריפת קלוריות בגוף</td></tr><tr><td><strong>שיפוט גודל גוף: סטודנטים בארה"ב דירגו דמות נשית רזה יותר מבגאנה</strong></td><td><strong>חברתית-תרבותית</strong></td><td>אידיאל היופי והגוף מעוצב על-ידי ערכי החברה והתרבות (רזון מול שפע)</td></tr></tbody></table></div>
+<p><strong>ג. פתרון שאלה 15 — השלמת טבלה 2 (מדריך עמ' 139–140): כיצד כל גישה מגבירה מוטיבציה לדיאטה במקרי השמנת יתר?</strong></p>
+<div class='table-wrap'><table><thead><tr><th>הגישה</th><th>מקורות המוטיבציה (טבלה 2)</th><th>הצעות להגברת מוטיבציה לדיאטה בהשמנת יתר (תשובה מומלצת לשאלה 15!)</th></tr></thead><tbody><tr><td><strong>פסיכודינמית</strong></td><td>אינסטינקטים ודחפים — אנרגיה נפשית</td><td>איתור ועיבוד קונפליקטים רגשיים לא-מודעים או מתח נפשי המתפרקים דרך אכילה רגשית, ומציאת דרכי פשרה ופורקן בריאות יותר</td></tr><tr><td><strong>ביהביוריסטית</strong></td><td>חיזוקים</td><td>שימוש בתוכנית חיזוקים חיוביים ותגמולים על עמידה באכילה מאוזנת ופעילות גופנית, לצד הרחקת גירויים מפתים (תמריצים) מהסביבה הביתית</td></tr><tr><td><strong>הומניסטית</strong></td><td>נטייה טבעית לצמיחה ומימוש צרכים לפי המדרג</td><td>חיבור השינוי התזונתי לשאיפה לבריאות, להערכה עצמית ולמימוש הפוטנציאל האישי, ויצירת סביבה חברתית תומכת ולא שיפוטית המאפשרת צמיחה</td></tr><tr><td><strong>קוגניטיבית</strong></td><td>מחשבות (ציפייה, תכליתיות, ערך וייחוסים)</td><td>חיזוק ה<strong>ציפייה</strong> ("אני מסוגלת להתמיד אם אקבל כלים"), ה<strong>תכליתיות</strong> ("הרגלים נכונים באמת ישפרו את בריאותי") וה<strong>ערך</strong> (חשיבות הבריאות); ושבירת דפוס ה<strong>אכילה המרוסנת</strong> הנוקשה ("הכול או כלום")</td></tr><tr><td><strong>ביולוגית</strong></td><td>דחפים מהפרת הומאוסטזיס</td><td>שמירה על ארוחות סדירות ומאוזנות עשירות בחלבון וסיבים (המייצבות רמות גלוקוזה ואינסולין ומאריכות שובע), וכן התאמת פעילות גופנית והתייחסות להבדלים ב-RMR</td></tr><tr><td><strong>אבולוציונית</strong></td><td>אינסטינקטים והסתגלות הישרדותית</td><td>פיתוח מודעות לנטייה האבולוציונית להמשך למזון עתיר קלוריות ולמגוון טעמים (שובע ייחודי לחוש) — ולכן צמצום מגוון הטעמים המפתים בארוחה אחת כדי לא לעקוף את השובע</td></tr><tr><td><strong>חברתית-תרבותית</strong></td><td>תגמולים חברתיים וסנקציות חברתיות</td><td>הצטרפות לקבוצת תמיכה המעניקה תגמול חברתי חיובי, שימוש בצלחות ומנות קטנות יותר (כלקח מהפרדוקס הצרפתי) ועידוד מדיניות המנגישה מזון בריא במחיר סביר</td></tr></tbody></table></div></div></div>
+<hr class='divider'>
+<h2 id="sec-42">10.4 מיומנות למידה: חיזוק המוטיבציה להשקיע זמן בלמידה</h2>
+<p><em>(מדריך למידה עמ' 141–142 ו-144)</em></p>
+<p>המדריך מסיים את פרק המוטיבציה בחיבור פרקטי ומעורר השראה ישירות אל הלימודים שלך בקורס "מבוא לפסיכולוגיה". סטודנטיות באוניברסיטה הפתוחה נדרשות להתמודד עם כמויות חומר גדולות לצד עבודה, משפחה, חברים ותפקידים אחרים. איך גורמים למוטיבציה להישאר גבוהה לאורך כל הסמסטר?</p>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>מיומנות למידה: 3 עקרונות לניהול עצמי + חיבור לורום ולביהביוריזם (מדריך עמ' 141–142)</span></div><div class='callout-body'><ul>
+<li><strong>הרציונל התיאורטי (קישור לתיאוריית הציפיות של ורום!):</strong> הגישה הקוגניטיבית מציגה את חשיבותם של <strong>ציפייה, תכליתיות וערך</strong>. תרגול ושליטה במיומנויות למידה וניהול זמן מכוונים את המאמץ ביעילות — וכך <strong>משפרים את הציפייה שלך</strong> ("אם אלמד בצורה מאורגנת, אכן אצליח לבצע היטב!"), ובעקבות זאת <strong>מגבירים את המוטיבציה</strong>!</li>
+<li><strong>שלושת עקרונות הניהול העצמי לחיזוק המוטיבציה:</strong></li>
+</ul>
+<ol>
+<li><strong>הגדרת סדרי עדיפויות — וההבחנה הקריטית בין ה"דחוף" ל"חשוב":</strong> הזמן הוא משאב מוגבל; כל פעילות באה על חשבון אחרת. לכן עלייך לזהות את המטרות העיקריות שלך (בעזרת דף <em>"מהן המטרות החשובות שלי?"</em> עמ' 142 — כי הגדרת מטרות מייצרת <strong>מחויבות</strong>, המעלה מוטיבציה ומשפרת את הסיכוי להצלחה!).<ul><li><em>דחוף:</em> פעילויות הדורשות תגובה מידית (דד-ליין או דרישה של מישהו אחר) — אך לא בהכרח מקדמות את מטרותייך.</li><li><em>חשוב:</em> פעילויות המקדמות את המטרות החשובות לך באמת. <strong>סדר עדיפויות אפקטיבי נותן קדימות לחשיבות על פני הדחיפות!</strong> סיכום חומר במהלך הסמסטר, תרגול במדריך הלמידה ושיפור מיומנויות למידה אינם "דחופים" היום — אבל הם <strong>חשובים</strong> ומובילים להצלחה בבחינה.</li></ul></li>
+<li><strong>תכנון וניהול זמן ביעילות ("לוח ארגון זמן ללמידה", עמ' 144):</strong> עבודה עם יומן או מערכת שעות שבועית שבה מוגדר מראש מתי תתבצע כל משימה. ארבעת היתרונות של תכנון מראש: (א) מצמצם פעילויות מיותרות ויוצר זמן פנוי; (ב) מדרבן להתחיל בפעילות; (ג) יוצר מחויבות למשימה; (ד) מאפשר לבצע מטלות בזמן המתאים ביותר עבורך.</li>
+<li><strong>יצירת תנאים מיטביים ללמידה:</strong> זיהוי הפרעות והקטנת השפעתן על-ידי התאמת הסביבה להעדפותייך — שקט מול מוזיקת רקע, בית מול ספרייה או בית קפה, למידה לבד מול חברים, עבודה ברצף מול הפסקות תכופות.</li>
+</ol>
+<ul>
+<li><strong>הטאץ' הביהביוריסטי לסיום (עמ' 141):</strong> המדריך ממליץ ליישם את מה שלמדת על הגישה הביהביוריסטית — ולהעניק לעצמך <strong>חיזוקים חיוביים</strong> בכל פעם שעמדת ביעד שהצבת לעצמך!</li>
+</ul></div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TAB 2: FLASHCARDS -->
+  <section class="tab-panel" id="tab-flashcards">
+    <div class="fc-wrap">
+      <div class="fc-stats">
+        <span class="stat-pill" id="fcPos">כרטיסייה 1 / 1</span>
+        <span class="stat-pill" style="color:var(--success)" id="fcKnownCount">יודעת: 0</span>
+        <span class="stat-pill" style="color:var(--warn)" id="fcReviewCount">לחזרה: 0</span>
+      </div>
+      <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
+        <button class="chip active" id="fcModeAll">כל המושגים</button>
+        <button class="chip" id="fcModeReview">רק לחזרה</button>
+        <button class="chip" id="fcShuffleBtn">🔀 ערבבי</button>
+        <button class="chip" id="fcResetBtn">↺ איפוס</button>
+      </div>
+      <div class="fc-stage" id="fcStage">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-face fc-front">
+            <div class="fc-term-he" id="fcHe"></div>
+            <div class="fc-term-en" id="fcEn"></div>
+            <div class="fc-hint">👆 לחצי להפיכת הכרטיסייה</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-def" id="fcDef"></div>
+            <div class="fc-cue" id="fcCue"></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row fc-actions">
+        <button class="btn btn-success" id="fcKnownBtn">✓ יודעת מצוין</button>
+        <button class="btn btn-warn" id="fcReviewBtn">↻ לחזור שוב</button>
+        <button class="btn" id="fcPrevBtn">→ הקודמת</button>
+        <button class="btn" id="fcNextBtn">הבאה ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: QUIZ -->
+  <section class="tab-panel" id="tab-quiz">
+    <div class="quiz-header">
+      <strong id="quizScoreText">ענית על 0 מתוך 14 שאלות</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-warn" id="retryWrongBtn">🔁 תרגלי טעויות</button>
+        <button class="btn" id="resetQuizBtn">↺ אתחלי בוחן</button>
+      </div>
+    </div>
+    <div id="quizList"></div>
+  </section>
+
+  <!-- TAB 4: OPEN QUESTIONS -->
+  <section class="tab-panel" id="tab-open">
+    <div id="openList"></div>
+  </section>
+</main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-nav" role="tablist" aria-label="ניווט בין לשוניות">
+  <button class="mnav-btn active" data-tab="study"><span class="mnav-ico">📖</span><span>לימוד</span></button>
+  <button class="mnav-btn" data-tab="flashcards"><span class="mnav-ico">🃏</span><span>כרטיסיות (32)</span></button>
+  <button class="mnav-btn" data-tab="quiz"><span class="mnav-ico">✅</span><span>בוחן (14)</span></button>
+  <button class="mnav-btn" data-tab="open"><span class="mnav-ico">✍️</span><span>פתוחות (5)</span></button>
+</nav>
+
+<script>
+// Immediately hide the JS-blocked banner since JS is active
+const jsWarn = document.getElementById("jsWarning");
+if (jsWarn) jsWarn.remove();
+
+const DATA = {"chapterNum": "10", "title": "מוטיבציה", "toc": [{"id": "sec-1", "level": 2, "text": "מבוא ומפת הפרק: מה באמת מזיז אותנו מהמיטה בבוקר?"}, {"id": "sec-2", "level": 2, "text": "10.1 הגדרת המוטיבציה וחמשת תפקידיה (למידה עצמית חובה!)"}, {"id": "sec-3", "level": 3, "text": "מהי מוטיבציה? (תשובה לשאלה 1 במדריך)"}, {"id": "sec-4", "level": 3, "text": "חמשת תפקידיהם של מושגי המוטיבציה (תשובה לשאלה 2 במדריך)"}, {"id": "sec-10", "level": 2, "text": "10.2 מקורות המוטיבציה — שאלה של גישה"}, {"id": "sec-11", "level": 3, "text": "10.2.1 הגישה הביולוגית והגישה הביהביוריסטית: דחפים, הומאוסטזיס ותמריצים"}, {"id": "sec-14", "level": 3, "text": "10.2.2 אינסטינקטים ולמידה: בין הגישה הביולוגית, הפסיכואנליטית והאבולוציונית"}, {"id": "sec-19", "level": 3, "text": "10.2.3 הגישה הקוגניטיבית למוטיבציה: ציפיות, ייחוסים ותיאוריית הציפיות של ורום"}, {"id": "sec-23", "level": 3, "text": "10.2.4 הגישה ההומניסטית: מדרג הצרכים של אברהם מסלו"}, {"id": "sec-27", "level": 2, "text": "10.3 אכילה: מקרה בוחן של יחסי הגומלין בין ביולוגיה, קוגניציה ותרבות"}, {"id": "sec-28", "level": 3, "text": "10.3.1 הפיזיולוגיה של האכילה: ארבע המשימות, תגובות היקפיות ותגובות מרכזיות"}, {"id": "sec-35", "level": 3, "text": "10.3.2 הפסיכולוגיה של האכילה: השפעת התרבות, השמנה, גנטיקה ואכילה מרוסנת"}, {"id": "sec-39", "level": 3, "text": "10.3.3 הפרעות אכילה ודימוי גוף: בין פסיכולוגיה, מגדר ותרבות"}, {"id": "sec-42", "level": 2, "text": "10.4 מיומנות למידה: חיזוק המוטיבציה להשקיע זמן בלמידה"}], "glossary": [{"he": "מוטיבציה / הנעה", "en": "Motivation", "def": "תהליך כללי הכולל התחלת פעילויות פיזיות ופסיכולוגיות, הכוונתן והתמדה בהן; מהמילה הלטינית movere (\"לנוע\")", "cue": "3 רכיבים: התחלה, הכוונה, התמדה"}, {"he": "חמשת תפקידי מושג המוטיבציה", "en": "Five Functions of Motivation", "def": "קישור ביולוגיה–התנהגות, הסבר שונות התנהגותית, הקשה ממצבים פומביים לפרטיים, ייחוס אחריות, הסבר התמדה על אף מצוקה", "cue": "סעיף 10.1 (למידה עצמית חובה!); שאלה למחשבה 1"}, {"he": "שונות התנהגותית", "en": "Behavioral Variability", "def": "תפקיד של מוטיבציה המסביר פערים בביצוע (בין-אישי או תוך-אישי) שלא ניתן לייחס ליכולת, מיומנות, אימון או מזל", "cue": "אלונה מגישה מטלות רק בחלק מהשבועות"}, {"he": "ייחוס אחריות לפעולות", "en": "Assigning Responsibility", "def": "הנחת מוטיבציה פנימית ושליטה כבסיס לאחריות משפטית/מוסרית; מופחתת ב-3 מצבים (חוסר כוונה, כוח חיצוני, סמים/אלכוהול/רגש עז)", "cue": "ניצן והטלפון בנהיגה; 3 סייגים עמ' 560"}, {"he": "מוטיבציה פנימית מול חיצונית", "en": "Intrinsic vs. Extrinsic Motivation", "def": "פנימית = פעולה מתוך עניין/סקרנות (יעל); חיצונית = פעולה למען תגמול או קבלה חברתית (מיכל)", "cue": "תשובה 1ה במדריך (תפקיד הקשה על מצבים פרטיים)"}, {"he": "הומאוסטזיס / איזון", "en": "Homeostasis", "def": "מצב של איזון ושיווי משקל במצב הביולוגי הפנימי של הגוף (חום גוף, אנרגיה, נוזלים)", "cue": "בחינה 2 שאלה 17! מצב האיזון עצמו (לא המתח!)"}, {"he": "דחפים", "en": "Drives", "def": "לפי קלארק האל: מצבים פנימיים של מתח הנוצרים כשמחסור פיזיולוגי מפר הומאוסטזיס ומניעים לפעולה", "cue": "מוקש: דחף = המתח מהפרת האיזון"}, {"he": "תיאוריית הפחתת המתח", "en": "Tension Reduction Theory", "def": "מודל קלארק האל (1943, 1952): דחפים יוצרים מתח המניע להפחתתו; ההתנהגות מחוזקת כשהמתח פוחת והפעולה נעצרת בשוב האיזון", "cue": "מוגבלת — אינה מסבירה סקרנות, צום או תמריצים"}, {"he": "תמריצים", "en": "Incentives", "def": "גירויים חיצוניים או תגמולים בסביבה שאינם קשורים ישירות לצרכים ביולוגיים ומניעים התנהגות", "cue": "ניסוי החולדות הסקרניות והקופים של הארלו; ג'אנק פוד במסיבה"}, {"he": "אינסטינקטים", "en": "Instincts", "def": "נטיות מולדות קיימות מראש במטען הגנטי החיוניות להישרדות המין (דגי אלתית, דבורים, פרוש אורג)", "cue": "ג'יימס: ייעודיים/הסתגלותיים, גם חברתיים (אהדה, אהבה)"}, {"he": "אנרגיה נפשית", "en": "Psychic Energy", "def": "לפי פרויד (1915): אנרגיה שמכוונים שני סוגי אינסטינקטים — חיים (מיניות) ומוות (תוקפנות); אי-פריקתה יוצרת מתח המניע פעולה", "cue": "פועלת לרוב מתחת למודעות; פשרה עם דרישות החברה"}, {"he": "האתגר האנתרופולוגי והביהביוריסטי", "en": "Anthropological & Behaviorist Critiques", "def": "בנדיקט ומיד (שונות בין-תרבותית סותרת אינסטינקט אוניברסלי); ביהביוריזם (חיזוקים מייתרים את מושג ה\"מוטיבציה\")", "cue": "פתרון מודרני: תולדות המין (תורשה) + היסטוריה אישית (סביבה)"}, {"he": "תיאוריית הלמידה החברתית של רוטר", "en": "Rotter's Social Learning Theory", "def": "לפי ג'וליאן רוטר (1954): הסבירות לבצע התנהגות תלויה בציפייה (Expectation) להשיג מטרה ובערך האישי (Personal Value) שלה", "cue": "לימוד למבחן מול בילוי במסיבה (עמ' 566)"}, {"he": "נטיות פנימיות מול גורמים מצביים", "en": "Dispositional vs. Situational Forces", "def": "תיאוריית הייחוס של פריץ היידר (1958) ודואק (1975): ייחוס תוצאות לחוסר מאמץ/יכולת (פנימי) מול מבחן לא הוגן/מורה מוטה (מצבי)", "cue": "ייחוס לחוסר מאמץ ← השקעה; חוסר יכולת/צדק ← ויתור"}, {"he": "תיאוריית הציפיות של ורום", "en": "Vroom's Expectancy Theory", "def": "מוטיבציה = ציפייה × תכליתיות × ערך (מכפלה! אם מרכיב אחד = 0, אין מוטיבציה כלל)", "cue": "חובה ממדריך עמ' 136–137! דוגמת המוזיקאי והמלגה"}, {"he": "ציפייה (ורום)", "en": "Expectancy", "def": "אמונת העובד/סטודנט שמאמציו יניבו רמת ביצוע טובה (קשר מאמץ ← ביצוע)", "cue": "מועלית דרך הכשרה, משאבים ומיומנויות למידה"}, {"he": "תכליתיות (ורום)", "en": "Instrumentality", "def": "האמונה שביצוע טוב אכן יוביל לתוצאות ולתגמולים (קשר ביצוע ← תוצאה)", "cue": "נמוכה כשחושבים שיש פוליטיקה או חוסר הוגנות"}, {"he": "ערך (ורום)", "en": "Valence", "def": "המידה שבה התוצאות נתפסות כרצויות ובעלות חשיבות בעיני הפרט", "cue": "האם המלגה או הבונוס באמת חשובים לאדם?"}, {"he": "מדרג הצרכים של מסלו", "en": "Maslow's Hierarchy of Needs", "def": "ארגון היררכי של 5 מניעים מלמטה למעלה: ביולוגיים, ביטחון, היקשרות, הערכה ומימוש עצמי (גישה הומניסטית)", "cue": "בחינה 2 שאלה 24: \"ארגון היררכי של המניעים\"!"}, {"he": "צורכי חסר מול צורכי גדילה", "en": "Deficiency vs. Growth Needs", "def": "חסר (1–3: ביולוגי, ביטחון, היקשרות) = הומאוסטטיים ונרגעים כשמסופקים; גדילה (4–5: הערכה, מימוש עצמי) = לא הומאוסטטיים וגדלים עם סיפוקם", "cue": "מדריך עמ' 138! קריטי נגד מוקש בחינה 1 שאלה 21"}, {"he": "מימוש עצמי", "en": "Self-Actualization", "def": "ראש המדרג של מסלו: מיצוי הפוטנציאל במלואו (מודע לעצמו, מקבל עצמו, יצירתי, ספונטני, פתוח לחידושים)", "cue": "בחינה 1 שאלה 21: שאיפת העל ההומניסטית (צורך גדילה!)"}, {"he": "תגובות היקפיות (באכילה)", "en": "Peripheral Eating Responses", "def": "מנגנונים באיברי הגוף (התכווצויות והתנפחות הקיבה, תחושת המזון בפה); ניסוי הבלון של קאנון ווֶושברן (1912)", "cue": "התכווצויות קיבה אינן תנאי הכרחי לרעב!"}, {"he": "שובע ייחודי לחוש", "en": "Sensory-Specific Satiety", "def": "ירידה בהנאה מטעם ייחודי במהלך ארוחה וחזרת תיאבון לטעם חדש (Raynor & Epstein; ניסוי האננס והמלפפונים — Romer et al., 2006)", "cue": "גישה אבולוציונית/ביולוגית; בופה עוקף שובע"}, {"he": "מודל המרכז הכפול", "en": "Dual-Center Model", "def": "מודל מוקדם בהיפותלמוס: LH (צדי) = \"מרכז הרעב\", VMH (גחוני-מדיאלי) = \"מרכז השובע\"", "cue": "בחינה 1 שאלה 10 (היפותלמוס!); הופרך כפשטני מדי"}, {"he": "היפותלמוס צדי וגחוני-מדיאלי", "en": "Lateral (LH) & Ventromedial (VMH) Hypothalamus", "def": "LH יוזם אכילה (גלאי גלוקוזה/אינסולין); VMH עוצר אכילה — הרס VMH גורם להגזמת רפלקסים למזון (פאולי, 1977: זלילת טעים והימנעות מלא-טעים)", "cue": "זכרי: פגיעה ב-LH = פחות אכילה; פגיעה ב-VMH = יותר (רק טעים!)"}, {"he": "הפרדוקס הצרפתי", "en": "The French Paradox", "def": "הצרפתים אוכלים יותר שומן אך שיעור השמנת היתר שם כשליש מבארה\"ב; מנות בפילדלפיה גדולות ב-25% מפריז וכוללות יותר בשר (Rozin et al., 2003)", "cue": "גישה חברתית-תרבותית (נורמת גודל מנה)"}, {"he": "מדד מסת גוף", "en": "Body Mass Index (BMI)", "def": "משקל (ק\"ג) חלקי ריבוע הגובה (מ'): 25–29.9 = משקל יתר (Overweight), 30+ = כבד משקל (Obese)", "cue": "דוגמת הספר: 69.8 / 1.70² = 24.2"}, {"he": "קצב חילוף החומרים במנוחה", "en": "Resting Metabolic Rate (RMR)", "def": "הקצב התורשתי שבו הגוף שורף קלוריות לתפקודיו הבסיסיים במנוחה (Bouchard et al., 1989)", "cue": "גישה ביולוגית; RMR נמוך = סיכון גבוה לעלייה במשקל"}, {"he": "לפטין והגן GAD2", "en": "Leptin & GAD2 Gene", "def": "לפטין = הורמון השולח אות שובע ובולם תיאבון (בניגוד לקנבינואידים); GAD2 = גן המשפיע בעקיפין על השמנה דרך הגברת GABA בהיפותלמוס", "cue": "עמ' 576 (\"הפסיכולוגיה בחיינו\"); מוטציות לפטין נדירות"}, {"he": "אכילה מרוסנת מול לא מרוסנת", "en": "Restrained vs. Unrestrained Eating", "def": "פוליווי והרמן (1999): הגבלה קוגניטיבית מתמדת (\"תמיד בדיאטה\", ללא קשר למשקל); לחץ או ציפייה לדיאטה מסירים עכבות וגורמים לזלילה", "cue": "גישה קוגניטיבית; ניסוי העוגיות (Urbszat et al., 2002 — פי 2+!)"}, {"he": "אנורקסיה ובולימיה נרבוזה", "en": "Anorexia & Bulimia Nervosa", "def": "אנורקסיה: משקל <85% מהמצופה + פחד עז מהשמנה (0.5%); בולימיה: זלילה + ריקון בהקאה/משלשלים/צום (1%); נשים פי 10 מגברים", "cue": "DSM-IV-TR; השוואת ורמונט–גאנה (Cogan et al., 1996)"}, {"he": "הבחנה בין חשוב לדחוף", "en": "Important vs. Urgent (Learning Skill)", "def": "עיקרון ראשון במיומנות הלמידה (מדריך עמ' 141): קדימות לחשוב (מקדם מטרות) על פני דחוף, לצד לוח זמנים, תנאים מיטביים וחיזוק עצמי", "cue": "מחזק את ה\"ציפייה\" בתיאוריית ורום ומעלה מוטיבציה ללמידה"}], "mcqs": [{"id": "1", "topic": "חמשת תפקידי מושג המוטיבציה (סעיף 10.1)", "question": "דנה עייפה מאוד לאחר משמרת ארוכה בבית החולים, ובכל זאת היא מתיישבת בשעה 23:00 לסיים את עבודת הממ״ן שלה כדי לא לוותר על הצלחתה בקורס. איזה מבין חמשת תפקידי מושג המוטיבציה מתבטא בצורה המדויקת ביותר בדוגמה זו?", "options": {"A": "לקשר בין ביולוגיה להתנהגות", "B": "להסביר שונות התנהגותית", "C": "להסביר התמדה על אף מצוקה", "D": "לייחס אחריות לפעולות"}, "correct": "C", "explanation": "תפקיד מושג המוטיבציה \"להסביר התמדה על אף מצוקה\" (ספר עמ' 561) עוסק במצבים שבהם אורגניזם מבצע ומתמיד בהתנהגות כאשר קל ונעים הרבה יותר שלא לבצע אותה — למשל להגיע לכיתה או ללמוד גם כשהאדם מותש לחלוטין (בדומה לדוגמת נועה ועוגות הקצפת בשאלה למחשבה 1ב במדריך).", "why_not": {"A": "קישור בין ביולוגיה להתנהגות מתאר מצב שבו חסך גופני פנימי (כמו עייפות או יובש בגרון) מניע התנהגות *המספקת* אותו (כמו ללכת לישון או לשתות מים) — וכאן דנה דווקא פועלת בניגוד לעייפותה!", "B": "שונות התנהגותית מסבירה פערים בתפקוד בין שני אנשים בעלי יכולת זהה או באותו אדם בזמנים שונים, ולא את ההתגברות על תשישות וקושי.", "D": "ייחוס אחריות לפעולות עוסק בשאלה משפטית/מוסרית של שליטה וכוונה מאחורי מעשה (כולל הסייגים המפחיתים אחריות), ולא בהתמדה במאמץ חרף עייפות."}}, {"id": "2", "topic": "תפקידי המוטיבציה — ייחוס אחריות והקשה על מצבים פרטיים (סעיף 10.1)", "question": "על-פי ספר הקורס (עמ' 560), באיזה מבין המקרים הבאים *לא* מקובל להפחית ממידת האחריות האישית של אדם לפעולותיו?", "options": {"A": "האדם לא התכוון שתוצאות פעולותיו יהיו שליליות", "B": "כוחות חיצוניים חזקים דיים עוררו וכפו את ההתנהגות", "C": "הפעולות הושפעו מסמים, מאלכוהול או מרגשות עזים", "D": "האדם פעל מתוך מוטיבציה פנימית מודעת ובשליטה מלאה על מעשיו"}, "correct": "D", "explanation": "בספר הקורס (עמ' 560) מוגדר שאחריות אישית מניחה מראש קיומה של מוטיבציה פנימית ושליטה של האדם על פעולותיו — ולכן כאשר אדם פועל מתוך מוטיבציה פנימית מודעת ובשליטה מלאה, אחריותו מלאה ואינה מופחתת. שלושת הסייגים המפחיתים אחריות הם בדיוק אפשרויות א', ב' ו-ג'.", "why_not": {"A": "חוסר כוונה לתוצאות שליליות הוא המקרה הראשון המוזכר מפורשות בספר (עמ' 560) כמפחית אחריות.", "B": "כוחות חיצוניים חזקים דיים שעוררו את ההתנהגות הם המקרה השני המוזכר בספר כמפחית אחריות.", "C": "השפעת סמים, אלכוהול או רגשות עזים היא המקרה השלישי המוזכר בספר כמפחית אחריות."}}, {"id": "3", "topic": "הומאוסטזיס ודחפים — קלארק האל (בסגנון בחינה 2, שאלה 17!)", "question": "בהקשר להומאוסטזיס ומוטיבציה על-פי תיאוריית הדחפים של קלארק האל, איזה מההיגדים הבאים הוא המדויק ביותר?", "options": {"A": "הומאוסטזיס הוא חוסר נוחות בתחושה הפנימית המעורר את האורגניזם לפעולה", "B": "הומאוסטזיס הוא מצב שבו קיים איזון ושיווי משקל בין מצבי הגוף השונים", "C": "הומאוסטזיס הוא העדר איזון גופני המלווה בתחושת מתח מתמדת", "D": "הומאוסטזיס הוא תמריץ חיצוני שאינו קשור לצרכים פיזיולוגיים"}, "correct": "B", "explanation": "הומאוסטזיס (Homeostasis; ספר עמ' 561–562, בחינה 2 שאלה 17) הוא מצב האיזון ושיווי המשקל במצב הביולוגי של האורגניזם (כגון חום גוף ואספקת אנרגיה). כאשר מחסור מפר את האיזון מתעורר *דחף* היוצר מתח ומניע לפעולה; משמושג מחדש ההומאוסטזיס, הפעולה נעצרת.", "why_not": {"A": "זהו תיאור של *דחף (Drive)* ולא של הומאוסטזיס (המוקש הקלאסי בבחינה 2 שאלה 17!).", "C": "העדר איזון המלווה בתחושת מתח הוא *הפרת* ההומאוסטזיס (היוצרת דחף), ולא ההומאוסטזיס עצמו.", "D": "תמריץ (Incentive) הוא גירוי חיצוני בסביבה, ואילו הומאוסטזיס הוא מצב איזון פיזיולוגי פנימי."}}, {"id": "4", "topic": "ביקורת הפחתת המתח ותמריצים (סעיף 10.2.1)", "question": "בניסויים שבהם מנעו מחולדות אוכל ושתייה ואז הכניסו אותן לסביבה חדשה ובה שפע מזון ומים (ברליין; פאולר; זימברדו ומונטגומרי), נמצא שהחולדות העדיפו תחילה לחקור את הסביבה ורק אחר כך לאכול ולשתות. מהי המסקנה המרכזית מממצא זה (וממחקרי הקופים של הארלו)?", "options": {"A": "דחפים ביולוגיים כמו רעב וצמא כלל אינם קיימים בבעלי חיים", "B": "הפחתת מתח מדחפים פנימיים אינה יכולה להסביר כל התנהגות מוּנעת — גם תמריצים חיצוניים בסביבה מניעים התנהגות", "C": "תיאוריית ההיפוך של אפטר חלה גם על חולדות וקופים במעבדה", "D": "רק לאחר שההומאוסטזיס הושב במלואו מסוגל בעל חיים לחוש סקרנות"}, "correct": "B", "explanation": "לפי תיאוריית הפחתת המתח של האל, חולדות רעבות וצמאות היו אמורות לאכול ולשתות מיד. העובדה שהן העדיפו לחקור סביבה חדשה, ושהקופים של הארלו שיחקו באביזרים ללא כל תגמול פיזיולוגי (ספר עמ' 562), הוכיחה שהתנהגות מונעת גם על-ידי *תמריצים* חיצוניים — והבסיס להתנהגויות הוא שילוב של מקורות פנימיים וחיצוניים.", "why_not": {"A": "החולדות אכן אכלו ושתו לאחר מכן — דחפים ביולוגיים קיימים וחשובים, אך הם אינם המקור *היחיד* למוטיבציה.", "C": "ראשית, תיאוריית ההיפוך כלל אינה בחומר הבחינה, ושנית הניסויים הללו הובאו להמחשת מושג ה*תמריצים* (עמ' 562).", "D": "הממצא היה *הפוך* בדיוק: החולדות ביטאו סקרנות וחקירה *לפני* שאכלו ושתו והשיבו את ההומאוסטזיס!"}}, {"id": "5", "topic": "אינסטינקטים — וויליאם ג׳יימס ופרויד (סעיף 10.2.2)", "question": "איזה מהמשפטים הבאים משווה נכונה בין תפיסת האינסטינקטים של וויליאם ג׳יימס (1890) לבין תפיסתו של זיגמונד פרויד (1915)?", "options": {"A": "ג'יימס טען שלבני אדם אין כמעט אינסטינקטים בהשוואה לבעלי חיים, ואילו פרויד מנה למעלה מ-10,000 אינסטינקטים אנושיים", "B": "ג'יימס הדגיש אינסטינקטים ייעודיים והסתגלותיים (כולל חברתיים כמו אהדה ואהבה) שמהם יש לבני אדם אף יותר מבעלי חיים, ואילו פרויד התמקד בשני סוגי אינסטינקטים (חיים ומוות) המכוונים אנרגיה נפשית מתחת לסף המודעות", "C": "גם ג'יימס וגם פרויד טענו כי אינסטינקטים הם התנהגויות נלמדות לחלוטין הנובעות מחיזוקים חיצוניים", "D": "פרויד טען שהחברה מעודדת ביטוי גולמי וישיר של כל האינסטינקטים, ואילו ג'יימס טען שהאינסטינקטים חסרי כל תפקיד הסתגלותי"}, "correct": "B", "explanation": "לפי ספר הקורס (עמ' 564–565) ומצגת המפגש (שקפים 5–6): וויליאם ג'יימס טען שבני אדם נשענים על אינסטינקטים אף יותר מבעלי חיים (כולל אינסטינקטים חברתיים כגון אהדה, צניעות, חברתיות ואהבה) ושיש להם תפקיד *ייעודי* והסתגלותי. פרויד טען לשני סוגי אינסטינקטים — חיים (כולל מיניות) ומוות (כולל תוקפנות) — המכוונים *אנרגיה נפשית* ופועלים לרוב מתחת לסף המודעות תוך חיפוש פשרה עם דרישות החברה.", "why_not": {"A": "הפוך! ג'יימס טען שלבני אדם יש *יותר* אינסטינקטים מבעלי חיים, ופרויד דיבר על *שני* סוגי אינסטינקטים בלבד (רשימת 10,000 האינסטינקטים היא ממצא ביקורתי שתיעד ברנרד ב-1924).", "C": "אינסטינקטים הם *מולדים* (נטיות קיימות מראש במטען הגנטי), לא נלמדים מחיזוקים חיצוניים (זו העמדה הביהביוריסטית שתקפה את תיאוריות האינסטינקט).", "D": "הפוך לחלוטין! אצל פרויד החברה *אוסרת* לבטא אינסטינקטים בצורתם הגולמית ולכן נדרשת פשרה, ואצל ג'יימס האינסטינקטים הם *ייעודיים* ונועדו להסתגלות."}}, {"id": "6", "topic": "הביקורת האנתרופולוגית והביהביוריסטית על אינסטינקטים (סעיף 10.2.2)", "question": "מדוע, על-פי הגישה הביהביוריסטית (ספר עמ' 565, שאלה 8 במדריך), המונח \"מוטיבציה\" נחשב מיותר או חסר משמעות בהסבר התנהגות?", "options": {"A": "משום שכל התנהגות אנושית נובעת משונות תרבותית כפי שהוכיחו רות בנדיקט ומרגרט מיד", "B": "משום שדי לדעת אילו התנהגויות של בעל החיים קיבלו חיזוקים ואילו לא קיבלו חיזוקים, ללא צורך בהסבר פנימי נפרד של \"מוטיבציה\"", "C": "משום שהאנרגיה הנפשית הלא-מודעת היא הגורם היחיד הקובע התנהגות", "D": "משום שהגישה הביהביוריסטית מקבלת שכל ההתנהגויות מונעות על-ידי ציפיות קוגניטיביות לעתיד"}, "correct": "B", "explanation": "לפי ספר הקורס (עמ' 565), הראיות הביהביוריסטיות הראו כי בעלי חיים ובני אדם רגישים לקשרים שבין גירויים, תגובות וחיזוקים בסביבה. לכן כדי להסביר מדוע בעל חיים אחד מבצע התנהגות והשני אינו מבצע אותה, די לדעת שהאחד קיבל חיזוקים והשני לא — ואין צורך להניח מושג פנימי נפרד בשם \"מוטיבציה\".", "why_not": {"A": "רות בנדיקט ומרגרט מיד מייצגות את *האתגר האנתרופולוגי* (שונות בין-תרבותית הסותרת אינסטינקטים אוניברסליים), לא את הגישה הביהביוריסטית.", "C": "אנרגיה נפשית לא-מודעת היא מושג פסיכואנליטי (פרויד) — הביהביוריזם דוחה הסברים לא-מודעים.", "D": "ציפיות קוגניטיביות לעתיד שייכות לגישה הקוגניטיבית (רוטר, ורום), שבעצמה ערערה על ההסתפקות הביהביוריסטית בחיזוקים בלבד."}}, {"id": "7", "topic": "הגישה הקוגניטיבית — פריץ היידר וקרול דואק (סעיף 10.2.3)", "question": "נועם קיבל ציון נמוך במבחן הראשון בקורס. לפי תיאוריית הייחוס של פריץ היידר (1958) ומחקרה של קרול דואק (1975) בספר הקורס (עמ' 567), באיזה מהמצבים הבאים *הסבירות הגבוהה ביותר* שנועם יגביר את השקעתו וישתדל יותר במבחן הבא?", "options": {"A": "כאשר הוא מייחס את הציון הנמוך למבחן לא הוגן (גורם מצבי חיצוני)", "B": "כאשר הוא מייחס את הציון הנמוך למורה מוטה נגדו (גורם מצבי חיצוני)", "C": "כאשר הוא מייחס את הציון הנמוך לחוסר יכולת קבוע שלו (נטייה פנימית קבועה)", "D": "כאשר הוא מייחס את הציון הנמוך לחוסר מאמץ והשקעה מצדו (נטייה פנימית הניתנת לשינוי)"}, "correct": "D", "explanation": "בספר הקורס (עמ' 567) מוסבר כי היידר הבחין בין *נטיות פנימיות* (כגון חוסר מאמץ או חוסר יכולת) לבין *גורמים מצביים חיצוניים* (כגון מבחן לא הוגן או מורה מוטה). לפי דואק (1975), סטודנטים שקיבלו ציון נמוך ישתדלו יותר בפעם הבאה אם ייווכחו שהוא נובע מ*חוסר השקעה*, ואילו אם ייחסו אותו לחוסר צדק או לחוסר יכולת — הם עלולים לוותר!", "why_not": {"A": "ייחוס למבחן לא הוגן (חוסר צדק) מוביל לתחושת חוסר שליטה ועלול לגרום לוותר.", "B": "ייחוס למורה מוטה הוא גורם מצבי חיצוני בלתי-נשלט המוביל גם הוא לוותרנות.", "C": "אף שחוסר יכולת הוא נטייה פנימית, הספר (עמ' 567) מציין במפורש שייחוס הציון הנמוך ל*חוסר יכולת* גורם לאדם לוותר (כי הוא מאמין שגם מאמץ לא יעזור)."}}, {"id": "8", "topic": "תיאוריית הציפיות של ורום (סעיף 10.2.3 במדריך עמ' 136–137)", "question": "רוני היא מהנדסת תוכנה מוכשרת. היא בטוחה לחלוטין שאם תשקיע ותתאמץ בפרויקט החדש היא תספק תוצר מעולה, והקידום לראשות צוות חשוב לה ורצוי בעיניה מאוד. עם זאת, היא משוכנעת שהנהלת החברה מקדמת אך ורק מקורבים ומכרים אישיים בלי שום קשר לאיכות העבודה — ולכן המוטיבציה שלה להשקיע צנחה לאפס. איזה מרכיב בתיאוריית הציפיות של ורום (1964) הוא אפסי אצל רוני?", "options": {"A": "ציפייה (Expectancy)", "B": "תכליתיות (Instrumentality)", "C": "ערך (Valence)", "D": "הומאוסטזיס (Homeostasis)"}, "correct": "B", "explanation": "בתיאוריית ורום (מדריך עמ' 136–137), **תכליתיות (Instrumentality)** היא האמונה בקשר בין *רמת הביצוע לבין התוצאות* (בדיוק כמו המוזיקאי הסבור שיש מניעים פוליטיים מאחורי המלגה!). אצל רוני הציפייה גבוהה (מאמץ ← ביצוע מצוין) והערך גבוה (הקידום חשוב לה), אך התכליתיות היא אפס (ביצוע מצוין אינו מוביל לקידום) — ומכיוון שמוטיבציה = ציפייה × תכליתיות × ערך, המכפלה כולה מתאפסת!", "why_not": {"A": "ציפייה (Expectancy) עוסקת בקשר שבין *מאמץ לביצוע*, ורוני בטוחה שאם תתאמץ תספק תוצר מעולה — כלומר הציפייה שלה גבוהה!", "C": "ערך (Valence) הוא מידת הרציות של התוצאה, והקידום חשוב ורצוי בעיני רוני מאוד — כלומר הערך שלה גבוה!", "D": "הומאוסטזיס שייך לגישה הביולוגית (קלארק האל) ולא לתיאוריית הציפיות הקוגניטיבית של ורום."}}, {"id": "9", "topic": "מדרג הצרכים של אברהם מסלו — צורכי חסר מול גדילה (בסגנון בחינה 1 שאלה 21 ובחינה 2 שאלה 24!)", "question": "איזה מההיגדים הבאים מתאר במדויק את תיאוריית מדרג הצרכים של אברהם מסלו (כולל ההבחנה שבמדריך הלמידה עמ' 138)?", "options": {"A": "ההיבט החשוב ביותר בתיאוריה של מסלו הוא ראיית כל המניעים הפסיכולוגיים כמבוססים על עקרון ההומאוסטזיס והפחתת דחף", "B": "צורכי היקשרות והערכה הם צורכי חסר, ואילו רק מימוש עצמי הוא צורך גדילה", "C": "ההיבט המרכזי בתיאוריה הוא ארגון היררכי של המניעים: שלושת הצרכים התחתונים (ביולוגי, ביטחון, היקשרות) הם צורכי חסר הפועלים לפי הומאוסטזיס, ושני העליונים (הערכה ומימוש עצמי) הם צורכי גדילה שככל שהם מסופקים המוטיבציה להמשיכם גדלה", "D": "מדרג הצרכים של מסלו אושש ללא עוררין במחקר, ואין אף דוגמה אנושית הסותרת את הסדר הקשיח שלו"}, "correct": "C", "explanation": "על-פי הספר (עמ' 567–568), מדריך הלמידה (עמ' 138) ובחינות האמת (בחינה 2 שאלה 24 ובחינה 1 שאלה 21): ליבת התיאוריה היא *ארגון היררכי של המניעים*. שלושת הצרכים התחתונים (ביולוגיים, ביטחון, היקשרות) הם *צורכי חסר* הפועלים לפי הומאוסטזיס (נרגעים כשמסופקים), ואילו שני הצרכים העליונים (*הערכה ומימוש עצמי*) הם *צורכי גדילה* שאינם הומאוסטטיים — ככל שהם מסופקים יותר, כך גוברת המוטיבציה להמשיך ולממשם!", "why_not": {"A": "הפחתת דחף והומאוסטזיס לכל המניעים היא תיאוריית קלארק האל — אצל מסלו צורכי הגדילה כלל אינם פועלים לפי הומאוסטזיס (זה המוקש בבחינה 1 שאלה 21 ובבחינה 2 שאלה 24!).", "B": "שימי לב לדיוק הקריטי ממדריך עמ' 138: **צורכי הערכה** שייכים ל**צורכי הגדילה** (יחד עם מימוש עצמי), לא לצורכי החסר! שלושת צורכי החסר הם ביולוגיים, ביטחון והיקשרות בלבד.", "D": "להפך! עיקר הביקורת על מסלו נמתחה על נוקשות המדרג, ויש דוגמאות רבות הסותרות אותו (כגון דילוג על ארוחה לעזרה לחבר או מסע מסוכן במדבר למען הערכה עצמית, ספר עמ' 568)."}}, {"id": "10", "topic": "פיזיולוגיה של האכילה — תגובות היקפיות ושובע ייחודי לחוש (סעיף 10.3.1)", "question": "איזה משני המשפטים הבאים נכון לגבי התגובות ההיקפיות המווסתות אכילה (ספר עמ' 569–570)?\n(1) ניסוי הבלון של קאנון ווֶושברן והמחקרים שבאו אחריו הוכיחו שהתכווצויות בקיבה הן תנאי הכרחי ליצירת תחושת רעב.\n(2) לפי תופעת \"שובע ייחודי לחוש\" (וניסוי האננס והמלפפונים של רומר ועמיתיו, 2006), הוספת טעם שונה או מגוון טעמים בארוחה עלולה לעורר עניין מחודש במזון ולעקוף אותות שובע גופניים.", "options": {"A": "רק משפט (1) נכון", "B": "רק משפט (2) נכון", "C": "שני המשפטים נכונים", "D": "שני המשפטים שגויים"}, "correct": "B", "explanation": "משפט (2) מדויק לחלוטין: בשובע ייחודי לחוש (Raynor & Epstein, 2001; Romer et al., 2006) תחושת השובע חלה על *טעם ייחודי*, ולכן הוספת קצפת וניל לאננס או מלח ופלפל למלפפונים עוררה מחדש תיאבון — מה שמסביר מדוע ארוחות מרובות טעמים פועלות נגד אותות השובע. משפט (1) שגוי משום שמחקרים מאוחרים (הזרקת סוכר לדם, ומטופלים/חולדות ללא קיבה) הפריכו את מסקנת קאנון והוכיחו שהתכווצויות בבטן *אינן* תנאי הכרחי לרעב!", "why_not": {"A": "משפט (1) שגוי (התכווצויות קיבה אינן תנאי הכרחי לרעב) ומשפט (2) נכון.", "C": "משפט (1) שגוי — מטופלים שקיבתם הוסרה כליל עדיין חווים כאבי רעב (Janowitz & Grossman, 1950).", "D": "משפט (2) נכון ומדויק לפי עמ' 570 בספר הקורס."}}, {"id": "11", "topic": "מודל המרכז הכפול — היפותלמוס וביקורתו (בסגנון בחינה 1 שאלה 10 + עמ' 571)", "question": "במחקר ביולוגי על מרכזי הרעב והשובע בהיפותלמוס, עכבר עבר פגיעה (הרס) באזור ה**היפותלמוס הגחוני-מדיאלי (VMH)**. מה צפוי להתרחש בהתנהגות האכילה של העכבר — הן לפי מודל המרכז הכפול הקלאסי והן לפי הביקורת המודרנית של פאולי (1977)?", "options": {"A": "לפי המודל הקלאסי העכבר יפסיק לאכול כליל, ולפי הביקורת המודרנית הוא יאכל רק מזון מלוח", "B": "לפי המודל הקלאסי העכבר יאכל כמות גדולה מאוד של מזון (כי \"מרכז השובע\" נהרס), אך לפי הביקורת המודרנית הוא יפריז באכילה רק כשהמזון טעים ויימנע לחלוטין ממזון לא טעים", "C": "לפי המודל הקלאסי העכבר יאכל פחות כי \"מרכז הרעב\" נהרס, ולפי הביקורת המודרנית אין להיפותלמוס כל קשר לוויסות גלוקוזה ושומן", "D": "פגיעה ב-VMH גורמת לעכבר לפתח אכילה מרוסנת ולאבד את תחושת השובע הייחודי לחוש"}, "correct": "B", "explanation": "במודל המרכז הכפול הקלאסי (ספר עמ' 571), ה-VMH הוא \"מרכז השובע\" — ולכן **הרס/פגיעה** בו גורמת לבעל החיים לצרוך כמות מזון גדולה יותר (אכילת יתר). עם זאת, מחקרים מאוחרים (Rolls, 1994; Powley, 1977) הראו כי הרס ה-VMH גורם ל**הגזמה בתגובות רפלקס רגילות למזון**: העכברים מפריזים רק כשהמזון טעים, ונמנעים באופן מוחלט ממזון לא טעים!", "why_not": {"A": "הפסקת אכילה/הפחתת אכילה מתרחשת ב*פגיעה בהיפותלמוס הצדי (LH)* או ב*גירוי של ה-VMH*, לא בפגיעה ב-VMH!", "C": "ה-VMH הוא \"מרכז השובע\" (לא \"מרכז הרעב\" — זה ה-LH!), וגם כיום ידוע שההיפותלמוס מווסת אכילה בעזרת מידע על רמות גלוקוזה, חומצות שומן ואינסולין בדם (Woods et al., 1998).", "D": "אכילה מרוסנת היא תופעה קוגניטיבית אנושית (פוליווי והרמן), ושובע ייחודי לחוש הוא מנגנון היקפי-חושי — לא תוצאת הרס ה-VMH."}}, {"id": "12", "topic": "תרבות והגנטיקה של ההשמנה — הפרדוקס הצרפתי, לפטין ו-GAD2 (סעיף 10.3.2)", "question": "איזה מההיגדים הבאים *שגוי* לגבי ממצאי המחקר על תרבות, גנטיקה והשמנה (ספר עמ' 573 ו-576)?", "options": {"A": "לפי מחקר \"הפרדוקס הצרפתי\" (Rozin et al., 2003), אף שהצרפתים אוכלים מזון עתיר שומן יותר מהאמריקנים, שיעור בעלי משקל היתר בצרפת הוא כשליש מבארה\"ב — בין היתר כי המנות בפילדלפיה גדולות בממוצע ב-25% מהמנות בפריז", "B": "קצב חילוף החומרים במנוחה (RMR) הוא תורשתי במידה רבה, ואנשים השורפים פחות קלוריות במנוחה נמצאים בסיכון גבוה יותר לעלות במשקל", "C": "ההורמון לפטין פועל *בניגוד* לקנבינואידים במוח ותפקידו לבלום את התיאבון, ואילו הגן GAD2 משפיע *בעקיפין* על השמנה דרך הגברת זמינות הנוירוטרנסמיטר גאבא (GABA) המעורר תיאבון", "D": "מוטציות בגן הלפטין הן הגורם העיקרי למרבית מקרי ההשמנה באוכלוסייה, ולכן טיפול תרופתי בלפטין מייתר את הצורך בשינוי סגנון חיים"}, "correct": "D", "explanation": "בספר הקורס (\"הפסיכולוגיה בחיינו\", עמ' 576) מצוין במפורש ההפך מהיגד ד': מוטציות בגן הלפטין הן **נדירות ביותר** ו**אינן** מסבירות את מרבית מקרי ההשמנה, מחקרים מוקדמים בלפטין לא הראו השפעה רבה על הרזיה, והחוקרים (Campfield et al., 1998) מזהירים שתרופות עתידיות ישמשו רק כ**משלימות** לשינויים בסגנון החיים ולא כתחליף להם!", "why_not": {"A": "היגד א' נכון ומדויק לפי מחקר רוזין ועמיתיו (2003, עמ' 573).", "B": "היגד ב' נכון ומדויק לפי מחקר בושאר ועמיתיו (Bouchard et al., 1989, עמ' 576).", "C": "היגד ג' נכון ומדויק לפי עמ' 576 (Jo et al., 2005; Boutin & Frougel, 2005): לפטין בולם תיאבון מול קנבינואידים, ו-GAD2 פועל בעקיפין דרך GABA בהיפותלמוס."}}, {"id": "13", "topic": "אכילה מרוסנת וניסוי העוגיות (Urbszat et al., 2002; סעיף 10.3.2)", "question": "בניסוי העוגיות של אורבזאט ועמיתיו (Urbszat et al., 2002; ספר עמ' 574–575, תרשים 11.2), חילקו אכלניות מרוסנות ואכלניות לא מרוסנות לשתי קבוצות — מחציתן התבקשו להתחיל דיאטה קפדנית בת שבוע ומחציתן לא — ואז כולן השתתפו ב\"מבחן טעם\" של עוגיות. מה הייתה התוצאה העיקרית, ואיזו גישה פסיכולוגית מייצג מושג \"האכילה המרוסנת\" לפי מדריך הלמידה?", "options": {"A": "האכלניות הלא מרוסנות שציפו לדיאטה אכלו פי שניים עוגיות; גישה ביולוגית", "B": "האכלניות המרוסנות שציפו לדיאטה אכלו פי שניים ויותר עוגיות מחברותיהן המרוסנות שלא ציפו לדיאטה, בעוד אצל הלא מרוסנות לא נמצא הבדל; גישה קוגניטיבית", "C": "האכלניות המרוסנות שציפו לדיאטה נמנעו לחלוטין מאכילת עוגיות בזכות המשמעת העצמית שלהן; גישה הומניסטית", "D": "לא נמצא שום הבדל בין אכלניות מרוסנות ללא מרוסנות, אלא רק בין נשים בעלות BMI גבוה לנמוך; גישה ביהביוריסטית"}, "correct": "B", "explanation": "בתרשים 11.2 (עמ' 574–575) נמצא כי הציפייה לדיאטה קפדנית לא השפיעה כלל על כמות העוגיות שאכלו הלא-מרוסנות, אך גרמה ל**אכלניות המרוסנות לאכול פי שניים ויותר עוגיות** (עצם המחשבה על \"אוכל אסור\" גרמה להסרת עכבות!). ובתשובה 3 במדריך (עמ' 144) משויכת אכילה מרוסנת ל**גישה הקוגניטיבית**.", "why_not": {"A": "התוצאה הפוכה (ההבדל הופיע אצל המרוסנות, לא אצל הלא-מרוסנות) וגם הגישה שגויה (קוגניטיבית, לא ביולוגית).", "C": "זהו בדיוק ה*פרדוקס* של האכילה המרוסנת — הציפייה לדיאטה לא חיזקה את ההימנעות אלא שברה את הרסן והכפילה את האכילה!", "D": "פוליווי והרמן (1999) הראו במפורש שהממד הקריטי הוא אכילה מרוסנת מול לא מרוסנת — ללא תלות במשקל הגוף (BMI) כשלעצמו."}}, {"id": "14", "topic": "הפרעות אכילה ודימוי גוף — מחקר ורמונט מול גאנה (סעיף 10.3.3)", "question": "איזה מההיגדים הבאים תואם את ממצאי המחקר על הפרעות אכילה ושיפוט גודל גוף (DSM-IV-TR; Cogan et al., 1996; Striegel-Moore et al., 2003; ספר עמ' 576–580)?", "options": {"A": "באנורקסיה נרבוזה האדם תמיד שומר על משקל תקין, ואילו בבולימיה נרבוזה המשקל חייב להיות מתחת ל-85% מהמשקל המצופה", "B": "שיעור הגברים הלוקים באנורקסיה ובבולימיה זהה לשיעור הנשים, ורק בארה\"ב קיים פער מגדרי", "C": "במחקר ורמונט–גאנה (Cogan et al., 1996), דירוגי הגוף הגברי האידיאלי היו עקביים בין התרבויות, ואילו בדירוג הגוף הנשי האידיאלי בחרו סטודנטים בארה\"ב דמות רזה יותר מסטודנטים בגאנה (ושם שיעור הנשים שעשו דיאטה היה נמוך בהרבה)", "D": "בתוך ארצות-הברית, שכיחות האנורקסיה והבולימיה גבוהה בהרבה בקרב נשים אפרו-אמריקניות לעומת נשים לבנות"}, "correct": "C", "explanation": "במחקר קוגן ועמיתיו (1996; עמ' 578–579, תרשימים 11.3–11.4): דירוג הגוף הגברי היה עקבי בשתי הארצות (בין M5 ל-M6), אך בגוף הנשי נמצא פער של כמעט נקודה — בארה\"ב בחרו דמות רזה יותר (רזה מ-F5) ובגאנה מלאה יותר (קרובה ל-F6, כי שומן מסמל שגשוג ועושר), ושיעור הנשים שעשו דיאטת הרזיה היה 43.5% בארה\"ב לעומת 13.3% בלבד בגאנה!", "why_not": {"A": "הפוך! משקל מתחת ל-85% מהמצופה + פחד עז מהשמנה הם קריטריון האבחון של *אנורקסיה נרבוזה*, ואילו *בולימיה נרבוזה* מוגדרת ע\"י התקפי זלילה ופעולות ריקון (הקאה יזומה, משלשלים, צום).", "B": "שיעור הנשים הלוקות באנורקסיה (0.5%) ובבולימיה (1%) גבוה *פי עשרה* בערך משיעור הגברים (עמ' 577).", "D": "הפוך! במחקר Striegel-Moore et al. (2003, עמ' 580) נמצאה שכיחות גבוהה בהרבה אצל נשים לבנות (1.5% אנורקסיה, 2.3% בולימיה) לעומת אפרו-אמריקניות (0% אנורקסיה, 0.4% בולימיה)."}}], "openQs": [{"id": "1", "type": "חלק ב׳ — שאלת מושגים והשוואה (5 נקודות)", "topic": "הומאוסטזיס, דחפים (קלארק האל) ותמריצים", "question": "הגדירי את המושגים **הומאוסטזיס**, **דחף** ו**תמריץ**, והסבירי כיצד מחקרי החולדות הסקרניות (ברליין/זימברדו) והקופים של הארלו חשפו את מגבלתה של תיאוריית הפחתת הדחף של קלארק האל.", "rubric": ["הגדרה מדויקת של הומאוסטזיס (מצב איזון ושיווי משקל ביולוגי פנימי בגוף).", "הגדרה מדויקת של דחף לפי האל (מצב מתח פנימי שנוצר כשהומאוסטזיס מופר עקב מחסור פיזיולוגי ומניע לפעולה להפחתת מתח והשבת האיזון).", "הגדרה מדויקת של תמריץ (גירוי חיצוני או תגמול בסביבה שאינו קשור ישירות לצרכים ביולוגיים ומעורר התנהגות).", "תיאור תמציתי של ממצאי החולדות (חקרו סביבה חדשה לפני שאכלו ושתו למרות חסך) והקופים של הארלו (שיחקו באביזרים ללא תגמול פיזיולוגי) והמסקנה (מוטיבציה משלבת מקורות פנימיים וחיצוניים)."], "modelAnswerHtml": "<ul>\n<li><strong>הומאוסטזיס (Homeostasis):<\/strong> מצב של איזון ושיווי משקל במצב הביולוגי הפנימי של האורגניזם (כגון חום גוף, מאזן נוזלים ואספקת אנרגיה).<\/li>\n<li><strong>דחף (Drive — לפי קלארק האל):<\/strong> מצב פנימי של מתח המתעורר בתגובה לצרכים פיזיולוגיים כאשר מחסור כלשהו מפר את ההומאוסטזיס. הדחף מניע את האורגניזם לפעול כדי להפחית את המתח; משסופק הדחף והושב ההומאוסטזיס, הפעולה נעצרת (וההתנהגות שגרמה להפחתת המתח מקבלת חיזוק).<\/li>\n<li><strong>תמריץ (Incentive):<\/strong> גירוי חיצוני או תגמול בסביבה שאינו מתקשר ישירות לצרכים ביולוגיים (כגון חטיפים במסיבה כשכבר שבעים או סרט אימה), אך מושך ומניע את ההתנהגות.<\/li>\n<li><strong>מגבלת תיאוריית הפחתת הדחף (ניסויי החולדות והקופים):<\/strong> לו הפחתת מתח הייתה מסבירה את כל ההתנהגויות, חולדות שמנעו מהן מזון ושתייה היו אוכלות מיד בהזדמנות הראשונה. בפועל, כשהוכנסו לסביבה חדשה עם שפע אוכל ומים, הן העדיפו קודם כול לחקור את הסביבה ורק אחר כך לאכול (Berlyne, 1960; Zimbardo &amp; Montgomery, 1957). בדומה לכך, קופים צעירים של הארלו (Harlow et al., 1950) עסקו במשחק באביזרים חדשים ללא שום תגמול פיזיולוגי. המסקנה היא שהתנהגות מוּנעת אינה נובעת מדחפים פנימיים בלבד, אלא משילוב של מקורות פנימיים (דחפים) ומקורות חיצוניים (תמריצים).<\/li>\n<\/ul>"}, {"id": "2", "type": "חלק ב׳ — שאלת מושגים ומחקר ביולוגי (5 נקודות)", "topic": "מודל המרכז הכפול והביקורת המודרנית עליו", "question": "הסבירי מהו **מודל המרכז הכפול** בוויסות האכילה (צייני במדויק את שני האזורים במוח ואת תוצאות הגירוי והפגיעה בכל אחד מהם), ומדוע ממצאים מאוחרים יותר (כגון הסברו של פאולי, 1977) לא איששו מודל זה.", "rubric": ["זיהוי המבנה המוחי: ההיפותלמוס, ושני אזוריו: היפותלמוס צדי (LH — \"מרכז הרעב\") והיפותלמוס גחוני-מדיאלי (VMH — \"מרכז השובע\").", "ציון מדויק של השפעת גירוי מול פגיעה בשני האזורים (גירוי LH או פגיעה ב-VMH ← עלייה באכילה; פגיעה ב-LH או גירוי VMH ← ירידה באכילה).", "הצגת הראיה הסותרת: בעלי חיים עם פגיעה ב-VMH מפריזים באכילה רק כשהמזון טעים, ונמנעים לחלוטין ממזון לא טעים.", "הסברו של פאולי (1977): פגיעה ב-VMH גורמת להגזמה בתגובות רפלקס רגילות למזון (ולא רק כיבוי \"מתג שובע\"), וציון קצר שההיפותלמוס מווסת אכילה גם לפי אותות דם (גלוקוזה, חומצות שומן, אינסולין)."], "modelAnswerHtml": "<p><strong>מודל המרכז הכפול (<code>Dual-Center Model<\/code>)<\/strong> הוא תיאוריה ביולוגית מוקדמת שתיארה את השליטה המוחית באכילה באמצעות שני אזורים מנוגדים ב<strong>היפותלמוס<\/strong>:<\/p>\n<ol>\n<li><strong>ההיפותלמוס הצדי (<code>LH<\/code>) — \"מרכז הרעב\":<\/strong> גירוי שלו גורם לבעל החיים לצרוך כמות גדולה של מזון, ואילו פגיעה או הרס שלו גורמים להפחתת צריכת המזון.<\/li>\n<li><strong>ההיפותלמוס הגחוני-מדיאלי (<code>VMH<\/code>) — \"מרכז השובע\":<\/strong> פגיעה או הרס שלו גורמים לבעל החיים לצרוך כמות גדולה של מזון (אכילת יתר), ואילו גירוי שלו גורם לצריכת פחות מזון.<\/li>\n<\/ol>\n<p><strong>מדוע המודל לא אושש?<\/strong> מחקרים מאוחרים (Rolls, 1994; Powley, 1977) חשפו כי עכברים וחולדות שסבלו מפגיעה ב-VMH מפריזים באכילה <strong>רק כאשר המזון טעים להם<\/strong>, ואילו ממזון <strong>לא טעים<\/strong> הם <strong>נמנעים באופן מוחלט<\/strong>. מכאן שה-VMH אינו מתג פשוט שמאותת \"הפסק לאכול\", אלא סוג התגובה תלוי בסוג המזון. לפי <strong>פאולי (1977)<\/strong>, הרס ה-VMH גורם ל<strong>הגזמה בתגובות רפלקס רגילות למזון<\/strong>: תגובת האכילה למזון טעים מוקצנת לאכילת יתר, ותגובת הדחייה/ההקאה ממזון לא טעים מוקצנת להימנעות מוחלטת. כיום ידוע שההיפותלמוס מווסת אכילה בצורה מורכבת יותר, בין היתר על סמך אותות ממחזור הדם (רמות גלוקוזה מהכבד, חומצות שומן חופשיות ואינסולין).<\/p>"}, {"id": "3", "type": "חלק ב׳ — שאלת מושגים והדגמה (5 נקודות)", "topic": "שובע ייחודי לחוש ואכילה מרוסנת", "question": "הגדירי את שני המושגים **שובע ייחודי לחוש** ו**אכילה מרוסנת**, שייכי כל אחד מהם לגישה הפסיכולוגית המתאימה לו לפי מדריך הלמידה, והסבירי כיצד כל אחד מהם יכול להוביל בפרדוקס לאכילת יתר.", "rubric": ["הגדרה מדויקת של שובע ייחודי לחוש (ירידה בהנאה מטעם מסוים במהלך ארוחה, וחזרת התיאבון מול טעם חדש) + שיוך לגישה אבולוציונית/ביולוגית.", "הסבר אכילת היתר בשובע ייחודי לחוש: מגוון טעמים בארוחה רבת-מנות/בופה (או שינוי טעם כבניסוי האננס/מלפפונים) עוקף את אותות השובע הגופניים.", "הגדרה מדויקת של אכילה מרוסנת (הגבלה קוגניטיבית תמידית של מזון — \"תמיד בדיאטה\" ועיסוק מתמיד באוכל, ללא קשר למשקל) + שיוך לגישה הקוגניטיבית.", "הסבר אכילת היתר הפרדוקסלית באכילה מרוסנת: לחץ, איום בדימוי עצמי או עצם הציפייה לדיאטה (ניסוי העוגיות של אורבזאט) מסירים עכבות ומובילים להתקפי זלילה."], "modelAnswerHtml": "<ol>\n<li><strong>שובע ייחודי לחוש (<code>Sensory-Specific Satiety<\/code>) — הגישה האבולוציונית/ביולוגית:<\/strong><ul><li><em>הגדרה:<\/em> ירידה הדרגתית בהנאה ובהתלהבות מטעמו הייחודי של מזון שאכלנו ממנו במהלך ארוחה, בעוד שמזון בטעם שונה מעורר מחדש את התיאבון (מנגנון אבולוציוני המעודד גיוון תזונתי).<\/li><li><em>כיצד מוביל לאכילת יתר:<\/em> כפי שהוכח בניסוי האננס והמלפפונים (Romer et al., 2006), שינוי קטן בטעם (קצפת וניל או תיבול) משיב את העניין במזון. לכן בארוחות עשירות במגוון טעמים ומנות (כמו בופה או ארוחת חג), כל טעם חדש מפעיל מחדש את התיאבון ופועל <strong>נגד<\/strong> סימני השובע הגופניים — וכך אוכלים יותר מהדרוש.<\/li><\/ul><\/li>\n<li><strong>אכילה מרוסנת (<code>Restrained Eating<\/code>) — הגישה הקוגניטיבית:<\/strong><ul><li><em>הגדרה:<\/em> דפוס חשיבה והתנהגות (פוליווי והרמן, 1999) שבו האדם מגביל כל הזמן את כמות המזון שהוא מרשה לעצמו (\"תמיד בדיאטה\") ועסוק ללא הרף במחשבות על אוכל, ללא קשר למשקלו בפועל.<\/li><li><em>כיצד מוביל בפרדוקס לאכילת יתר:<\/em> כאשר האכלן המרוסן חווה לחץ רגשי (למשל סביב יכולותיו ודימויו העצמי) או אפילו רק <strong>מצפה להתחיל דיאטה קפדנית<\/strong> (כפי שהודגם בניסוי העוגיות של Urbszat et al., 2002, שבו אכלניות מרוסנות שציפו לדיאטה אכלו פי שניים ויותר עוגיות), עכבותיו מוסרות (\"אם ממילא אשבר/אתחיל דיאטה\") והוא נכנע להתקפי זלילה של מזון עתיר קלוריות.<\/li><\/ul><\/li>\n<\/ol>"}, {"id": "4", "type": "חלק ג׳ — שאלת יישום מקיפה (15–20 נקודות)", "topic": "תיאוריית הציפיות של ורום, מדרג הצרכים של מסלו ומיומנות הלמידה", "question": "תמר עובדת במשרה חלקית ולומדת לתואר ראשון בפסיכולוגיה. השכר שלה מאפשר לה להתקיים בכבוד, יש לה דירה בטוחה ומשפחה וחברים אוהבים — אך לאחרונה היא חשה תקיעות ומוטיבציה אפסית לקראת סמסטר הבחינות. בשיחה עם חברתה היא אומרת: *\"החומר בקורס עמוס מדי — גם אם אשב ללמוד שעות לא אצליח להבין הכול; חוץ מזה, אני מבזבזת שעות על הודעות וסידורים דחופים בעבודה ולא מגיעה בכלל לסיכומים.\"* א. נתחי את מצבה של תמר באמצעות **תיאוריית הציפיות של ורום (1964)**: הגדירי את שלוש הקוגניציות ואת הקשר המתמטי ביניהן, זהי איזה מרכיב פגוע אצל תמר, והציעי לה **שלוש פעולות** (אחת לכל מרכיב של ורום) שיעלו את המוטיבציה שלה. שלבי בהצעותייך לפחות שני עקרונות מ**מיומנות הלמידה** של פרק 10 (עמ' 141–142 במדריך). ב. נתחי את מצבה של תמר באמצעות **מדרג הצרכים של אברהם מסלו**: הסבירי אילו צרכים כבר סופקו אצלה ואילו צרכים היא שואפת לממש כעת דרך התואר, תוך התייחסות מפורשת להבחנה בין **צורכי חסר** ל**צורכי גדילה** ולעקרון ה**הומאוסטזיס**. לסיום, הציגי דוגמה אחת הסותרת את עקרון המדרג הקשיח של מסלו.", "rubric": ["חלק א': הגדרה מלאה של 3 מרכיבי ורום (ציפייה = מאמץ←ביצוע; תכליתיות = ביצוע←תוצאה; ערך = חשיבות התוצאה) + נוסחת המכפלה (אם מרכיב אחד = 0, אין מוטיבציה).", "חלק א': זיהוי מדויק שהמרכיב הפגוע אצל תמר הוא **ציפייה (Expectancy)** (\"גם אם אשב ללמוד לא אצליח להבין\") + 3 המלצות מובחנות (אחת לכל מרכיב).", "חלק א': שילוב מדויק של עקרונות מיומנות הלמידה (עמ' 141–142): הבחנה בין חשוב לדחוף (הודעות דחופות מול סיכומים חשובים), תכנון לוח זמנים (\"לוח ארגון זמן\"), יצירת תנאים מיטביים וחיזוק חיובי עצמי.", "חלק ב': מיפוי 5 שלבי מסלו על תמר: ביולוגי (פרנסה), ביטחון (דירה בטוחה) והיקשרות (משפחה וחברים) כבר סופקו ← כעת מופנית לצורכי הערכה (מסוגלות והצלחה) ולמימוש עצמי (התואר והתפתחות).", "חלק ב': הסבר חד להבחנה בין צורכי חסר (1–3, פועלים לפי הומאוסטזיס ונרגעים כשמסופקים) לבין צורכי גדילה (4–5, אינם הומאוסטטיים וככל שמממשים אותם המוטיבציה גדלה).", "חלק ב': דוגמה מנומקת הסותרת את המדרג הקשיח של מסלו (למשל דילוג על ארוחה לעזרה לחבר, מסע מסוכן במדבר או שביתת רעב למען אידיאל)."], "modelAnswerHtml": "<p><strong>א. ניתוח מצבה של תמר לפי תיאוריית הציפיות של ורום (1964) ומיומנות הלמידה:<\/strong> לפי ורום, המוטיבציה היא תוצאה של <strong>מכפלה<\/strong> בין שלוש קוגניציות: <strong>מוטיבציה = ציפייה × תכליתיות × ערך<\/strong>.<\/p>\n<ul>\n<li><strong>ציפייה (<code>Expectancy<\/code>):<\/strong> האמונה שהמאמץ יניב ביצוע טוב (מאמץ ← ביצוע).<\/li>\n<li><strong>תכליתיות (<code>Instrumentality<\/code>):<\/strong> האמונה שביצוע טוב יוביל לתוצאות/תגמולים (ביצוע ← תוצאה).<\/li>\n<li><strong>ערך (<code>Valence<\/code>):<\/strong> המידה שבה התוצאות רצויות וחשובות לפרט.<\/li>\n<\/ul>\n<p>מכיוון שמדובר במכפלה, אם אפילו מרכיב אחד שווה לאפס — <strong>אין מוטיבציה כלל<\/strong>.<\/p>\n<p><strong>המרכיב הפגוע אצל תמר:<\/strong> בעיקר ה<strong>ציפייה (Expectancy)<\/strong> — היא מאמינה ש\"גם אם תשב ללמוד שעות לא תצליח להבין הכול\", כלומר היא אינה מאמינה שמאמציה יניבו ביצוע טוב.<\/p>\n<p><strong>שלוש פעולות להעלאת המוטיבציה (בשילוב מיומנות הלמידה, מדריך עמ' 141–142):<\/strong><\/p>\n<ol>\n<li><strong>העלאת הציפייה (דרך מיומנויות ניהול זמן ולמידה):<\/strong> לפי מדריך הלמידה, רכישת מיומנויות למידה מעלה ישירות את הציפייה. על תמר להבחין בין ה<strong>דחוף<\/strong> (הודעות וסידורים שוטפים בעבודה) לבין ה<strong>חשוב<\/strong> (סיכום החומר ותרגול במהלך הסמסטר) ולתת קדימות לחשוב. בנוסף, עליה לבנות <strong>לוח ארגון זמן שבועי<\/strong> מוגדר מראש ולסדר <strong>תנאים מיטביים ללמידה<\/strong> (השתקת הודעות, סביבה שקטה) — כך תחווה התקדמות ותאמין שמאמציה מובילים לשליטה בחומר.<\/li>\n<li><strong>העלאת התכליתיות:<\/strong> להיעזר במבחנים לדוגמה ובמחוון הקורס כדי להיווכח שהבחינה הוגנת ושליטה בחומר ובמדריך הלמידה אכן מתורגמת לציון גבוה ולהתקדמות ממשית בתואר.<\/li>\n<li><strong>העלאת הערך (ודף המטרות + חיזוק עצמי):<\/strong> לנסח בדף <em>\"מהן המטרות החשובות שלי?\"<\/em> מדוע התואר בפסיכולוגיה משמעותי עבורה אישית ומקצועית (מחויבות למטרה מעלה ערך ומוטיבציה), ובנוסף — כיישום הגישה הביהביוריסטית — להעניק לעצמה <strong>חיזוקים חיוביים<\/strong> בכל פעם שהיא עומדת ביעד למידה שבועי.<\/li>\n<\/ol>\n<p><strong>ב. ניתוח לפי מדרג הצרכים של אברהם מסלו (1970):<\/strong><\/p>\n<ul>\n<li><strong>צרכים שסופקו אצל תמר (צורכי חסר — שלבים 1–3):<\/strong> לתמר יש פרנסה לקיום (<strong>צרכים ביולוגיים<\/strong>), דירה בטוחה (<strong>צורכי ביטחון<\/strong>), ומשפחה וחברים אוהבים (<strong>צורכי היקשרות<\/strong>). לפי מדריך הלמידה (עמ' 138), שלושת הצרכים הללו הם <strong>צורכי חסר<\/strong> הפועלים לפי <strong>עקרון ההומאוסטזיס<\/strong>: כל עוד הם חסרים הם מטרידים מאוד, אך מרגע שסופקו באופן סביר הם נרגעים ומפסיקים להיות מוקד המוטיבציה, וכך תשומת לבה מתפנה לשלבים העליונים.<\/li>\n<li><strong>הצרכים שאליהם היא שואפת כעת (צורכי גדילה — שלבים 4–5):<\/strong> תמר שואפת ל<strong>צורכי הערכה<\/strong> (לחוש בעלת יכולת ומסוגלות אקדמית ולזכות להערכה) ול<strong>מימוש עצמי<\/strong> (מיצוי הפוטנציאל האינטלקטואלי והמקצועי שלה דרך התואר). צרכים אלה הם <strong>צורכי גדילה<\/strong> ש<strong>אינם פועלים לפי הומאוסטזיס<\/strong>: גם כאשר תמר תצליח בבחינה ותחווה הערכה או מימוש, הצורך לא ייפסק — להפך, ככל שתממש אותם יותר, כך תגדל המוטיבציה שלה להמשיך לצמוח ולהתפתח!<\/li>\n<li><strong>ביקורת על המדרג הקשיח:<\/strong> הטענה שחייבים לספק קודם צרכים תחתונים לפני שהעליונים פועלים נסתרת במציאות — למשל אדם המדלג על ארוחה (צורך ביולוגי) כדי לסייע לחבר במצוקה (היקשרות), מטפס הרים היוצא למסע מסוכן (ויתור על ביטחון) כדי לחזק את הערכתו העצמית, או שוֹבתי רעב ואמנים המוותרים על מזון ונוחות למען אידיאל ומימוש עצמי.<\/li>\n<\/ul>"}, {"id": "5", "type": "חלק ג׳ — שאלת אינטגרציה רב-גישתית על אכילה והפרעות אכילה (15–20 נקודות)", "topic": "ביולוגיה, קוגניציה, תרבות והפרעות אכילה (סעיף 10.3)", "question": "דניאלה היא סטודנטית בת 21 באוניברסיטה אמריקנית. היא נמצאת בדיאטה כרונית כבר שלוש שנים, חושבת על קלוריות כמעט בכל שעה, ומרגישה \"שמנה מדי\" אף שמשקלה תקין לחלוטין. לאחרונה, לפני שבוע מבחנים לחוץ שבו החליטה להתחיל \"דיאטה קפדנית במיוחד\", היא מצאה את עצמה עוברת התקפי זלילה בלתי-נשלטים על חטיפים ועוגיות — ולאחר מכן החלה להקיא ביוזמתה ולהשתמש במשלשלים כדי \"להעלים את הקלוריות\". א. איזו **הפרעת אכילה** עלולה להסתמן אצל דניאלה? נמקי לפי קריטריוני ה-`DSM-IV-TR` שבספר, והסבירי את ההבדל האבחוני בינה לבין ההפרעה השנייה שנלמדה בפרק. ב. הסבירי את התופעה שאירעה לדניאלה ואת נטיות האכילה והדימוי הגופני שלה באמצעות **שלוש גישות פסיכולוגיות שונות** (לפי סעיף 10.3 וטבלה 2 במדריך): **הגישה הקוגניטיבית**, **הגישה החברתית-תרבותית** ו**הגישה הביולוגית** — תוך שילוב לפחות **מחקר אמפירי אחד** ו**שני מושגים מדויקים** מהפרק בכל גישה!", "rubric": ["חלק א': זיהוי נכון של **בולימיה נרבוזה** (התקפי זלילה + פעולות ריקון/פיצוי: הקאה יזומה ומשלשלים) והבחנה חדה מ**אנורקסיה נרבוזה** (משקל מתחת ל-85% מהמצופה + פחד עז מהשמנה; אצל דניאלה המשקל תקין).", "חלק ב' — גישה קוגניטיבית: מושג **אכילה מרוסנת** (פוליווי והרמן, 1999) + מנגנון הסרת העכבות בעת לחץ (מבחנים) וציפייה לדיאטה + **ניסוי העוגיות (Urbszat et al., 2002)** שבו אכלניות מרוסנות שציפו לדיאטה אכלו פי שניים ויותר.", "חלק ב' — גישה חברתית-תרבותית: פער בין דימוי גוף למשקל ממשי (Brownell & Rodin), השפעת תקשורת וכתבי עת לנשים (Andersen & DiDomenico), תרבות המכללה (Rand & Kuldau) + **מחקר ורמונט–גאנה (Cogan et al., 1996)** (אידיאל רזון נשי בארה\"ב, 43.5% דיאטות מול 13.3% בגאנה) או **הפרדוקס הצרפתי (Rozin et al., 2003)**.", "חלק ב' — גישה ביולוגית: התייחסות לגורמים ביולוגיים וגנטיים בוויסות אכילה ומשקל (תורשה להפרעות אכילה — Kortegaard et al., 2001; או קצב חילוף חומרים במנוחה `RMR` — Bouchard; לפטין מול קנבינואידים / גן `GAD2` וגאבא; והיפותלמוס LH/VMH ורמות גלוקוזה ושומן)."], "modelAnswerHtml": "<p><strong>א. זיהוי הפרעת האכילה והבחנה בין שתי ההפרעות (ספר עמ' 576–577):<\/strong> התנהגותה של דניאלה תואמת במדויק את תסמיני <strong>בולימיה נרבוזה (<code>Bulimia Nervosa<\/code>)<\/strong> לפי ה-<code>DSM-IV-TR<\/code>: היא חווה <strong>התקפי זלילה<\/strong> ובעקבותיהם נוקטת <strong>פעולות לריקון הגוף מקלוריות עודפות<\/strong> — הקאה יזומה ושימוש לרעה בחומרים משלשלים (לעיתים גם צום). <strong>ההבדל מ<\/strong>אנורקסיה נרבוזה (<code>Anorexia Nervosa<\/code>):<strong> באנורקסיה נרבוזה הקריטריון המרכזי הוא <\/strong>משקל גוף נמוך מ-85% מהמשקל המצופה<strong> יחד עם <\/strong>פחד עז מהשמנה** (אף שגם חלק מהלוקים באנורקסיה עלולים לזלול ולהתרוקן). אצל דניאלה המשקל תקין — ולכן התסמינים (זלילה + התרוקנות ללא תת-משקל חמור) אופייניים לבולימיה נרבוזה (שכיחות של כ-1% בנשים צעירות, לעומת 0.5% באנורקסיה; שיעור הנשים בשתיהן גבוה פי עשרה מבגברים).<\/p>\n<p><strong>ב. ניתוח המקרה לפי שלוש גישות פסיכולוגיות:<\/strong><\/p>\n<ol>\n<li><strong>הגישה הקוגניטיבית (<code>אכילה מרוסנת<\/code> ו<code>הסרת עכבות<\/code>):<\/strong><ul><li>דניאלה היא דוגמה מובהקת ל<strong>אכלנית מרוסנת<\/strong> (פוליווי והרמן, 1999): היא \"תמיד בדיאטה\" ועסוקה תמידית במחשבות על אוכל וקלוריות — בלי קשר לכך שמשקלה תקין. לפי הגישה הקוגניטיבית, כאשר אכלנים מרוסנים חווים <strong>לחץ סביב יכולותיהם<\/strong> (שבוע המבחנים) או <strong>מצפים לדיאטה קפדנית<\/strong>, הרסן הקוגניטיבי נשבר והם עוברים לאכילה נטולת עכבות וזלילה.<\/li><li><strong>המחקר התומך:<\/strong> ב<strong>ניסוי העוגיות של אורבזאט ועמיתיו (<code>Urbszat et al., 2002<\/code>)<\/strong> נמצא כי עצם הציפייה לדיאטה דלת-קלוריות בת שבוע גרמה לאכלניות מרוסנות לאכול <strong>פי שניים ויותר<\/strong> עוגיות מחברותיהן המרוסנות שלא ציפו לדיאטה (ואילו אצל לא-מרוסנות לא היה הבדל).<\/li><\/ul><\/li>\n<li><strong>הגישה החברתית-תרבותית (<code>דימוי גוף<\/code>, <code>אידיאל הרזון<\/code> ו<code>תרבות המכללה<\/code>):<\/strong><ul><li>דניאלה משקפת את הממצא כי יותר אנשים תופסים עצמם כבעלי משקל יתר מאשר בפועל (Brownell &amp; Rodin, 1994), במיוחד נשים צעירות החשופות לאידיאל רזון נוקשה בתקשורת ובכתבי עת לנשים (Andersen &amp; DiDomenico, 1992). בנוסף, הספר מציין (Rand &amp; Kuldau, עמ' 580) כי <strong>נשים במכללה<\/strong> נמצאות בסיכון מוגבר במיוחד להפרעות אכילה בשל המתח בין הרצון להיראות מושכות ורזות לבין אכילה חברתית.<\/li><li><strong>המחקר התומך:<\/strong> ב<strong>מחקר ורמונט–גאנה (<code>Cogan et al., 1996<\/code>)<\/strong> נמצא כי סטודנטים בארה\"ב דירגו דמות נשית אידיאלית רזה יותר מאשר בגאנה (שם שומן מתקשר לשפע ועושר), וכי <strong>43.5%<\/strong> מהנשים בארה\"ב שמרו על דיאטת הרזיה לעומת <strong>13.3%<\/strong> בלבד בגאנה. כמו כן, מחקר Striegel-Moore et al. (2003) מצא שכיחות גבוהה בהרבה של הפרעות אכילה בקרב נשים לבנות בארה\"ב (2.3% בולימיה, 1.5% אנורקסיה) לעומת אפרו-אמריקניות (0.4% ו-0%).<\/li><\/ul><\/li>\n<li><strong>הגישה הביולוגית (<code>תורשה<\/code>, <code>היפותלמוס<\/code>, <code>RMR<\/code> ו<code>לפטין/GAD2<\/code>):<\/strong><ul><li>גם ברמה הביולוגית יש השפעה משמעותית על אכילה והפרעות אכילה: מחקרים (Kortegaard et al., 2001) מצאו עדויות ל<strong>נטייה תורשתית<\/strong> להפרעות אכילה, ומחקרי תאומים (Stunkard et al., 1990) ו<strong>קצב חילוף חומרים במנוחה (<code>RMR<\/code>; Bouchard et al., 1989)<\/strong> הראו שיש מרכיב גנטי חזק בוויסות המשקל.<\/li><li>בנוסף, ויסות הרעב והשובע מבוקר על-ידי <strong>ההיפותלמוס (LH ו-VMH)<\/strong> המנטר רמות <strong>גלוקוזה, חומצות שומן ואינסולין<\/strong> בדם, וכן על-ידי ההורמון <strong>לפטין<\/strong> (הבולם תיאבון בניגוד לקנבינואידים) והגן <strong><code>GAD2<\/code><\/strong> (המשפיע בעקיפין על התיאבון דרך רמות ה-<strong>GABA<\/strong> בהיפותלמוס). לכן דיאטות הרעבה קיצוניות מתנגשות ישירות במנגנוני ההומאוסטזיס הביולוגיים של הגוף ומחריפות את הדחף הפיזיולוגי לזלילה!<\/li><\/ul><\/li>\n<\/ol>"}]};
+const STORE_KEY = "openu_psych_ch" + DATA.chapterNum + "_v2";
+const HEB_L = { A: "א'", B: "ב'", C: "ג'", D: "ד'" };
+
+let state = {
+  doneSecs: {},
+  fcStatus: {},
+  quizAnswers: {},
+  openDrafts: {},
+  theme: "light",
+  fontScale: 1
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved) state = Object.assign(state, saved);
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// Collapse TOC by default on small mobile screens so content starts immediately
+if (window.innerWidth <= 820) {
+  const det = document.getElementById("tocDetails");
+  if (det) det.open = false;
+}
+
+// Add subtle scroll hint above wide tables on mobile
+document.querySelectorAll("#studyContent .table-wrap").forEach(tw => {
+  const hint = document.createElement("div");
+  hint.className = "scroll-hint";
+  hint.textContent = "↔️ החליקי לצד לצפייה בכל עמודות הטבלה";
+  tw.parentNode.insertBefore(hint, tw);
+});
+
+// Theme & Font
+function applyPrefs() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.style.setProperty("--font-scale", state.fontScale);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyPrefs();
+  saveState();
+});
+document.getElementById("fontDownBtn").addEventListener("click", () => {
+  state.fontScale = Math.max(0.84, +(state.fontScale - 0.08).toFixed(2));
+  applyPrefs();
+  saveState();
+});
+document.getElementById("fontUpBtn").addEventListener("click", () => {
+  state.fontScale = Math.min(1.36, +(state.fontScale + 0.08).toFixed(2));
+  applyPrefs();
+  saveState();
+});
+
+// Synchronized Tabs (desktop topbar + mobile bottom nav)
+function switchTab(tabName) {
+  document.querySelectorAll("[data-tab]").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".tab-panel").forEach(p => {
+    p.classList.toggle("active", p.id === "tab-" + tabName);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll("[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+// TAB 1: TOC & Progress & Filtering
+function renderToc() {
+  const ul = document.getElementById("tocList");
+  ul.innerHTML = "";
+  DATA.toc.forEach(item => {
+    const li = document.createElement("li");
+    li.className = "toc-item lvl" + item.level + (state.doneSecs[item.id] ? " done" : "");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!state.doneSecs[item.id];
+    cb.addEventListener("change", () => {
+      state.doneSecs[item.id] = cb.checked;
+      li.classList.toggle("done", cb.checked);
+      updateProgress();
+      saveState();
+    });
+    const a = document.createElement("a");
+    a.href = "#" + item.id;
+    a.textContent = item.text;
+    a.addEventListener("click", () => {
+      if (window.innerWidth <= 820) {
+        const det = document.getElementById("tocDetails");
+        if (det) det.open = false;
+      }
+    });
+    li.appendChild(cb);
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = DATA.toc.length || 1;
+  const done = DATA.toc.filter(t => state.doneSecs[t.id]).length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById("progPct").textContent = pct + "% (" + done + "/" + total + ")";
+  document.getElementById("progFill").style.width = pct + "%";
+}
+
+let activeCalloutFilter = "all";
+document.querySelectorAll("#filterChips .chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    activeCalloutFilter = chip.dataset.filter;
+    document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    filterStudy();
+  });
+});
+document.getElementById("studySearch").addEventListener("input", filterStudy);
+
+function filterStudy() {
+  const q = document.getElementById("studySearch").value.trim().toLowerCase();
+  const children = Array.from(document.getElementById("studyContent").children);
+  children.forEach(el => {
+    const ctype = el.getAttribute("data-callout");
+    let show = true;
+    if (activeCalloutFilter !== "all") {
+      show = (ctype === activeCalloutFilter);
+    }
+    if (show && q) {
+      show = el.textContent.toLowerCase().includes(q);
+    }
+    el.classList.toggle("hidden-by-filter", !show);
+  });
+}
+
+// TAB 2: Flashcards
+let fcOrder = DATA.glossary.map((_, i) => i);
+let fcMode = "all";
+let fcIndex = 0;
+
+function getVisibleFcIndices() {
+  if (fcMode === "review") {
+    const list = fcOrder.filter(idx => state.fcStatus[idx] !== "known");
+    return list.length ? list : fcOrder;
+  }
+  return fcOrder;
+}
+
+function renderFc() {
+  const list = getVisibleFcIndices();
+  if (fcIndex >= list.length) fcIndex = 0;
+  if (fcIndex < 0) fcIndex = list.length - 1;
+  const term = DATA.glossary[list[fcIndex]];
+  document.getElementById("fcCard").classList.remove("flipped");
+  document.getElementById("fcHe").textContent = term.he;
+  document.getElementById("fcEn").textContent = term.en;
+  document.getElementById("fcDef").textContent = term.def;
+  document.getElementById("fcCue").textContent = term.cue ? ("מילת מפתח למבחן: " + term.cue) : "";
+  document.getElementById("fcPos").textContent = "כרטיסייה " + (fcIndex + 1) + " / " + list.length;
+  const known = DATA.glossary.filter((_, i) => state.fcStatus[i] === "known").length;
+  const rev = DATA.glossary.length - known;
+  document.getElementById("fcKnownCount").textContent = "יודעת: " + known;
+  document.getElementById("fcReviewCount").textContent = "לחזרה: " + rev;
+}
+document.getElementById("fcStage").addEventListener("click", () => {
+  document.getElementById("fcCard").classList.toggle("flipped");
+});
+document.getElementById("fcNextBtn").addEventListener("click", () => { fcIndex++; renderFc(); });
+document.getElementById("fcPrevBtn").addEventListener("click", () => { fcIndex--; renderFc(); });
+document.getElementById("fcKnownBtn").addEventListener("click", () => {
+  const list = getVisibleFcIndices();
+  state.fcStatus[list[fcIndex]] = "known";
+  saveState();
+  fcIndex++;
+  renderFc();
+});
+document.getElementById("fcReviewBtn").addEventListener("click", () => {
+  const list = getVisibleFcIndices();
+  state.fcStatus[list[fcIndex]] = "review";
+  saveState();
+  fcIndex++;
+  renderFc();
+});
+document.getElementById("fcModeAll").addEventListener("click", () => {
+  fcMode = "all"; fcIndex = 0;
+  document.getElementById("fcModeAll").classList.add("active");
+  document.getElementById("fcModeReview").classList.remove("active");
+  renderFc();
+});
+document.getElementById("fcModeReview").addEventListener("click", () => {
+  fcMode = "review"; fcIndex = 0;
+  document.getElementById("fcModeReview").classList.add("active");
+  document.getElementById("fcModeAll").classList.remove("active");
+  renderFc();
+});
+document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+  for (let i = fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+  }
+  fcIndex = 0;
+  renderFc();
+});
+document.getElementById("fcResetBtn").addEventListener("click", () => {
+  state.fcStatus = {};
+  saveState();
+  fcIndex = 0;
+  renderFc();
+});
+
+// TAB 3: MCQ Quiz
+function renderQuiz() {
+  const container = document.getElementById("quizList");
+  container.innerHTML = "";
+  let answered = 0, correctCount = 0;
+  DATA.mcqs.forEach(q => {
+    const ans = state.quizAnswers[q.id];
+    if (ans) {
+      answered++;
+      if (ans === q.correct) correctCount++;
+    }
+  });
+  document.getElementById("quizScoreText").textContent =
+    "ענית על " + answered + "/" + DATA.mcqs.length + " • נכונות: " + correctCount +
+    (answered ? (" (" + Math.round((correctCount / answered) * 100) + "%)") : "");
+
+  DATA.mcqs.forEach(q => {
+    const chosen = state.quizAnswers[q.id];
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    const metaEl = document.createElement("div");
+    metaEl.className = "quiz-meta";
+    metaEl.textContent = "שאלה " + q.id + " • " + q.topic;
+    const qEl = document.createElement("p");
+    qEl.className = "quiz-q";
+    qEl.textContent = q.question;
+    card.appendChild(metaEl);
+    card.appendChild(qEl);
+
+    ["A", "B", "C", "D"].forEach(L => {
+      if (!q.options[L]) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      if (chosen) {
+        btn.disabled = true;
+        if (L === q.correct) btn.classList.add("correct");
+        else if (L === chosen) btn.classList.add("wrong");
+      }
+      btn.innerHTML = "<strong>" + HEB_L[L] + ".</strong> " + q.options[L];
+      btn.addEventListener("click", () => {
+        state.quizAnswers[q.id] = L;
+        saveState();
+        renderQuiz();
+      });
+      card.appendChild(btn);
+    });
+
+    if (chosen) {
+      const ok = chosen === q.correct;
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (ok ? "is-ok" : "is-bad");
+      const wn = ["A", "B", "C", "D"].filter(L => q.why_not && q.why_not[L]).map(L =>
+        "<li><strong>למה " + HEB_L[L] + " שגויה?</strong> " + q.why_not[L] + "</li>"
+      ).join("");
+      fb.innerHTML =
+        "<p><strong>" + (ok ? "✅ תשובה נכונה!" : ("❌ לא מדויק — התשובה הנכונה היא " + HEB_L[q.correct])) + "</strong></p>" +
+        "<p><strong>נימוק:</strong> " + q.explanation + "</p>" +
+        (wn ? ("<ul>" + wn + "</ul>") : "");
+      card.appendChild(fb);
+    }
+    container.appendChild(card);
+  });
+}
+document.getElementById("retryWrongBtn").addEventListener("click", () => {
+  const wrongIds = DATA.mcqs.filter(q => state.quizAnswers[q.id] && state.quizAnswers[q.id] !== q.correct).map(q => q.id);
+  if (!wrongIds.length) {
+    alert("אין כרגע שאלות שטעית בהן!");
+    return;
+  }
+  wrongIds.forEach(id => delete state.quizAnswers[id]);
+  saveState();
+  renderQuiz();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  state.quizAnswers = {};
+  saveState();
+  renderQuiz();
+});
+
+// TAB 4: Open Questions
+function renderOpenQs() {
+  const container = document.getElementById("openList");
+  container.innerHTML = "";
+  DATA.openQs.forEach(oq => {
+    const card = document.createElement("div");
+    card.className = "open-card";
+    const metaEl = document.createElement("div");
+    metaEl.className = "quiz-meta";
+    metaEl.textContent = "שאלה פתוחה " + oq.id + " • " + oq.type + " • " + oq.topic;
+    const qEl = document.createElement("p");
+    qEl.className = "quiz-q";
+    qEl.textContent = oq.question;
+    const ta = document.createElement("textarea");
+    ta.className = "open-textarea";
+    ta.placeholder = "כתבי כאן את הטיוטה שלך לפני בדיקה מול המחוון (נשמר אוטומטית)...";
+    ta.value = state.openDrafts[oq.id] || "";
+    ta.addEventListener("input", () => {
+      state.openDrafts[oq.id] = ta.value;
+      saveState();
+    });
+
+    const btnRow = document.createElement("div");
+    btnRow.className = "btn-row";
+    btnRow.style.justifyContent = "flex-start";
+    btnRow.style.marginTop = "4px";
+
+    const rubricBox = document.createElement("div");
+    rubricBox.className = "reveal-box rubric-panel";
+    rubricBox.innerHTML = "<strong>מחוון בודק — בדקי שכללת את כל הנקודות:</strong><div style='margin-top:8px;'>" +
+      oq.rubric.map(r => "<label class='rubric-check'><input type='checkbox'> <span>" + r + "</span></label>").join("") +
+      "</div>";
+
+    const modelBox = document.createElement("div");
+    modelBox.className = "reveal-box model-panel";
+    modelBox.innerHTML = "<strong>תשובה מופתית מלאה:</strong><div style='margin-top:8px;'>" + oq.modelAnswerHtml + "</div>";
+
+    const rubBtn = document.createElement("button");
+    rubBtn.type = "button";
+    rubBtn.className = "btn btn-warn";
+    rubBtn.textContent = "📋 מחוון בודק";
+    rubBtn.addEventListener("click", () => rubricBox.classList.toggle("open"));
+
+    const modBtn = document.createElement("button");
+    modBtn.type = "button";
+    modBtn.className = "btn btn-success";
+    modBtn.textContent = "✨ תשובה מופתית";
+    modBtn.addEventListener("click", () => modelBox.classList.toggle("open"));
+
+    btnRow.appendChild(rubBtn);
+    btnRow.appendChild(modBtn);
+    card.appendChild(metaEl);
+    card.appendChild(qEl);
+    card.appendChild(ta);
+    card.appendChild(btnRow);
+    card.appendChild(rubricBox);
+    card.appendChild(modelBox);
+    container.appendChild(card);
+  });
+}
+
+// Init
+applyPrefs();
+renderToc();
+renderFc();
+renderQuiz();
+renderOpenQs();
+
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
+</script>
+</body>
+</html>
