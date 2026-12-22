@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>חוברת אינטראקטיבית | פרק 01 — גישות מרכזיות בפסיכולוגיה</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a5f;
+    --primary-soft: #eff6ff;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --primary-soft: #1e3a5f;
+    --success: #34d399;
+    --success-bg: #064e3b;
+    --danger: #f87171;
+    --danger-bg: #7f1d1d;
+    --warn: #fbbf24;
+    --warn-bg: #78350f;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: "Noto Sans Hebrew", "Heebo", "Assistant", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.7;
+    direction: rtl;
+  }
+  button { touch-action: manipulation; font-family: inherit; }
+
+  /* Banner shown ONLY if JS is blocked (e.g. Google Drive Preview) */
+  .js-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border-bottom: 2px solid #f59e0b;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 100%);
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(15,23,42,0.18);
+  }
+  .topbar-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 10px 16px 0 16px;
+  }
+  .topbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  .brand { min-width: 0; flex: 1; }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand small {
+    display: block;
+    opacity: 0.88;
+    font-size: 0.78rem;
+  }
+  .controls {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    min-height: 36px;
+    padding: 4px 9px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.28); }
+
+  /* Desktop Tabs in Topbar */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: transparent;
+    color: rgba(255,255,255,0.84);
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 10px 14px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    color: #fff;
+    border-bottom-color: #fde047;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px 8px 0 0;
+  }
+  .badge-count {
+    background: rgba(255,255,255,0.22);
+    padding: 1px 6px;
+    border-radius: 99px;
+    font-size: 0.76rem;
+    margin-right: 4px;
+  }
+
+  /* Mobile Bottom Nav Bar */
+  .mobile-nav {
+    display: none;
+  }
+
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 18px 16px 70px 16px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Tab 1: Study layout */
+  .study-grid {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 104px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    max-height: calc(100vh - 124px);
+    overflow-y: auto;
+  }
+  .toc-details > summary {
+    list-style: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 0;
+  }
+  .toc-details > summary::-webkit-details-marker { display: none; }
+  .progress-wrap { margin: 8px 0 10px 0; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #2563eb);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .toc-ul { list-style: none; padding: 0; margin: 0; }
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+  .toc-item:hover { background: var(--surface-2); }
+  .toc-item.lvl3 { padding-right: 18px; font-size: 0.82rem; color: var(--muted); }
+  .toc-item a { color: inherit; text-decoration: none; flex: 1; }
+  .toc-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
+  .toc-item.done a { text-decoration: line-through; opacity: 0.65; }
+
+  .study-main {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-input {
+    flex: 1 1 220px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.94rem;
+  }
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    min-height: 36px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .id-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .id-item {
+    background: var(--surface-2);
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 0.88rem;
+  }
+  .id-item strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+  }
+
+  .study-content { min-width: 0; overflow-wrap: break-word; }
+  .study-content h2 {
+    font-size: 1.38rem;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 6px;
+    margin: 26px 0 12px 0;
+  }
+  .study-content h3 {
+    font-size: 1.14rem;
+    color: var(--primary);
+    margin: 20px 0 8px 0;
+  }
+  .study-content h4 { font-size: 1.02rem; margin: 16px 0 6px 0; }
+  .study-content ul, .study-content ol { padding-right: 20px; }
+  .study-content li { margin-bottom: 6px; }
+  .quote-box {
+    background: var(--surface-2);
+    border-right: 4px solid var(--muted);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-style: italic;
+    margin: 14px 0;
+  }
+  .diagram-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    white-space: pre-wrap;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .callout {
+    background: var(--c-bg);
+    border: 1px solid var(--border);
+    border-right: 5px solid var(--c-border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin: 16px 0;
+  }
+  [data-theme="dark"] .callout { background: var(--surface-2); }
+  .callout-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(128,128,128,0.2);
+  }
+  .callout-badge {
+    background: var(--c-border);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .callout-title { font-weight: 700; color: var(--c-title); }
+  [data-theme="dark"] .callout-title { color: var(--text); }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: right;
+    border-bottom: 1px solid #1e3a5f;
+  }
+  td {
+    padding: 8px 10px;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    vertical-align: top;
+  }
+  td:last-child { border-left: none; }
+  tbody tr:nth-child(even) { background: var(--surface-2); }
+  .scroll-hint {
+    display: none;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .hidden-by-filter { display: none !important; }
+
+  /* Tab 2: Flashcards (CSS Grid auto-height — never clips text on mobile!) */
+  .fc-wrap { max-width: 680px; margin: 0 auto; text-align: center; }
+  .fc-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .fc-stage { perspective: 1000px; margin: 14px 0; cursor: pointer; }
+  .fc-card {
+    display: grid;
+    transition: transform 0.4s;
+    transform-style: preserve-3d;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    grid-area: 1 / 1;
+    min-height: 240px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .fc-term-he { font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+  .fc-term-en { font-size: 1rem; color: var(--muted); direction: ltr; }
+  .fc-hint { margin-top: 18px; font-size: 0.84rem; color: var(--muted); }
+  .fc-def { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+  .fc-cue {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.88rem;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn {
+    min-height: 44px;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+  .btn-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+
+  /* Tab 3: MCQ Quiz */
+  .quiz-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .quiz-meta { font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+  .quiz-q { font-weight: 700; font-size: 1rem; margin: 0 0 12px 0; }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    text-align: right;
+    background: var(--bg);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+  .opt-btn.correct { background: var(--success-bg); border-color: var(--success); font-weight: 700; }
+  .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border-right: 4px solid var(--primary);
+    font-size: 0.91rem;
+  }
+  .feedback.is-ok { border-right-color: var(--success); }
+  .feedback.is-bad { border-right-color: var(--danger); }
+
+  /* Tab 4: Open Questions */
+  .open-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: 5px solid #7c3aed;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .open-textarea {
+    width: 100%;
+    min-height: 110px;
+    margin: 10px 0;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .reveal-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .reveal-box.open { display: block; }
+  .rubric-panel { background: var(--warn-bg); }
+  .model-panel { background: var(--success-bg); }
+  .rubric-check { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 7px; font-size: 0.92rem; }
+  .rubric-check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+
+  /* Mobile Responsive Rules (<= 820px) */
+  @media (max-width: 820px) {
+    .topbar-inner { padding: 8px 12px; }
+    .topbar-row { padding-bottom: 0; }
+    .tabs { display: none; }
+    .mobile-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+      box-shadow: 0 -2px 12px rgba(15,23,42,0.1);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .mnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 4px 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mnav-btn .mnav-ico { font-size: 1.2rem; line-height: 1.1; }
+    .mnav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .container { padding: 12px 10px 84px 10px; }
+    .study-grid { grid-template-columns: 1fr; gap: 12px; }
+    .sidebar {
+      position: static;
+      max-height: none;
+      padding: 10px 12px;
+    }
+    .study-main { padding: 14px 13px; border-radius: 12px; }
+    .chip-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: 100%;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .scroll-hint { display: block; }
+    .fc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .fc-actions .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="js-warning" id="jsWarning">
+  <strong>⚠️ שמת לב שהכפתורים לא לחיצים?</strong> התצוגה המקדימה של Google Drive חוסמת הרצת JavaScript מטעמי אבטחה. כדי להשתמש בכרטיסיות, בבוחן ובחיפוש — פתחי את החוברת דרך <strong>הקישור החי בדפדפן</strong> או הורידי את הקובץ ופתחי אותו ישירות בכרום/ספארי.
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <div class="brand">
+        <small>מבוא לפסיכולוגיה (10136) • חוברת אינטראקטיבית</small>
+        <h1>פרק 01 — גישות מרכזיות בפסיכולוגיה</h1>
+      </div>
+      <div class="controls">
+        <a href="./index.html" class="icon-btn" style="text-decoration:none;display:inline-flex;align-items:center;" title="חזרה לכל הפרקים">🏠 פרקים</a>
+        <button class="icon-btn" id="fontDownBtn" aria-label="הקטנת גופן">א-</button>
+        <button class="icon-btn" id="fontUpBtn" aria-label="הגדלת גופן">א+</button>
+        <button class="icon-btn" id="themeBtn" aria-label="מצב כהה">🌙</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="study">📖 לימוד מעמיק</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 כרטיסיות <span class="badge-count">28</span></button>
+      <button class="tab-btn" data-tab="quiz">✅ בוחן <span class="badge-count">12</span></button>
+      <button class="tab-btn" data-tab="open">✍️ שאלות פתוחות <span class="badge-count">4</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: STUDY -->
+  <section class="tab-panel active" id="tab-study">
+    <div class="study-grid">
+      <aside class="sidebar">
+        <details class="toc-details" id="tocDetails" open>
+          <summary>
+            <span>📑 תוכן עניינים והתקדמות</span>
+            <span id="progPct">0%</span>
+          </summary>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+          </div>
+          <ul class="toc-ul" id="tocList"></ul>
+        </details>
+      </aside>
+      <article class="study-main">
+        <div class="toolbar">
+          <input type="search" class="search-input" id="studySearch" placeholder="חיפוש בפרק (למשל: אינטרוספקציה, ניבוי, פרויד)...">
+          <div class="chip-row" id="filterChips">
+            <button class="chip active" data-filter="all">הכול</button>
+            <button class="chip" data-filter="definition">📘 הגדרות</button>
+            <button class="chip" data-filter="exam-focus">⚠️ מוקשים</button>
+            <button class="chip" data-filter="experiment">🔬 מחקרים</button>
+            <button class="chip" data-filter="study-guide">🧭 מדריך למידה</button>
+          </div>
+        </div>
+
+        <div class="id-grid">
+          <div class="id-item"><strong>עמודי חובה בספר</strong>כרך א', פרק 1: עמ' 5–29</div>
+          <div class="id-item"><strong>מדריך למידה ומצגת</strong>מדריך למידה: עמ' 12–21 • מצגת פרק 1 (18 שקפים)</div>
+          <div class="id-item"><strong>למידה עצמית (חובה!)</strong>סעיף 1.3 ('במה עוסקים הפסיכולוגים?' — שאלות מחקר בטבלה 1.2 ומקצועות הפסיכולוגיה) מוגדר במצגת כלמידה עצמית ונכלל בבחינה.</div>
+          <div class="id-item"><strong>מה ירד מהבחינה</strong>אין חומר שירד בפרק זה. כל עמ' 5–29 בספר נכללים בחומר (הסעיף 'כיצד תשתמשו בספר זה' בעמ' 29–31 הוא הדרכת למידה ואינו חומר בחינה).</div>
+        </div>
+
+        <div class="study-content" id="studyContent">
+          <h2 id="sec-1">מבוא ומפת הפרק: למה פרק 01 הוא ה"משקפיים" של כל הקורס?</h2>
+<p>פרק 01 אינו רק פרק היסטורי או רשימת שמות לשינון — הוא מניח את <strong>השפה המקצועית</strong> ואת <strong>עדשות ההסתכלות</strong> שילוו אותך בכל 13 הפרקים הבאים של הקורס. כשתלמדי בהמשך על זיכרון, למידה, תוקפנות, אישיות, דיכאון או טיפול נפשי, בכל פעם תיתקלי שוב באותן שבע גישות ובאותן ארבע מטרות של המדע הפסיכולוגי. מי שמבינה היטב את ההיגיון הפנימי של כל גישה כבר בפרק 01, לא תצטרך "לנחש" במבחן איך פסיכולוג ביהביוריסט, קוגניטיבי או אבולוציוני יסביר תופעה חדשה שלא ראתה קודם — היא פשוט תדע לגזור את התשובה מתוך הנחות היסוד של הגישה.</p>
+<p>במדריך זה נבנה הבנה שלמה ועמוקה של ארבעת צירי הפרק, לפי סדר <strong>מדריך הלמידה</strong> (עמ' 12–21) ובשילוב מלא של <strong>ספר הקורס</strong> (עמ' 5–29) ו<strong>מצגת המפגש</strong>:</p>
+<ol>
+<li><strong>מיומנויות יסוד ללמידת הקורס</strong> — ההבחנה בין מושג, תיאוריה ומחקר, ואיך מנתחים שאלה בבחינה ובמטלות.</li>
+<li><strong>מה מייחד את הפסיכולוגיה מתחומי דעת אחרים?</strong> (סעיף 1.1) — הגדרת הפסיכולוגיה על 4 מרכיביה, השוואה מדויקת לתחומי דעת סמוכים, וארבע מטרות הפסיכולוגיה (כולל רמות ניתוח, ניבוי הסתברותי ופיקוח).</li>
+<li><strong>התפתחותה של הפסיכולוגיה המודרנית</strong> (סעיף 1.2) — מהפילוסופיה למעבדה של וונדט, הוויכוח הקלאסי בין סטרוקטורליזם לפונקציונליזם (וגישת הגשטאלט), וצלילה מעמיקה אל <strong>שבע הגישות הפסיכולוגיות בנות זמננו</strong> כולל הרחבות צוות הקורס, יישום על תוקפנות, וניתוח החשיבה הביקורתית על סיום חברויות.</li>
+<li><strong>במה עוסקים הפסיכולוגים?</strong> (סעיף 1.3 — למידה עצמית חובה) — טבלה 1.2 והקשר הלא-טריוויאלי בין שאלות מחקר למטרות הפסיכולוגיה, תחומי התמחות, סביבות עבודה, ארגונים מקצועיים וחלוצות הפסיכולוגיה.</li>
+</ol>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>מיומנות פתיחה ממדריך הלמידה (עמ' 12): ההבחנה בין מושגים, תיאוריות ומחקרים</span></div><div class='callout-body'><p>לפני שצוללים לתוכן הפרק, צוות הקורס מדגיש במדריך (עמ' 12) שלושה סוגי ידע שתפגשי בכל פרק וכיצד מצפים ממך לדעת כל אחד מהם במבחן:</p>
+<ul>
+<li><strong>מושגים / מונחים (Concepts / Terms):</strong> דבר מוחשי או מופשט שהאדם תופס בשכלו (בספר הם מופיעים בשולי הדף ובמילון בסוף כרך ב'). בכל מפגש עם מונח עלייך לדעת 4 דברים: <strong>(א)</strong> את שמו המדויק, <strong>(ב)</strong> להסביר אותו <strong>במילים שלך</strong>, <strong>(ג)</strong> להבין את ההקשר שלו בפרק, <strong>(ד)</strong> לתת דוגמה מתאימה. <strong>כלל זהב לבחינה:</strong> הדגמה לבדה לעולם אינה מחליפה הגדרה! אם השאלה מבקשת להסביר מושג ואת רק מדגימה אותו — יורדות נקודות.</li>
+<li><strong>תיאוריות (Theories):</strong> מערכת מאורגנת של הנחות והשערות המסבירה תופעה או קבוצת תופעות (למשל תיאוריית הברירה הטבעית או התיאוריה הפסיכודינמית). עלייך לדעת את <strong>שם התיאוריה</strong> ולהסביר <strong>כיצד היא קושרת בין המונחים שלה</strong> כדי להסביר את התופעה.</li>
+<li><strong>מחקרים (Studies):</strong> בדיקה אמפירית של תיאוריות ומונחים. עלייך להבין את <strong>תהליך המחקר</strong> (מהי השאלה/ההשערה, מה נמדד או הופעל, מהן התוצאות) ולקשור בין <strong>תוצאות המחקר לבין המסקנה התיאורטית</strong> המופקת ממנו.</li>
+</ul></div></div>
+<hr class='divider'>
+<h2 id="sec-2">1.1 מה מייחד את הפסיכולוגיה מתחומי דעת אחרים?</h2>
+<h3 id="sec-3">1.1.1 הגדרת הפסיכולוגיה — ארבעת מרכיבי החובה</h3>
+<p>השאלה הבסיסית שמעסיקה פסיכולוגים היא <em>"מהו הטבע האנושי?"</em> — מדוע אנו חושבים, מרגישים ופועלים כפי שאנו פועלים, מה מייחד כל אדם מכל האחרים, ומצד שני מדוע בני אדם דומים זה לזה. אך שימי לב: גם סופרים, פילוסופים, ביולוגים וסוציולוגים שואלים שאלות על בני אדם. מה שהופך את הפסיכולוגיה לתחום ייחודי הוא <strong>הצירוף המסוים של ארבעה מרכיבים</strong> בהגדרתה הרשמית.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>פסיכולוגיה | Psychology</span></div><div class='callout-body'><p><strong>ההגדרה המדויקת (ספר עמ' 6, מצגת שקף 4):</strong> הפסיכולוגיה היא <strong>המדע</strong> החוקר את <strong>התנהגותם</strong> של <strong>היחידים</strong> ואת <strong>התהליכים המנטליים</strong> העוברים עליהם.</p>
+<p><strong>ארבעת מרכיבי החובה שחייבים להופיע בכל שאלת הגדרה:</strong></p>
+<ol>
+<li><strong>מדע (Science)</strong> — שימוש בשיטה המדעית האובייקטיבית.</li>
+<li><strong>התנהגות (Behavior)</strong> — פעולות גלויות הניתנות לצפייה ולמדידה.</li>
+<li><strong>יחיד (Individual)</strong> — יחידת הניתוח המרכזית היא האורגניזם היחיד (אדם או בעל חיים).</li>
+<li><strong>תהליכים מנטליים / פעילות מנטלית (Mental Processes)</strong> — התרחשויות פנימיות פרטיות בתוך היחיד.</li>
+</ol></div></div>
+<p>בואי נבין לעומק את המשמעות המדויקת של כל אחד מארבעת המרכיבים, משום שכל מילה כאן נבחרה בקפידה:</p>
+<ol>
+<li><strong>מדע (Science) והשיטה המדעית (Scientific Method):</strong><br>הפסיכולוגיה אינה אוסף של עצות חיים, אינטואיציות, או "שכל ישר" מהעיתונות הפופולרית (למשל הטענה השכיחה ש"ילדים בכורים הם שמרנים יותר" או ש"הורות של נשים טובה מזו של גברים"). כמדע, היא מחייבת לבסס מסקנות על <strong>ראיות (Evidence)</strong> שנאספו לפי עקרונות <strong>השיטה המדעית</strong>: מערכת שיטתית של צעדים המשמשים לניתוח בעיות ולפתרונן, שבה הבסיס העובדתי להסקת מסקנות הוא <strong>מידע שנאסף באופן אובייקטיבי</strong> (ולא לפי מה שהחוקר "מקווה" או "מרגיש" שנכון).</li>
+</ol>
+<ol>
+<li><strong>התנהגות (Behavior):</strong><br>התנהגות היא <strong>האופן שבו מסתגל האורגניזם לסביבתו — התנהגות היא פעולה</strong>. מדובר בפעולות גלויות שניתן לצפות בהן ולמדוד אותן ישירות: חיוך, בכי, ריצה, הכאה, דיבור, נגיעה, כתיבת הודעה או לחיצה על כפתור במעבדה. פסיכולוגים בוחנים את הפעולה לא בחלל ריק, אלא בתוך <strong>הסביבה ההתנהגותית הנתונה</strong> ובתוך <strong>ההקשר החברתי והתרבותי</strong> שבו היא מתרחשת.</li>
+</ol>
+<ol>
+<li><strong>יחיד (Individual):</strong><br>מוקד הניתוח הפסיכולוגי הוא <strong>האורגניזם הבודד</strong> — למשל תינוק בן-יומו, אתלטית מתבגרת, סטודנט שמסתגל למעונות, אישה שמחליפה קריירה באמצע החיים, או גבר המתמודד עם המתח של טיפול באשתו חולת האלצהיימר.<br><strong>נקודה חשובה שרבים שוכחים:</strong> "יחיד" בפסיכולוגיה <strong>אינו חייב להיות אדם</strong>! נושא הניתוח יכול להיות גם <strong>בעל חיים יחיד</strong> — קוף שלומד להשתמש בסמלים לתקשורת, עכבר לבן המנווט במבוך, או חילזון ימי המגיב לאותות סכנה. בנוסף, ניתן לחקור את היחיד הן ב<strong>סביבתו הטבעית</strong> והן בתנאים מבוקרים ב<strong>מעבדת מחקר</strong>.</li>
+</ol>
+<ol>
+<li><strong>תהליכים מנטליים / פעילות מנטלית (Mental Processes):</strong><br>חלק עצום ממה שמניע אותנו מתרחש <strong>פנימה</strong>, במקום שאין אליו גישה ישירה לעין: חשיבה, תכנון, הסקת מסקנות, יצירתיות, זכירה, תפיסה, רגש וחלימה. אי-אפשר באמת להבין פעולות אנושיות גלויות בלי להבין את הפעילות הפנימית העומדת מאחוריהן. אחד האתגרים המרתקים של הפסיכולוגיה (שנראה אותו למשל בגישה הקוגניטיבית ובפרק 7) הוא לפתח טכניקות מדעיות מתוחכמות שיהפכו התנסויות פרטיות אלו ל<strong>גלויות וניתנות למדידה</strong>.</li>
+</ol>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>מוקש נפוץ במבחן: למה "יחיד" כולל גם בעלי חיים, ולמה חייבים את כל 4 המרכיבים?</span></div><div class='callout-body'><p>בשאלות רב-ברירה מופיעים לעיתים מסיחים כמו: <em>"הפסיכולוגיה עוסקת אך ורק בהתנהגות בני אדם"</em> — <strong>זה שגוי!</strong> הספר (עמ' 6–7) מדגיש במפורש שהיחיד יכול להיות גם אורגניזם ממין אחר (קוף, עכבר, חילזון ימי). בנוסף, במבחן עלולים לתת הגדרה שחסר בה מרכיב אחד (למשל: "מדע החוקר התנהגות גלויה של יחידים" — שמתארת רק את <strong>הגישה הביהביוריסטית</strong>, ולא את הפסיכולוגיה כולה, כי חסרים התהליכים המנטליים!).</p></div></div>
+<h4 id="sec-4">השוואת הפסיכולוגיה לתחומי דעת אחרים (שאלה 2 וטבלה 1 במדריך הלמידה)</h4>
+<p>הספר (עמ' 7) ומדריך הלמידה (עמ' 13–14, טבלה 1) מבקשים ממך להשוות בין הפסיכולוגיה לבין תחומי דעת קרובים <strong>באמצעות ארבעת מרכיבי ההגדרה</strong> (מדע, התנהגות, יחיד, פעילות מנטלית). חשוב להבין שהפסיכולוגיה יושבת בצומת ייחודי בין <strong>מדעי החברה</strong>, <strong>מדעי החיים/הביולוגיה</strong>, <strong>מדעי הקוגניציה</strong> ו<strong>מדעי הבריאות</strong>:</p>
+<div class='table-wrap'><table><thead><tr><th>תחום משווה</th><th>במה הוא דומה לפסיכולוגיה? (לפי 4 המרכיבים)</th><th>במה הוא שונה מהפסיכולוגיה? (לפי 4 המרכיבים)</th><th>קשר ושיתוף פעולה בין התחומים</th></tr></thead><tbody><tr><td><strong>סוציולוגיה</strong></td><td>שניהם <strong>מדעים</strong> (מדעי החברה) החוקרים <strong>התנהגות</strong> אנושית בעזרת שיטה מדעית.</td><td>הסוציולוגיה מתמקדת ב<strong>קבוצות, ארגונים וחברה</strong> שלמה, ואילו הפסיכולוגיה מתמקדת ב<strong>יחיד</strong> ובתהליכיו ה<strong>מנטליים</strong> הפנימיים.</td><td>הפסיכולוגיה החברתית משלבת בין הקשר קבוצתי לבין חוויית היחיד.</td></tr><tr><td><strong>ביולוגיה</strong></td><td>שניהם <strong>מדעים</strong> אמפיריים החוקרים את <strong>האורגניזם היחיד</strong> (אדם ובעלי חיים).</td><td>הביולוגיה חוקרת תאים, גנים ומערכות פיזיולוגיות כמטרה בפני עצמה; הפסיכולוגיה מקשרת אותם ל<strong>התנהגות</strong> ול<strong>תהליכים מנטליים</strong>.</td><td>תחום <strong>מדעי המוח ההתנהגותיים והקוגניטיביים</strong> (פרק 3) מחבר ישירות בין מוח וביוכימיה להתנהגות.</td></tr><tr><td><strong>חינוך</strong></td><td>שניהם עוסקים בלמידה, התפתחות ו<strong>התנהגות</strong> של <strong>היחיד</strong> (ושואפים גם לשיפור רווחתו).</td><td>החינוך הוא בעיקרו תחום יישומי-פדגוגי המתמקד בתהליכי הוראה, תכניות לימודים והסתגלות לבית הספר; הפסיכולוגיה היא גם <strong>מדע בסיסי</strong> רחב החוקר תהליכים מנטליים בכל תחומי החיים ולא רק בהוראה.</td><td>פסיכולוגיה חינוכית ופסיכולוגים של בתי הספר (וגישת ג'ון דיואי) מיישמים ממצאי למידה ופיתוח בהוראה.</td></tr><tr><td><strong>רפואה</strong></td><td>שניהם <strong>מדעים</strong> (מדעי הבריאות) העוסקים ב<strong>יחיד</strong>, באבחון ושיפור הרווחה והבריאות.</td><td>הרפואה מתמקדת במחלות ומנגנונים גופניים ובטיפול ביולוגי/תרופתי (כולל פסיכיאטריה שהיא התמחות רפואית); הפסיכולוגיה מתמקדת ב<strong>התנהגות ובתהליכים מנטליים</strong> ומתערבת בעיקר באמצעים פסיכולוגיים (פסיכותרפיה, שינוי הרגלים).</td><td>פסיכולוגיה רפואית ופסיכולוגיה קלינית פועלות לצד רופאים ופסיכיאטרים לשיפור בריאות הגוף והנפש.</td></tr><tr><td><strong>אנתרופולוגיה</strong> <em>(מהספר עמ' 7)</em></td><td>שניהם <strong>מדעי החברה</strong> החוקרים <strong>התנהגות</strong> אנושית.</td><td>האנתרופולוגיה מתמקדת ב<strong>הקשר התרבותי הרחב</strong> ובהשוואת תרבויות וחברות שלמות, ולא בתהליכים ה<strong>מנטליים</strong> של <strong>היחיד</strong>.</td><td>הגישה <strong>החברתית-תרבותית</strong> בפסיכולוגיה נעזרת במחקר אנתרופולוגי (כמו מחקר מלינובסקי) לבדיקת אוניברסליות.</td></tr><tr><td><strong>פילוסופיה</strong> <em>(תחום נוסף אפשרי לטבלה 1)</em></td><td>שתיהן שואלות שאלות עומק על <strong>תהליכים מנטליים</strong> (תודעה, רצון חופשי, תפיסה, מוסר) ועל טבע האדם.</td><td>הפילוסופיה מתבססת על ניתוח לוגי, הגות וטיעונים ולא על <strong>השיטה המדעית</strong> האמפירית ואיסוף <strong>נתוני התנהגות</strong> אובייקטיביים.</td><td>שורשי הפסיכולוגיה הם בדיאלוגים של סוקרטס, אפלטון ואריסטו; הפסיכולוגיה נפרדה ממנה כשאימצה שיטות מעבדה מדעיות.</td></tr><tr><td><strong>מדעי המחשב ובינה מלאכותית</strong> <em>(מהספר עמ' 7)</em></td><td>עוסקים במידול של <strong>תהליכים מנטליים</strong> ועיבוד מידע (חשיבה, פתרון בעיות, קבלת החלטות).</td><td>מדעי המחשב עוסקים במערכות חישוביות ואלגוריתמים ולא ב<strong>אורגניזם החי היחיד</strong> ובהסתגלותו ההתנהגותית.</td><td>שותפים יחד עם הפסיכולוגיה הקוגניטיבית בתחום <strong>מדע הקוגניציה</strong>.</td></tr></tbody></table></div>
+<hr class='divider'>
+<h3 id="sec-5">1.1.2 ארבע מטרות הפסיכולוגיה (The Four Goals of Psychology)</h3>
+<p>פסיכולוג העורך מחקר בסיסי (ויישומי) פועל לפי ארבע מטרות מדורגות שיוצרות יחד רצף הגיוני — מן הצפייה הראשונית במציאות ועד לשינוי פעיל שלה: <strong>לתאר ← להסביר ← לנבא ← לפקח (לשנות)</strong>.</p>
+<pre class='diagram-box'>[1. לתאר] מה קורה ובאיזה היקף? (נתוני התנהגות אובייקטיביים + רמת ניתוח)
+      ↓
+[2. להסביר] מדוע זה קורה? (גורמים פנימיים + חיצוניים + תיאוריה)
+      ↓
+[3. לנבא] מה צפוי לקרות בעתיד? (השערה הסתברותית על קשרים וחזאים)
+      ↓
+[4. לפקח / לשנות] כיצד נגרום להתנהגות להתחיל, להשתנות או לחדול? (התערבות)</pre>
+<p>בואי נצלול לעומק של כל מטרה והדקויות שהספר ומדריך הלמידה מדגישים:</p>
+<h4 id="sec-6">מטרה 1: לתאר את ההתנהגות (Describe)</h4>
+<p>המשימה הראשונה במחקר פסיכולוגי היא לערוך <strong>תצפיות מדויקות ואובייקטיביות</strong> על ההתנהגות — לברר <em>מה</em> קורה, <em>מתי</em> ו<em>באיזה היקף</em>, בלי לערב פרשנות או ניחוש.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>נתוני התנהגות | Behavioral Data</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 8):</strong> דיווחים על התצפיות בהתנהגות אורגניזמים ועל התנאים שבהם התרחשה ההתנהגות. <strong>שני תנאים הכרחיים לאיסוף נתוני התנהגות:</strong></p>
+<ol>
+<li><strong>בחירת רמת ניתוח מתאימה</strong> (מהרמה הרחבה ביותר ועד לרמה המפורטת ביותר).</li>
+<li><strong>תכנון מדדי התנהגות המבטיחים אובייקטיביות</strong> — תיאור המציאות כמות שהיא, ולא לפי הטיות, דעות קדומות או ציפיות אישיות של הצופה.</li>
+</ol></div></div>
+<p><strong>מהי "רמת ניתוח" (Level of Analysis)?</strong> בספר (עמ' 8–9, תרשים 1.1) מובאת דוגמת הציור המפורסם <em>"מתרחצים באנייר"</em> של הצייר ז'ורז'-פייר סרה:</p>
+<ul>
+<li><strong>ברמה הכוללת/הרחבה ביותר:</strong> אפשר לתאר את התמונה בשמה ובשם הצייר (כדי לקבוע עם חבר להיפגש מולה במוזיאון). בפסיכולוגיה: חקר האדם השלם בהקשרים חברתיים ותרבותיים מורכבים (הבדלים בין-תרבותיים באלימות, שורשי דעות קדומות, השלכות של מחלת נפש).</li>
+<li><strong>ברמה מפורטת יותר (בינונית):</strong> אפשר לתאר את הדמויות המשתזפות על גדות הנהר ואלו שבמים. בפסיכולוגיה: יחידות התנהגות קטנות ומצומצמות — מהירות תגובה לאור אדום ברמזור, תנועות עין בזמן קריאה, שגיאות דקדוק של ילדים ברכישת שפה.</li>
+<li><strong>ברמה המפורטת ביותר (מיקרו):</strong> אפשר לתאר את הטכניקה של סרה — נקודות צבע זעירות (אם החבר רוצה להעתיק את הציור במדויק). בפסיכולוגיה: היסודות הביולוגיים של ההתנהגות — איתור אזורי מוח לאחסון זיכרון, שינויים ביוכימיים בלמידה, ומסלולים חושיים לראייה ולשמיעה.</li>
+</ul>
+<p>כל רמת ניתוח עונה על שאלה אחרת, וצירוף כל הרמות יחד בונה תמונה שלמה של טבע האדם.</p>
+<h4 id="sec-7">מטרה 2: להסביר את ההתנהגות (Explain)</h4>
+<p>בעוד תיאורים חייבים להיצמד למה שאפשר לקלוט בחושים, <strong>הסברים חורגים במכוון מעבר לנצפה</strong> כדי להבין <em>מדוע</em> ו<em>כיצד</em> ההתנהגות מתרחשת — ולאתר דפוסים קבועים וסיבות על בסיס <strong>תיאוריה</strong>.</p>
+<p>הספר (עמ' 9–10) מדגיש שתי הבחנות מרכזיות במטרת ההסבר:</p>
+<ol>
+<li><strong>שילוב בין גורמים קובעים פנימיים לגורמים חיצוניים:</strong><ul><li><strong>גורמים פנימיים (בתוך היחיד):</strong> מבנה גנטי, מוטיבציה, רמת אינטליגנציה, הערכה עצמית, נטייה לנטילת סיכונים.</li><li><strong>גורמים חיצוניים (מחוץ לאורגניזם / בסביבה):</strong> ילד שמנסה לרצות מורה בשביל פרס, נהג המתוסכל והופך עוין בגלל פקק תנועה, לחץ חברתי.</li><li><strong>הסבר משולב:</strong> כמעט תמיד פסיכולוגים מביאים בחשבון את <strong>שני סוגי הגורמים יחד</strong>. למשל, כדי להסביר <strong>מדוע אנשים מתחילים לעשן</strong>, בודקים גם נטייה אישית לנטילת סיכונים (פנימי), גם לחץ חברתי סביבתי (חיצוני), וגם את השילוב ביניהם.</li></ul></li>
+<li><strong>איתור סיבה עיקרית אחת המסבירה מקבץ התנהגויות שונות (עבודת ה"שרלוק הולמס"):</strong><br>בספר (עמ' 9–10) מובאת דוגמת <strong>השותף לחדר</strong> שאינו מצביע בכיתה למרות שהוא מוכן תמיד, אינו מזמין בחורה לרקוד במסיבות, אינו מגן על דעותיו בוויכוחים ונמנע משיחות חולין בארוחות. המרצה שגה וייחס זאת לחוסר מוטיבציה או אינטליגנציה נמוכה, אך חוקר מיומן מחבר את הרמזים כמו הבלש שרלוק הולמס ומאתר מושג מסביר אחד: <strong>ביישנות</strong> (Zimbardo &amp; Radl, 1999).</li>
+</ol>
+<h4 id="sec-8">מטרה 3: לנבא את ההתנהגות (Predict)</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>ניבוי בפסיכולוגיה | Prediction</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 10–11, מדריך עמ' 19):</strong> ניבויים בפסיכולוגיה הם <strong>השערות בדבר הסיכויים (ההסתברות)</strong> להתרחשותה של התנהגות מסוימת בעתיד, או להימצאותו של <strong>קשר מסוים בין משתנים</strong>.</p></div></div>
+<p>כדי להבין ניבוי לעומק ולא ליפול במוקשים במבחן, שימי לב לשלוש נקודות קריטיות מהספר ומהמדריך:</p>
+<ol>
+<li><strong>הקשר ההדוק להסבר — אך גם האפשרות לניבוי ללא הסבר!</strong><ul><li><em>כשיש הסבר טוב:</em> הוא מאפשר לנבא במדויק (אם השותף לחדר אכן ביישן, ננבא שיחוש אי-נוחות בשיחה עם זר — ואם הוא דווקא "יתעורר לחיים", נדע שההסבר שלנו שגוי וצריך לשקול אותו מחדש!). כלומר, <strong>יכולת הניבוי היא המבחן לאיכות ההסבר</strong>.</li><li><em>ניבוי גם בלי להבין את הסיבה:</em> מדריך הלמידה (עמ' 19) מדגיש נקודה עדינה שמופיעה רבות במבחנים — <strong>לעיתים ניתן לזהות חזאים שמנבאים התנהגות גם בלי לדעת מדוע הם פועלים</strong>. הדוגמה הרשמית במדריך: <strong>תרופות פסיכיאטריות</strong> — לעיתים אנו יודעים לנבא בוודאות גבוהה שהתרופה מפחיתה חרדה, גם מבלי להבין במלואו את המנגנון הסיבתי המדויק שלה!</li></ul></li>
+<li><strong>דיוק והפרכה מדעית:</strong> ניבוי מדעי חייב להיות מנוסח בדיוק מרבי כדי שניתן יהיה להעמידו למבחן ולהפריך אותו אם אינו נתמך. בדוגמת הספר (עמ' 11): חוקר מנבא שתינוקות אדם וגורי קופים מעל גיל מסוים יראו חרדת זרים; כדי לדייק את הניבוי הוא משנה בשיטתיות את מאפייני "הזר" (זר מבוגר מול זר תינוק; זר מאותו מין מול מין אחר) ובוחן מתי החרדה עולה או יורדת.</li>
+<li><strong>ניבוי הסתברותי, לא ודאי:</strong> במדעי החברה ובפסיכולוגיה, בניגוד אולי לחוקי פיזיקה דטרמיניסטיים, הניבויים <strong>אינם מושלמים</strong> — הם מצביעים על <em>סיכוי גבוה יותר</em> (הסתברות) ולא על ודאות של 100%.</li>
+</ol>
+<h4 id="sec-9">מטרה 4: לפקח על ההתנהגות / לשנותה (Control)</h4>
+<p>חוקרים רבים רואים בפיקוח ובשליטה את המטרה המרכזית והחשובה ביותר. <strong>פיקוח (Control)</strong> במחקר פסיכולוגי אין פירושו "שליטה מניפולטיבית באנשים", אלא <strong>לגרום להתנהגות להתקיים או לחדול</strong> — להתחיל התנהגות רצויה, לשמר אותה, להפסיק התנהגות מזיקה, או להשפיע על צורתה, עוצמתה או קצב הופעתה.</p>
+<ul>
+<li><strong>ערך מדעי:</strong> הסבר סיבתי של התנהגות הופך למשכנע באמת כאשר אנו מצליחים ליצור תנאים השולטים בהתנהגות ומשנים אותה כצפוי.</li>
+<li><strong>ערך יישומי ואופטימיות פסיכולוגית:</strong> יכולת הפיקוח היא הבסיס לפיתוח <strong>התערבויות (Interventions)</strong> לשיפור איכות החיים — טיפול בהפרעות נפשיות (פרק 14), הפסקת עישון ואימוץ פעילות גופנית, חיזוק הקשר הורה-ילד, או עידוד הושטת עזרה במצבי חירום. הספר (עמ' 11) מציין שפסיכולוגים הם מטבעם חבורה אופטימית המאמינה שאפשר לשנות כמעט כל דפוס התנהגות בלתי רצוי בעזרת התערבות מתאימה.</li>
+</ul>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון וניתוח שאלה למחשבה 1 (מדריך עמ' 14 ו-18–19): אלימות ברשתות חברתיות</span></div><div class='callout-body'><p><strong>השאלה:</strong> כיצד יטפל פסיכולוג באלימות ברשתות חברתיות לפי כל אחת מארבע מטרות הפסיכולוגיה?</p>
+<div class='table-wrap'><table><thead><tr><th>מטרה</th><th>יישום מלא על אלימות ברשתות חברתיות (לפי תשובת המדריך)</th><th>דגש קריטי לבחינה (מתוך תשובה 1)</th></tr></thead><tbody><tr><td><strong>1. לתאר</strong></td><td>מדידת היקף התופעה באופן אובייקטיבי: למשל בדיקת קבוצות ווטסאפ של כיתות, ספירת מספר הקללות בכל קבוצה וחישוב ממוצע הקללות.</td><td><strong>אסור להסתפק ב"נראה לי ש..." או "אני מתרשם ש..."</strong> — חובה לגבש הגדרה אובייקטיבית ומדידה (הקדמה להגדרה אופרציונלית בפרק 2!).</td></tr><tr><td><strong>2. להסביר</strong></td><td>הצעת סיבה תיאורטית להתרחשות התופעה: למשל, האלימות נובעת מ<strong>הריחוק הפיזי מקורבן האלימות</strong> — כשאין רואים את האדם הנפגע מול העיניים, פוחתים המעצורים.</td><td>ההסבר חייב להישען על <strong>תיאוריה</strong>, ולכל התנהגות יכולים להיות כמה הסברים מתחרים שייבדקו במחקר.</td></tr><tr><td><strong>3. לנבא</strong></td><td>זיהוי חזאים לתופעה עתידית: למשל ניבוי שברשתות חברתיות (אינטראקציה מרחוק) תהיה כמות גבוהה יותר של אלימות מילולית מאשר במפגשים פנים אל פנים.</td><td>זכרי: ניבוי הוא <strong>הסתברותי</strong> (לא ודאי), ויכול להישען על גורם מסביר או על חזאי אמפירי שסיבתו טרם פוענחה.</td></tr><tr><td><strong>4. לפקח</strong></td><td>הצעת התערבות מעשית לשינוי ההתנהגות: למשל הוספת <strong>תמונת פנים קטנה של הכותב</strong> לצד כל הודעה (צמצום האנונימיות והריחוק), ובדיקה אם שיעור האלימות יורד.</td><td>פיקוח מתרגם את הידע מההסבר/הניבוי ל<strong>פעולה יזומה</strong> לשינוי שכיחות או עוצמת ההתנהגות.</td></tr></tbody></table></div>
+<p><strong>מיומנות למידה (מדריך עמ' 19):</strong> זוהי <strong>שאלת יישום</strong> — המוקד בה הוא <strong>הקישור המפורש</strong> בין הדוגמה (אלימות ברשתות) לבין כל אחת מ-4 המטרות. בנוסף, המדריך מראה שתשובה מלאה לא צריכה להתפזר, אלא להגדיר בקצרה כל מטרה ולקשר אותה ישירות למקרה.</p></div></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>מחקרי הפסיכולוגיה בחיינו (ספר עמ' 12): התאמה לקריירה והתאמת אדם–ארגון</span></div><div class='callout-body'><p>במסגרת <em>"הפסיכולוגיה בחיינו"</em> בסוף סעיף 1.1 (עמ' 12) מביא הספר שני יישומים קלאסיים שממחישים כיצד מחקר פסיכולוגי משרת את מטרות התיאור, הניבוי והפיקוח בקריירה:</p>
+<ol>
+<li><strong>שאלון נטיות תעסוקה של אדוארד סטרונג (Edward Strong, 1927; מעודכן 2004):</strong> סטרונג ביקש מאנשים שעסקו בהצלחה במקצועות שונים לסמן אילו פעילויות הם אוהבים ולא אוהבים, והשווה את דפוס תשובותיהם לכלל האוכלוסייה כדי לבנות סולמות השוואה (בגרסאות מאוחרות נוספו סולמות לנשים ולמקצועות חדשים). מחקרים (Hansen &amp; Dik, 2005) הראו שהשאלון מצליח <strong>לנבא</strong> בהצלחה מרשימה אילו עיסוקים יתאימו לתחומי העניין של האדם.</li>
+<li><strong>התאמת אדם–ארגון (Judge &amp; Cable, 1997):</strong> חוקרי פסיכולוגיה ארגונית בדקו את ההתאמה בין תכונת האישיות <strong>"נועם" (Agreeableness)</strong> (מנעים הליכות ונוח לבריות ועד קר ותוקפני) לבין <strong>התרבות הארגונית</strong> (תומכת בעבודת צוות לעומת תוקפנית ומכוונת תוצאות). <strong>הממצא:</strong> מועמדים בעלי ציון גבוה ב"נועם" העדיפו ארגונים בעלי תרבות תומכת עבודת צוות. <strong>המסקנה:</strong> הצלחה ומוטיבציה בקריירה אינן תלויות רק במוטיבציה הפנימית של העובד, אלא גם בהתאמה בין אישיותו וערכיו לבין סביבת הארגון.</li>
+</ol></div></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>מוקש מרכזי במבחן: ההבדל הדק בין "להסביר" לבין "לנבא" (ובין "לתאר" לבין "להסביר")</span></div><div class='callout-body'><p>אחת השאלות המכשילות ביותר בפרק 1 היא להבחין בין ארבע המטרות בתיאור מקרה:</p>
+<ul>
+<li><strong>איך מזהים "לתאר"?</strong> החוקר מודד, סופר, מתעד שכיחות, ממוצע או תבנית התנהגות ("נמצא ש-30% מהסטודנטים בודקים טלפון כל 5 דקות"). אין עדיין טענה ל<em>סיבה</em> ואין תחזית לעתיד.</li>
+<li><strong>איך מזהים "להסביר"?</strong> מופיעות מילים של סיבתיות ותיאוריה: <em>בגלל, נובע מ-, גורם ל-, משום ש-</em> ("התפרצויות הכעס נובעות ממחסור בשינה הפוגע בוויסות הרגשי").</li>
+<li><strong>איך מזהים "לנבא"?</strong> יש מבט אל העתיד או אל מקרים חדשים על בסיס קשר/חזאי: <em>צפוי ש-, סביר ש-, ככל ש-X גבוה יותר כך Y יהיה גבוה יותר</em> ("על סמך ציוני הפסיכומטרי ניתן לשער מי יצליח יותר בשנה א'"). <strong>זכרי:</strong> גם בלי לדעת <em>למה</em> יש קשר — זהו ניבוי!</li>
+<li><strong>איך מזהים "לפקח"?</strong> יש <strong>התערבות אקטיבית / שינוי תנאים / תכנית טיפולית</strong> שנועדה להגביר, להפחית או לשנות התנהגות ("הפעלת תכנית התערבות בבתי ספר להפחתת בריונות").</li>
+</ul></div></div>
+<hr class='divider'>
+<h2 id="sec-10">1.2 התפתחותה של הפסיכולוגיה המודרנית</h2>
+<blockquote class='quote-box'><em>"לפסיכולוגיה עבר ממושך אבל היסטוריה קצרה."</em> — <strong>הרמן אבינגהאוס (Hermann Ebbinghaus)</strong>, מחלוצי הפסיכולוגיה הניסויית (ספר עמ' 13).</blockquote>
+<p>מה משמעות האמירה המפורסמת הזו? <strong>ה"עבר הממושך"</strong> הוא אלפי השנים שבהן פילוסופים ואנשי רוח — מסוקרטס, אפלטון ואריסטו ביוון העתיקה (המאות ה-4–5 לפנה"ס) ועד מסורות היוגה ההודיות — שאלו שאלות עמוקות על התודעה, תפיסת המציאות, רצון חופשי, מקור השיגעון והיחס בין היחיד לקהילה, אך ללא כלים אמפיריים להכריע בהן. <strong>ה"היסטוריה הקצרה"</strong> החלה רק בשלהי המאה ה-19, כאשר חוקרים אימצו את <strong>שיטות המעבדה של הפיזיולוגיה והפיזיקה</strong> כדי לבדוק מדעית את אותן שאלות פילוסופיות.</p>
+<h3 id="sec-11">1.2.1 היסודות ההיסטוריים: צמיחת המעבדות והוויכוח בין סטרוקטורליזם לפונקציונליזם</h3>
+<h4 id="sec-12">אבני הדרך הראשונות (ספר עמ' 13)</h4>
+<ul>
+<li><strong>1879 — לייפציג, גרמניה:</strong> <strong>וילהלם וונדט (Wilhelm Wundt)</strong>, שהוכשר כפיזיולוג ועבר לחקור תודעה (חישה, תפיסה ומהירות תהליכים מנטליים פשוטים) וכבר פרסם את ספרו <em>"עקרונות הפסיכולוגיה הפיזיולוגית"</em>, ייסד את <strong>המעבדה הרשמית הראשונה לפסיכולוגיה ניסויית</strong>. אירוע זה נחשב לרגע הלידה של הפסיכולוגיה כמדע עצמאי. תלמידיו הקימו מעבדות דומות ברחבי העולם.</li>
+<li><strong>1883 — אוניברסיטת ג'ון הופקינס:</strong> המעבדה הפסיכולוגית הראשונה בצפון אמריקה.</li>
+<li><strong>1890:</strong> <strong>ויליאם ג'יימס (William James)</strong> מהרווארד (שלמד רפואה ולימד פילוסופיה) מפרסם את ספרו המונומנטלי בן שני הכרכים <em>"עקרונות הפסיכולוגיה"</em>, הנחשב לאחד הטקסטים החשובים בתולדות התחום.</li>
+<li><strong>1892:</strong> <strong>אדוארד טיצ'נר (Edward Titchener)</strong>, תלמידו של וונדט, מקים מעבדה באוניברסיטת קורנל ומביא את הגישה של וונדט לארה"ב; באותה שנה מייסד <strong>ג'. סטנלי הול (G. Stanley Hall)</strong> את <strong>האגודה האמריקנית לפסיכולוגיה (APA)</strong>. עד שנת 1900 כבר פעלו בצפון אמריקה יותר מ-40 מעבדות.</li>
+</ul>
+<p>עם הקמת התחום פרץ ויכוח רעיוני סוער בין שתי האסכולות הקלאסיות — <strong>הסטרוקטורליזם</strong> ו<strong>הפונקציונליזם</strong>. אמנם אף אחת מהן אינה קיימת היום בצורתה המקורית, אך הן עיצבו את השאלות המרכזיות של הפסיכולוגיה עד היום.</p>
+<h4 id="sec-13">הגישה הסטרוקטורליסטית (Structuralism — "תוכנה ומבנה התודעה")</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>סטרוקטורליזם ואינטרוספקציה | Structuralism &amp; Introspection</span></div><div class='callout-body'><ul>
+<li><strong>סטרוקטורליזם (Structuralism):</strong> גישה היסטורית שייסדו <strong>וונדט וטיצ'נר</strong>, השואפת לחקור את <strong>המבנה החבוי של התודעה</strong> וההתנהגות באמצעות פירוק החוויה המודעת ליסודותיה ומרכיביה הבסיסיים ביותר (בעיקר בתחום החישה והתפיסה). מדגישה את <strong>ה"מה"</strong> של התוכן המנטלי יותר מאשר את ה"למה" או ה"איך".</li>
+<li><strong>אינטרוספקציה (Introspection):</strong> כלי המחקר המרכזי של טיצ'נר והסטרוקטורליזם — <strong>התבוננות פנימית שיטתית ומבוקרת</strong>, שבה הנבדק בודק ומדווח במדויק על מחשבותיו ותחושותיו הפנימיות בתגובה לחוויות חושיות המוצגות לו במעבדה.</li>
+</ul></div></div>
+<p><strong>שיטות המחקר והמורשת של וונדט:</strong> חשוב להבחין בניואנס שמופיע בספר (עמ' 14): בניסויי המעבדה של <strong>וונדט</strong>, נבדקים הגיבו בתגובות פשוטות ומדידות ("כן"/"לא", לחיצה על כפתור) לגירויים שהשתנו באמצעות מכשירי מעבדה, כך שצופים בלתי-תלויים יכלו לשחזר את התוצאות ולקיים מדידה מדויקת וניתוח סטטיסטי. <strong>טיצ'נר</strong> העמיק את השימוש ב<strong>אינטרוספקציה</strong> במעבדה כדי לפרק את החוויה המודעת למרכיבי היסוד שלה (בדומה לכימיה שמפרקת חומר ליסודות בטבלה המחזורית).</p>
+<p><strong>שלוש הביקורות המרכזיות על הסטרוקטורליזם (ספר עמ' 15 — חשוב מאוד למבחן!):</strong></p>
+<ol>
+<li><strong>רדוקציוניזם (Reductionism):</strong> הגישה מצמצמת את כל החוויות האנושיות העשירות והמורכבות לכדי תחושות פשוטות ובסיסיות. <em>(הגדרה בספר עמ' 15: רדוקציוניזם הוא גישה להבנת תופעות מורכבות באמצעות פירוקן למרכיביהן הבסיסיים, מתוך הנחה שהשלם אינו אלא סכום חלקיו).</em></li>
+<li><strong>עוסק בחלקים בלבד (אלמנטליזם):</strong> הגישה מנסה להרכיב את השלם מפיסות ויסודות נפרדים, ואינה חוקרת ישירות התנהגויות מורכבות או שלמות.</li>
+<li><strong>מבוסס על התודעה המילולית בלבד:</strong> מכיוון שאינטרוספקציה נשענת על דיווח מילולי של מבוגרים מאומנים על תודעתם, היא <strong>מדירה ומתעלמת</strong> מחקר בני אדם שאינם יכולים לתאר מילולית את חווייתם הפנימית — כמו <strong>ילדים</strong> ו<strong>פגועי נפש</strong> — וכן מתעלמת לחלוטין מ<strong>חקר בעלי חיים</strong> (ובנוסף, דיווח פנימי סובייקטיבי קשה לשחזור אובייקטיבי).</li>
+</ol>
+<div class='callout callout-deep-dive' data-callout='deep-dive' style='--c-bg:#f0f9ff;--c-border:#0284c7;--c-title:#075985;'><div class='callout-header'><span class='callout-icon'>🔗</span><span class='callout-badge'>העמקה וחיבור לקורס</span><span class='callout-title'>החלופה הראשונה לסטרוקטורליזם: פסיכולוגיית הגשטאלט (מקס ורטהיימר, עמ' 15)</span></div><div class='callout-body'><p>הפסיכולוג הגרמני <strong>מקס ורטהיימר (Max Wertheimer)</strong> יצא ישירות נגד הרדוקציוניזם של הסטרוקטורליזם והציע את מושג ה<strong>גשטאלט (Gestalt)</strong> — התודעה תופסת חוויות כ<strong>תבניות מאורגנות שלמות</strong> ולא כסכום של חלקים פשוטים.</p>
+<ul>
+<li><strong>דוגמה מהספר:</strong> החוויה שלנו מצפייה בציור היא הרבה יותר מסכום של כמה מריחות צבע נפרדות ("השלם גדול מסכום חלקיו").</li>
+<li><strong>חיבור קדימה:</strong> נפגוש את עקרונות הגשטאלט בהרחבה ב<strong>פרק 4 (חישה ותפיסה)</strong> — עקרונות ההקבצה התפיסתית (סמיכות, דמיון, סגירות, המשכיות טובה, גורל משותף)!</li>
+</ul></div></div>
+<h4 id="sec-14">הגישה הפונקציונליסטית (Functionalism — "תודעה עם מטרה")</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>פונקציונליזם | Functionalism</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 15, מצגת שקף 6):</strong> גישה היסטורית בהובלת <strong>ויליאם ג'יימס</strong> (ובהשפעת דארווין) ו<strong>ג'ון דיואי</strong>, המתמקדת ב<strong>תפקיד (הפונקציה) והמטרה של התודעה וההתנהגות</strong> — כלומר כיצד התהליכים המנטליים וההרגלים הנלמדים מסייעים ליחיד <strong>להסתגל לסביבתו</strong> ולתפקד בה היטב.</p></div></div>
+<p>בעוד הסטרוקטורליסטים שאלו <em>"ממה בנויה התודעה?"</em>, הפונקציונליסטים שאלו: <strong><em>"מהי הפונקציה או המטרה של כל פעולה התנהגותית ותהליך תודעתי?"</em></strong></p>
+<ul>
+<li><strong>תודעה כ"זרם" ולא כ"מבנה סטטי":</strong> ג'יימס טען כי אי-אפשר להקפיא את התודעה ולפרק אותה לחלקים — התודעה <strong>זורמת בלא הרף</strong> (זרם התודעה) ומקיימת יחסי גומלין מתמידים עם הסביבה כדי לאפשר הסתגלות.</li>
+<li><strong>הרחבת גבולות הפסיכולוגיה והשיטה:</strong> ג'יימס הפחית מערכן של שיטות המעבדה הנוקשות של וונדט והעדיף <strong>תצפית</strong> בהתנהגות בסביבה הטבעית ויישום מעשי. לדעתו יש בפסיכולוגיה מקום לרגשות, לעצמי, לרצון, לערכים ואף לחוויה דתית מיסטית — תוך הכרה ב<strong>ייחודיותו של כל אדם</strong> (שאינה ניתנת לצמצום לנוסחאות). לפי ג'יימס, מטרת הפסיכולוגיה היא בעיקר <strong>הסבר</strong> ולאו דווקא בקרה ניסויית נוקשה.</li>
+<li><strong>תרומת ג'ון דיואי (John Dewey) לחינוך:</strong> הפילוסוף האמריקני ג'ון דיואי, אבי אסכולת הפונקציונליזם בארה"ב, יישם את התפיסה הפונקציונליסטית בחינוך והוביל את תנועת <strong>החינוך הפרוגרסיבי</strong> — מעבר מלמידה באמצעות שינון פסיבי אל <strong>למידה באמצעות עשייה</strong>, המעודדת סקרנות אינטלקטואלית והבנה מעשית.</li>
+</ul>
+<h4 id="sec-15">טבלת השוואה מלאה: סטרוקטורליזם מול פונקציונליזם (תשובה לשאלות 4–6 במדריך הלמידה)</h4>
+<div class='table-wrap'><table><thead><tr><th>ממד השוואה</th><th>הגישה הסטרוקטורליסטית (Structuralism)</th><th>הגישה הפונקציונליסטית (Functionalism)</th></tr></thead><tbody><tr><td><strong>חוקרים מרכזיים</strong></td><td><strong>וילהלם וונדט</strong> (מייסד המעבדה הראשונה, 1879) ותלמידו <strong>אדוארד טיצ'נר</strong>.</td><td><strong>ויליאם ג'יימס</strong> (בהשפעת צ'ארלס דארווין) ו<strong>ג'ון דיואי</strong> (יישום בחינוך).</td></tr><tr><td><strong>שאלת היסוד ומוקד החקירה</strong></td><td><strong>"מה?"</strong> — <strong>מבנה ותוכן התודעה</strong>: פירוק החוויה המודעת ליסודותיה הבסיסיים (חישה ותפיסה).</td><td><strong>"למה? / לשם מה?"</strong> — <strong>תפקיד (פונקציה) התודעה וההתנהגות</strong> בסיוע לאורגניזם <strong>להסתגל לסביבה</strong>.</td></tr><tr><td><strong>תפיסת התודעה</strong></td><td>אוסף של <strong>מבנים ומרכיבים בסיסיים</strong> שניתן לפרקם ולמפותם.</td><td><strong>זרם מתמשך של תהליכים משתנים</strong> המקיימים יחסי גומלין עם הסביבה (לא מבנים קבועים).</td></tr><tr><td><strong>שיטת המחקר המרכזית</strong></td><td>מחקרי <strong>מעבדה</strong> מבוקרים, מדידה מדויקת וכלי ה<strong>אינטרוספקציה</strong> (התבוננות פנימית מבוקרת).</td><td><strong>תצפית</strong> בהתנהגות בסביבה, הדגשת <strong>יישום מעשי</strong> (למשל בחינוך), והפחתת ערך הבקרה המעבדתית הנוקשה.</td></tr><tr><td><strong>תחומי עניין וגבולות</strong></td><td>מוגבלת לדיווח מילולי של מבוגרים מודעים (מתעלמת מילדים, פגועי נפש ובעלי חיים).</td><td>רחבה והוליסטית יותר: הרגלים נלמדים, רגשות, עצמי, רצון, ערכים, חינוך וייחודיות היחיד.</td></tr><tr><td><strong>מה משותף לשתיהן? (דמיון)</strong></td><td>שתיהן <strong>אסכולות היסטוריות קלאסיות</strong> (שאינן רווחות בצורתן המקורית כיום) שראו בפסיכולוגיה <strong>מדע עצמאי</strong>, שמו במרכז את <strong>חקר התודעה והחוויה המודעת</strong>, והניחו את היסודות לפסיכולוגיה המודרנית.</td><td><em>(כנ"ל)</em></td></tr></tbody></table></div>
+<div class='callout callout-example' data-callout='example' style='--c-bg:#ecfdf5;--c-border:#059669;--c-title:#065f46;'><div class='callout-header'><span class='callout-icon'>💡</span><span class='callout-badge'>דוגמה יומיומית ויישום</span><span class='callout-title'>איך שתי המורשות חיות יחד היום? דוגמת הפקת הדיבור (ספר עמ' 16)</span></div><div class='callout-body'><p>הספר ממחיש שהפסיכולוגיה המודרנית לא "בחרה צד" אלא משלבת בין <strong>מבנה</strong> ל<strong>תפקוד</strong>: נניח שאת רוצה להזמין חברה לצפות יחד במשחק כדורגל. המילים שתבחרי צריכות למלא את <strong>התפקוד (הפונקציה)</strong> הנכון (העברת מסר של הזמנה), אך הן גם חייבות להיות מאורגנות ב<strong>מבנה (סטרוקטורה)</strong> תחבירי ודקדוקי תקין. אם תאמרי <em>"לצפות רוצה במשחק היום אתנו את?"</em> — המילים קיימות אך המבנה שבור ולכן התפקוד נכשל! פסיכולוגים כיום חוקרים הן את המבנים והן את תפקודם.</p></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>מיומנות למידה ממדריך הלמידה (עמ' 15, מצגת שקף 15): איך מנתחים שאלה לפני שכותבים תשובה?</span></div><div class='callout-body'><p>לפני שאת עונה על שאלה פתוחה (או שאלת יישום מורכבת במבחן), פרַקי אותה ל-3 מרכיבים:</p>
+<ol>
+<li><strong>מילות הוראה:</strong> הפעולה המדויקת שהשאלה דורשת ממך — <em>הגדירו</em>, <em>השוו</em> (חייבים גם דמיון וגם שוני!), <em>נמקו</em>, <em>הדגימו</em>, <em>דונו</em>, <em>יישמו</em>.</li>
+<li><strong>תחום השאלה:</strong> הפרק והנושא התיאורטי שממנו שולפים את הידע (למשל: <em>יסודות היסטוריים — סטרוקטורליזם מול פונקציונליזם</em>).</li>
+<li><strong>מוקד השאלה:</strong> הנקודה הספציפית שבה התשובה חייבת להתמקד (למשל: לא לספר את כל הביוגרפיה של וונדט וג'יימס, אלא להתמקד בממדי ההשוואה שנשאלו — מוקד חקירה ושיטת מחקר).</li>
+</ol></div></div>
+<hr class='divider'>
+<h3 id="sec-16">1.2.2 שבע הגישות הפסיכולוגיות בנות זמננו</h3>
+<p>כמו שתי צופות שצופות באותו משחק כדורגל (עמ' 16–17) — אחת אוהדת נלהבת של קבוצה ואחת ששיחקה כדורגל בעבר — וכל אחת שמה לב לדברים אחרים ומפרשת את המשחק אחרת, כך <strong>שבע הגישות בנות זמננו</strong> הן שבע נקודות מבט תיאורטיות. כל גישה קובעת <strong>מה</strong> הפסיכולוג מחפש, <strong>איפה</strong> הוא מחפש, ו<strong>באילו שיטות מחקר</strong> הוא משתמש. חשוב מאוד לזכור (ספר עמ' 17 ו-24): רוב הפסיכולוגים כיום אינם כלואים בגישה אחת בלבד, אלא <strong>משלבים מושגים וכלים ממספר גישות</strong> (למשל שימוש בהדמיה מוחית מהגישה הביולוגית כדי לבדוק תוצאות טיפול פסיכולוגי או הבדלי אישיות).</p>
+<p>בואי נבין לעומק כל אחת משבע הגישות — כולל <strong>כל ההרחבות שצוות הקורס הוסיף במדריך הלמידה (טבלה 2, עמ' 20–21)</strong> (שלעיתים אינן מופיעות בספר עצמו, אך מחייבות לבחינה!):</p>
+<hr class='divider'>
+<h4 id="sec-17">1. הגישה הפסיכודינמית (Psychodynamic Perspective)</h4>
+<ul>
+<li><strong>חוקר מרכזי:</strong> הרופא הווינאי <strong>זיגמונד פרויד (Sigmund Freud, 1856–1939)</strong>; ובהמשך גם בתו <strong>אנה פרויד</strong> ותיאורטיקנים <strong>ניאו-פרוידיאניים</strong> שהרחיבו את התיאוריה להשפעות ואינטראקציות חברתיות לאורך כל מעגל החיים.</li>
+<li><strong>כוחות המעצבים את ההתנהגות:</strong> ההתנהגות מונעת על-ידי <strong>כוחות פנימיים עוצמתיים</strong> — אינסטינקטים מולדים, דחפים ביולוגיים וקונפליקטים מתמידים בין <strong>צורכי היחיד</strong> (דחפים) לבין <strong>דרישות החברה המופנמות</strong>. מצבי מחסור, עוררות וקונפליקט מניעים את האדם כמו שדלק מניע מכונית, ו<strong>המטרה העיקרית של כל פעולה היא הפחתת מתח</strong> — ברגע שהצורך סופק והמתח ירד, הדחף נחלש והפעולה נעצרת.</li>
+<li><strong>יחס למודע וללא-מודע:</strong> פרויד היה הראשון שהכיר בכך ש<strong>טבע האדם אינו תמיד רציונלי</strong>, ושלעיתים קרובות ההתנהגות היא תוצאה של <strong>מניעים לא-מודעים</strong> (הנחשפים למשל ב<strong>ניתוח חלומות</strong> וב<strong>פליטות פה</strong> — מצגת שקף 8). העקרונות שגיבש חלים לדעתו על התנהגות נורמלית ואבנורמלית כאחת.</li>
+<li><strong>שיטת המחקר (דגש קריטי ממדריך עמ' 20!):</strong> <strong>פרויד לא נעזר בשיטה המדעית הניסויית!</strong> הוא הסתמך על <strong>עבודתו הקלינית</strong> (תיאורי מקרה) עם מטופלים בעלי הפרעות נפשיות כדי לפתח את המודלים שלו.</li>
+<li><strong>דגש על זמן:</strong> <strong>העבר — ובמיוחד הילדות המוקדמת</strong> — מעצב את האישיות הבוגרת. <em>(לעומתו, ניאו-פרוידיאניים הרחיבו את ההתייחסות לכל שלבי החיים).</em></li>
+<li><strong>איך היא מסבירה תוקפנות? (ספר עמ' 23):</strong> תגובה של תסכול שמקורו בחסימת הנאה (למשל בידי סמכות לא מוצדקת), או <strong>העתקה (Displacement)</strong> של עוינות שהבוגר חש לראשונה כלפי הוריו בילדותו.</li>
+</ul>
+<hr class='divider'>
+<h4 id="sec-18">2. הגישה הביהביוריסטית / ההתנהגותית (Behaviorist / Behavioral Perspective)</h4>
+<ul>
+<li><strong>חוקרים מרכזיים:</strong> <strong>ג'ון ב. ווטסון (John B. Watson, 1878–1958)</strong> — אבי הגישה, שטען שהמדע הפסיכולוגי חייב לחקור אך ורק <strong>התנהגות נצפית</strong> ולחפש חוקים כלליים המשותפים לכל המינים; ו<strong>ב.פ. סקינר (B. F. Skinner, 1904–1990)</strong> — שהוסיף את ניתוח <strong>תוצאות ההתנהגות</strong> (חיזוקים ועונשים) והרחיב מאוד את השפעת הגישה.</li>
+<li><strong>כוחות המעצבים את ההתנהגות:</strong> <strong>גירויי סביבה ספציפיים</strong> ותוצאות ההתנהגות שולטים בהתנהגות. הניתוח הביהביוריסטי עובר שלושה שלבים מדויקים (עמ' 18):</li>
+</ul>
+<ol>
+<li><strong>תנאי הסביבה המקדימים (Antecedents):</strong> מה מכשיר את הקרקע להופעת התגובה או להימנעות ממנה.</li>
+<li><strong>התגובה ההתנהגותית הגלויה (Behavior):</strong> הפעולה הנצפית עצמה — מושא המחקר המרכזי.</li>
+<li><strong>התוצאות הנצפות של התגובה (Consequences):</strong> מה קורה בעקבות ההתנהגות וכיצד זה משנה את הסבירות שתחזור בעתיד. <em>(דוגמת הספר: כיצד קנסות מדורגים על נהיגה במהירות מופרזת משנים את הסבירות שהנהג ינהג בזהירות).</em></li>
+</ol>
+<ul>
+<li><strong>יחס למודע וללא-מודע (דגש קריטי ממדריך עמ' 20!):</strong> <strong>המונח אינו רלוונטי לגישה זו</strong> — לפי הביהביוריזם כל התנהגות היא תוצר של <strong>למידה</strong>, ולכן <strong>אין "חלקים לא-מודעים"</strong> בנפש.</li>
+<li><strong>שיטת המחקר:</strong> <strong>ניסויים קפדניים ומבוקרים</strong> עם משתנים מוגדרים היטב ותקנים מחמירים לראיות — חלק ניכר מהם נערך ב<strong>בעלי חיים</strong>, מתוך הנחה שהחוקים הבסיסיים של למידה והתנהגות משותפים לכל המינים ותקפים גם לבני אדם.</li>
+<li><strong>דגש על זמן:</strong> <strong>משתני הסביבה בעבר ובהווה</strong> (היסטוריית החיזוקים מהעבר + הגירויים והתוצאות בהווה) מעצבים את ההתנהגות.</li>
+<li><strong>מורשת מעשית:</strong> הדגשת המחקר הניסויי המדויק, גישה הומנית יותר בחינוך ילדים (חיזוק חיובי במקום עונש), טיפולים חדשים בהפרעות התנהגות, וקווים מנחים לקהילות אוטופיות.</li>
+<li><strong>איך היא מסבירה תוקפנות? (ספר עמ' 23):</strong> תוצאה של <strong>חיזוק</strong> תגובות תוקפניות בעבר (כמו ילד שמכה חברים ומקבל על כך תשומת-לב יתרה), וכן למידה מתוך חשיפה (ילדים להורים מתעללים לומדים להיות הורים מתעללים).</li>
+</ul>
+<hr class='divider'>
+<h4 id="sec-19">3. הגישה ההומניסטית (Humanistic Perspective)</h4>
+<ul>
+<li><strong>חוקרים מרכזיים:</strong> <strong>קארל רוג'רס (Carl Rogers, 1902–1987)</strong> ו<strong>אברהם מאסלו (Abraham Maslow, 1908–1970)</strong>. צמחה בשנות ה-50 של המאה ה-20 כ"כוח שלישי" — <strong>חלופה ביקורתית הן לפסיכודינמיקה</strong> (שראתה אדם נשלט על-ידי דחפים יצריים שליליים) <strong>והן לביהביוריזם</strong> (שראה אדם מופעל פסיבית על-ידי גירויי סביבה).</li>
+<li><strong>כוחות המעצבים את ההתנהגות:</strong> בני אדם הם <strong>יצורים פעילים, טובים מיסודם ובעלי חופש בחירה</strong>, בעלי נטייה מולדת לצמיחה, לבריאות נפשית ולהתפתחות חיובית (רוג'רס, בסיוע סביבה תומכת) ול<strong>מימוש עצמי (Self-Actualization)</strong> — מושג שטבע מאסלו לציון הדחף הטמון בכל אדם למצות את הפוטנציאל שלו במלואו. ההתנהגות מושפעת מנפש האדם בשילוב הכוחות החברתיים הפועלים עליו.</li>
+<li><strong>גישה הוליסטית (Holistic):</strong> <em>(הגדרה בספר עמ' 19: גישה המתמקדת בשלם ורואה בו יותר מסכום חלקיו)</em>. ההומניסטים אינם מפרקים את האדם למשתנים מבודדים במעבדה, אלא מתבוננים ב<strong>אדם כהוויה שלמה</strong> (נפש, גוף, התנהגות, תרבות). הם מדמים את גישתם ל<strong>שמרים</strong> המסייעים לפסיכולוגיה "לתפוח" ולהתעלות מעל ההתמקדות בצדדים השליליים והחייתיים של האדם.</li>
+<li><strong>יחס למודע וללא-מודע (דגש ממדריך עמ' 20!):</strong> מתמקדת בעיקר ב<strong>כוחות המודעים</strong> (בחירה, חוויה סובייקטיבית), אך מעצם היותה <strong>גישה הוליסטית</strong> היא מתייחסת לכל הכוחות המשפיעים — <strong>מודעים ולא-מודעים כאחד</strong>.</li>
+<li><strong>שיטת המחקר:</strong> <strong>דיווח סובייקטיבי</strong>, התחקות אחר דפוסים בתולדות החיים, הישענות על תחומי רוח (<strong>ספרות, היסטוריה ואמנות</strong>), ושימוש ב<strong>מחקרים נרטיביים</strong> (הבוחנים כיצד האדם מספר את סיפור חייו האישי — מדריך עמ' 20).</li>
+<li><strong>דגש על זמן:</strong> מתמקדת ב<strong>כל שלבי חייו של האדם</strong> (עם זאת, <strong>רוג'רס</strong> מדגיש את השפעת <strong>הסביבה ההורית</strong> בהתפתחות האישיות, ובכך נותן משקל רב יותר ל<strong>עבר</strong>).</li>
+<li><strong>איך היא מסבירה תוקפנות? (ספר עמ' 23):</strong> מחפשת אחר ערכים אישיים ותנאים חברתיים שבהם — במקום חוויות של צמיחה והתפתחות — נוצרות השקפות מגבילות המעכבות מימוש עצמי ומולידות תוקפנות.</li>
+</ul>
+<hr class='divider'>
+<h4 id="sec-20">4. הגישה הקוגניטיבית (Cognitive Perspective)</h4>
+<ul>
+<li><strong>מעמדה היום:</strong> נולדה ב<strong>"מהפכה הקוגניטיבית"</strong> כקריאת תגר על מגבלות הביהביוריזם (שהתעלם ממה שקורה בתוך הראש), ונחשבת בעיני חוקרים רבים ל<strong>גישה הדומיננטית כיום בפסיכולוגיה</strong> (עמ' 19).</li>
+<li><strong>כוחות המעצבים את ההתנהגות:</strong> <strong>החשיבה האנושית ותהליכי עיבוד המידע והידיעה</strong> — קשב, תפיסה, זיכרון, שפה, הבנה, פתרון בעיות וקבלת החלטות.<ul><li><strong>מציאות סובייקטיבית:</strong> היחיד אינו מגיב למציאות האובייקטיבית-פיזית כשלעצמה, אלא <strong>למציאות כפי שהיא נתפסת ומפורשת במציאות הסובייקטיבית שלו</strong> (על מחשבותיו ודמיונו).</li><li><strong>לא רק העבר קובע:</strong> בניגוד לביהביוריזם, רק <em>מקצת</em> ההתנהגות נקבעת מתוצאות העבר; חלק משמעותי נובע מ<strong>דרכי חשיבה חדשות</strong> ומהיכולת לדמיין חלופות לעתיד.</li><li><strong>חשיבה היא גם תוצאה וגם סיבה לפעולות! (עמ' 19, מצגת שקף 11 — קריטי למבחן!):</strong></li><li><em>מחשבה כתוצאה של פעולה:</em> תחושת <strong>חרטה</strong> שמתעוררת בך לאחר שפגעת בחברה.</li><li><em>מחשבה כסיבה לפעולה:</em> החלטה <strong>להתנצל</strong> בעקבות תחושת החרטה הזו.</li></ul></li>
+<li><strong>יחס למודע וללא-מודע (מדריך עמ' 20):</strong> מתמקדת בתהליכי חשיבה — <strong>חלקם מודעים</strong> (פתרון בעיה מכוון) ו<strong>חלקם אוטומטיים שאינם מודעים לנו</strong> (למשל עיבוד מהיר של מילים בקריאה מיומנת).</li>
+<li><strong>שיטת המחקר:</strong> <strong>ניסויים קפדניים ומבוקרים</strong> הבוחנים את השפעת תהליכים קוגניטיביים על התנהגות (הסקת מסקנות על תהליכים פנימיים דרך רמזי התנהגות כמו זמני תגובה ודיוק, וכן מדידת זרימת דם במוח במשימות קוגניטיביות).</li>
+<li><strong>דגש על זמן:</strong> מדגישה בעיקר את תהליכי החשיבה המתרחשים ב<strong>הווה</strong>, תוך הכרה בהשפעת <strong>העבר</strong> על עיצוב דפוסי החשיבה והזיכרון.</li>
+<li><strong>איך היא מסבירה תוקפנות? (ספר עמ' 23):</strong> חוקרת מחשבות עוינות, פנטזיות ודימויים תוקפניים וכוונות פגיעה, וכן בוחנת כיצד חשיפה לאלימות בקולנוע ובווידאו משפיעה על <strong>עמדות ותפיסות</strong> בנושאי אלימות, נשק ומלחמה.</li>
+</ul>
+<hr class='divider'>
+<h4 id="sec-21">5. הגישה הביולוגית (Biological Perspective)</h4>
+<ul>
+<li><strong>כוחות המעצבים את ההתנהגות:</strong> <strong>פעילויות חשמליות וכימיות המתרחשות בגופנו</strong> (בתוך תאי העצב וביניהם), וכן תפקוד <strong>הגנים, המוח, מערכת העצבים והמערכת האנדוקרינית (ההורמונלית)</strong>.</li>
+<li><strong>הנחת יסוד רדוקציוניסטית וממוקדת-מיקרו (עמ' 20):</strong> ניתן להבין גם תופעות פסיכולוגיות וחברתיות מורכבות באמצעות פירוקן ליחידות פיזיקליות וביוכימיות קטנות יותר — זוהי <strong>רמת הניתוח המדויקת ביותר</strong> (למשל, אילו שינויים עצביים התרחשו במוחך בזמן שלמדת לקרוא!). גם <strong>ניסיון ולמידה</strong> משנים התנהגות <em>בגלל</em> שהם מחוללים שינוי ממשי במבנים ובתהליכים הביולוגיים שבמוח.</li>
+<li><strong>שני תתי-תחומים מרכזיים שחובה להבחין ביניהם (עמ' 20 — שאלת "בחנו את עצמכם" בספר!):</strong><ul><li><strong>מדעי המוח ההתנהגותיים (Behavioral Neuroscience):</strong> מנסים להבין את תהליכי המוח המונחים בבסיס התנהגויות כמו <strong>חישה, למידה ורגש</strong>.</li><li><strong>מדעי המוח הקוגניטיביים (Cognitive Neuroscience):</strong> מחקר רב-תחומי (הנשען על פריצות דרך בהדמיה מוחית) של אזורי המוח האחראים על <strong>פונקציות קוגניטיביות גבוהות</strong> כמו <strong>זיכרון ושפה</strong>.</li></ul></li>
+<li><strong>יחס למודע וללא-מודע (מדריך עמ' 21):</strong> <strong>אין התייחסות</strong> לממד זה.</li>
+<li><strong>שיטת המחקר:</strong> חקר תהליכים פיזיולוגיים ומבנים ביולוגיים המעורבים בחשיבה ובהתנהגות (הדמיה מוחית, גרייה, מדידת הורמונים וגנטיקה).</li>
+<li><strong>דגש על זמן:</strong> בוחנת שינויים פיזיולוגיים/ביולוגיים כתלות ב<strong>גיל ובזמן חשיפה</strong>.</li>
+<li><strong>איך היא מסבירה תוקפנות? (ספר עמ' 23):</strong> חוקרת מערכות ואזורים ספציפיים במוח (למשל גריית אזורים ותיעוד תגובות הרסניות), בדיקת חריגויות במוחם של רוצחים סדרתיים, או קשר בין תוקפנות לשינויים הורמונליים (כגון שלבי המחזור החודשי).</li>
+</ul>
+<hr class='divider'>
+<h4 id="sec-22">6. הגישה האבולוציונית (Evolutionary Perspective)</h4>
+<ul>
+<li><strong>חוקר מרכזי (מקור ההשראה):</strong> <strong>צ'ארלס דארווין (Charles Darwin, 1809–1882)</strong> ותיאוריית ההתפתחות לפי <strong>עקרון הברירה הטבעית (Natural Selection)</strong>: אורגניזמים בעלי תכונות המותאמות טוב יותר לסביבתם שורדים ומעמידים יותר צאצאים (מעבירים את הגנים שלהם הלאה), וכך במרוצת הדורות המינים משתנים לכיוון התכונות הסתגלניות יותר.</li>
+<li><strong>כוחות המעצבים את ההתנהגות:</strong> <strong>תהליכי הסתגלות לסביבה</strong> שהתפתחו לאורך מיליוני שנות אבולוציה. כשם שיכולות פיזיות התפתחו לשרת הישרדות ורבייה, כך גם <strong>היכולות והמנגנונים המנטליים</strong> שלנו התפתחו כדי לפתור את <strong>בעיות ההסתגלות של האדם הקדמון</strong> — במהלך <strong>99% מהאבולוציה האנושית</strong> היינו <strong>ציידים-לקטים</strong> בקבוצות קטנות בעידן ה<strong>פלייסטוקן</strong> (לפני כ-2 מיליון שנה עד לפני כ-10,000 שנה). בעיות ההסתגלות המרכזיות היו: התרחקות מטורפים וטפילים, ליקוט מזון וסחר חליפין, מציאת בני זוג והחזקה בהם, וגידול צאצאים בריאים.</li>
+<li><strong>יחס למודע וללא-מודע (מדריך עמ' 21 — נקודה מרתקת ומפתיעה!):</strong> הגישה טוענת להפעלת <strong>מנגנונים התנהגותיים כלליים שאיננו מודעים להם</strong> שהם פרי האבולוציה! <em>דוגמה רשמית ממדריך הלמידה (עמ' 21):</em> קיימת הסכמה רחבה בקרב בני אדם מה נתפס כ<strong>אטרקטיבי</strong> — לפי ההסבר האבולוציוני, <strong>בלי שנהיה מודעים לכך</strong>, מראה אטרקטיבי משדר העברה גנטית "רצויה" ובריאות.</li>
+<li><strong>שיטת המחקר (ומגבלתה הייחודית!):</strong> חקר השינויים בתהליכים הפסיכולוגיים לאורך שנים רבות. <strong>מגבלה מתודולוגית (ספר עמ' 21):</strong> חוקרים אבולוציוניים <strong>אינם יכולים לערוך ניסוי שבו הם "משנים את מהלך האבולוציה"</strong> במעבדה, ולכן הם נדרשים לדרכים יצירתיות והסקות עקיפות כדי לספק ראיות לתיאוריות שלהם.</li>
+<li><strong>דגש על זמן:</strong> <strong>העבר הרחוק (האבולוציוני)</strong> — תהליכים שהתרחשו לאורך מיליוני שנים ומשפיעים על התנהגותנו היום (למשל טענה שתפקידי מגדר הם תולדת האבולוציה ולא רק לחץ חברתי עכשווי).</li>
+<li><strong>איך היא מסבירה תוקפנות? (ספר עמ' 23):</strong> בוחנת באילו תנאים התנהגות תוקפנית הייתה <strong>אדפטיבית</strong> (העניקה יתרון הישרדותי/רבייתי) לאדם הקדמון, ומאתרת מנגנונים פסיכולוגיים המפעילים תוקפנות באופן סלקטיבי בתנאים דומים.</li>
+</ul>
+<hr class='divider'>
+<h4 id="sec-23">7. הגישה החברתית-תרבותית (Sociocultural Perspective)</h4>
+<ul>
+<li><strong>מדוע היא צמחה?</strong> כתגובה ישירה לביקורת חריפה על המחקר הפסיכולוגי הקלאסי (Gergen et al., 1996), שרוב רובו הושתת על תפיסה מערבית של טבע האדם ונערך על אוכלוסייה צרה בלבד: <strong>אמריקנים לבנים מן המעמד הבינוני</strong>.</li>
+<li><strong>כוחות המעצבים את ההתנהגות:</strong> <strong>הסביבה החברתית-תרבותית</strong> — ערכים, נורמות, שפה ומסגרות תרבותיות מעצבים את הסיבות להתנהגות ואת תוצאותיה.</li>
+<li><strong>יחס למודע וללא-מודע / דגש על זמן (מדריך עמ' 21):</strong> <strong>שתי השאלות אינן רלוונטיות</strong> לגישה זו.</li>
+<li><strong>שיטת המחקר:</strong> שימוש בשיטה המדעית ב<strong>מחקר בין-תרבותי</strong> (השוואה בין מדינות שונות — כגון שיפוט מוסרי בארה"ב מול הודו; וגם השוואה בין קבוצות תרבותיות שונות <strong>בתוך אותה מדינה</strong> — כגון שכיחות הפרעות אכילה בקרב בני נוער לבנים לעומת אפרו-אמריקנים בארה"ב!) במטרה לבדוק <strong>מידת האוניברסליות</strong> של תיאוריות פסיכולוגיות: האם הן חלות על כל בני האדם או רק על תרבויות מסוימות.</li>
+<li><strong>איך היא מסבירה תוקפנות? (ספר עמ' 23):</strong> בודקת כיצד בני תרבויות שונות מבטאים תוקפנות ומפרשים אותה, וכיצד כוחות ונורמות תרבותיות משנים את הסבירות להתרחשותה.</li>
+</ul>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>שני מחקרי חובה המדגימים את הגישה החברתית-תרבותית (ספר עמ' 22 ו-25)</span></div><div class='callout-body'><p><strong>1. מחקר האנתרופולוג ברוניסלב מלינובסקי (Malinowski, 1927) — ביקורת על האוניברסליות של פרויד:</strong></p>
+<ul>
+<li><strong>שאלת המחקר:</strong> האם התיאוריה הפסיכודינמית של פרויד (המציבה את האב כדמות הסמכות המרכזית במשפחה) היא אוניברסלית לכל בני האדם, או תלויה בתרבות וינה של תקופתו?</li>
+<li><strong>הממצא:</strong> מלינובסקי תיעד את חיי המשפחה ב<strong>איי טרובריאנד (גינאה החדשה)</strong> וגילה ששם <strong>הסמכות המשפחתית נמצאת בידי האם</strong> (ולא בידי האב).</li>
+<li><strong>המסקנה:</strong> חלק מטענות האוניברסליות של הגישה הפסיכודינמית אינן תקפות בכל תרבות; יש להיזהר מהכללת יתר המתעלמת משונות תרבותית.</li>
+</ul>
+<p><strong>2. מחקר שיטס ולוגר (Sheets &amp; Lugar, 2005) — "חשיבה ביקורתית בחיינו: מדוע חברויות מסתיימות?" (שאלה 8 במדריך!):</strong></p>
+<ul>
+<li><strong>מהלך המחקר:</strong> החוקרים בדקו מהם האירועים הגורמים לחברויות קרובות להסתיים (תחרות על רקע רומנטי, התנהגות מזלזלת, בגידה/מעילה באמון) תחילה בקרב <strong>400 סטודנטים בארצות-הברית</strong>, ובהמשך — כדי לבדוק הכללה בין-תרבותית — גם בקרב <strong>סטודנטים ברוסיה</strong>.</li>
+<li><strong>הממצאים:</strong><ul><li>בקרב סטודנטים ב<strong>ארה"ב</strong>, הגורמים הנפוצים ביותר לסיום חברות היו <strong>תחרות על רקע רומנטי</strong> ("שכבה עם החבר שלי") ו<strong>התנהגות מזלזלת</strong> ("הרשה לחברים להפוך לי את החדר").</li><li>בקרב סטודנטים ב<strong>רוסיה</strong>, הגורם הראשון במעלה היה <strong>מעילה באמון</strong> ("גילה את כל הסודות שלי"). החוקרים שיערו שהרגישות הגבוהה ברוסיה להפרת אמון קשורה ל<strong>היסטוריה הטוטליטארית של רוסיה</strong>, שבה בגידה של חבר יכלה לסכן חיי אדם.</li></ul></li>
+<li><strong>שתי המשמעויות לחשיבה ביקורתית (תשובה מלאה לשאלה 8 במדריך!):</strong></li>
+</ul>
+<ol>
+<li><strong>בחינת גבולות ההכללה:</strong> חשיבה ביקורתית מחייבת לשאול עד כמה ממצא שנאסף בתרבות אחת תקף וניתן להכללה לאוכלוסיות אחרות (תפקידה של הגישה החברתית-תרבותית).</li>
+<li><strong>רגישות תרבותית בחיי היומיום:</strong> מאחר שרובנו חיים בסביבות רב-תרבותיות, הבנה פסיכולוגית בין-תרבותית עוזרת לנו לגלות רגישות לאופן שבו אנשים מתרבויות שונות מפרשים אמון, כבוד ויחסים ולקבל החלטות מושכלות יותר.</li>
+</ol></div></div>
+<hr class='divider'>
+<h4 id="sec-24">טבלת העל להשוואת שבע הגישות (מבוססת ישירות על טבלה 2 ותשובה 2 במדריך הלמידה עמ' 20–21 + טבלה 1.1 בספר עמ' 24)</h4>
+<div class='table-wrap'><table><thead><tr><th>הגישה (וחוקרים)</th><th>כוחות המעצבים התנהגות</th><th>יחס למודע / לא-מודע</th><th>שיטת מחקר</th><th>דגש על זמן (עבר/הווה)</th><th>הסבר לדוגמת התוקפנות (עמ' 23)</th></tr></thead><tbody><tr><td><strong>פסיכודינמית</strong> <em>(פרויד)</em></td><td>אינסטינקטים מולדים, דחפים ביולוגיים וקונפליקטים עם צורכי החברה; המטרה: הפחתת מתח.</td><td><strong>מרכזי:</strong> טבע האדם אינו תמיד רציונלי; התנהגות נובעת לעיתים קרובות מ<strong>מניעים לא-מודעים</strong>.</td><td><strong>לא נעזר בשיטה המדעית;</strong> הסתמך על עבודה קלינית עם מטופלים בעלי הפרעות נפשיות.</td><td><strong>העבר</strong> (ילדות מוקדמת) מעצב את האישיות הבוגרת.</td><td>תסכול מחסימת הנאה או העתקת עוינות מההורים בילדות.</td></tr><tr><td><strong>ביהביוריסטית</strong> <em>(ווטסון, סקינר)</em></td><td><strong>גירויי סביבה</strong> ותוצאות ההתנהגות (גירוי ← תגובה ← תוצאה).</td><td><strong>לא רלוונטי:</strong> כל התנהגות היא תוצר למידה; <strong>אין חלקים לא-מודעים</strong>.</td><td><strong>ניסויים קפדניים</strong> עם משתנים מוגדרים לחיפוש חוקי ההתנהגות הנצפית (גם בבעלי חיים).</td><td>משתני הסביבה ב<strong>עבר ובהווה</strong>.</td><td>חיזוק תגובות תוקפניות בעבר (תשומת-לב) או למידה מהורים מתעללים.</td></tr><tr><td><strong>הומניסטית</strong> <em>(רוג'רס, מאסלו)</em></td><td>האדם טוב מיסודו, בעל <strong>חופש בחירה</strong>, נטייה מולדת לצמיחה ו<strong>מימוש עצמי</strong>; שילוב נפש וכוחות חברתיים.</td><td>דגש בעיקר על <strong>המודע</strong>, אך כגישה <strong>הוליסטית</strong> מתייחסת למודע וללא-מודע כאחד.</td><td>דיווח סובייקטיבי, <strong>מחקרים נרטיביים</strong> (סיפור אישי), והישענות על ספרות, היסטוריה ואמנות.</td><td><strong>כל שלבי החיים</strong> (רוג'רס שם דגש רב יותר על <strong>העבר</strong> — הסביבה ההורית).</td><td>ערכים ותנאים חברתיים מגבילים המעכבים צמיחה ומימוש עצמי.</td></tr><tr><td><strong>קוגניטיבית</strong></td><td><strong>תהליכי חשיבה</strong> ועיבוד מידע; תגובה למציאות ה<strong>סובייקטיבית</strong>; מחשבות הן גם סיבה וגם תוצאה.</td><td>תהליכי חשיבה — <strong>חלקם מודעים וחלקם אוטומטיים (לא-מודעים)</strong>.</td><td><strong>ניסויים קפדניים</strong> הבוחנים השפעת שפה, קשב, זיכרון ותפיסה על ההתנהגות.</td><td>דגש על <strong>ההווה</strong>, עם הכרה בהשפעת <strong>העבר</strong> על דפוסי חשיבה.</td><td>מחשבות עוינות, פנטזיות, דימויים והשפעת סרטים אלימים על עמדות.</td></tr><tr><td><strong>ביולוגית</strong></td><td>פעילויות <strong>חשמליות וכימיות בגופנו</strong> (גנים, מוח, מערכת עצבים ומערכת אנדוקרינית).</td><td><strong>אין התייחסות</strong> לממד זה.</td><td>חקר תהליכים פיזיולוגיים ומבנים ביולוגיים (הדמיה מוחית, גרייה, ביוכימיה).</td><td>שינויים פיזיולוגיים תלויי <strong>גיל וזמן חשיפה</strong>.</td><td>תפקוד/גריית אזורי מוח, חריגויות מוחיות ושינויים הורמונליים.</td></tr><tr><td><strong>אבולוציונית</strong> <em>(דארווין)</em></td><td>תהליכי <strong>הסתגלות לסביבה</strong> במהלך האבולוציה כחלק מ<strong>הברירה הטבעית</strong>.</td><td>הפעלת <strong>מנגנונים התנהגותיים כלליים שאיננו מודעים להם</strong> (כגון העדפת מראה אטרקטיבי).</td><td>חקר שינויים בתהליכים פסיכולוגיים לאורך שנים רבות <em>(אי-אפשר לערוך ניסוי המשנה אבולוציה)</em>.</td><td><strong>העבר הרחוק</strong> (האבולוציוני — מיליוני שנים, עידן הפלייסטוקן).</td><td>תנאים שבהם תוקפנות העניקה לאדם הקדמון יתרון הסתגלותי/הישרדותי.</td></tr><tr><td><strong>חברתית-תרבותית</strong></td><td><strong>הסביבה החברתית-תרבותית</strong>, נורמות וערכים מעצבים את ההתנהגות.</td><td><strong>אינו רלוונטי</strong> לגישה זו.</td><td>השיטה המדעית ב<strong>מחקר בין-תרבותי</strong> לבדיקת מידת האוניברסליות של תיאוריות.</td><td><strong>אינו רלוונטי</strong> לגישה זו.</td><td>האופן שבו תרבויות שונות מפרשות ומבטאות תוקפנות ומשפיעות על סבירותה.</td></tr></tbody></table></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>ארבעה מוקשים קלאסיים בזיהוי שבע הגישות בבחינה</span></div><div class='callout-body'><ol>
+<li><strong>ביולוגית מול אבולוציונית (הבלבול מספר 1 בבחינה!):</strong><ul><li><strong>ביולוגית</strong> = מנגנון גופני <em>כאן ועכשיו</em> בגוף היחיד (נוירוטרנסמיטרים, הורמונים, אונות מוח, גנים ספציפיים).</li><li><strong>אבולוציונית</strong> = סיבה היסטורית של <em>המין האנושי</em> לאורך דורות (ברירה טבעית, יתרון הישרדותי/רבייתי בעבר הקדום).</li><li><em>כלל אצבע:</em> אם מופיעות המילים "מוח / הורמונים / מערכת עצבים / ביוכימיה" → <strong>ביולוגית</strong>. אם מופיעות המילים "הישרדות / צאצאים / ברירה טבעית / האדם הקדמון / הסתגלות לאורך דורות" → <strong>אבולוציונית</strong>.</li></ul></li>
+<li><strong>ביהביוריסטית מול קוגניטיבית:</strong><ul><li><strong>ביהביוריסטית</strong> = רק גירוי סביבתי, תגובה גלויה ותוצאות (חיזוק/עונש/קנס). אין דיבור על מחשבות או פרשנות!</li><li><strong>קוגניטיבית</strong> = מחשבות, פרשנות סובייקטיבית, ציפיות, קשב, זיכרון, עמדות, פתרון בעיות.</li></ul></li>
+<li><strong>פסיכודינמית מול אבולוציונית בממד ה"לא-מודע":</strong><ul><li>שימי לב לתשובה 2 במדריך (עמ' 20–21)! לא רק הפסיכודינמית מדברת על תהליכים לא-מודעים!</li><li><strong>בפסיכודינמית:</strong> מניעים ודחפים לא-מודעים בקונפליקט נפשי מהילדות.</li><li><strong>בקוגניטיבית:</strong> תהליכי חשיבה אוטומטיים שאיננו מודעים להם.</li><li><strong>באבולוציונית:</strong> מנגנונים התנהגותיים כלליים פרי האבולוציה שפועלים בלי מודעות (כמו שיפוט אטרקטיביות).</li><li><strong>בהומניסטית:</strong> כגישה הוליסטית היא מתייחסת בעיקר למודע אך גם ללא-מודע.</li><li><strong>רק בביהביוריסטית</strong> שוללים קיום חלקים לא-מודעים (ובביולוגית ובחברתית-תרבותית הממד אינו רלוונטי).</li></ul></li>
+<li><strong>אבולוציונית מול חברתית-תרבותית — משלימות זו את זו (שאלת "בחנו את עצמכם" בספר עמ' 24!):</strong><ul><li>האבולוציונית מחפשת מנגנונים <strong>אוניברסליים מולדים</strong> המשותפים למין האנושי מהעבר הקדום, בעוד החברתית-תרבותית בוחנת <strong>שונות והשפעות תרבותיות</strong> ובודקת היכן מסתיימת האוניברסליות ומתחילה ההשפעה התרבותית.</li></ul></li>
+</ol></div></div>
+<hr class='divider'>
+<h2 id="sec-25">1.3 במה עוסקים הפסיכולוגים? (למידה עצמית — חובה לבחינה!)</h2>
+<p>במצגת (שקף 3) מוגדר סעיף 1.3 (ספר עמ' 25–29) כ<strong>למידה עצמית</strong> — כלומר לא עוברים עליו בהרחבה במפגש, <strong>אך הוא נכלל במלואו בחומר הבחינה</strong>. הסעיף מורכב משני חלקים: שאלות המחקר ותחומי ההתמחות (1.3.1), ומקצועות וסביבות העבודה של פסיכולוגים (1.3.2).</p>
+<h3 id="sec-26">1.3.1 רב-גוניות המחקר הפסיכולוגי והקשר למטרות הפסיכולוגיה (טבלה 1.2 בספר עמ' 26)</h3>
+<p>הפסיכולוגיה מתפצלת לתחומי התמחות רבים משום שהיא מאזנת בין שני צירים הקשורים זה בזה בקשר הדוק:</p>
+<ul>
+<li><strong>מחקר (Research):</strong> חיפוש אחר תובנה מדעית חדשה (למשל פסיכולוגים קוגניטיביים או חברתיים).</li>
+<li><strong>יישום (Application):</strong> תרגום התובנה המדעית הלכה למעשה לשיפור חיי היומיום (למשל פסיכולוגים תעשייתיים-ארגוניים או חינוכיים).</li>
+<li><strong>הקשר בין השניים (שאלת "בחנו את עצמכם", עמ' 29):</strong> אין נתק בין מחקר ליישום! גם פסיכולוגים שנתפסים בעינינו כ"מטפלים/מיישמים" (כמו <strong>פסיכולוגים קליניים</strong>) עוסקים במחקר כדי לשפר את האבחון בין הפרעות ולגלות אילו טיפולים יעילים ביותר.</li>
+</ul>
+<p>להלן מיפוי מלא של <strong>טבלה 1.2 (עמ' 26)</strong> — תחומי ההתמחות, שאלות לדוגמה ומוקד העיסוק:</p>
+<div class='table-wrap'><table><thead><tr><th>תחום התמחות</th><th>שאלה אופיינית (מטבלה 1.2)</th><th>מוקד המחקר והיישום</th></tr></thead><tbody><tr><td><strong>פסיכולוגים קליניים, יועצים, קהילתיים ופסיכיאטרים</strong></td><td>כיצד יכולים בני אדם להתמודד טוב יותר עם קשיי היום-יום?</td><td>חוקרים מקורות של הפרעות פסיכולוגיות, מעריכים טיפולים, מאבחנים ומטפלים בהפרעות וקשיי הסתגלות. <em>(פסיכיאטרים הם רופאים!)</em></td></tr><tr><td><strong>פסיכולוגים שיקומיים</strong></td><td>כיצד להתמודד עם תופעות הלוואי של שבץ מוחי?</td><td>חוות דעת וייעוץ לחולים או בעלי לקות; אסטרטגיות התמודדות וחינוך לנפגעים, מטפלים, מעסיקים וקהילה.</td></tr><tr><td><strong>פסיכולוגים ביולוגיים ופסיכו-פרמקולוגים</strong></td><td>כיצד מאוחסנים זיכרונות במוח?</td><td>חוקרים את היסודות הביוכימיים של התנהגות, תחושות ותהליכים מנטליים.</td></tr><tr><td><strong>פסיכולוגים ניסויים ומנתחי התנהגות</strong></td><td>כיצד תלמדו כלב להישמע להוראות?</td><td>עורכים ניסויים במעבדה (לעיתים קרובות בבעלי חיים) על תהליכים בסיסיים: למידה, חישה, תפיסה, רגשות ומוטיבציה.</td></tr><tr><td><strong>פסיכולוגים קוגניטיביים</strong></td><td>מדוע איני יכול להיזכר תמיד במידע שאני בטוח שאני יודע?</td><td>חוקרים תהליכים מנטליים: זיכרון, תפיסה, הסקת מסקנות, פתרון בעיות, קבלת החלטות ושפה.</td></tr><tr><td><strong>פסיכולוגים אישיותיים וגנטיקאים התנהגותיים</strong></td><td>מה גורם לאנשים להיות שונים זה מזה?</td><td>מפתחים מבחנים ותיאוריות להבדלים באישיות ובהתנהגות; חוקרים השפעת גנטיקה וסביבה על הבדלים אלה.</td></tr><tr><td><strong>פסיכולוגים חברתיים</strong></td><td>כיצד פועל לחץ קבוצתי?</td><td>חוקרים תפקוד בקבוצות חברתיות ואיך אנשים בוחרים, מפרשים וזוכרים מידע חברתי.</td></tr><tr><td><strong>פסיכולוגים התפתחותיים</strong></td><td>מה יודעים תינוקות על העולם?</td><td>חוקרים שינויים בתפקוד הפיזי, הקוגניטיבי והחברתי לאורך כל חיי האדם (וגנטיקה מול סביבה). <em>(נעזרים למשל בבובות וצעצועים עם ילדים).</em></td></tr><tr><td><strong>פסיכולוגים תעשייתיים-ארגוניים ותעסוקתיים</strong></td><td>מדוע העבודה שלי מדכאת אותי?</td><td>חוקרים גורמים המשפיעים על תפקוד בעבודה והסתגלות למקום העבודה ומיישמים תובנות בארגונים.</td></tr><tr><td><strong>פסיכולוגים חינוכיים ושל בתי-ספר</strong></td><td>כיצד צריכים מורים לנהוג בתלמידים מפריעים?</td><td>משפרים תהליכי למידה, מעצבים תכניות לימודים, הוראה-הכשרה ותכניות טיפול והסתגלות תלמידים.</td></tr><tr><td><strong>פסיכולוגים רפואיים</strong></td><td>מדוע אני חולה לפני כל בחינה?</td><td>חוקרים השפעת אורח חיים על בריאות פיזית; מתכננים תכניות מניעה לשינוי התנהגויות לא בריאות והתמודדות עם לחץ.</td></tr><tr><td><strong>פסיכולוגים משפטיים</strong></td><td>האם הייתה הנאשמת בלתי שפויה כשביצעה את הפשע?</td><td>מיישמים ידע פסיכולוגי על בעיות אנוש בתחום אכיפת החוק והמשפט.</td></tr><tr><td><strong>פסיכולוגים של הספורט</strong></td><td>מדוע אני תמיד נחנק במהלך משחקי כדורסל חשובים?</td><td>מודדים תפקוד ספורטאים ומשתמשים בעקרונות מוטיבציה, קוגניציה והתנהגות להבאתם לשיא תפקודם.</td></tr></tbody></table></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון מודרך לשאלה 9 במדריך הלמידה (עמ' 16): הקשר הלא חד-חד-ערכי בין שאלות מחקר למטרות הפסיכולוגיה</span></div><div class='callout-body'><p>מדריך הלמידה מדגיש נקודה עדינה וחשובה: <strong>הקשר בין שאלות מחקר (בטבלה 1.2) לבין 4 מטרות הפסיכולוגיה אינו חד-חד-ערכי!</strong> אותה שאלה יכולה להתאים ליותר ממטרה אחת, ולעיתים קשה לזהות בה מטרה בודדת. הנה שלוש דוגמאות מנומקות מטבלה 1.2:</p>
+<ol>
+<li><strong>"כיצד צריכים מורים לנהוג בתלמידים מפריעים?" (פסיכולוגיה חינוכית):</strong> עונה בעיקר על מטרת <strong>הפיקוח (שליטה/שינוי)</strong> — חיפוש התערבות חינוכית שתפחית את התנהגות ההפרעה ותגביר למידה. (כדי להצליח בה, לרוב נעזרים קודם בתיאור ובהסבר ההפרעה).</li>
+<li><strong>"מה גורם לאנשים להיות שונים זה מזה?" (אישיות / גנטיקה התנהגותית):</strong> עונה בעיקר על מטרת <strong>ההסבר</strong> — איתור הגורמים הפנימיים (גנטיקה) והחיצוניים (סביבה) להבדלים בין אישיים. (בהמשך עשוי גם לאפשר <strong>ניבוי</strong> התנהגות עתידית).</li>
+<li><strong>"מה יודעים תינוקות על העולם?" (פסיכולוגיה התפתחותית):</strong> עונה בעיקר על מטרת <strong>התיאור</strong> — מיפוי מדויק של היכולות והידע הקיימים אצל תינוקות בגילים שונים.</li>
+</ol></div></div>
+<h3 id="sec-27">1.3.2 סביבות העבודה, ארגונים בינלאומיים ונשים חלוצות בפסיכולוגיה (ספר עמ' 28–29)</h3>
+<ul>
+<li><strong>כמה פסיכולוגים יש בעולם ואיפה הם עובדים? (תרשים 1.2 בספר עמ' 28 — שאלת "בחנו את עצמכם"!)</strong></li>
+</ul>
+<p>בעולם פעילים מעל 500,000 פסיכולוגים. לפי סקר ה-APA לבעלי תואר דוקטור, <strong>שתי סביבות העבודה הגדולות ביותר שבהן מועסקים רוב הפסיכולוגים</strong> הן:</p>
+<ol>
+<li><strong>סביבה אקדמית (אוניברסיטאות ומכללות) — 33.6%</strong> (הגדולה ביותר!).</li>
+<li><strong>עצמאיים (קליניקה פרטית / ייעוץ עצמאי) — 28.0%</strong> (השנייה בגודלה!).<ul><li><em>שאר הסביבות:</em> בתי חולים, מרפאות ומוסדות אחרים (<strong>19.4%</strong>), בתי ספר וסביבות חינוך נוספות (<strong>8.5%</strong>), עסקים וממשלה (<strong>6.3%</strong>), אחר או לא צוין (<strong>4.2%</strong>).</li></ul></li>
+</ol>
+<ul>
+<li><strong>ארגוני הפסיכולוגיה המרכזיים (עמ' 28):</strong><ul><li><strong>האיגוד הבין-לאומי למדע הפסיכולוגיה (IUPsyS):</strong> מאגד ארגונים מ-70 ארצות.</li><li><strong>APA — האגודה האמריקנית לפסיכולוגיה (American Psychological Association):</strong> הוקמה ב-1892 (על-ידי ג'. סטנלי הול), מונה מעל 150,000 חברים — ארגון גג רחב למחקר ולקליניקה.</li><li><strong>APS — האגודה למדע הפסיכולוגיה (Association for Psychological Science):</strong> מעל 14,000 חברים — <strong>מתמקדת יותר בהיבטים המדעיים והמחקריים</strong> של הפסיכולוגיה ופחות בצד הקליני או הטיפולי.</li></ul></li>
+<li><strong>נשים חלוצות בפסיכולוגיה (עמ' 28–29):</strong> בראשית הדרך היה המקצוע נחלת גברים בלבד, אך כמה חוקרות פרצו דרך והשפיעו עמוקות על התחום:<ul><li><strong>מרגרט וושברן (Margaret Washburn):</strong> ב-<strong>1894</strong> (אוניברסיטת קורנל) הייתה <strong>האישה הראשונה שקיבלה תואר דוקטור לפסיכולוגיה</strong>; חיברה ספר לימוד רב-השפעה — <em>"התודעה של בעלי החיים" (The Animal Mind)</em>.</li><li><strong>מרי קלקינס (Mary Calkins):</strong> ב-<strong>1895</strong> השלימה בהצטיינות יתרה את כל חובות הדוקטורט באוניברסיטת הרווארד, אך ההנהלה סירבה להעניק לה את התואר משום שהייתה אישה; חרף זאת הפכה לחוקרת בולטת והייתה <strong>האישה הראשונה שכיהנה כנשיאת ה-APA</strong>.</li><li><strong>אנה פרויד (Anna Freud):</strong> בתו של זיגמונד פרויד, קידמה מאוד את הפסיכואנליזה והטיפול הפסיכודינמי (ובמיוחד בפסיכולוגיה של הילד ובמנגנוני ההגנה — נפגוש אותה שוב בפרק 12).</li></ul></li>
+</ul>
+<hr class='divider'>
+<h2 id="sec-28">סיכום אינטגרטיבי לפני התרגול: מפת-על של פרק 01</h2>
+<p>לפני שתעברי לשאלות התרגול, ודאי שאת מסוגלת לענות בעל-פה ובלי להציץ על 6 שאלות הבדיקה העצמית הללו:</p>
+<ol>
+<li>מהם 4 המרכיבים בהגדרת הפסיכולוגיה, ואיך מבדילים בעזרתם בין פסיכולוגיה לבין סוציולוגיה, ביולוגיה, רפואה וחינוך?</li>
+<li>מה ההבדל המעשי בין לתאר, להסביר, לנבא ולפקח — ומדוע ניבוי אפשרי לפעמים גם ללא הסבר?</li>
+<li>מה משותף לסטרוקטורליזם ולפונקציונליזם, מהן 3 הביקורות על הסטרוקטורליזם, ומהי תרומת הגשטאלט (ורטהיימר)?</li>
+<li>איך כל אחת מ-7 הגישות המודרניות מסבירה את אותה תופעה (למשל תוקפנות או חרדת בחינות), ומה יחסה למודע/לא-מודע, לשיטת המחקר ולציר הזמן?</li>
+<li>מה לימדו מחקריהם של מלינובסקי (1927) ושל שיטס ולוגר (2005) על גבולות ההכללה הבין-תרבותית ועל חשיבה ביקורתית?</li>
+<li>מהן שתי סביבות העבודה הנפוצות ביותר של פסיכולוגים, ומה ההבדל בין APA ל-APS?</li>
+</ol>
+<hr class='divider'>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TAB 2: FLASHCARDS -->
+  <section class="tab-panel" id="tab-flashcards">
+    <div class="fc-wrap">
+      <div class="fc-stats">
+        <span class="stat-pill" id="fcPos">כרטיסייה 1 / 1</span>
+        <span class="stat-pill" style="color:var(--success)" id="fcKnownCount">יודעת: 0</span>
+        <span class="stat-pill" style="color:var(--warn)" id="fcReviewCount">לחזרה: 0</span>
+      </div>
+      <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
+        <button class="chip active" id="fcModeAll">כל המושגים</button>
+        <button class="chip" id="fcModeReview">רק לחזרה</button>
+        <button class="chip" id="fcShuffleBtn">🔀 ערבבי</button>
+        <button class="chip" id="fcResetBtn">↺ איפוס</button>
+      </div>
+      <div class="fc-stage" id="fcStage">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-face fc-front">
+            <div class="fc-term-he" id="fcHe"></div>
+            <div class="fc-term-en" id="fcEn"></div>
+            <div class="fc-hint">👆 לחצי להפיכת הכרטיסייה</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-def" id="fcDef"></div>
+            <div class="fc-cue" id="fcCue"></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row fc-actions">
+        <button class="btn btn-success" id="fcKnownBtn">✓ יודעת מצוין</button>
+        <button class="btn btn-warn" id="fcReviewBtn">↻ לחזור שוב</button>
+        <button class="btn" id="fcPrevBtn">→ הקודמת</button>
+        <button class="btn" id="fcNextBtn">הבאה ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: QUIZ -->
+  <section class="tab-panel" id="tab-quiz">
+    <div class="quiz-header">
+      <strong id="quizScoreText">ענית על 0 מתוך 12 שאלות</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-warn" id="retryWrongBtn">🔁 תרגלי טעויות</button>
+        <button class="btn" id="resetQuizBtn">↺ אתחלי בוחן</button>
+      </div>
+    </div>
+    <div id="quizList"></div>
+  </section>
+
+  <!-- TAB 4: OPEN QUESTIONS -->
+  <section class="tab-panel" id="tab-open">
+    <div id="openList"></div>
+  </section>
+</main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-nav" role="tablist" aria-label="ניווט בין לשוניות">
+  <button class="mnav-btn active" data-tab="study"><span class="mnav-ico">📖</span><span>לימוד</span></button>
+  <button class="mnav-btn" data-tab="flashcards"><span class="mnav-ico">🃏</span><span>כרטיסיות (28)</span></button>
+  <button class="mnav-btn" data-tab="quiz"><span class="mnav-ico">✅</span><span>בוחן (12)</span></button>
+  <button class="mnav-btn" data-tab="open"><span class="mnav-ico">✍️</span><span>פתוחות (4)</span></button>
+</nav>
+
+<script>
+// Immediately hide the JS-blocked banner since JS is active
+const jsWarn = document.getElementById("jsWarning");
+if (jsWarn) jsWarn.remove();
+
+const DATA = {"chapterNum": "01", "title": "גישות מרכזיות בפסיכולוגיה", "toc": [{"id": "sec-1", "level": 2, "text": "מבוא ומפת הפרק: למה פרק 01 הוא ה\"משקפיים\" של כל הקורס?"}, {"id": "sec-2", "level": 2, "text": "1.1 מה מייחד את הפסיכולוגיה מתחומי דעת אחרים?"}, {"id": "sec-3", "level": 3, "text": "1.1.1 הגדרת הפסיכולוגיה — ארבעת מרכיבי החובה"}, {"id": "sec-5", "level": 3, "text": "1.1.2 ארבע מטרות הפסיכולוגיה (The Four Goals of Psychology)"}, {"id": "sec-10", "level": 2, "text": "1.2 התפתחותה של הפסיכולוגיה המודרנית"}, {"id": "sec-11", "level": 3, "text": "1.2.1 היסודות ההיסטוריים: צמיחת המעבדות והוויכוח בין סטרוקטורליזם לפונקציונליזם"}, {"id": "sec-16", "level": 3, "text": "1.2.2 שבע הגישות הפסיכולוגיות בנות זמננו"}, {"id": "sec-25", "level": 2, "text": "1.3 במה עוסקים הפסיכולוגים? (למידה עצמית — חובה לבחינה!)"}, {"id": "sec-26", "level": 3, "text": "1.3.1 רב-גוניות המחקר הפסיכולוגי והקשר למטרות הפסיכולוגיה (טבלה 1.2 בספר עמ' 26)"}, {"id": "sec-27", "level": 3, "text": "1.3.2 סביבות העבודה, ארגונים בינלאומיים ונשים חלוצות בפסיכולוגיה (ספר עמ' 28–29)"}, {"id": "sec-28", "level": 2, "text": "סיכום אינטגרטיבי לפני התרגול: מפת-על של פרק 01"}], "glossary": [{"he": "פסיכולוגיה", "en": "Psychology", "def": "המדע החוקר את התנהגותם של היחידים ואת התהליכים המנטליים העוברים עליהם", "cue": "4 מרכיבים: מדע, התנהגות, יחיד, מנטלי"}, {"he": "שיטה מדעית", "en": "Scientific Method", "def": "מערכת שיטתית של צעדים לניתוח ופתרון בעיות על בסיס מידע שנאסף באופן אובייקטיבי", "cue": "אובייקטיביות וראיות — לא אינטואיציה"}, {"he": "התנהגות", "en": "Behavior", "def": "פעולה גלויה שבאמצעותה מסתגל האורגניזם לסביבתו, הניתנת לצפייה ולמדידה ישירה", "cue": "פעולה נצפית (אדם או בעל חיים)"}, {"he": "תהליכים מנטליים", "en": "Mental Processes", "def": "פעילות פנימית פרטית בתוך היחיד כגון חשיבה, תפיסה, זיכרון, תכנון, רגש וחלימה", "cue": "פנימי, לא נצפה ישירות"}, {"he": "נתוני התנהגות", "en": "Behavioral Data", "def": "דיווחים אובייקטיביים על תצפיות בהתנהגות אורגניזמים ועל התנאים שבהם התרחשה", "cue": "תצפית + תנאים + רמת ניתוח"}, {"he": "רמת ניתוח", "en": "Level of Analysis", "def": "מידת הפירוט שבה מתארים התנהגות — מרמה חברתית-תרבותית רחבה עד יסודות ביולוגיים-מוחיים", "cue": "דוגמת ציור סרה (תרשים 1.1)"}, {"he": "לתאר", "en": "Describe", "def": "איסוף נתונים אובייקטיבי על מהות ההתנהגות והיקפה ללא פרשנות", "cue": "כמה / מה / מתי (ללא \"נראה לי\")"}, {"he": "להסביר", "en": "Explain", "def": "איתור הגורמים (פנימיים וחיצוניים) להתרחשות התנהגות על בסיס תיאוריה", "cue": "מדוע / מה הסיבה"}, {"he": "לנבא", "en": "Predict", "def": "ניסוח השערה הסתברותית על הופעת התנהגות בעתיד או על קשר בין משתנים", "cue": "חזאי, הסתברותי, אפשרי גם ללא הסבר"}, {"he": "לפקח", "en": "Control", "def": "גרימה להתנהגות להתחיל, להשתנות, להישמר או לחדול באמצעות התערבות", "cue": "התערבות ושינוי בפועל"}, {"he": "סטרוקטורליזם", "en": "Structuralism", "def": "גישה היסטורית (וונדט, טיצ'נר) החוקרת את מבנה התודעה ופירוקה למרכיבי חישה בסיסיים", "cue": "\"מה?\", מבנה התודעה, מעבדה"}, {"he": "אינטרוספקציה", "en": "Introspection", "def": "התבוננות פנימית שיטתית ומבוקרת של האדם במחשבותיו ותחושותיו כלפי גירוי חושי", "cue": "כלי המחקר של הסטרוקטורליזם"}, {"he": "רדוקציוניזם", "en": "Reductionism", "def": "גישה להבנת תופעות מורכבות על-ידי פירוקן למרכיביהן הבסיסיים ביותר", "cue": "ביקורת 1 על הסטרוקטורליזם; בסיס לביולוגית"}, {"he": "גשטאלט", "en": "Gestalt", "def": "גישה (מקס ורטהיימר) שלפיה התודעה תופסת תבניות מאורגנות שלמות ולא סכום של חלקים", "cue": "\"השלם גדול מסכום חלקיו\""}, {"he": "פונקציונליזם", "en": "Functionalism", "def": "גישה היסטורית (ג'יימס, דיואי) החוקרת את תפקיד התודעה כזרם תהליכים המסייע להסתגלות", "cue": "\"למה?\", זרם תודעה, הסתגלות, תצפית"}, {"he": "גישה פסיכודינמית", "en": "Psychodynamic Perspective", "def": "גישה (פרויד) המייחסת התנהגות לדחפים מולדים, קונפליקטים לא-מודעים ועבר בילדות במטרה להפחית מתח", "cue": "לא-מודע, ילדות, עבודה קלינית (לא שיטה מדעית)"}, {"he": "גישה ביהביוריסטית", "en": "Behaviorist Perspective", "def": "גישה (ווטסון, סקינר) החוקרת כיצד גירויי סביבה ותוצאות מעצבים התנהגות גלויה נצפית", "cue": "גירוי-תגובה-תוצאה, בעלי חיים, אין לא-מודע"}, {"he": "גישה הומניסטית", "en": "Humanistic Perspective", "def": "גישה הוליסטית (רוג'רס, מאסלו) הרואה באדם יצור טוב, חופשי ופעיל השואף לצמיחה ולמימוש עצמי", "cue": "חופש בחירה, הוליסטית, נרטיבי, \"שמרים\""}, {"he": "מימוש עצמי", "en": "Self-Actualization", "def": "מושג שטבע מאסלו לציון הדחף המולד בכל אדם למצות את הפוטנציאל שלו במלואו", "cue": "מאסלו, גישה הומניסטית"}, {"he": "גישה הוליסטית", "en": "Holistic Approach", "def": "גישה המתבוננת באדם כמכלול שלם (נפש, גוף, חברה) ורואה בו יותר מסכום חלקיו", "cue": "מאפיין מרכזי של ההומניסטית"}, {"he": "גישה קוגניטיבית", "en": "Cognitive Perspective", "def": "גישה (הדומיננטית כיום) החוקרת תהליכי חשיבה, תפיסה סובייקטיבית ועיבוד מידע כסיבה וכתוצאה לפעולות", "cue": "מציאות סובייקטיבית, חשיבה כסיבה ותוצאה"}, {"he": "גישה ביולוגית", "en": "Biological Perspective", "def": "גישה המסבירה התנהגות באמצעות פעילויות חשמליות וכימיות, גנים, מוח, מערכת עצבים והורמונים", "cue": "מנגנון גופני בהווה, רמת ניתוח מדויקת"}, {"he": "מדעי המוח ההתנהגותיים", "en": "Behavioral Neuroscience", "def": "תחום בגישה הביולוגית החוקר תהליכי מוח בבסיס התנהגויות כגון חישה, למידה ורגש", "cue": "מוח ← חישה, למידה, רגש"}, {"he": "מדעי המוח הקוגניטיביים", "en": "Cognitive Neuroscience", "def": "תחום רב-תחומי (בעיקר דרך הדמיה מוחית) החוקר אזורי מוח האחראים על זיכרון ושפה", "cue": "מוח + הדמיה ← זיכרון ושפה"}, {"he": "גישה אבולוציונית", "en": "Evolutionary Perspective", "def": "גישה (בהשראת דארווין) המסבירה מנגנונים מנטליים כהסתגלויות שהתפתחו בברירה הטבעית בעבר הרחוק", "cue": "ברירה טבעית, פלייסטוקן, מנגנונים לא-מודעים"}, {"he": "גישה חברתית-תרבותית", "en": "Sociocultural Perspective", "def": "גישה החוקרת השפעות חברתיות והבדלים בין-תרבותיים לבחינת האוניברסליות של תיאוריות פסיכולוגיות", "cue": "מחקר בין-תרבותי, מלינובסקי, שיטס ולוגר"}, {"he": "שאלון נטיות תעסוקה", "en": "Strong Interest Inventory", "def": "מבחן (סטרונג, 1927) המשווה העדפות אישיות לעוסקים מצליחים במקצועות שונים לניבוי התאמה לקריירה", "cue": "הפסיכולוגיה בחיינו עמ' 12"}, {"he": "APA מול APS", "en": "APA vs. APS", "def": "APA היא האגודה הרחבה למחקר וקליניקה (150,000+); APS מתמקדת בהיבטים המדעיים ופחות בקליניקה", "cue": "ארגונים מקצועיים, סעיף 1.3 (למידה עצמית)"}], "mcqs": [{"id": "1", "topic": "הגדרת הפסיכולוגיה והשוואה לתחומים אחרים", "question": "חוקרת אוספת נתונים סטטיסטיים ממפקד האוכלוסין כדי לבדוק כיצד מבנה המעמדות הכלכליים בישראל משפיע על שיעור ההצבעה לבחירות בקרב קהילות שונות, מבלי לבחון את מחשבותיו או התנהגותו האישית של אזרח בודד. לפי ארבעת מרכיבי הגדרת הפסיכולוגיה, מדוע מחקר זה שייך בעיקר לסוציולוגיה ולא לפסיכולוגיה?", "options": {"A": "משום שהוא אינו משתמש בשיטה המדעית ובאיסוף נתונים אובייקטיבי.", "B": "משום שהוא מתמקד בקבוצות ובחברה כמכלול ולא בהתנהגותו ובתהליכיו המנטליים של היחיד.", "C": "משום שהפסיכולוגיה חוקרת אך ורק תהליכים ביולוגיים ומוחיים.", "D": "משום שהפסיכולוגיה אינה חוקרת התנהגות גלויה אלא תהליכים מנטליים בלבד."}, "correct": "B", "explanation": "גם הסוציולוגיה וגם הפסיכולוגיה הן מדעים אמפיריים החוקרים התנהגות אנושית, אך ההבדל המהותי לפי 4 מרכיבי ההגדרה הוא שהסוציולוגיה מתמקדת בקבוצות, מוסדות וחברה, בעוד הפסיכולוגיה ממקדת את חקירתה ביחיד ובתהליכיו המנטליים.", "why_not": {"A": "גם הסוציולוגיה היא מדע אמפירי המשתמש בשיטה המדעית ובנתונים אובייקטיביים (כגון נתוני מפקד).", "C": "תהליכים ביולוגיים ומוחיים הם המוקד של הגישה הביולוגית בלבד, ולא של כלל הפסיכולוגיה.", "D": "הגדרה רשמית של הפסיכולוגיה כוללת במפורש הן התנהגות גלויה והן תהליכים מנטליים."}}, {"id": "2", "topic": "ארבע מטרות הפסיכולוגיה", "question": "חוקר מתעד במשך חודש את מספר ההודעות הפוגעניות שנשלחות בקבוצות ווטסאפ של 20 כיתות תיכון ומחשב את הממוצע היומי לכיתה, מבלי להעלות השערה לגבי הסיבות לכך. איזו ממטרות הפסיכולוגיה מבטא שלב זה במחקר?", "options": {"A": "לתאר את ההתנהגות", "B": "להסביר את ההתנהגות", "C": "לנבא את ההתנהגות", "D": "לפקח על ההתנהגות"}, "correct": "A", "explanation": "איסוף אובייקטיבי ומדויק של נתוני התנהגות (כמה, מתי ובאיזה היקף מתרחשת ההתנהגות) ללא הצעת סיבות, תחזיות או התערבות הוא בדיוק מטרת התיאור.", "why_not": {"B": "להסביר פירושו להציע סיבה תיאורטית (פנימית או חיצונית) מדוע התופעה מתרחשת — דבר שהחוקר נמנע ממנו כאן.", "C": "לנבא פירושו להעריך את ההסתברות להופעת ההתנהגות בעתיד או בתנאים חדשים.", "D": "לפקח פירושו לבצע התערבות מעשית כדי לשנות, להפחית או להגביר את ההתנהגות."}}, {"id": "3", "topic": "הבחנה בין הסבר לניבוי", "question": "חוקרת מוצאת כי תרופה פסיכיאטרית חדשה מפחיתה תסמיני חרדה אצל כ-80% מהמטופלים שנוטלים אותה, ולכן היא קובעת שמטופל חדש שיקבל את התרופה צפוי בסבירות גבוהה לחוות ירידה בחרדה — אף שהמדע טרם גילה את המנגנון הביוכימי שבגללו התרופה עובדת. איזו קביעה נכונה לגבי מצב זה?", "options": {"A": "לא ניתן לנבא התנהגות בפסיכולוגיה לפני שיש לה הסבר תיאורטי מלא.", "B": "זוהי דוגמה לכך שמטרת הניבוי אפשרית לעיתים גם ללא הסבר מלא, וכי ניבוי בפסיכולוגיה הוא הסתברותי ולא ודאי.", "C": "זוהי דוגמה לרדוקציוניזם של הגישה הסטרוקטורליסטית.", "D": "מכיוון שהתרופה מפחיתה חרדה אצל 80% בלבד, הנתונים אינם נחשבים מדעיים."}, "correct": "B", "explanation": "מדריך הלמידה (עמ' 19) מדגים במפורש בעזרת תרופות פסיכיאטריות כי לעיתים ניתן לזהות חזאים אמינים המנבאים תוצאה גם מבלי להבין עדיין את הסיבה לה, וכי ניבויים במדעי החברה הם תמיד הסתברותיים ולא מוחלטים.", "why_not": {"A": "טעות נפוצה! הסבר משפר ניבוי, אך ניבוי יכול להתקיים גם על סמך קשרים אמפיריים לפני שיש הסבר.", "C": "אין כאן פירוק של תודעה למרכיבי חישה באמצעות אינטרוספקציה.", "D": "בפסיכולוגיה ניבויים הם הסתברותיים מעצם טבעם; הצלחה של 80% היא ממצא מדעי משמעותי ביותר."}}, {"id": "4", "topic": "רמות ניתוח בתיאור התנהגות", "question": "שני פסיכולוגים חוקרים את תופעת הקריאה. פסיכולוג א' מודד את תנועות העיניים המהירות של הקורא בין מילים על המסך, ואילו פסיכולוג ב' בודק באמצעות הדמיה אילו אזורים במוח פועלים בעת זיהוי אותיות. במה נבדלים בעיקר שני המחקרים?", "options": {"A": "פסיכולוג א' עוסק בפיקוח ופסיכולוג ב' עוסק בניבוי.", "B": "פסיכולוג א' הוא פונקציונליסט ופסיכולוג ב' הוא סטרוקטורליסט.", "C": "שני החוקרים בוחנים את אותה התופעה ברמות ניתוח שונות — יחידת התנהגות מצומצמת לעומת רמה ביולוגית-מוחית מפורטת יותר.", "D": "רק מחקרו של פסיכולוג ב' נחשב מחקר מדעי אובייקטיבי."}, "correct": "C", "explanation": "לפי הספר (עמ' 8–9, תרשים 1.1), ניתן לתאר התנהגות ברמות ניתוח שונות — מרמה חברתית-תרבותית רחבה, דרך יחידות התנהגות קטנות כמו תנועות עין בקריאה, ועד ליסודות הביולוגיים והמוחיים. כל רמה תורמת מידע משלים.", "why_not": {"A": "שני המחקרים מתארים וממפים את תהליך הקריאה, ולא מפעילים התערבות לשינוי התנהגות.", "B": "שתי הגישות ההיסטוריות אינן רווחות כיום ואינן מוגדרות לפי שימוש בהדמיה מוחית.", "D": "מדידת תנועות עין היא מדידה מדעית אובייקטיבית לחלוטין בדיוק כמו הדמיה מוחית."}}, {"id": "5", "topic": "סטרוקטורליזם וביקורות עליו", "question": "חוקרת במאה ה-19 ביקשה להבין את חוויית הפחד אצל פעוטות בני שנה ואצל קופים צעירים. מדוע לא יכלה להשתמש בכלי המרכזי של הגישה הסטרוקטורליסטית של טיצ'נר?", "options": {"A": "משום שטיצ'נר התנגד באופן עקרוני לעריכת מחקרים במעבדה.", "B": "משום שכלי האינטרוספקציה מבוסס על דיווח מילולי מבוקר של תודעה אנושית מודעת, ולכן מתעלם מילדים צעירים ומבעלי חיים.", "C": "משום שהסטרוקטורליזם עסק אך ורק בתפקיד ההסתגלותי של הפחד בסביבה הטבעית.", "D": "משום שהסטרוקטורליזם התמקד רק בדחפים לא-מודעים ובניתוח חלומות."}, "correct": "B", "explanation": "אחת משלוש הביקורות המרכזיות בספר (עמ' 15) על הסטרוקטורליזם היא היותו מבוסס על תודעה מילולית בלבד — הוא חוקר רק דיווחים מילוליים של תודעה מודעת ולכן מדיר ילדים, פגועי נפש ובעלי חיים.", "why_not": {"A": "להפך — הסטרוקטורליזם (וונדט וטיצ'נר) שם דגש מרכזי על עבודת מעבדה מדויקת.", "C": "זהו תיאור של הפונקציונליזם (ג'יימס), ולא של הסטרוקטורליזם.", "D": "זהו תיאור של הגישה הפסיכודינמית של פרויד."}}, {"id": "6", "topic": "גשטאלט ופונקציונליזם", "question": "מנהלת בית ספר מחליטה להחליף את שיטת השינון בעל-פה בלמידה מבוססת פרויקטים ועשייה מעשית כדי לפתח סקרנות ויכולת הסתגלות של התלמידים לחיים האמיתיים. רעיונותיו של איזה הוגה ואסכולה באים לידי ביטוי בהחלטה זו?", "options": {"A": "אדוארד טיצ'נר — הגישה הסטרוקטורליסטית", "B": "ג'ון דיואי — הגישה הפונקציונליסטית (והחינוך הפרוגרסיבי)", "C": "מקס ורטהיימר — פסיכולוגיית הגשטאלט", "D": "ב.פ. סקינר — הגישה הפסיכודינמית"}, "correct": "B", "explanation": "ג'ון דיואי, מאבות הפונקציונליזם בארה\"ב, הדגיש את השימושים המעשיים של התהליכים המנטליים והוביל את החינוך הפרוגרסיבי — מעבר משינון אל למידה באמצעות עשייה המעודדת סקרנות והבנה (ספר עמ' 15–16).", "why_not": {"A": "טיצ'נר התמקד בפירוק התודעה במעבדה באמצעות אינטרוספקציה, ולא בחינוך פרוגרסיבי.", "C": "ורטהיימר ייסד את פסיכולוגיית הגשטאלט שעסקה בתפיסת תבניות שלמות ולא ברפורמה חינוכית של למידה בעשייה.", "D": "סקינר הוא מחלוצי הביהביוריזם (לא הפסיכודינמית!), וגם החיבור כאן שגוי מיסודו."}}, {"id": "7", "topic": "הגישה הפסיכודינמית ושיטת המחקר שלה", "question": "איזה מהמשפטים הבאים מתאר נכונה את הגישה הפסיכודינמית של זיגמונד פרויד (על-פי הספר ומדריך הלמידה)?", "options": {"A": "פרויד ביסס את מודל הנפש שלו על ניסויים מבוקרים במעבדה עם קבוצות ביקורת.", "B": "פרויד טען שכל פעולה אנושית נובעת משיקולים רציונליים ומחופש בחירה מודע.", "C": "פרויד לא נעזר בשיטה המדעית אלא בעבודתו הקלינית עם מטופלים, וטען שהתנהגות נובעת מדחפים וקונפליקטים לא-מודעים שמטרת הפעולה בהם היא הפחתת מתח.", "D": "פרויד טען שאין משמעות לילדות המוקדמת וכי רק משתני הסביבה בהווה מעצבים את האישיות."}, "correct": "C", "explanation": "לפי הספר (עמ' 17) וטבלה 2 במדריך (עמ' 20), פרויד לא השתמש בשיטה המדעית אלא בעבודתו הקלינית עם מטופלים; הוא הניח שטבע האדם אינו תמיד רציונלי, שדחפים לא-מודעים וקונפליקטים מהילדות מניעים התנהגות, ושהמטרה המרכזית היא הפחתת מתח.", "why_not": {"A": "ההפך המוחלט — מדריך הלמידה מדגיש במפורש שפרויד לא נעזר בשיטה המדעית הניסויית.", "B": "חופש בחירה וטבע חיובי מודע מאפיינים את הגישה ההומניסטית (רוג'רס ומאסלו), לא את פרויד.", "D": "פרויד שם את הדגש המרכזי ביותר דווקא על העבר והילדות המוקדמת בעיצוב האישיות הבוגרת."}}, {"id": "8", "topic": "הגישה הקוגניטיבית", "question": "דני שכח להגיע ליום ההולדת של אחיו. לאחר מכן הוא מרגיש אשמה וחרטה עמוקה על כך שפגע בו, ובעקבות החרטה הוא קונה לאחיו מתנה ומתנצל בפניו. איזה עיקרון מרכזי של הגישה הקוגניטיבית מדגים סיפור זה (לפי הספר עמ' 19)?", "options": {"A": "שהתנהגות האדם נקבעת אך ורק על-ידי קנסות וחיזוקים מהסביבה החיצונית.", "B": "שמחשבות נתפסות בגישה הקוגניטיבית הן כתוצאות של פעולות גלויות (החרטה לאחר הפגיעה) והן כסיבות לפעולות עתידיות (ההתנצלות בעקבות החרטה).", "C": "שכל תהליכי החשיבה הם לא-מודעים ונובעים מהברירה הטבעית בעידן הפלייסטוקן.", "D": "שתחושת חרטה ניתנת להסבר רק באמצעות מדידת פעילות הורמונלית במערכת האנדוקרינית."}, "correct": "B", "explanation": "זוהי בדיוק הדוגמה שבספר (עמ' 19) ובמצגת (שקף 11): מחשבות ורגשות קוגניטיביים (כמו חרטה) הם גם תוצאה של פעולה גלויה קודמת וגם סיבה לפעולה גלויה חדשה (התנצלות).", "why_not": {"A": "זהו עיקרון ביהביוריסטי, שהגישה הקוגניטיבית יצאה נגד בלעדיותו.", "C": "זהו ערבוב שגוי עם הגישה האבולוציונית; בקוגניטיבית יש תהליכים מודעים לצד אוטומטיים.", "D": "זהו תיאור של הגישה הביולוגית."}}, {"id": "9", "topic": "הבחנה בין הגישה הביולוגית לאבולוציונית", "question": "שתי חוקרות בוחנות מדוע אנשים רבים חשים דריכות ורתיעה מהירה למראה נחש. חוקרת א' מודדת באמצעות הדמיית מוח אילו מעגלים עצביים והורמוני לחץ מופעלים באותו רגע. חוקרת ב' טוענת כי אבותינו בעידן הפלייסטוקן שנרתעו מנחשים שרדו והעמידו יותר צאצאים, וכך הוטמע מנגנון הגנה לא-מודע זה במין האנושי. אילו גישות מייצגות החוקרות בהתאמה?", "options": {"A": "חוקרת א' — קוגניטיבית; חוקרת ב' — פסיכודינמית.", "B": "חוקרת א' — ביולוגית; חוקרת ב' — אבולוציונית.", "C": "חוקרת א' — אבולוציונית; חוקרת ב' — ביולוגית.", "D": "חוקרת א' — ביהביוריסטית; חוקרת ב' — חברתית-תרבותית."}, "correct": "B", "explanation": "חוקרת א' בודקת מנגנונים פיזיולוגיים, מעגלי מוח והורמונים בהווה — זוהי הגישה הביולוגית. חוקרת ב' מסבירה את התופעה באמצעות ברירה טבעית, הישרדות, העמדת צאצאים ותנאי העבר הרחוק (פלייסטוקן) — זוהי הגישה האבולוציונית.", "why_not": {"A": "אין כאן ניתוח של פרשנות מודעת או קונפליקטים מהילדות האישית.", "C": "הסדר הפוך! ביולוגית עוסקת במנגנון הגופני העכשווי, אבולוציונית בתהליך הברירה הטבעית לאורך דורות.", "D": "אין כאן למידה מחיזוקים או השוואה בין תרבויות שונות."}}, {"id": "10", "topic": "מדעי המוח ההתנהגותיים מול הקוגניטיביים", "question": "צוות חוקרים משתמש בטכניקות הדמיית מוח מתקדמות כדי לזהות אילו אזורים בקליפת המוח אחראים על זיכרון ועל הבנת שפה אצל בני אדם. לאיזה תחום מחקר ספציפי (תחת הגישה הביולוגית) שייך מחקר זה לפי הספר (עמ' 20)?", "options": {"A": "מדעי המוח הקוגניטיביים (Cognitive Neuroscience)", "B": "מחקר נרטיבי הומניסטי", "C": "פסיכואנליזה ניאו-פרוידיאנית", "D": "ניתוח התנהגות ביהביוריסטי"}, "correct": "A", "explanation": "הספר (עמ' 20) מגדיר במפורש ש**מדעי המוח הקוגניטיביים** הם מחקר רב-תחומי (הנשען על הדמיה מוחית) של אזורי המוח האחראים על פונקציות קוגניטיביות גבוהות כגון זיכרון ושפה (בעוד מדעי המוח ההתנהגותיים עוסקים בתהליכי מוח בבסיס חישה, למידה ורגש).", "why_not": {"B": "מחקר נרטיבי בוחן סיפורי חיים אישיים בגישה ההומניסטית, לא הדמיית מוח.", "C": "פסיכואנליזה מתמקדת בקונפליקטים לא-מודעים ובאינטראקציות חברתיות, לא במיפוי אזורי מוח.", "D": "ניתוח התנהגות בוחן גירויים, תגובות ותוצאות גלויות ולא אזורי מוח."}}, {"id": "11", "topic": "הגישה החברתית-תרבותית וחשיבה ביקורתית", "question": "במחקרם של שיטס ולוגר (Sheets & Lugar, 2005) על סיום חברויות נמצא כי אצל סטודנטים בארה\"ב הגורמים הנפוצים ביותר היו תחרות רומנטית והתנהגות מזלזלת, ואילו אצל סטודנטים ברוסיה הגורם המרכזי היה מעילה באמון. מה ממחיש ממצא זה בצורה הטובה ביותר?", "options": {"A": "שתיאוריות פסיכולוגיות שנבדקו בארה\"ב חלות תמיד באותו אופן על כל בני האדם בעולם.", "B": "את חשיבות הגישה החברתית-תרבותית והחשיבה הביקורתית בבדיקת מידת ההכללה הבין-תרבותית של ממצאים וברגישות להקשר היסטורי-תרבותי.", "C": "שמעילה באמון היא אינסטינקט מולד הנובע מההיסטוריה האבולוציונית של עידן הפלייסטוקן בלבד.", "D": "שאי-אפשר לחקור חברויות בכלים מדעיים משום שהן תהליך פנימי."}, "correct": "B", "explanation": "סעיף \"חשיבה ביקורתית בחיינו\" (עמ' 25) מדגיש שההבדל בין ארה\"ב לרוסיה (שיוחס להיסטוריה הטוטליטארית ברוסיה) מזכיר לנו לבחון תמיד את גבולות ההכללה הבין-תרבותית של ממצאי מחקר ולפתח רגישות תרבותית בחיי היומיום.", "why_not": {"A": "הממצא מוכיח בדיוק את ההפך — אי-אפשר להניח אוניברסליות אוטומטית על סמך מדגם אמריקני בלבד.", "C": "ההסבר שניתן בספר הוא תרבותי-היסטורי (היסטוריה טוטליטארית ברוסיה), לא אבולוציוני מהפלייסטוקן.", "D": "המחקר עצמו מוכיח שניתן לחקור חברויות בצורה שיטתית ומדעית."}}, {"id": "12", "topic": "במה עוסקים הפסיכולוגים (למידה עצמית — סעיף 1.3)", "question": "על-פי סקר ה-APA המוצג בספר הקורס (תרשים 1.2, עמ' 28), מהן שתי סביבות העבודה שבהן מועסקים רוב הפסיכולוגים בעלי תואר דוקטור, ומה ההבדל המרכזי בין ארגון ה-APA לבין ארגון ה-APS?", "options": {"A": "בתי ספר (33.6%) ועסקים (28.0%); APS עוסקת רק בטיפול קליני.", "B": "סביבה אקדמית (33.6%) ועצמאיים (28.0%); APS מתמקדת יותר בהיבטים המדעיים-מחקריים של הפסיכולוגיה ופחות בצד הקליני-טיפולי.", "C": "בתי חולים (33.6%) וממשלה (28.0%); אין הבדל בין APA ל-APS.", "D": "סביבה אקדמית (33.6%) ובתי משפט (28.0%); APA מאגדת רק פסיכולוגים אירופאיים."}, "correct": "B", "explanation": "לפי תרשים 1.2 ועמ' 28 בספר, שתי סביבות העבודה הגדולות ביותר הן סביבה אקדמית (33.6%) ועצמאיים (28.0%) (ואחריהן בתי חולים ומרפאות עם 19.4%). ה-APS מתרכזת יותר בהיבטים המדעיים של הפסיכולוגיה ופחות בצד הקליני/הטיפולי.", "why_not": {"A": "בתי ספר הם 8.5% ועסקים/ממשלה 6.3%, וגם ההגדרה של APS הפוכה מהאמת.", "C": "בתי חולים ומרפאות הם 19.4%, ויש הבדל מובהק במוקד בין שני הארגונים.", "D": "בתי משפט אינם קטגוריה של 28%, וה-APA היא האגודה האמריקנית לפסיכולוגיה (כולל חברים מרחבי העולם)."}}], "openQs": [{"id": "1", "type": "שאלת יישום (בסגנון שאלה למחשבה 1 במדריך)", "topic": "ארבע מטרות הפסיכולוגיה", "question": "סטודנטים רבים מתלוננים שהם מתקשים להתרכז בלמידה למבחנים בגלל בדיקה תכופה של הודעות בטלפון הנייד. נתחי תחילה את השאלה לפי שלושת מרכיבי ניתוח השאלה (מילות הוראה, תחום ומוקד), ולאחר מכן הסבירי כיצד יטפל פסיכולוג בתופעה זו לפי כל אחת מארבע מטרות הפסיכולוגיה (לתאר, להסביר, לנבא, לפקח).", "rubric": ["ניתוח שאלה מקדים הכולל 3 מרכיבים: מילות הוראה (נתחי, הסבירי), תחום (מטרות הפסיכולוגיה — פרק 1), מוקד (יישום 4 המטרות על הסחת דעת מטלפון בזמן למידה).", "הגדרה מדויקת בקצרה של כל אחת מ-4 המטרות (לא רק דוגמה!).", "בתיאור: הצעת מדד אובייקטיבי ומדיד (ספירה/משך זמן, לא \"נראה לי\").", "בהסבר: הצעת סיבה תיאורטית (פנימית, חיצונית או משולבת) לשאלה מדוע התופעה מתרחשת.", "בניבוי: קביעת תחזית הסתברותית על קשר בין משתנים או התנהגות עתידית.", "בפיקוח: הצעת התערבות מעשית לשינוי ההתנהגות ובדיקת השפעתה."], "modelAnswerHtml": "<p><strong>ניתוח השאלה:<\/strong><\/p>\n<ul>\n<li><strong>מילות הוראה:<\/strong> נתחי, הסבירי.<\/li>\n<li><strong>תחום השאלה:<\/strong> פרק 1 — ארבע מטרות הפסיכולוגיה.<\/li>\n<li><strong>מוקד השאלה:<\/strong> קישור מפורש בין תופעת השימוש בטלפון הנייד בזמן למידה לבין ארבע המטרות (לתאר, להסביר, לנבא, לפקח).<\/li>\n<\/ul>\n<p><strong>יישום ארבע המטרות:<\/strong><\/p>\n<ol>\n<li><strong>לתאר (Describe):<\/strong> איסוף נתוני התנהגות אובייקטיביים ומדויקים על מהות התופעה והיקפה (ללא הסתמכות על התרשמות אישית). <em>יישום:<\/em> הפסיכולוג ימדוד באמצעות אפליקציית מעקב או תצפית את מספר הפעמים הממוצע שסטודנטים פותחים את הטלפון בשעת למידה אחת ואת משך הזמן הכולל המוקדש למסך.<\/li>\n<li><strong>להסביר (Explain):<\/strong> איתור הסיבות (פנימיים, חיצוניים או שילובם) להתרחשות ההתנהגות על בסיס תיאוריה. <em>יישום:<\/em> הפסיכולוג ישער שההפרעה נובעת משילוב של גורם חיצוני (התראות קוליות וחזותיות הלוכדות קשב ומספקות תגמול חברתי מיידי) וגורם פנימי (חרדת החמצה או עייפות קוגניטיבית שמורידה מוטיבציה ללמוד).<\/li>\n<li><strong>לנבא (Predict):<\/strong> ניסוח השערה הסתברותית בדבר הופעת התנהגות עתידית או קשר בין משתנים. <em>יישום:<\/em> הפסיכולוג ינבא כי סטודנטים שלומדים כשהטלפון מונח על השולחן עם התראות פעילות ישיגו בסבירות גבוהה ציונים נמוכים יותר במבחן הבנה בהשוואה לסטודנטים הלומדים ללא טלפון בחדר.<\/li>\n<li><strong>לפקח / לשנות (Control):<\/strong> תכנון התערבות מעשית כדי לשנות, להפחית או לשמר התנהגות. <em>יישום:<\/em> הפסיכולוג יציע תכנית התערבות שבה הסטודנטים מפעילים מצב \"נא לא להפריע\" ומניחים את הטלפון בחדר אחר למשך פרקי למידה של 45 דקות, ויבדוק האם משך הריכוז הרצוף והציונים עולים בעקבות ההתערבות.<\/li>\n<\/ol>"}, {"id": "2", "type": "שאלת השוואה (בסגנון שאלה 6 במדריך)", "topic": "היסודות ההיסטוריים — סטרוקטורליזם מול פונקציונליזם", "question": "השוו בין הגישה הסטרוקטורליסטית לבין הגישה הפונקציונליסטית. בתשובתכן ציינו נקודת דמיון אחת ושלוש נקודות שוני (מוקד החקירה ותפיסת התודעה, שיטת המחקר, וחוקרים בולטים), וכן ציינו בקצרה שתי ביקורות שנמתחו על הסטרוקטורליזם.", "rubric": ["דמיון: שתי גישות היסטוריות קלאסיות שראו בפסיכולוגיה מדע עצמאי והציבו את התודעה/החוויה המודעת במוקד החקירה.", "שוני 1 (מוקד ותפיסת תודעה): מבנה התודעה ופירוקה למרכיבים בסיסיים (סטרוקטורליזם) מול תפקיד התודעה כזרם תהליכים המסייע להסתגלות לסביבה (פונקציונליזם).", "שוני 2 (שיטת מחקר): מחקרי מעבדה מבוקרים ואינטרוספקציה מול תצפית בסביבה הטבעית ויישום מעשי (למשל בחינוך).", "שוני 3 (חוקרים): וונדט וטיצ'נר מול ויליאם ג'יימס וג'ון דיואי.", "שתי ביקורות מתוך שלוש על הסטרוקטורליזם: רדוקציוניזם, עיסוק בחלקים בלבד (ולא בשלם), והסתמכות על דיווח מילולי מודע בלבד (הדרת ילדים, פגועי נפש ובעלי חיים)."], "modelAnswerHtml": "<p><strong>נקודת דמיון:<\/strong> הן הסטרוקטורליזם והן הפונקציונליזם הן אסכולות היסטוריות קלאסיות מראשית הפסיכולוגיה (שאינן רווחות בצורתן המקורית כיום), אשר ביססו את הפסיכולוגיה כמדע עצמאי והציבו את <strong>חקר התודעה והחוויה המודעת<\/strong> במוקד עיסוקן.<\/p>\n<p><strong>שלוש נקודות שוני:<\/strong><\/p>\n<ol>\n<li><strong>מוקד החקירה ותפיסת התודעה:<\/strong> הסטרוקטורליזם חקר את <strong>\"המה\" — מבנה התודעה<\/strong>, וביקש לפרק את החוויה המודעת ליסודותיה ומרכיביה הבסיסיים (חישה ותפיסה). לעומתו, הפונקציונליזם חקר את <strong>\"הלמה\" — תפקיד (פונקציה) התודעה<\/strong>, ותפס אותה כ<strong>זרם מתמשך של תהליכים<\/strong> המשתנים כדי לסייע לאורגניזם להסתגל לסביבתו.<\/li>\n<li><strong>שיטת המחקר:<\/strong> הסטרוקטורליזם נשען על <strong>ניסויי מעבדה מבוקרים<\/strong>, מדידה מדויקת וכלי ה<strong>אינטרוספקציה<\/strong> (התבוננות פנימית מבוקרת). הפונקציונליזם הפחית מערך המעבדה הנוקשה והתבסס בעיקר על <strong>תצפית<\/strong> בהתנהגות ויישומים מעשיים בחיי היומיום (כמו הלמידה באמצעות עשייה בחינוך).<\/li>\n<li><strong>חוקרים בולטים:<\/strong> את הסטרוקטורליזם הובילו <strong>וילהלם וונדט<\/strong> (מייסד המעבדה הראשונה בלייפציג, 1879) ותלמידו <strong>אדוארד טיצ'נר<\/strong>; את הפונקציונליזם הובילו <strong>ויליאם ג'יימס<\/strong> (בהשפעת דארווין) ו<strong>ג'ון דיואי<\/strong>.<\/li>\n<\/ol>\n<p><strong>שתי ביקורות מרכזיות על הסטרוקטורליזם (מתוך 3 בספר):<\/strong><\/p>\n<ol>\n<li><strong>רדוקציוניזם ועיסוק בחלקים בלבד:<\/strong> פירוק חוויות אנושיות מורכבות לתחושות בסיסיות מחמיץ את השלם המאורגן (ביקורת שהולידה גם את גישת הגשטאלט של ורטהיימר).<\/li>\n<li><strong>הסתמכות בלעדית על דיווח מילולי מודע:<\/strong> שיטת האינטרוספקציה אינה מאפשרת לחקור אוכלוסיות שאינן יכולות לדווח מילולית על חווייתן הפנימית, כגון <strong>ילדים, פגועי נפש ובעלי חיים<\/strong>.<\/li>\n<\/ol>"}, {"id": "3", "type": "שאלת השוואה ויישום רב-גישתית (בסגנון שאלה למחשבה 2 במדריך)", "topic": "שבע הגישות בנות זמננו", "question": "עומר, סטודנט מצטיין, סובל לאחרונה מחרדה עזה לפני מצגות מול כיתה ונמנע מלהירשם לקורסים הדורשים הצגה בעל-פה. בחרי בארבע גישות שונות מתוך שבע הגישות המודרניות (חובה לכלול את הביהביוריסטית, הקוגניטיבית, ההומניסטית והפסיכודינמית), והסבירי כיצד כל אחת מהן תסביר את הימנעותו של עומר ומה יחסה לממד המודע/לא-מודע.", "rubric": ["לכל אחת מ-4 הגישות: הגדרת עקרון היסוד של הגישה (הכוחות המעצבים התנהגות).", "קישור מפורש ומדויק למקרה של עומר (חרדת מצגות והימנעות מקורסים).", "ציון מדויק של היחס למודע/לא-מודע לפי טבלה 2 במדריך הלמידה (עמ' 20)."], "modelAnswerHtml": "<ol>\n<li><strong>הגישה הביהביוריסטית (ווטסון, סקינר):<\/strong><ul><li><em>הסבר המקרה:<\/em> הגישה מתמקדת בגירויי סביבה, בתגובה הגלויה ובתוצאותיה. ייתכן שבעבר עומר חווה ביקורת או מבוכה בזמן הצגה (תוצאה שלילית), וכעת הימנעותו מקורסים עם מצגות מקלה מיד על המתח ומחזקת את התנהגות ההימנעות.<\/li><li><em>יחס למודע/לא-מודע:<\/em> הממד <strong>אינו רלוונטי<\/strong> — כל התנהגות היא תוצר למידה ואין חלקים לא-מודעים.<\/li><\/ul><\/li>\n<li><strong>הגישה הקוגניטיבית:<\/strong><ul><li><em>הסבר המקרה:<\/em> ההתנהגות נובעת מתהליכי חשיבה ומאופן פרשנות המציאות הסובייקטיבית. עומר מפרש מבטים ניטרליים של הכיתה כביקורת חריפה ומחזיק במחשבות שליליות (\"אבלע מילים ויצחקו עליי\"), ומחשבות אלו הן ה<strong>סיבה<\/strong> להימנעותו.<\/li><li><em>יחס למודע/לא-מודע:<\/em> מתמקדת בתהליכי חשיבה — <strong>חלקם מודעים<\/strong> (דאגות גלויות) ו<strong>חלקם אוטומטיים/לא-מודעים<\/strong>.<\/li><\/ul><\/li>\n<li><strong>הגישה הפסיכודינמית (פרויד):<\/strong><ul><li><em>הסבר המקרה:<\/em> התנהגות נובעת מכוחות פנימיים, דחפים וקונפליקטים מהילדות המוקדמת, במטרה להפחית מתח. ייתכן שהעמידה מול קהל ומרצה מעוררת קונפליקט לא-מודע מן הילדות (כגון פחד מדמות סמכות הורית ביקורתית), וההימנעות נועדה להפחית את המתח הנפשי.<\/li><li><em>יחס למודע/לא-מודע:<\/em> <strong>מרכזי ביותר<\/strong> — טבע האדם אינו תמיד רציונלי והתנהגותו מונעת פעמים רבות מ<strong>מניעים לא-מודעים<\/strong>.<\/li><\/ul><\/li>\n<li><strong>הגישה ההומניסטית (רוג'רס, מאסלו):<\/strong><ul><li><em>הסבר המקרה:<\/em> האדם טוב מיסודו ובעל חופש בחירה ודחף ל<strong>מימוש עצמי<\/strong>, אך זקוק לסביבה תומכת כדי לצמוח. תנאים חברתיים או סביבה הורית ביקורתית בעבר עלולים לפגוע בביטחונו של עומר ולבלום את מימוש הפוטנציאל שלו בעמידה מול קהל.<\/li><li><em>יחס למודע/לא-מודע:<\/em> מתמקדת בעיקר ב<strong>כוחות המודעים<\/strong>, אך כגישה <strong>הוליסטית<\/strong> מתייחסת למודע וללא-מודע כאחד.<\/li><\/ul><\/li>\n<\/ol>"}, {"id": "4", "type": "שאלת חשיבה ביקורתית ומחקר (בסגנון שאלה 8 במדריך)", "topic": "הגישה החברתית-תרבותית וגבולות ההכללה", "question": "הסבירי מדוע צמחה הגישה החברתית-תרבותית כביקורת על המחקר הפסיכולוגי המסורתי, והדגימי את חשיבותה בעזרת שני המחקרים המופיעים בפרק 1 (מחקר מלינובסקי ומחקר שיטס ולוגר על סיום חברויות). מהן שתי המסקנות המעשיות לחשיבה ביקורתית העולות ממחקר שיטס ולוגר?", "rubric": ["הסבר הרקע לצמיחת הגישה: ביקורת על כך שהמחקר הפסיכולוגי הושתת על תפיסה מערבית ומדגמים צרים (אמריקנים לבנים ממעמד בינוני) והצורך לבדוק אוניברסליות.", "תיאור מדויק של מחקר מלינובסקי (1927): איי טרובריאנד, סמכות בידי האם ולא האב — הפרכת הטענה האוניברסלית של פרויד.", "תיאור מדויק של מחקר שיטס ולוגר (2005): השוואת ארה\"ב (תחרות רומנטית וזלזול) מול רוסיה (מעילה באמון על רקע ההיסטוריה הטוטליטארית).", "שתי המסקנות לחשיבה ביקורתית: (1) בחינת גבולות ההכללה הבין-תרבותית של ממצאים; (2) רגישות תרבותית בחיי היומיום בסביבה רב-תרבותית."], "modelAnswerHtml": "<p><strong>מדוע צמחה הגישה החברתית-תרבותית?<\/strong> הגישה צמחה כתשובה לביקורת שלפיה מרבית המחקר הפסיכולוגי הושתת על תפיסה מערבית של טבע האדם ונערך בקרב אוכלוסיית נבדקים מצומצמת של אמריקנים לבנים מהמעמד הבינוני. לכן, פסיכולוגים בין-תרבותיים עורכים מחקרים המשווים בין תרבויות שונות (וגם בין קבוצות בתוך אותה מדינה) כדי לבדוק אילו עקרונות פסיכולוגיים הם אכן <strong>אוניברסליים<\/strong> ואילו תלויים בהקשר התרבותי.<\/p>\n<p><strong>הדגמה באמצעות שני מחקרי הפרק:<\/strong><\/p>\n<ol>\n<li><strong>מחקר ברוניסלב מלינובסקי (1927):<\/strong> בדק משפחות באיי טרובריאנד שבגינאה החדשה ומצא ששם הסמכות המשפחתית נמצאת בידי <strong>האם<\/strong> ולא בידי האב. ממצא זה ערער על הטענה האוניברסלית של פרויד בדבר מרכזיות האב במשפחה (שהייתה נכונה לתרבות וינה של זמנו).<\/li>\n<li><strong>מחקר שיטס ולוגר (2005) על סיום חברויות:<\/strong> בקרב 400 סטודנטים בארה\"ב הגורמים הנפוצים ביותר לסיום חברות היו <strong>תחרות על רקע רומנטי<\/strong> ו<strong>התנהגות מזלזלת<\/strong>. אולם בבדיקה בין-תרבותית בקרב סטודנטים ברוסיה נמצא שהגורם הראשון במעלה הוא <strong>מעילה באמון<\/strong> — ממצא שיוחס להיסטוריה הטוטליטארית של רוסיה, שבה בגידת חבר יכלה לסכן חיי אדם.<\/li>\n<\/ol>\n<p><strong>שתי המסקנות לחשיבה ביקורתית (עמ' 25):<\/strong><\/p>\n<ol>\n<li><strong>בחינת מידת ההכללה של ממצאים:<\/strong> לפני שמאמצים מסקנה מדעית ככלל אוניברסלי, יש לבחון על איזו אוכלוסייה היא נבדקה וכיצד התרבות עשויה להשפיע עליה.<\/li>\n<li><strong>רגישות תרבותית בחיי היומיום:<\/strong> מכיוון שאנו חיים בסביבות מגוונות תרבותית, הידע הפסיכולוגי מסייע לנו לגלות רגישות לאופן שבו אנשים מתרבויות שונות תופסים יחסים וערכים ולקבל החלטות מושכלות יותר.<\/li>\n<\/ol>"}]};
+const STORE_KEY = "openu_psych_ch" + DATA.chapterNum + "_v2";
+const HEB_L = { A: "א'", B: "ב'", C: "ג'", D: "ד'" };
+
+let state = {
+  doneSecs: {},
+  fcStatus: {},
+  quizAnswers: {},
+  openDrafts: {},
+  theme: "light",
+  fontScale: 1
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved) state = Object.assign(state, saved);
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// Collapse TOC by default on small mobile screens so content starts immediately
+if (window.innerWidth <= 820) {
+  const det = document.getElementById("tocDetails");
+  if (det) det.open = false;
+}
+
+// Add subtle scroll hint above wide tables on mobile
+document.querySelectorAll("#studyContent .table-wrap").forEach(tw => {
+  const hint = document.createElement("div");
+  hint.className = "scroll-hint";
+  hint.textContent = "↔️ החליקי לצד לצפייה בכל עמודות הטבלה";
+  tw.parentNode.insertBefore(hint, tw);
+});
+
+// Theme & Font
+function applyPrefs() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.style.setProperty("--font-scale", state.fontScale);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyPrefs();
+  saveState();
+});
+document.getElementById("fontDownBtn").addEventListener("click", () => {
+  state.fontScale = Math.max(0.84, +(state.fontScale - 0.08).toFixed(2));
+  applyPrefs();
+  saveState();
+});
+document.getElementById("fontUpBtn").addEventListener("click", () => {
+  state.fontScale = Math.min(1.36, +(state.fontScale + 0.08).toFixed(2));
+  applyPrefs();
+  saveState();
+});
+
+// Synchronized Tabs (desktop topbar + mobile bottom nav)
+function switchTab(tabName) {
+  document.querySelectorAll("[data-tab]").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".tab-panel").forEach(p => {
+    p.classList.toggle("active", p.id === "tab-" + tabName);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll("[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+// TAB 1: TOC & Progress & Filtering
+function renderToc() {
+  const ul = document.getElementById("tocList");
+  ul.innerHTML = "";
+  DATA.toc.forEach(item => {
+    const li = document.createElement("li");
+    li.className = "toc-item lvl" + item.level + (state.doneSecs[item.id] ? " done" : "");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!state.doneSecs[item.id];
+    cb.addEventListener("change", () => {
+      state.doneSecs[item.id] = cb.checked;
+      li.classList.toggle("done", cb.checked);
+      updateProgress();
+      saveState();
+    });
+    const a = document.createElement("a");
+    a.href = "#" + item.id;
+    a.textContent = item.text;
+    a.addEventListener("click", () => {
+      if (window.innerWidth <= 820) {
+        const det = document.getElementById("tocDetails");
+        if (det) det.open = false;
+      }
+    });
+    li.appendChild(cb);
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = DATA.toc.length || 1;
+  const done = DATA.toc.filter(t => state.doneSecs[t.id]).length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById("progPct").textContent = pct + "% (" + done + "/" + total + ")";
+  document.getElementById("progFill").style.width = pct + "%";
+}
+
+let activeCalloutFilter = "all";
+document.querySelectorAll("#filterChips .chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    activeCalloutFilter = chip.dataset.filter;
+    document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    filterStudy();
+  });
+});
+document.getElementById("studySearch").addEventListener("input", filterStudy);
+
+function filterStudy() {
+  const q = document.getElementById("studySearch").value.trim().toLowerCase();
+  const children = Array.from(document.getElementById("studyContent").children);
+  children.forEach(el => {
+    const ctype = el.getAttribute("data-callout");
+    let show = true;
+    if (activeCalloutFilter !== "all") {
+      show = (ctype === activeCalloutFilter);
+    }
+    if (show && q) {
+      show = el.textContent.toLowerCase().includes(q);
+    }
+    el.classList.toggle("hidden-by-filter", !show);
+  });
+}
+
+// TAB 2: Flashcards
+let fcOrder = DATA.glossary.map((_, i) => i);
+let fcMode = "all";
+let fcIndex = 0;
+
+function getVisibleFcIndices() {
+  if (fcMode === "review") {
+    const list = fcOrder.filter(idx => state.fcStatus[idx] !== "known");
+    return list.length ? list : fcOrder;
+  }
+  return fcOrder;
+}
+
+function renderFc() {
+  const list = getVisibleFcIndices();
+  if (fcIndex >= list.length) fcIndex = 0;
+  if (fcIndex < 0) fcIndex = list.length - 1;
+  const term = DATA.glossary[list[fcIndex]];
+  document.getElementById("fcCard").classList.remove("flipped");
+  document.getElementById("fcHe").textContent = term.he;
+  document.getElementById("fcEn").textContent = term.en;
+  document.getElementById("fcDef").textContent = term.def;
+  document.getElementById("fcCue").textContent = term.cue ? ("מילת מפתח למבחן: " + term.cue) : "";
+  document.getElementById("fcPos").textContent = "כרטיסייה " + (fcIndex + 1) + " / " + list.length;
+  const known = DATA.glossary.filter((_, i) => state.fcStatus[i] === "known").length;
+  const rev = DATA.glossary.length - known;
+  document.getElementById("fcKnownCount").textContent = "יודעת: " + known;
+  document.getElementById("fcReviewCount").textContent = "לחזרה: " + rev;
+}
+document.getElementById("fcStage").addEventListener("click", () => {
+  document.getElementById("fcCard").classList.toggle("flipped");
+});
+document.getElementById("fcNextBtn").addEventListener("click", () => { fcIndex++; renderFc(); });
+document.getElementById("fcPrevBtn").addEventListener("click", () => { fcIndex--; renderFc(); });
+document.getElementById("fcKnownBtn").addEventListener("click", () => {
+  const list = getVisibleFcIndices();
+  state.fcStatus[list[fcIndex]] = "known";
+  saveState();
+  fcIndex++;
+  renderFc();
+});
+document.getElementById("fcReviewBtn").addEventListener("click", () => {
+  const list = getVisibleFcIndices();
+  state.fcStatus[list[fcIndex]] = "review";
+  saveState();
+  fcIndex++;
+  renderFc();
+});
+document.getElementById("fcModeAll").addEventListener("click", () => {
+  fcMode = "all"; fcIndex = 0;
+  document.getElementById("fcModeAll").classList.add("active");
+  document.getElementById("fcModeReview").classList.remove("active");
+  renderFc();
+});
+document.getElementById("fcModeReview").addEventListener("click", () => {
+  fcMode = "review"; fcIndex = 0;
+  document.getElementById("fcModeReview").classList.add("active");
+  document.getElementById("fcModeAll").classList.remove("active");
+  renderFc();
+});
+document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+  for (let i = fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+  }
+  fcIndex = 0;
+  renderFc();
+});
+document.getElementById("fcResetBtn").addEventListener("click", () => {
+  state.fcStatus = {};
+  saveState();
+  fcIndex = 0;
+  renderFc();
+});
+
+// TAB 3: MCQ Quiz
+function renderQuiz() {
+  const container = document.getElementById("quizList");
+  container.innerHTML = "";
+  let answered = 0, correctCount = 0;
+  DATA.mcqs.forEach(q => {
+    const ans = state.quizAnswers[q.id];
+    if (ans) {
+      answered++;
+      if (ans === q.correct) correctCount++;
+    }
+  });
+  document.getElementById("quizScoreText").textContent =
+    "ענית על " + answered + "/" + DATA.mcqs.length + " • נכונות: " + correctCount +
+    (answered ? (" (" + Math.round((correctCount / answered) * 100) + "%)") : "");
+
+  DATA.mcqs.forEach(q => {
+    const chosen = state.quizAnswers[q.id];
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    const metaEl = document.createElement("div");
+    metaEl.className = "quiz-meta";
+    metaEl.textContent = "שאלה " + q.id + " • " + q.topic;
+    const qEl = document.createElement("p");
+    qEl.className = "quiz-q";
+    qEl.textContent = q.question;
+    card.appendChild(metaEl);
+    card.appendChild(qEl);
+
+    ["A", "B", "C", "D"].forEach(L => {
+      if (!q.options[L]) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      if (chosen) {
+        btn.disabled = true;
+        if (L === q.correct) btn.classList.add("correct");
+        else if (L === chosen) btn.classList.add("wrong");
+      }
+      btn.innerHTML = "<strong>" + HEB_L[L] + ".</strong> " + q.options[L];
+      btn.addEventListener("click", () => {
+        state.quizAnswers[q.id] = L;
+        saveState();
+        renderQuiz();
+      });
+      card.appendChild(btn);
+    });
+
+    if (chosen) {
+      const ok = chosen === q.correct;
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (ok ? "is-ok" : "is-bad");
+      const wn = ["A", "B", "C", "D"].filter(L => q.why_not && q.why_not[L]).map(L =>
+        "<li><strong>למה " + HEB_L[L] + " שגויה?</strong> " + q.why_not[L] + "</li>"
+      ).join("");
+      fb.innerHTML =
+        "<p><strong>" + (ok ? "✅ תשובה נכונה!" : ("❌ לא מדויק — התשובה הנכונה היא " + HEB_L[q.correct])) + "</strong></p>" +
+        "<p><strong>נימוק:</strong> " + q.explanation + "</p>" +
+        (wn ? ("<ul>" + wn + "</ul>") : "");
+      card.appendChild(fb);
+    }
+    container.appendChild(card);
+  });
+}
+document.getElementById("retryWrongBtn").addEventListener("click", () => {
+  const wrongIds = DATA.mcqs.filter(q => state.quizAnswers[q.id] && state.quizAnswers[q.id] !== q.correct).map(q => q.id);
+  if (!wrongIds.length) {
+    alert("אין כרגע שאלות שטעית בהן!");
+    return;
+  }
+  wrongIds.forEach(id => delete state.quizAnswers[id]);
+  saveState();
+  renderQuiz();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  state.quizAnswers = {};
+  saveState();
+  renderQuiz();
+});
+
+// TAB 4: Open Questions
+function renderOpenQs() {
+  const container = document.getElementById("openList");
+  container.innerHTML = "";
+  DATA.openQs.forEach(oq => {
+    const card = document.createElement("div");
+    card.className = "open-card";
+    const metaEl = document.createElement("div");
+    metaEl.className = "quiz-meta";
+    metaEl.textContent = "שאלה פתוחה " + oq.id + " • " + oq.type + " • " + oq.topic;
+    const qEl = document.createElement("p");
+    qEl.className = "quiz-q";
+    qEl.textContent = oq.question;
+    const ta = document.createElement("textarea");
+    ta.className = "open-textarea";
+    ta.placeholder = "כתבי כאן את הטיוטה שלך לפני בדיקה מול המחוון (נשמר אוטומטית)...";
+    ta.value = state.openDrafts[oq.id] || "";
+    ta.addEventListener("input", () => {
+      state.openDrafts[oq.id] = ta.value;
+      saveState();
+    });
+
+    const btnRow = document.createElement("div");
+    btnRow.className = "btn-row";
+    btnRow.style.justifyContent = "flex-start";
+    btnRow.style.marginTop = "4px";
+
+    const rubricBox = document.createElement("div");
+    rubricBox.className = "reveal-box rubric-panel";
+    rubricBox.innerHTML = "<strong>מחוון בודק — בדקי שכללת את כל הנקודות:</strong><div style='margin-top:8px;'>" +
+      oq.rubric.map(r => "<label class='rubric-check'><input type='checkbox'> <span>" + r + "</span></label>").join("") +
+      "</div>";
+
+    const modelBox = document.createElement("div");
+    modelBox.className = "reveal-box model-panel";
+    modelBox.innerHTML = "<strong>תשובה מופתית מלאה:</strong><div style='margin-top:8px;'>" + oq.modelAnswerHtml + "</div>";
+
+    const rubBtn = document.createElement("button");
+    rubBtn.type = "button";
+    rubBtn.className = "btn btn-warn";
+    rubBtn.textContent = "📋 מחוון בודק";
+    rubBtn.addEventListener("click", () => rubricBox.classList.toggle("open"));
+
+    const modBtn = document.createElement("button");
+    modBtn.type = "button";
+    modBtn.className = "btn btn-success";
+    modBtn.textContent = "✨ תשובה מופתית";
+    modBtn.addEventListener("click", () => modelBox.classList.toggle("open"));
+
+    btnRow.appendChild(rubBtn);
+    btnRow.appendChild(modBtn);
+    card.appendChild(metaEl);
+    card.appendChild(qEl);
+    card.appendChild(ta);
+    card.appendChild(btnRow);
+    card.appendChild(rubricBox);
+    card.appendChild(modelBox);
+    container.appendChild(card);
+  });
+}
+
+// Init
+applyPrefs();
+renderToc();
+renderFc();
+renderQuiz();
+renderOpenQs();
+</script>
+</body>
+</html>
