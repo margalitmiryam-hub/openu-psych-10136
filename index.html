@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>מבוא לפסיכולוגיה (10136) — חוברות העמקה ותרגול אינטראקטיביות</title>
+<meta name="theme-color" content="#1e3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="פסיכולוגיה 10136">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<title>מבוא לפסיכולוגיה (10136) — אפליקציית חוברות ההעמקה</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -31,32 +38,77 @@
   .hero {
     background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 100%);
     color: #fff;
-    padding: 26px 18px 24px 18px;
+    padding: 24px 16px 22px 16px;
     text-align: center;
   }
   .hero-inner { max-width: 960px; margin: 0 auto; }
-  .hero small { opacity: 0.9; font-size: 0.88rem; display: block; margin-bottom: 6px; }
-  .hero h1 { margin: 0 0 8px 0; font-size: 1.55rem; line-height: 1.3; }
-  .hero p { margin: 0; opacity: 0.92; font-size: 0.96rem; }
-  .summary-pills {
+  .hero small { opacity: 0.9; font-size: 0.86rem; display: block; margin-bottom: 5px; }
+  .hero h1 { margin: 0 0 8px 0; font-size: 1.48rem; line-height: 1.3; }
+  .hero p { margin: 0; opacity: 0.92; font-size: 0.94rem; }
+  .install-row {
+    margin-top: 14px;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 14px;
+  }
+  .install-btn {
+    background: #fde047;
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    min-height: 44px;
+    padding: 9px 18px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+  .copy-btn {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 10px;
+    min-height: 44px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .install-help {
+    display: none;
+    max-width: 640px;
+    margin: 12px auto 0 auto;
+    background: rgba(15, 23, 42, 0.35);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: right;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .install-help.open { display: block; }
+  .summary-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
   }
   .summary-pills span {
     background: rgba(255,255,255,0.16);
     border: 1px solid rgba(255,255,255,0.28);
-    padding: 4px 12px;
+    padding: 3px 11px;
     border-radius: 99px;
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     font-weight: 700;
   }
   .container {
     max-width: 1060px;
     margin: 0 auto;
-    padding: 20px 14px 48px 14px;
+    padding: 18px 14px 48px 14px;
   }
   .grid {
     display: grid;
@@ -149,12 +201,6 @@
     width: 0%;
     background: linear-gradient(90deg, #10b981, #2563eb);
   }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.82rem;
-    padding: 12px 16px 28px 16px;
-  }
 </style>
 </head>
 <body>
@@ -162,11 +208,18 @@
     <div class="hero-inner">
       <small>האוניברסיטה הפתוחה • קורס 10136</small>
       <h1>מבוא לפסיכולוגיה — מדריכי העמקה ותרגול למבחן</h1>
-      <p>לימוד מעמיק, כרטיסיות זיכרון, בחני רב-ברירה ושאלות פתוחות עם מחוון בודק — מותאם לטלפון ולמחשב</p>
+      <p>לימוד מעמיק, כרטיסיות זיכרון, בחני רב-ברירה ושאלות פתוחות — זמין גם אופליין כאפליקציה</p>
+
+      <div class="install-row" id="installRow">
+        <button class="install-btn" id="installBtn">📲 התקיני כאפליקציה בטלפון</button>
+        <button class="copy-btn" id="copyUrlBtn">📋 העתיקי קישור</button>
+      </div>
+      <div class="install-help" id="installHelp"></div>
+
       <div class="summary-pills">
-        <span>📚 פרקים זמינים כעת: 1 מתוך 14</span>
-        <span>📱 מותאם למובייל</span>
-        <span>💾 שומר התקדמות במכשיר</span>
+        <span>📚 זמינים כעת: 1 מתוך 14</span>
+        <span>📱 אפליקציית PWA</span>
+        <span>💾 נשמר במכשיר + עובד אופליין</span>
       </div>
     </div>
   </header>
@@ -298,9 +351,65 @@
     </div>
   </main>
 
-  <footer>ניתן להוסיף דף זה למסך הבית בטלפון ("Add to Home Screen") לגישה מיידית כמו אפליקציה.</footer>
-
   <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    // Hide install button if already running as installed standalone app
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      const row = document.getElementById("installRow");
+      if (row) row.style.display = "none";
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+    const installHelp = document.getElementById("installHelp");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.textContent = "📲 לחצי להתקנת האפליקציה עכשיו";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const res = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (res.outcome === "accepted") {
+          installBtn.textContent = "✅ האפליקציה הותקנה!";
+        }
+        return;
+      }
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPad|iPhone|iPod/.test(ua);
+      if (isIOS) {
+        installHelp.innerHTML =
+          "<strong>התקנה באייפון / אייפד (Safari):</strong><br>" +
+          "1. ודאי שהדף פתוח ב-<strong>Safari</strong> (אם פתחת מתוך אפליקציה אחרת, לחצי 'העתיקי קישור' והדביקי ב-Safari).<br>" +
+          "2. לחצי על כפתור השיתוף <strong>⬆️</strong> בתחתית המסך ← בחרי <strong>'הוסף למסך הבית' (Add to Home Screen)</strong> ← <strong>הוסף</strong>.";
+      } else {
+        installHelp.innerHTML =
+          "<strong>התקנה באנדרואיד / Chrome:</strong><br>" +
+          "1. ודאי שהקישור פתוח ב-<strong>Google Chrome</strong> (ולא בדפדפן פנימי של אפליקציה אחרת — אם כן, לחצי על ⋮ למעלה ← 'פתח ב-Chrome' או העתיקי את הקישור).<br>" +
+          "2. בתפריט <strong>⋮</strong> (שלוש נקודות למעלה) בחרי <strong>'התקן אפליקציה' (Install app)</strong> או <strong>'הוסף למסך הבית'</strong>.";
+      }
+      installHelp.classList.toggle("open");
+    });
+
+    document.getElementById("copyUrlBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyUrlBtn");
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        btn.textContent = "✅ הקישור הועתק!";
+        setTimeout(() => { btn.textContent = "📋 העתיקי קישור"; }, 2500);
+      } catch (e) {
+        prompt("העתיקי את הקישור:", window.location.href);
+      }
+    });
+
     const READY = {"01": {"num": "01", "title": "גישות מרכזיות בפסיכולוגיה", "mcqs": 12, "open_qs": 4, "glossary": 28, "book_pages": "כרך א', פרק 1: עמ' 5–29", "toc_count": 12}};
     Object.keys(READY).forEach(num => {
       try {

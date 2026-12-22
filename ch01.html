@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="פסיכולוגיה 10136">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <title>חוברת אינטראקטיבית | פרק 01 — גישות מרכזיות בפסיכולוגיה</title>
 <style>
   :root {
@@ -674,6 +680,13 @@
         </details>
       </aside>
       <article class="study-main">
+        <div class="id-grid">
+          <div class="id-item"><strong>עמודי חובה בספר</strong>כרך א', פרק 1: עמ' 5–29</div>
+          <div class="id-item"><strong>מדריך למידה ומצגת</strong>מדריך למידה: עמ' 12–21 • מצגת פרק 1 (18 שקפים)</div>
+          <div class="id-item"><strong>למידה עצמית (חובה!)</strong>סעיף 1.3 ('במה עוסקים הפסיכולוגים?' — שאלות מחקר בטבלה 1.2 ומקצועות הפסיכולוגיה) מוגדר במצגת כלמידה עצמית ונכלל בבחינה.</div>
+          <div class="id-item"><strong>מה ירד מהבחינה</strong>אין חומר שירד בפרק זה. כל עמ' 5–29 בספר נכללים בחומר (הסעיף 'כיצד תשתמשו בספר זה' בעמ' 29–31 הוא הדרכת למידה ואינו חומר בחינה).</div>
+        </div>
+
         <div class="toolbar">
           <input type="search" class="search-input" id="studySearch" placeholder="חיפוש בפרק (למשל: אינטרוספקציה, ניבוי, פרויד)...">
           <div class="chip-row" id="filterChips">
@@ -683,13 +696,6 @@
             <button class="chip" data-filter="experiment">🔬 מחקרים</button>
             <button class="chip" data-filter="study-guide">🧭 מדריך למידה</button>
           </div>
-        </div>
-
-        <div class="id-grid">
-          <div class="id-item"><strong>עמודי חובה בספר</strong>כרך א', פרק 1: עמ' 5–29</div>
-          <div class="id-item"><strong>מדריך למידה ומצגת</strong>מדריך למידה: עמ' 12–21 • מצגת פרק 1 (18 שקפים)</div>
-          <div class="id-item"><strong>למידה עצמית (חובה!)</strong>סעיף 1.3 ('במה עוסקים הפסיכולוגים?' — שאלות מחקר בטבלה 1.2 ומקצועות הפסיכולוגיה) מוגדר במצגת כלמידה עצמית ונכלל בבחינה.</div>
-          <div class="id-item"><strong>מה ירד מהבחינה</strong>אין חומר שירד בפרק זה. כל עמ' 5–29 בספר נכללים בחומר (הסעיף 'כיצד תשתמשו בספר זה' בעמ' 29–31 הוא הדרכת למידה ואינו חומר בחינה).</div>
         </div>
 
         <div class="study-content" id="studyContent">
@@ -1429,6 +1435,8 @@ renderToc();
 renderFc();
 renderQuiz();
 renderOpenQs();
+
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
 </script>
 </body>
 </html>
