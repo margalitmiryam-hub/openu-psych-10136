@@ -1,5 +1,5 @@
-const CACHE_NAME = "psych-10136-v8";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./ch01.html", "./ch02.html", "./ch03.html", "./ch04.html", "./ch05.html", "./ch06.html"];
+const CACHE_NAME = "psych-10136-logo-v16";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest?v=3", "./icon-192.png?v=3", "./icon-512.png?v=3", "./ch01.html", "./ch02.html", "./ch03.html", "./ch04.html", "./ch05.html", "./ch06.html"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
