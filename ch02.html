@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="פסיכולוגיה 10136">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<title>חוברת אינטראקטיבית | פרק 02 — שיטות מחקר בפסיכולוגיה</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a5f;
+    --primary-soft: #eff6ff;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --primary-soft: #1e3a5f;
+    --success: #34d399;
+    --success-bg: #064e3b;
+    --danger: #f87171;
+    --danger-bg: #7f1d1d;
+    --warn: #fbbf24;
+    --warn-bg: #78350f;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: "Noto Sans Hebrew", "Heebo", "Assistant", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.7;
+    direction: rtl;
+  }
+  button { touch-action: manipulation; font-family: inherit; }
+
+  /* Banner shown ONLY if JS is blocked (e.g. Google Drive Preview) */
+  .js-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border-bottom: 2px solid #f59e0b;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 100%);
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(15,23,42,0.18);
+  }
+  .topbar-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 10px 16px 0 16px;
+  }
+  .topbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  .brand { min-width: 0; flex: 1; }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand small {
+    display: block;
+    opacity: 0.88;
+    font-size: 0.78rem;
+  }
+  .controls {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    min-height: 36px;
+    padding: 4px 9px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.28); }
+
+  /* Desktop Tabs in Topbar */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: transparent;
+    color: rgba(255,255,255,0.84);
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 10px 14px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    color: #fff;
+    border-bottom-color: #fde047;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px 8px 0 0;
+  }
+  .badge-count {
+    background: rgba(255,255,255,0.22);
+    padding: 1px 6px;
+    border-radius: 99px;
+    font-size: 0.76rem;
+    margin-right: 4px;
+  }
+
+  /* Mobile Bottom Nav Bar */
+  .mobile-nav {
+    display: none;
+  }
+
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 18px 16px 70px 16px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Tab 1: Study layout */
+  .study-grid {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 104px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    max-height: calc(100vh - 124px);
+    overflow-y: auto;
+  }
+  .toc-details > summary {
+    list-style: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 0;
+  }
+  .toc-details > summary::-webkit-details-marker { display: none; }
+  .progress-wrap { margin: 8px 0 10px 0; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #2563eb);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .toc-ul { list-style: none; padding: 0; margin: 0; }
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+  .toc-item:hover { background: var(--surface-2); }
+  .toc-item.lvl3 { padding-right: 18px; font-size: 0.82rem; color: var(--muted); }
+  .toc-item a { color: inherit; text-decoration: none; flex: 1; }
+  .toc-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
+  .toc-item.done a { text-decoration: line-through; opacity: 0.65; }
+
+  .study-main {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-input {
+    flex: 1 1 220px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.94rem;
+  }
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    min-height: 36px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .id-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .id-item {
+    background: var(--surface-2);
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 0.88rem;
+  }
+  .id-item strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+  }
+
+  .study-content { min-width: 0; overflow-wrap: break-word; }
+  .study-content h2 {
+    font-size: 1.38rem;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 6px;
+    margin: 26px 0 12px 0;
+  }
+  .study-content h3 {
+    font-size: 1.14rem;
+    color: var(--primary);
+    margin: 20px 0 8px 0;
+  }
+  .study-content h4 { font-size: 1.02rem; margin: 16px 0 6px 0; }
+  .study-content ul, .study-content ol { padding-right: 20px; }
+  .study-content li { margin-bottom: 6px; }
+  .quote-box {
+    background: var(--surface-2);
+    border-right: 4px solid var(--muted);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-style: italic;
+    margin: 14px 0;
+  }
+  .diagram-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    white-space: pre-wrap;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .callout {
+    background: var(--c-bg);
+    border: 1px solid var(--border);
+    border-right: 5px solid var(--c-border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin: 16px 0;
+  }
+  [data-theme="dark"] .callout { background: var(--surface-2); }
+  .callout-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(128,128,128,0.2);
+  }
+  .callout-badge {
+    background: var(--c-border);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .callout-title { font-weight: 700; color: var(--c-title); }
+  [data-theme="dark"] .callout-title { color: var(--text); }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: right;
+    border-bottom: 1px solid #1e3a5f;
+  }
+  td {
+    padding: 8px 10px;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    vertical-align: top;
+  }
+  td:last-child { border-left: none; }
+  tbody tr:nth-child(even) { background: var(--surface-2); }
+  .scroll-hint {
+    display: none;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .hidden-by-filter { display: none !important; }
+
+  /* Tab 2: Flashcards (CSS Grid auto-height — never clips text on mobile!) */
+  .fc-wrap { max-width: 680px; margin: 0 auto; text-align: center; }
+  .fc-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .fc-stage { perspective: 1000px; margin: 14px 0; cursor: pointer; }
+  .fc-card {
+    display: grid;
+    transition: transform 0.4s;
+    transform-style: preserve-3d;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    grid-area: 1 / 1;
+    min-height: 240px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .fc-term-he { font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+  .fc-term-en { font-size: 1rem; color: var(--muted); direction: ltr; }
+  .fc-hint { margin-top: 18px; font-size: 0.84rem; color: var(--muted); }
+  .fc-def { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+  .fc-cue {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.88rem;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn {
+    min-height: 44px;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+  .btn-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+
+  /* Tab 3: MCQ Quiz */
+  .quiz-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .quiz-meta { font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+  .quiz-q { font-weight: 700; font-size: 1rem; margin: 0 0 12px 0; }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    text-align: right;
+    background: var(--bg);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+  .opt-btn.correct { background: var(--success-bg); border-color: var(--success); font-weight: 700; }
+  .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border-right: 4px solid var(--primary);
+    font-size: 0.91rem;
+  }
+  .feedback.is-ok { border-right-color: var(--success); }
+  .feedback.is-bad { border-right-color: var(--danger); }
+
+  /* Tab 4: Open Questions */
+  .open-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: 5px solid #7c3aed;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .open-textarea {
+    width: 100%;
+    min-height: 110px;
+    margin: 10px 0;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .reveal-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .reveal-box.open { display: block; }
+  .rubric-panel { background: var(--warn-bg); }
+  .model-panel { background: var(--success-bg); }
+  .rubric-check { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 7px; font-size: 0.92rem; }
+  .rubric-check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+
+  /* Mobile Responsive Rules (<= 820px) */
+  @media (max-width: 820px) {
+    .topbar-inner { padding: 8px 12px; }
+    .topbar-row { padding-bottom: 0; }
+    .tabs { display: none; }
+    .mobile-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+      box-shadow: 0 -2px 12px rgba(15,23,42,0.1);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .mnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 4px 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mnav-btn .mnav-ico { font-size: 1.2rem; line-height: 1.1; }
+    .mnav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .container { padding: 12px 10px 84px 10px; }
+    .study-grid { grid-template-columns: 1fr; gap: 12px; }
+    .sidebar {
+      position: static;
+      max-height: none;
+      padding: 10px 12px;
+    }
+    .study-main { padding: 14px 13px; border-radius: 12px; }
+    .chip-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: 100%;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .scroll-hint { display: block; }
+    .fc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .fc-actions .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="js-warning" id="jsWarning">
+  <strong>⚠️ שמת לב שהכפתורים לא לחיצים?</strong> התצוגה המקדימה של Google Drive חוסמת הרצת JavaScript מטעמי אבטחה. כדי להשתמש בכרטיסיות, בבוחן ובחיפוש — פתחי את החוברת דרך <strong>הקישור החי בדפדפן</strong> או הורידי את הקובץ ופתחי אותו ישירות בכרום/ספארי.
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <div class="brand">
+        <small>מבוא לפסיכולוגיה (10136) • חוברת אינטראקטיבית</small>
+        <h1>פרק 02 — שיטות מחקר בפסיכולוגיה</h1>
+      </div>
+      <div class="controls">
+        <a href="./index.html" class="icon-btn" style="text-decoration:none;display:inline-flex;align-items:center;" title="חזרה לכל הפרקים">🏠 פרקים</a>
+        <button class="icon-btn" id="fontDownBtn" aria-label="הקטנת גופן">א-</button>
+        <button class="icon-btn" id="fontUpBtn" aria-label="הגדלת גופן">א+</button>
+        <button class="icon-btn" id="themeBtn" aria-label="מצב כהה">🌙</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="study">📖 לימוד מעמיק</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 כרטיסיות <span class="badge-count">32</span></button>
+      <button class="tab-btn" data-tab="quiz">✅ בוחן <span class="badge-count">14</span></button>
+      <button class="tab-btn" data-tab="open">✍️ שאלות פתוחות <span class="badge-count">4</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: STUDY -->
+  <section class="tab-panel active" id="tab-study">
+    <div class="study-grid">
+      <aside class="sidebar">
+        <details class="toc-details" id="tocDetails" open>
+          <summary>
+            <span>📑 תוכן עניינים והתקדמות</span>
+            <span id="progPct">0%</span>
+          </summary>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+          </div>
+          <ul class="toc-ul" id="tocList"></ul>
+        </details>
+      </aside>
+      <article class="study-main">
+        <div class="id-grid">
+          <div class="id-item"><strong>עמודי חובה בספר</strong>כרך א', פרק 2: עמ' 39–68</div>
+          <div class="id-item"><strong>מדריך למידה ומצגת</strong>מדריך למידה: עמ' 23–36 • מצגת פרק 2 (38 שקפים)</div>
+          <div class="id-item"><strong>למידה עצמית (חובה!)</strong>סעיף 2.2.2 ('מדדים של דיווח עצמי ומדדי התנהגות ותצפיות בהתנהגות', ספר עמ' 58–62) וסעיף 2.4 ('היו צרכני מחקר נבונים יותר', ספר עמ' 66–68 כולל חשיבה ביקורתית על מידע באינטרנט) מוגדרים במצגת כלמידה עצמית ונכללים במלואם בבחינה.</div>
+          <div class="id-item"><strong>מה ירד מהבחינה</strong>הנספח הסטטיסטי בספר (עמ' 75–92 — סטטיסטיקה תיאורית והיסקית) אינו נלמד בקורס זה ואינו נכלל בבחינה (נלמד בקורסי ההמשך בסטטיסטיקה ובשיטות מחקר).</div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" class="search-input" id="studySearch" placeholder="חיפוש בפרק (למשל: אינטרוספקציה, ניבוי, פרויד)...">
+          <div class="chip-row" id="filterChips">
+            <button class="chip active" data-filter="all">הכול</button>
+            <button class="chip" data-filter="definition">📘 הגדרות</button>
+            <button class="chip" data-filter="exam-focus">⚠️ מוקשים</button>
+            <button class="chip" data-filter="experiment">🔬 מחקרים</button>
+            <button class="chip" data-filter="study-guide">🧭 מדריך למידה</button>
+          </div>
+        </div>
+
+        <div class="study-content" id="studyContent">
+          <h2 id="sec-1">מבוא ומפת הפרק: למה פרק 02 הוא "ארגז הכלים המדעי" של כל הקורס?</h2>
+<p>בפרק 01 למדנו שהפסיכולוגיה מוגדרת בראש ובראשונה כ<strong>מדע</strong> — מדע החוקר את התנהגותם של היחידים ואת התהליכים המנטליים העוברים עליהם. אבל איך בדיוק חוקרים מדעית תופעות מורכבות, מופשטות ולעיתים סמויות מן העין כמו <em>תוקפנות</em>, <em>חרדה</em>, <em>אושר</em>, <em>עוררות</em> או <em>זיכרון</em>? איך עונים באופן מוצק ואובייקטיבי על שאלות אמיתיות שמעסיקות סטודנטים ובני אדם בכל יום (ספר עמ' 39): <em>"מדוע חשים כאב כשאוכלים אוכל חריף?"</em>, <em>"האם הכאת ילדים היא דבר רע?"</em>, <em>"האם הפסיכולוגיה יכולה לעזור בבחירת קריירה?"</em> או <em>"האם פרסומות המשודרות בשעת לילה מאוחרת באמת משפיעות עלינו?"</em></p>
+<p>פרק 02 מספק את התשובה: הוא מציג את <strong>השיטה המדעית בפסיכולוגיה</strong> — המערכת השיטתית של נהלים שנועדה לצמצם למינימום את המקורות לטעויות אנושיות ולהפיק מסקנות אמינות ומוצקות. גם אם אינך מתכננת לערוך מחקר במעבדה בעתיד, פרק זה חשוב כפליים:</p>
+<ul>
+<li><strong>עבור הקורס והמבחן:</strong> כל 12 הפרקים הבאים של הקורס בנויים על מחקרים — ובמבחן יתבקשו ממך לנתח מחקרים חדשים שלא ראית קודם, לזהות משתנים, לנסח הגדרות אופרציונליות, להבחין בין מערך ניסויי למתאמי, לזהות משתנים מתערבים והליכי בקרה, להעריך מהימנות ותוקף, ולאתר בעיות אתיות.</li>
+<li><strong>עבור חיי היומיום:</strong> תקשורת ההמונים והרשתות החברתיות מציפות אותנו בכותרות נוסח <em>"מחקרים מראים כי..."</em>. הכלים שבפרק זה מחדדים את ה<strong>ספקנות המושכלת</strong> והופכים אותך ל<strong>צרכנית מחקר נבונה</strong> שיודעת להבחין בין מדע אמיתי לבין "פסיכולוגיה בגרוש".</li>
+</ul>
+<p>במדריך זה נעבור בצורה שיטתית, עמוקה ומקיפה על ארבעת חלקי הפרק לפי סדר <strong>מדריך הלמידה</strong> (עמ' 23–36) ובשילוב מלא של <strong>ספר הקורס</strong> (עמ' 39–68) ו<strong>מצגת המפגש</strong> (38 שקפים):</p>
+<ol>
+<li><strong>תהליך המחקר והשיטה המדעית (סעיף 2.1)</strong> — שבעת שלבי המחקר, דטרמיניזם ותיאוריה, הטיית הצופה, סטנדרטיזציה ואופרציונליזציה, שיטות ניסוי והליכי בקרה, שיטות מתאמיות, והיישומים המרכזיים (קפאין וזיכרון, השפעה תת-ספית, וסקר טוני בלייר).</li>
+<li><strong>מדדים פסיכולוגיים (סעיף 2.2)</strong> — מהימנות ותוקף והקשר החד-כיווני ביניהם (2.2.1), וכן סקירה מלאה של מדדי דיווח עצמי ומדדי התנהגות ותצפיות (2.2.2 — למידה עצמית חובה).</li>
+<li><strong>סוגיות אתיות בחקר בני אדם ובעלי חיים (סעיף 2.3)</strong> — הקוד האתי של ה-APA, עקרון <code>Beneficence and Nonmaleficence</code>, ארבע הסוגיות המרכזיות בחקר בני אדם, והדילמות והעמדות בחקר בעלי חיים.</li>
+<li><strong>היו צרכני מחקר נבונים יותר (סעיף 2.4 — למידה עצמית חובה)</strong> — תשעת הכללים לצרכנות מידע נבונה, ביקורת עמיתים (<code>Peer Review</code>) והערכת מידע פסיכולוגי באינטרנט, ומיומנות הקריאה הביקורתית של מחקרים.</li>
+</ol>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>גבולות החומר בפרק 02: מה ירד, מה בלמידה עצמית, ומהן מיומנויות הלמידה?</span></div><div class='callout-body'><p>לפני שמתחילות ללמוד, חשוב למפות בדיוק את דרישות הקורס בפרק זה:</p>
+<ul>
+<li><strong>מה ירד ואינו לבחינה?</strong> <strong>הנספח הסטטיסטי בספר (עמ' 75–92)</strong> — העוסק בסטטיסטיקה תיאורית (תיאור וסיכום נתונים) וסטטיסטיקה היסקית (הסקה ממדגם לאוכלוסייה) — <strong>אינו נלמד בקורס זה ואינו מופיע בבחינה</strong> (מדריך עמ' 34). אל תבזבזי עליו זמן הכנה לבחינה; תלמדי אותו בקורסי ההמשך בסטטיסטיקה ובשיטות מחקר.</li>
+<li><strong>מה בלמידה עצמית — ונכלל במלואו בבחינה?</strong> במצגת המפגש (שקפים 3 ו-35) מוגדרים שני סעיפים כ<strong>למידה עצמית חובה</strong>: (1) <strong>סעיף 2.2.2</strong> — מדדי דיווח עצמי ומדדי התנהגות ותצפיות (ספר עמ' 58–62); (2) <strong>סעיף 2.4</strong> — היו צרכני מחקר נבונים יותר (ספר עמ' 66–68, כולל "חשיבה ביקורתית בחיינו" על מידע באינטרנט). בנוסף, <strong>סעיף 2.3</strong> (אתיקה) מוגדר לתרגול לאחר קריאה. במדריך שלפנייך כיסינו את כל הסעיפים הללו בעומק מלא.</li>
+<li><strong>שתי מיומנויות הלמידה של הפרק:</strong> (1) כיצד עונים על <strong>שאלת יישום</strong> (מדריך עמ' 27, מצגת שקף 28) — המוקד הוא הקישור המפורש והמנומק בין פרטי הדוגמה לבין התיאוריה והמושגים; (2) כיצד <strong>קוראים מחקר בצורה ביקורתית</strong> (מדריך עמ' 28 ו-33–34) — פירוק כל מחקר להשערה, משתנים, הגדרות אופרציונליות, מדדים, מערך, בקרה, תוצאות, מגבלות ואתיקה.</li>
+</ul></div></div>
+<hr class='divider'>
+<h2 id="sec-2">2.1 תהליך המחקר והשיטה המדעית</h2>
+<h3 id="sec-3">2.1.0 שבעת שלבי תהליך המחקר: מן הסקרנות ועד השיפוט הפומבי</h3>
+<p>מחקר פסיכולוגי אינו מתחיל מריק ואינו מסתיים ברגע שהתקבלו מספרים במעבדה. תהליך המחקר הוא <strong>מעגל מתמשך</strong> בן שבעה שלבים (ספר עמ' 39–41, תרשים 2.1; מצגת שקפים 4–5), שבו קיימת <strong>אינטראקציה מתמדת בין התיאוריה לבין המחקר האמפירי</strong>. לפני שנעבור על כל שלב, בואי נדייק ארבע הגדרות יסוד שחובה לשלוט בהן ברמת המילה:</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>ארבעת מושגי היסוד של תהליך המחקר | Theory, Determinism, Hypothesis, Scientific Method</span></div><div class='callout-body'><ol>
+<li><strong>תיאוריה (Theory):</strong> מערכת מאורגנת של מושגים (וחוקים/עקרונות) המסבירה תופעה או קבוצה של תופעות בצורה אחידה ועקבית (ספר עמ' 40, מצגת שקף 4). תיאוריה טובה עושה שני דברים: היא <strong>מסבירה עובדות ידועות</strong> וגם <strong>מולידה השערות חדשות</strong> הניתנות לבדיקה.</li>
+<li><strong>דטרמיניזם (Determinism):</strong> הנחת היסוד שבבסיס רוב התיאוריות הפסיכולוגיות — הרעיון שלפיו <strong>כל האירועים (הפיזיים, המנטליים וההתנהגותיים) הם תוצאה של גורמים סיבתיים ספציפיים הקודמים להם וקובעים אותם</strong>. גורמים אלה נמצאים <strong>בתוך היחיד</strong> או <strong>בסביבתו</strong>, ויוצרים דפוסים בעלי חוקיות שניתן לגלות במחקר (ולא מקריות מוחלטת).</li>
+<li><strong>השערה (Hypothesis):</strong> טענה זמנית, ספציפית והניתנת לבחינה (אישוש או הפרכה), המקשרת בין גורמים לבין תוצאות. השערות מנוסחות לרוב בתבנית ניבוי של <strong>"אם... אז..."</strong> המפרטת אילו תוצאות יתקבלו בתנאים מסוימים (למשל: <em>אם</em> ילדים יצפו בתכניות טלוויזיה אלימות ביותר, <em>אז</em> הם יהיו מעורבים במעשי תוקפנות רבים יותר כלפי חבריהם).</li>
+<li><strong>השיטה המדעית (Scientific Method):</strong> סדרה כללית של נהלים לאיסוף ראיות ולפירושן, שנועדו לצמצם במידת האפשר את המקורות האפשריים לטעויות ולהניב מסקנות מוצקות ואובייקטיביות (ספר עמ' 40). הפסיכולוגיה נחשבת מדע <em>במידה</em> שהיא עומדת בכללי השיטה המדעית.</li>
+</ol></div></div>
+<p><strong>מהו הקשר בין דטרמיניזם לתיאוריה, ובין תיאוריה להשערה? (תשובות לשאלות 2 ו-4 במדריך עמ' 23):</strong></p>
+<ul>
+<li><strong>הקשר בין דטרמיניזם לתיאוריה:</strong> אלמלא הנחת הדטרמיניזם — כלומר האמונה שלתופעות נפשיות והתנהגותיות יש סיבות ספציפיות וחוקיות סדורה — לא היה שום טעם לפתח תיאוריות! תיאוריות פסיכולוגיות הן למעשה <strong>טענות מאורגנות על אודות הגורמים הסיבתיים</strong> העומדים בבסיס הדפוסים הסדורים שמניח הדטרמיניזם.</li>
+<li><strong>הקשר בין תיאוריה להשערה:</strong> תיאוריה היא מסגרת כללית ורחבה שאינה נבחנת בבת אחת במחקר יחיד; <strong>ההשערה נגזרת מן התיאוריה</strong> ומתרגמת אותה לניבוי ממוקד ("אם... אז...") שניתן להעמיד למבחן במחקר. אם תוצאות המחקר תומכות בהשערה — הן מחזקות את התיאוריה; אם הן אינן תומכות בה באופן מלא — על החוקרים <strong>לחשוב מחדש על היבטים מסוימים בתיאוריה ולתקנה</strong>.</li>
+</ul>
+<p>להלן רצף <strong>שבעת שלבי תהליך המחקר</strong> (ספר עמ' 39–41, תרשים 2.1; מצגת שקפים 4–5):</p>
+<pre class='diagram-box'>[שלב 1] תצפית ראשונית או שאלה (סקרנות, ידע כללי, סוגיות קלאסיות, תיאוריה)
+          ↓
+[שלב 2] ניסוח השערה (גזירת ניבוי &quot;אם... אז...&quot; מתוך התיאוריה)
+          ↓
+[שלב 3] תכנון המחקר ואיסוף נתונים (יישום השיטה המדעית לצמצום טעויות)
+          ↓
+[שלב 4] ניתוח התוצאות והסקת מסקנות (בדיקה האם הנתונים תומכים בהשערה)
+          ↓
+[שלב 5] דיווח על הממצאים (פרסום בכתב עת מדעי, תיעוד מלא ושיפוט פומבי)
+          ↓
+[שלב 6] שאלות פתוחות (פרק הדיון, זיהוי מגבלות וסוגיות ללא מענה ע&quot;י הקהילה)
+          ↓
+[שלב 7] המשך עבודה על השאלות הפתוחות ──→ (חזרה לשלב 1 — מחזור מחקר חדש!)</pre>
+<p>בואי נתעכב על הדגשים הקריטיים בכל שלב (תשובות לשאלות 1, 3 ו-5 במדריך עמ' 23):</p>
+<ol>
+<li><strong>שלב 1 — תצפית ראשונית או שאלה:</strong> המחקר נולד מסקרנות, תצפית ישירה באירועים (בבני אדם או בבעלי חיים), אמונות או ידע כללי המעוררים רצון לחשוב אחרת מהמקובל, או מתוך "שאלות קלאסיות שאין עליהן תשובה" העוברות מדור לדור וחיבור רעיונות ישנים בדרך יצירתית ומקורית. התיאוריה מספקת את ההקשר לניסוח השאלה.</li>
+<li><strong>שלב 2 — ניסוח השערה:</strong> גזירת טענה זמנית ובחינה בתבנית "אם... אז..." מתוך התיאוריה.</li>
+<li><strong>שלב 3 — תכנון המחקר ואיסוף נתונים:</strong> תכנון המערך והפעלת כללי <strong>השיטה המדעית</strong> כדי לאסוף ראיות תוך צמצום מקסימלי של טעויות והטיות (כפי שנלמד בסעיפים 2.1.1–2.1.3).</li>
+<li><strong>שלב 4 — ניתוח התוצאות והסקת מסקנות:</strong> בחינת הנתונים שנאספו (בפועל באמצעות כלים סטטיסטיים) והכרעה האם ההשערה נתמכת או נדחית.</li>
+<li><strong>שלב 5 — דיווח על הממצאים (שקיפות ושיפוט פומבי!):</strong> הגשת המאמר לפרסום ב<strong>כתב עת מדעי</strong>. הפרסום מתאפשר רק כשהחוקרים שומרים תיעוד מלא של התצפיות, השיטות והניתוחים. <strong>עיקרון קריטי במדע (שאלה פתוחה 1 בספר עמ' 71):</strong> <em>במדע אין מקום לחשאיות!</em> כל הממצאים והשיטות חייבים לעמוד ל<strong>שיפוט פומבי</strong> — כדי שחוקרים אחרים ובלתי-תלויים יוכלו לבחון אותם, לבקר אותם, <strong>לשחזר (Replicate)</strong> אותם או <strong>להפריך</strong> אותם. רק לאחר שחוקרים בלתי-תלויים מגיעים לאותן התוצאות, מכירים בתיאוריה כמוכחת (ספר עמ' 40).</li>
+<li><strong>שלב 6 — שאלות פתוחות:</strong> הקהילה המדעית (וכן החוקרים עצמם ב<strong>פרק הדיון</strong> של המאמר) בוחנת את ההשלכות, המגבלות והשאלות שנותרו ללא מענה. אם הנתונים אינם תומכים במלואם בהשערה, מעדכנים את התיאוריה.</li>
+<li><strong>שלב 7 — המשך עבודה על השאלות הפתוחות:</strong> החוקרים המקוריים או עמיתים אחרים לוקחים את השאלות הפתוחות ומתחילים מחזור מחקר חדש משלב 1.</li>
+</ol>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>המחשת 7 שלבי המחקר (תרשים 2.1 בספר עמ' 41): מחקר שחקני הכדור-בסיס — ויט ופרופיט (Witt &amp; Proffitt, 2005)</span></div><div class='callout-body'><p>הספר מדגים את כל שבעת השלבים באמצעות מחקר מרתק שבדק את הקשר בין תפיסת גודל הכדור לבין ביצועים בספורט:</p>
+<ul>
+<li><strong>שלב 1 (תצפית ראשונית/שאלה):</strong> שחקני כדור-בסיס (בייסבול) מצטיינים נוטים לדווח בתצפיות ובשיחות כי הכדור "נראה להם גדול יותר" כשהם בכושר חבטה טוב.</li>
+<li><strong>שלב 2 (ניסוח השערה):</strong> שחקנים התופסים את הכדור כגדול יותר יחבטו בו טוב יותר (קשר בין תפיסת גודל הכדור לביצועי חבטה).</li>
+<li><strong>שלב 3 (תכנון המחקר):</strong> החוקרים הציגו לשחקני כדור-בסיס בליגות האמריקניות לוח ועליו <strong>שמונה עיגולים שחורים בגדלים שונים</strong>, וביקשו מהם לבחור את העיגול המייצג לדעתם את הגודל האמיתי של כדור הבסיס. בנוסף, השחקנים מסרו נתונים שאיפשרו לחשב את <strong>ממוצע החבטות</strong> שלהם.</li>
+<li><strong>שלב 4 (ניתוח תוצאות ומסקנות):</strong> נמצא כי שחקנים שממוצע החבטות שלהם היה גבוה יותר, נטו לבחור <strong>עיגולים גדולים יותר</strong> כמייצגים את גודל הכדור.</li>
+<li><strong>שלב 5 (דיווח על הממצאים):</strong> המאמר עבר ביקורת מדעית ופורסם בכתב-העת היוקרתי <em>Psychological Science</em>.</li>
+<li><strong>שלב 6 (שאלות פתוחות):</strong> בפרק הדיון זיהו החוקרים שאלה מהותית שנותרה פתוחה (הנוגעת לכיוון הסיבתיות!): <strong>האם הכדור נתפס כגדול יותר <em>קודם</em> שהחבטות של השחקנים השתפרו, או <em>לאחר</em> שהחבטות שלהם השתפרו?</strong></li>
+<li><strong>שלב 7 (המשך עבודה):</strong> החוקרים או חוקרים אחרים יכולים לתכנן מחקר חדש (למשל מחקר ניסויי או עוקב לאורך זמן) כדי לבדוק את שאלת הכיווניות שנותרה פתוחה.</li>
+</ul></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>תרגול ממדריך הלמידה (שאלה 6, עמ' 23): יישום 7 השלבים על דוגמה חדשה</span></div><div class='callout-body'><p>המדריך מבקש ממך ליישם את שבעת השלבים על דוגמה <strong>שונה</strong> מזו שבספר. הנה מודל יישום מלא על דוגמה יומיומית — <strong>למידה עם מוזיקה מול למידה בשקט</strong>:</p>
+<ol>
+<li><strong>תצפית ראשונית/שאלה:</strong> סטודנטים רבים מדווחים שהם לומדים טוב יותר עם מוזיקה באוזניות, בעוד אחרים טוענים שמוזיקה עם מילים מסיחה את דעתם. נשאלת השאלה: האם האזנה למוזיקה עם מילים פוגעת בהבנת הנקרא?</li>
+<li><strong>ניסוח השערה:</strong> מתוך תיאוריות קוגניטיביות של קשב מוגבל (ערוץ מילולי אחד מתקשה לעבד במקביל מילים של שיר ומילים של טקסט), נגזור השערה: <em>אם</em> סטודנטים יקראו טקסט אקדמי בזמן האזנה לשירים בעלי מילים בשפת אמם, <em>אז</em> ציונם במבחן הבנת הנקרא יהיה נמוך יותר מציונם של סטודנטים שיקראו את אותו הטקסט בשקט מוחלט.</li>
+<li><strong>תכנון המחקר ואיסוף נתונים:</strong> הקצאה מקרית של 80 סטודנטים לשתי קבוצות: האחת קוראת מאמר במשך 20 דקות באוזניות עם שירים בעברית, והשנייה קוראת אותו מאמר באוזניות ללא צליל. בתום הקריאה כולם עונים על מבחן הבנת הנקרא בן 20 שאלות.</li>
+<li><strong>ניתוח תוצאות והסקת מסקנות:</strong> משווים את ממוצעי הציונים של שתי הקבוצות ורואים האם הקבוצה שקראה בשקט השיגה ציון גבוה יותר באופן מובהק.</li>
+<li><strong>דיווח על הממצאים:</strong> כתיבת מאמר מלא הכולל את כל פרטי השיטה, רשימת השירים, הטקסט והנתונים, והגשתו לכתב עת מדעי לביקורת עמיתים ושיפוט פומבי.</li>
+<li><strong>שאלות פתוחות:</strong> בפרק הדיון עולות שאלות חדשות — למשל: האם ההפרעה מתרחשת גם במוזיקה אינסטרומנטלית (ללא מילים) או בשירים בשפה זרה שהסטודנט אינו מבין?</li>
+<li><strong>המשך עבודה:</strong> חוקרים אחרים מתכננים ניסוי המשך המשווה בין שקט, מוזיקה אינסטרומנטלית, שירים בשפה זרה ושירים בעברית.</li>
+</ol></div></div>
+<hr class='divider'>
+<h3 id="sec-4">2.1.1 הטיות הצופה, משתנים, סטנדרטיזציה והגדרות אופרציונליות</h3>
+<p>כפי שראינו, מטרת העל של השיטה המדעית היא להגיע ל<strong>מסקנות אובייקטיביות</strong> — מסקנות שאינן מושפעות מרגשותיהם, מעמדותיהם או מהטיותיהם האישיות של החוקרים (ספר עמ' 42). כדי להבין למה זה קשה כל כך בפסיכולוגיה, תארי לעצמך את הסצנה שמביא <strong>מדריך הלמידה (עמ' 23–24)</strong>: את יושבת במסעדה ובשולחן הסמוך אדם מזמין מנה; לאחר שהוא מקבל אותה הוא מרים את קולו, צועק על המלצרית ודורש לדבר עם אחראי המטבח. איך תסבירי את התנהגותו? אולי תחשבי <em>"הוא אדם עצבני מטבעו"</em>, וחברתך לשולחן תחשוב <em>"המנה שלו בטח הייתה מקולקלת"</em>.</p>
+<p>מאחר שמושגי הפסיכולוגיה (עצבנות, תוקפנות, חרדה, אינטליגנציה) הם לרוב <strong>מופשטים</strong>, ההסקה עליהם נשענת על התבוננות ופרשנות — וכאן אורבת הסכנה הראשונה והמרכזית לאובייקטיביות: <strong>הטיית הצופה</strong>.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>הטיית הצופה | Observer Bias</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 42, מצגת שקף 6):</strong> טעות שיטתית הנובעת מ<strong>מניעיו האישיים, ציפיותיו וידע קודם של הצופה</strong> (או החוקר). אנשים רואים ושומעים לעיתים את מה שהם <em>מצפים</em> לראות ולשמוע ולאו דווקא את מה שקרה בפועל במציאות. <strong>כיצד היא פועלת?</strong> הטיות הצופים מתפקדות כ<strong>מסננים (Filters)</strong> שדרכם עוברים האירועים הנצפים: פרטים התואמים את ציפיית החוקר נתפסים כרלוונטיים ובעלי משמעות ומתועדים, בעוד פרטים סותרים נתפסים כלא רלוונטיים וזוכים להתעלמות.</p></div></div>
+<p><strong>באילו תנאים ומאילו סיבות נוצרת הטיית הצופה? (שאלה 8 במדריך עמ' 24):</strong> כל חוקר מגיע לתצפית עם <strong>מערך קודם של התנסויות, ניסיון חיים, עמדות אישיות ולרוב גם מחויבות לתיאוריה או להשערה שהוא מקווה לאשש</strong>. הטיית הצופה חריפה במיוחד כאשר: (א) ההתנהגות הנצפית עמומה או ניתנת לפרשנויות מרובות (למשל, האם דחיפה של ילד בחצר היא "תוקפנות" או "משחק"?); (ב) אין נהלים אחידים והגדרות מדידות וברורות למה שצריך לתעד; (ג) לחוקר יש אינטרס אישי או תיאורטי בתוצאה מסוימת.</p>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>הדוגמה הקלאסית להטיית הצופה (ספר עמ' 42): נאום השלום של הוגו מונסטרברג (Hugo Munsterberg, 1908)</span></div><div class='callout-body'><p>בראשית המאה ה-20 נשא הפסיכולוג הנודע <strong>הוגו מונסטרברג</strong> נאום בנושא שלום בפני קהל גדול שכלל עיתונאים רבים שישבו כולם בדיוק מול הבמה — וצפו ב<strong>אותו אירוע בדיוק</strong>. כשסיכם מונסטרברג את הדיווחים שפורסמו בעיתונים למחרת, נחשפה סתירה מדהימה:</p>
+<ul>
+<li>עיתונאי אחד כתב שהקהל הוכה בתדהמה וקיבל את הנאום ב<strong>שקט מוחלט</strong>; עיתונאי אחר כתב שמחיאות כפיים סוערות <strong>קטעו את הנאום ללא הרף</strong> ונמשכו דקות ארוכות בסיומו.</li>
+<li>עיתונאי אחד דיווח שבזמן שעמית חלק על דבריו, מונסטרברג <strong>חייך ללא הרף</strong>; עיתונאי אחר ציין שהבעת פניו הייתה <strong>רצינית כל הזמן ללא צל של חיוך</strong>.</li>
+<li>עיתונאי אחד תיאר שפניו <strong>האדימו מרוב התרגשות</strong>, בעוד אחר מצא שהיה <strong>חיוור כסיד</strong>.</li>
+</ul>
+<p><strong>המסקנה:</strong> ההשקפות הפוליטיות והציפיות המוקדמות של העיתונאים תפקדו כמסננים וגרמו לאותה ראיה להוביל לתיאורים הפוכים לחלוטין.</p></div></div>
+<div class='callout callout-example' data-callout='example' style='--c-bg:#ecfdf5;--c-border:#059669;--c-title:#065f46;'><div class='callout-header'><span class='callout-icon'>💡</span><span class='callout-badge'>דוגמה יומיומית ויישום</span><span class='callout-title'>תרשים 2.2 בספר (עמ' 43): "האם הכוס חצי מלאה או חצי ריקה?"</span></div><div class='callout-body'><p>הספר ממחיש באיזו קלות ניסיון קודם מעצב תפיסה: אם תראי כוס שיש בה מים בדיוק עד האמצע לאחר שצפית ברצף תמונות שבו <strong>מוזגים</strong> מים לתוך כוס ריקה — תתארי אותה כ"חצי מלאה". לעומת זאת, אם צפית קודם ברצף שבו <strong>מרוקנים</strong> מים מתוך כוס מלאה — אותה כוס בדיוק תיראה לך "חצי ריקה". כך בדיוק מערך הציפיות והתיאוריות הקודמות של החוקר עלול לצבוע את מה שהוא "רואה" במעבדה.</p></div></div>
+<h4 id="sec-5">התיקון להטיית הצופה: סטנדרטיזציה ואופרציונליזציה</h4>
+<p>כיצד השיטה המדעית מתמודדת עם הטיית הצופה ומבטיחה ששני חוקרים שונים שיצפו באותה התנהגות יגיעו לאותו התיעוד? בעזרת <strong>שני כלים מרכזיים ומשלימים</strong> (ספר עמ' 43–44, מצגת שקפים 6–11):</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>סטנדרטיזציה ואופרציונליזציה | Standardization &amp; Operational Definition</span></div><div class='callout-body'><ol>
+<li><strong>סטנדרטיזציה (Standardization):</strong> השימוש במערך של <strong>הליכים אחידים ועקביים</strong> בכל שלבי איסוף הנתונים, הטיפול בכל משתתף (במבחן, בריאיון או בניסוי) ותיעוד התוצאות. מטרתה להבטיח שכל המשתתפים יחוו בדיוק את אותם תנאי מחקר: אותן הנחיות, אותה הצגת שאלות, אותו אופן הקלטה/הדפסה, ו<strong>נקידה</strong> (<em>scoring</em> — מתן ציונים) לפי כללים שנקבעו מראש. כך ניתן להשוות תוצאות בין זמנים, משתתפים וחוקרים שונים.</li>
+<li><strong>אופרציונליזציה והגדרה אופרציונלית (Operational Definition):</strong> האסטרטגיה המשמשת ל<strong>סטנדרטיזציה של משמעות המושגים</strong>. הגדרה אופרציונלית מגדירה משתנה או מושג תיאורטי מופשט במונחי <strong>הפעולות, המדדים או ההליכים הספציפיים והמדידים</strong> שבהם משתמשים כדי לקבוע את הימצאותו, רמתו או עוצמתו במחקר.</li>
+</ol></div></div>
+<p><strong>איך מבטיחים סטנדרטיזציה בפועל במחקר? (שאלה 13 במדריך עמ' 24):</strong> במבחן פתוח חשוב להדגים סטנדרטיזציה בשני מישורים: <strong>(א) בתנאי הסביבה</strong> — אותו חדר, אותה תאורה וטמפרטורה, אותה שעת יום, אותה הקצאת זמן; <strong>(ב) בתהליך ההעברה והתיעוד</strong> — הקראת הוראות זהות מתוך דף כתוב (או הצגתן על מסך מחשב), שימוש באותם שאלונים וכללי נקידה אחידים, והקלטה או תיעוד שיטתי ממוחשב.</p>
+<p>כדי לנסח הגדרות אופרציונליות בצורה מדויקת, חובה להבין לעומק מהם <strong>משתנים</strong> ומהם <strong>ערכים</strong>:</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>משתנה, ערכים, משתנה בלתי-תלוי, משתנה תלוי ומניפולציה | Variables &amp; Values</span></div><div class='callout-body'><ul>
+<li><strong>משתנה (Variable):</strong> כל גורם שחל שינוי בכמותו או באיכותו — כלומר, גורם היכול לקבל <strong>ערכים (רמות)</strong> שונים (ספר עמ' 44, מצגת שקף 9).</li>
+<li><strong>ערכים (Values):</strong> הביטויים או המצבים הספציפיים שהמשתנה יכול לקבל.</li>
+<li><strong>אנלוגיית תעודת הזהות (ספר עמ' 44):</strong> בתעודת זהות מודפסים בצבע הכותרות הקבועות: <em>שם משפחה, תאריך לידה, מקום לידה, מין, לאום</em> — אלו הם <strong>המשתנים</strong>. לצדם מודפסים בשחור הנתונים האישיים (למשל למשתנה "מקום לידה": <em>ישראל, מרוקו, גרמניה</em>; למשתנה "מספר ת"ז": <em>מספרים שונים</em>) — אלו הם <strong>הערכים</strong>.</li>
+<li><strong>משתנים נתונים מול משתנים מתופעלים:</strong> לחלק מהמשתנים ערכים נתונים מראש שאנו רק מודדים (גובה, משקל, גיל, חרדה, אינטליגנציה), ולחלקם אנו <strong>יוצרים ומפעילים</strong> את הערכים במכוון (למשל, משתנה "סוג התרופה" וערכיו: <em>תרופה א'</em> מול <em>תרופה ב'</em>).</li>
+<li><strong>משתנה בלתי-תלוי (מב"ת — Independent Variable):</strong> ה<strong>משתנה המסביר</strong> — הגורם המשמש כ<strong>סיבה</strong> המשוערת בקשר, שאותו החוקר <strong>מתפעל (מבצע בו מניפולציה)</strong> במערך ניסויי (או משווה בין רמותיו).</li>
+<li><strong>משתנה תלוי (מת"ל — Dependent Variable):</strong> ה<strong>משתנה המוסבר</strong> — משתנה ה<strong>תוצאה</strong>, שאותו החוקר <strong>מודד</strong> כדי לבדוק האם ערכיו אכן <em>תלויים</em> בערכי המשתנה הבלתי-תלוי.</li>
+<li><strong>מניפולציה / תפעול (Manipulation):</strong> ההליך שבו החוקר קובע באופן יזום את ערך המשתנה הבלתי-תלוי עבור כל משתתף ומפעיל אותו (למשל, קביעה מי יצפה בתכנית אלימה ומי בתכנית לא-אלימה).</li>
+</ul></div></div>
+<div class='callout callout-example' data-callout='example' style='--c-bg:#ecfdf5;--c-border:#059669;--c-title:#065f46;'><div class='callout-header'><span class='callout-icon'>💡</span><span class='callout-badge'>דוגמה יומיומית ויישום</span><span class='callout-title'>מעבר מהגדרה תיאורטית לאופרציונלית (מצגת שקף 16): אלכוהול ונהיגה מסוכנת</span></div><div class='callout-body'><p>נניח שאנו חוקרות את ההשפעה של צריכת אלכוהול על נהיגה מסוכנת:</p>
+<ul>
+<li><strong>משתנה בלתי-תלוי (תיאורטי):</strong> רמת אלכוהול ← <strong>הגדרה אופרציונלית:</strong> כמות האלכוהול (במיליליטרים) שהנבדק שתה לפני המבחן (למשל: 0 מ"ל לעומת 60 מ"ל).</li>
+<li><strong>משתנה תלוי (תיאורטי):</strong> נהיגה מסוכנת ← <strong>הגדרה אופרציונלית:</strong> מספר התאונות שהנבדק ביצע במהלך נהיגה של חצי שעה בסימולטור נהיגה.</li>
+</ul>
+<p>שימי לב כיצד שני מושגים מופשטים הפכו למספרים מדידים וברורים לחלוטין שכל שני חוקרים ימדדו בדיוק באותו אופן!</p></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>תרגול ממוקד מהמצגת (שקפים 10 ו-14): זיהוי משתנים, מב"ת ומת"ל — והמלכודת של משפט "קשור ל-"!</span></div><div class='callout-body'><p>במצגת הקורס מופיעים שני תרגילים חשובים מאוד לזיהוי משתנים. בואי נעבור על כולם ונשים לב לדקויות הבחינה:</p>
+<div class='table-wrap'><table><thead><tr><th>המשפט מהמצגת</th><th>המשתנים (והערכים)</th><th>מב"ת (מסביר) ומת"ל (מוסבר) — ודגש חשוב!</th></tr></thead><tbody><tr><td>1. רמת ההשכלה של האדם <strong>קשורה</strong> להכנסתו.</td><td>רמת השכלה; רמת הכנסה.</td><td><strong>שימי לב!</strong> נאמר "קשורה" (קשר מתאמי) — אין כאן קביעה ניסויית חד-משמעית מה הסיבה ומה התוצאה (השכלה יכולה להעלות הכנסה, אבל הכנסה משפחתית גבוהה יכולה גם לאפשר השכלה גבוהה!).</td></tr><tr><td>2. פעילות גופנית מוגברת <strong>מפחיתה</strong> את לחץ הדם.</td><td>פעילות גופנית; לחץ דם.</td><td><strong>מב"ת:</strong> פעילות גופנית; <strong>מת"ל:</strong> לחץ דם.</td></tr><tr><td>3. רמת החרדה של נשים גבוהה מזו של גברים.</td><td>מגדר (ערכים: נשים/גברים); רמת חרדה.</td><td><strong>מב"ת (מסביר תיאורטי, לא ניתן לתפעול!):</strong> מגדר; <strong>מת"ל:</strong> רמת חרדה. <em>(מערך לא-ניסויי!)</em></td></tr><tr><td>4. סוג התזונה (בשרית/צמחונית/טבעונית) <strong>משפיע</strong> על תוחלת חייו של האדם.</td><td>סוג התזונה (3 ערכים); תוחלת חיים.</td><td><strong>מב"ת:</strong> סוג התזונה; <strong>מת"ל:</strong> תוחלת חיים.</td></tr><tr><td>5. תוחלת החיים של צמחונים גבוהה יותר מזו של צורכי בשר.</td><td>סוג התזונה (2 ערכים: צמחונים/צורכי בשר); תוחלת חיים.</td><td><strong>מוקש קלאסי!</strong> אל תכתבי שהמשתנה הוא "צמחונים"! <em>צמחונים</em> ו<em>צורכי בשר</em> הם <strong>ערכים</strong> של המשתנה <strong>"סוג תזונה"</strong>.</td></tr><tr><td>6. שתייה מוגברת של קפה שחור <strong>מחדדת</strong> את המשכל.</td><td>שתיית קפה שחור; רמת משכל.</td><td><strong>מב"ת:</strong> כמות שתיית קפה שחור; <strong>מת"ל:</strong> רמת משכל.</td></tr><tr><td>7. שוקולד חלב <strong>גורם</strong> לעלייה רבה יותר במשקל מאשר שוקולד מריר.</td><td>סוג שוקולד (ערכים: חלב/מריר); עלייה במשקל.</td><td><strong>מב"ת:</strong> סוג השוקולד; <strong>מת"ל:</strong> שינוי במשקל. <em>(זכרי: שוקולד חלב/מריר הם ערכים של המשתנה "סוג שוקולד"!)</em></td></tr><tr><td>8. תרגילי יוגה <strong>הופכים</strong> את האדם ליותר רגוע.</td><td>ביצוע תרגילי יוגה; רמת רוגע.</td><td><strong>מב"ת:</strong> תרגילי יוגה; <strong>מת"ל:</strong> רמת רוגע.</td></tr><tr><td>9. מספר שעות השינה בלילה <strong>קשור</strong> לציונים בקורס "מבוא לפסיכולוגיה".</td><td>מספר שעות שינה בלילה; ציון בקורס.</td><td>שוב מילת המפתח <strong>"קשור"</strong> — זוהי טענה <strong>מתאמית</strong> על קשר דו-כיווני אפשרי, ולא טענה ניסויית על סיבתיות (אלא אם מתפעלים שעות שינה בניסוי).</td></tr></tbody></table></div></div></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי חובה מהספר (עמ' 45–46, תרשים 2.3): "אנשי בוקר", קפאין וזיכרון — ריאן ושות' (Ryan et al., 2002)</span></div><div class='callout-body'><p>כדי להמחיש את המושגים תיאוריה, השערה, משתנים והגדרות אופרציונליות בתוך ניסוי אמיתי, מציג הספר מחקר קלאסי:</p>
+<ul>
+<li><strong>הרקע והתצפית:</strong> מחקרים (Yoon et al., 1999) הראו שאנשים אכן מתפקדים טוב יותר בשעות היממה המועדפות עליהם ("אנשי בוקר" בבוקר, "אנשי ערב" בערב — רוב הסטודנטים הצעירים אינם אנשי בוקר, בעוד רוב המבוגרים בני 65+ הם אנשי בוקר).</li>
+<li><strong>התיאוריה:</strong> הביצוע בשעה ה"לא נכונה" של היום יורד משום שבשעות אלה חלה ירידה כללית ברמת <strong>העוררות (הדריכות) הפיזיולוגית</strong>.</li>
+<li><strong>ההשערה:</strong> אם נעלה את רמת העוררות הפיזיולוגית של אנשי בוקר בשעות אחר הצהריים ("השעה הלא נכונה"), נשפר את ביצועיהם ונמנע את הירידה בתפקוד.</li>
+<li><strong>המשתתפים והסינון (אופרציונליזציה של "איש בוקר"):</strong> מבוגרים בני 65 ומעלה שמילאו את שאלון הורן ואוסטברג (<em>Horne &amp; Ostberg, 1976</em>) המדרג העדפת בוקר/ערב; נבחרו רק מי שדורגו כ"אנשי בוקר" לפחות במידה מתונה.</li>
+<li><strong>המשתנה הבלתי-תלוי והגדרתו האופרציונלית:</strong> <strong>עוררות פיזיולוגית</strong> ← הוגדרה אופרציונלית באמצעות <strong>צריכת קפאין</strong>: קבוצה אחת שתתה קפה עם קפאין והשנייה שתתה קפה נטול קפאין (בבקרת <strong>כפל-עיוורון</strong>! גם הנבדקים וגם הנסיינים לא ידעו מי שתה מה — וכשביקשו מהנבדקים לנחש בסוף איזה קפה שתו, הם לא הצליחו לנחש נכונה!).</li>
+<li><strong>המשתנה התלוי והגדרתו האופרציונלית:</strong> <strong>ביצוע קוגניטיבי</strong> ← הוגדר אופרציונלית כ<strong>מספר המילים שנזכרו</strong> במבחן זיכרון לאחר 20 דקות מתוך רשימה של 16 מילים. הנבדקים נבחנו הן בבוקר (08:00) והן אחר הצהריים (16:00), במרווח של 5–11 ימים.</li>
+<li><strong>התוצאות:</strong> בקבוצת <strong>הקפה נטול הקפאין</strong>, הביצוע אחר הצהריים היה גרוע משמעותית מהביצוע בבוקר. לעומת זאת, בקבוצת <strong>הקפה עם הקפאין</strong> (עוררות פיזיולוגית גבוהה), הביצוע אחר הצהריים נשמר והיה זהה פחות או יותר לביצוע בבוקר!</li>
+<li><strong>נקודה קריטית למבחן (ספר עמ' 45–46):</strong> שימי לב להבחנה בין <strong>הרמה התיאורטית</strong> (עוררות פיזיולוגית ← ביצוע) לבין <strong>ההגדרה האופרציונלית הספציפית</strong> (קפאין ← זכירת רשימת 16 מילים). כדי לוודא שבאמת <em>העוררות הפיזיולוגית</em> (ולא סגולה כימית ייחודית של הקפאין עצמו) היא ששיפרה את הביצוע, חוקרים צריכים לבדוק את אותה השערה גם עם הגדרות אופרציונליות <strong>חלופיות</strong> לעוררות (כמו פעילות גופנית קלה או אור חזק) ולביצוע (כמו פתרון בעיות או מבחן קשב).</li>
+</ul></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון וניתוח מלא לשאלה למחשבה 1 (מדריך עמ' 24–25 ו-34): תסכול ← תוקפנות</span></div><div class='callout-body'><p>בהשערה <strong>"תסכול מעלה את רמת התוקפנות"</strong>, המב"ת הוא <em>תסכול</em> והמת"ל הוא <em>רמת תוקפנות</em> — שניהם משתנים <strong>תיאורטיים מופשטים</strong>. המדריך מציג 5 הצעות להגדרה של רמת תוקפנות ושואל אילו מהן הן הגדרות אופרציונליות תקינות. <strong>מבחן הזהב לזיהוי הגדרה אופרציונלית:</strong> שאלי את עצמך שתי שאלות — <em>(1) האם אני מבינה בדיוק מה נמדד ואיך? (2) האם שני חוקרים שונים שיצפו באותו אדם יקבלו ערכים דומים/זהים?</em></p>
+<div class='table-wrap'><table><thead><tr><th>ההצעה (מדריך עמ' 25)</th><th>האם זו הגדרה אופרציונלית?</th><th>נימוק מדויק לפי תשובה 1 במדריך (עמ' 34)</th></tr></thead><tbody><tr><td>א. מידת האלימות שהפגין האדם בשעה</td><td><strong>לא!</strong></td><td>"אלימות" היא עדיין משתנה תיאורטי מופשט (לא נאמר <em>מה</em> נחשב אלימות ו<em>כיצד</em> מודדים אותה).</td></tr><tr><td>ב. מספר הצעקות שהנבדק השמיע בשעה</td><td><strong>כן!</strong></td><td>פעולה גלויה, ספירה ומדידה — כל שני חוקרים יספרו את אותו מספר צעקות.</td></tr><tr><td>ג. עוצמת המכה שהנבדק נתן לשק אגרוף</td><td><strong>כן!</strong></td><td>ניתנת למדידה כמותית ואובייקטיבית (למשל באמצעות חיישן עוצמה בשק האגרוף).</td></tr><tr><td>ד. מידת העצבנות של האדם רבע שעה אחרי שחווה תסכול</td><td><strong>לא!</strong></td><td>"עצבנות" היא מונח תיאורטי מופשט; לא הוגדר כיצד מודדים אותה. (הוספת "רבע שעה אחרי" היא רק מועד המדידה — אל תיפלי במלכודת הזו!).</td></tr><tr><td>ה. ציון בשאלון המודד תוקפנות</td><td><strong>כן!</strong></td><td>כלי מדידה מוגדר המספק ציון מספרי אחיד ואובייקטיבי לכל נבדק.</td></tr></tbody></table></div></div></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>שלושה מוקשים קלאסיים במבחן על משתנים והגדרות אופרציונליות</span></div><div class='callout-body'><ol>
+<li><strong>"מילה נרדפת מופשטת" אינה הגדרה אופרציונלית!</strong> החלפת "דיכאון" ב"עד כמה האדם עצוב" (מצגת שקף 30) או "תוקפנות" ב"מידת האלימות/העצבנות" איננה אופרציונליזציה. חובה לכלול <strong>כלי מדידה או מדד נצפה וכמותי</strong> (ציון בשאלון בק, מספר פעמים בשעה, זמן תגובה בשניות, עוצמה במכשיר).</li>
+<li><strong>משתנה מול ערך:</strong> בניסוי המשווה בין תלמידים שצפו בסרט אלים לבין תלמידים שצפו בסרט קומי, המשתנה הבלתי-תלוי הוא <strong>"סוג הסרט"</strong> (או "מידת האלימות בסרט"), ואילו <em>"סרט אלים"</em> ו<em>"סרט קומי"</em> הם <strong>ערכי המשתנה</strong>!</li>
+<li><strong>כיצד סטנדרטיזציה ואופרציונליזציה מפחיתות יחד את הטיית הצופה? (שאלה 15 במדריך):</strong> הסטנדרטיזציה מונעת מהחוקר להתייחס אחרת לנבדקים שונים או לנקד באופן שונה (אחידות ההליכים), והאופרציונליזציה מונעת ממנו "לפרש" את ההתנהגות לפי תחושותיו כי היא קובעת מראש בדיוק מה לספור או למדוד (אחידות משמעות המושגים).</li>
+</ol></div></div>
+<hr class='divider'>
+<h3 id="sec-6">2.1.2 שיטות ניסוי: הסברים חלופיים, משתנים מתערבים והליכי בקרה</h3>
+<p>בסעיף הקודם ראינו כיצד מתמודדים עם הטיית הצופה. כעת אנו עוברות לאתגר השני הגדול של השיטה המדעית: <strong>הסקת קשר של סיבה ותוצאה (סיבתיות)</strong>. במטרת הניסוי (שאלה 16 במדריך עמ' 25, ספר עמ' 46): <strong>שיטות ניסוי (Experimental Methods)</strong> הן שיטות שבהן החוקרים <strong>מפעילים (מתפעלים) משתנה בלתי-תלוי</strong> במטרה לבדוק את השפעתו על המשתנה התלוי ולטעון <strong>טענה סיבתית מוצקה</strong> בדבר השפעת משתנה אחד על משנהו.</p>
+<h4 id="sec-7">האתגר: הסברים חלופיים ומשתנים מתערבים</h4>
+<p>נניח שערכנו ניסוי שבו ילדים צפו בסצנות טלוויזיה אלימות, ולאחר מכן הם אכן הפגינו יותר תוקפנות מילדים שצפו בסצנות רגועות. האם אנו בטוחות במאה אחוז שדווקא <strong>האלימות</strong> היא שגרמה לתוקפנות? לא בהכרח! מה אם בסצנות האלימות היה גם <strong>רעש חזק יותר</strong> ו<strong>תנועה מהירה יותר</strong> על המסך מאשר בסצנות הלא-אלימות? (ספר עמ' 47). במקרה כזה, איננו יכולות לדעת אם התוקפנות נגרמה בגלל <em>האלימות</em> או בגלל <em>הרעש והתנועה</em> (עוררות גבוהה). ככל שמספר ה<strong>הסברים החלופיים (Alternative Explanations)</strong> לתוצאה גדל, כך פוחת הביטחון שההשערה שלנו נכונה.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>משתנה מתערב | Confounding Variable</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 47, מצגת שקף 18):</strong> גורם או גירוי כלשהו, <strong>שאיננו המשתנה שהנסיין הכניס במתכוון למערך המחקר</strong>, המשנה את התנהגות המשתתף ומוסיף בלבול לפרשנות הנתונים — ובכך יוצר <strong>הסבר חלופי</strong> לתוצאות הניסוי. <em>(דוגמת הספר: עוצמת הקול ומהירות התנועה בסצנות האלימות מתערבות יחד עם האלימות עצמה, ומונעות בידוד של הסיבה האמיתית).</em></p></div></div>
+<p>למרות שלכל ניסוי יש משתנים מתערבים הייחודיים לנושא שלו, הספר מדגיש <strong>שני משתנים מתערבים אוניברסליים</strong> הרלוונטיים כמעט לכל ניסוי בפסיכולוגיה: <strong>אפקט הציפייה</strong> ו<strong>אפקט הפלסבו</strong>.</p>
+<h4 id="sec-8">1. אפקט הציפייה (Expectancy Effect) — ההטיה שמגיעה מהחוקר אל הנבדק</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>אפקט הציפייה | Expectancy Effect</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 47, מצגת שקף 18):</strong> משתנה מתערב המתרחש כאשר <strong>החוקר או הצופה מצפים</strong> שהמשתתפים יתנהגו בצורה מסוימת בניסוי, ו<strong>מבלי שיהיו ערים לכך</strong> הם "משדרים" למשתתפים ציפייה זו (בטון דיבור, הבעת פנים, יחס שונה) וגורמים להם להתאים את התנהגותם לציפייה. במצב זה, <strong>ציפיות הנסיין</strong> הן שחוללו את התוצאה — ולא המשתנה הבלתי-תלוי!</p></div></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי החולדות "המצטיינות" וה"גרועות" במבוך — רוזנטל ופוד (Rosenthal &amp; Fode, 1963; ספר עמ' 47)</span></div><div class='callout-body'><ul>
+<li><strong>מהלך הניסוי:</strong> 12 סטודנטים התבקשו לאמן קבוצות של חולדות למצוא את דרכן במבוך. למחציתם נאמר שהחולדות שלהם הן מזן מיוחד <strong>"מצטיין במבוכים"</strong>, ולמחצית השנייה נאמר שהחולדות הן מזן <strong>"גרוע במבוכים"</strong>. בפועל, <strong>כל החולדות השתייכו בדיוק לאותו הזן</strong> וחולקו אקראית!</li>
+<li><strong>התוצאה המפתיעה:</strong> החולדות שתויגו כ"מצטיינות" אכן למדו את המבוך והצליחו בו <strong>טוב יותר</strong> מאלה שתויגו כ"גרועות"!</li>
+<li><strong>איך "שידרו" הסטודנטים את הציפיות לחולדות?</strong> התברר שסטודנטים שחשבו שיש להם חולדות "מצטיינות" <strong>טיפלו בהן באופן עדין, אוהד ושונה</strong> מסטודנטים שחשבו שקיבלו חולדות "גרועות" — והטיפול השונה הוא שגרם להבדל בביצוע.</li>
+<li><strong>חיבור למבחן:</strong> אם אפקט הציפייה חזק כל כך בין אדם לחולדה, קל להבין מדוע הוא <strong>מסוכן שבעתיים בניסויים שבהם גם הנסיין וגם המשתתפים הם בני אדם</strong> (הרגישים לרמזים מילוליים, מבטים ונימות קול).</li>
+</ul></div></div>
+<h4 id="sec-9">2. אפקט הפלסבו / אינבו (Placebo Effect) — ההטיה שמגיעה מציפיות הנבדק עצמו</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>אפקט הפלסבו (אינבו) | Placebo Effect</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 47–48, מצגת שקף 19):</strong> שינוי בהתנהגותו, בבריאותו או ברווחתו של המשתתף <strong>בהיעדר כל מניפולציה ניסויית או חומר פעיל</strong> — הנובע מ<strong>אמונתו וציפיותיו של המשתתף עצמו</strong> לגבי יעילות הטיפול או לגבי מה שמצפים ממנו לעשות/להרגיש. <em>(הערת לשון מהספר עמ' 47: האקדמיה ללשון העברית תרגמה "פלסבו" ל<strong>"אפקט אינבו"</strong> — "אין בו" חומר פעיל).</em></p></div></div>
+<ul>
+<li><strong>ברפואה:</strong> מטופלים שמקבלים גלולת סוכר או טיפול דמה מדווחים על שיפור ממשי בזכות האמונה שקיבלו טיפול. מחקר סקירה (Roberts et al., 1993) מצא שטיפולים מסוימים ללא כל התערבות רפואית אמיתית הביאו לתוצאות טובות או מצוינות אצל <strong>70% מהמטופלים</strong>!</li>
+<li><strong>בניסוי פסיכולוגי:</strong> אפקט הפלסבו מתרחב מעבר לגלולות — הוא מתרחש בכל פעם ש<strong>ציפיות המשתתף</strong> ("מה אני אמור להרגיש או לעשות כאן?") מעצבות את תגובתו, ולא התפעול הניסויי. למשל, אם משתתפים שלא צפו כלל באלימות מביעים תוקפנות רק משום שהם מרגישים שהסיטואציה בניסוי הופכת תוקפנות ללגיטימית, או אם נבדקים משנים את התנהגותם רק כי הם <strong>יודעים שצופים בהם או מרגישים "מיוחדים" שנבחרו למחקר</strong> (ספר עמ' 48).</li>
+</ul>
+<h4 id="sec-10">התיקון: הליכי בקרה (Control Procedures)</h4>
+<p>כמו אסטרטגיות הגנה במשחק ספורט הצופות מראש את מהלכי היריב ומתכננות פעולת נגד (ספר עמ' 48), מערך ניסויי טוב משלב מראש <strong>הליכי בקרה</strong> — שיטות המנסות <strong>להחזיק קבועים</strong> את כל המשתנים והתנאים שאינם קשורים להשערה (הנחיות, טמפרטורת חדר, לבוש הנסיין, זמן, אופן תיעוד), כך ש<strong>ההבדל היחיד</strong> בין קבוצות הניסוי יהיה המשתנה הבלתי-תלוי. הנה ארבעת הליכי הבקרה המרכזיים שעלייך לשלוט בהם:</p>
+<ol>
+<li><strong>בקרת כפל-עיוורון (Double-Blind Control) — הפתרון לאפקט הציפייה (שאלה 21 במדריך):</strong><br>טכניקה ניסויית שבה <strong>גם המשתתפים וגם עוזרי הניסוי</strong> (המפעילים את הניסוי או מנקדים את התוצאות) <strong>אינם יודעים ("עיוורים")</strong> לאיזה תנאי ניסויי שובץ כל משתתף (למשל, האם צפה בתכנית אלימה או קומית, או האם שתה קפה עם קפאין או נטול קפאין בניסוי של <em>Ryan et al., 2002</em>). מכיוון שעוזר הניסוי לא יודע מי באיזו קבוצה, הוא אינו יכול לשדר ציפיות שונות לשתי הקבוצות.</li>
+<li><strong>בקרת פלסבו (Placebo Control) — הפתרון לאפקט הפלסבו (שאלה 22 במדריך):</strong><br>שילוב קבוצת ביקורת בניסוי ש<strong>אינה מקבלת את הטיפול/החומר הפעיל</strong> (אלא טיפול דמה הנראה ומרגיש זהה — כגון גלולת סוכר או קפה נטול קפאין), כדי לספק <strong>בסיס השוואה ראוי</strong> למדידת האפקט האמיתי של הטיפול.<br>הספר (עמ' 49) ממחיש זאת בבדיחה החכמה על הנערה שנשאלה <em>"האם את אוהבת את אחותך?"</em> והשיבה: <strong><em>"בהשוואה למה?"</em></strong> — בלי קבוצת השוואה (ביקורת/פלסבו), אי-אפשר לדעת אם שיפור נובע מהטיפול עצמו, מתרגול או מציפייה!</li>
+</ol>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי בקרת הפלסבו (ספר עמ' 49): תוסף הזיכרון גינקו-בילובה — אלסבאג ושות' (Elsabagh et al., 2005)</span></div><div class='callout-body'><p>פרסומות לילה מאוחרות מבטיחות שתוסף התזונה הצמחי <strong>גינקו-בילובה</strong> פותר בעיות זיכרון. כדי לבדוק זאת מדעית, חוקרים נתנו לסטודנטים ליטול גינקו-בילובה בכל בוקר במשך שישה שבועות, ובחנו אותם במשימת זכירת שמות של 20 תמונות על צג מחשב.</p>
+<ul>
+<li><strong>הממצא שנראה מדהים לכאורה:</strong> ביצועי הסטודנטים שנטלו גינקו-בילובה השתפרו ב-<strong>14%</strong>!</li>
+<li><strong>אבל מה הראתה קבוצת בקרת הפלסבו?</strong> גם ביצועיהם של סטודנטים שנטלו <strong>גלולת פלסבו</strong> (ללא שום חומר פעיל) השתפרו ב-<strong>14%</strong> בדיוק!</li>
+<li><strong>המסקנה:</strong> השיפור של 14% לא נבע כלל מהגינקו-בילובה, אלא מ<strong>תרגול</strong> (וחשיפה חוזרת למטלה) ומאפקט הפלסבו. אלמלא קבוצת בקרת הפלסבו, היינו טועות וחושבות שהתוסף באמת משפר זיכרון!</li>
+</ul></div></div>
+<ol>
+<li><strong>מערך בין-נבדקים והקצאה מקרית (Between-Subjects Design &amp; Random Assignment) — הפתרון להבדלים אישיים מקדימים (שאלות 23–25 במדריך):</strong><ul><li><strong>מערך בין-נבדקי (בניסוי):</strong> מערך שבו קבוצות <strong>שונות</strong> של נבדקים נחשפות לתנאי הניסוי (קבוצת/קבוצות ניסוי המקבלות טיפול מול קבוצת ביקורת שאינה מקבלת טיפול).</li><li><strong>הקצאה מקרית (Random Assignment):</strong> שיבוץ אקראי (למשל בהטלת מטבע או הגרלה ממוחשבת) של כל משתתף לקבוצת הניסוי או לקבוצת הביקורת, כך שלכל משתתף <strong>סיכוי זהה</strong> להגיע לכל קבוצה.</li><li><strong>כיצד היא פועלת כהליך בקרה?</strong> היא <strong>מנטרלת משתנים מתערבים הקשורים להבדלים אישיים מקדימים</strong> (גיל, אינטליגנציה, מוטיבציה, אהבת סרטי אלימות), ומערבבת את סוגי האנשים השונים באופן מאוזן בין הקבוצות. כך, אם מתגלה הבדל בסוף הניסוי, ניתן לייחס אותו למה שקרה <em>בניסוי</em> ולא להבדלים שהיו קיימים <em>לפניו</em>.</li><li><strong>מדגם, אוכלוסייה ומדגם מייצג (ספר עמ' 50):</strong> לניסוי טיפוסי מזמנים 20–100 משתתפים (ה<strong>מדגם — Sample</strong>) כדי להסיק על כלל ה<strong>אוכלוסייה (Population)</strong> שממנה נלקח. <strong>מדגם מייצג (Representative Sample)</strong> הוא תת-קבוצה התואמת במידה רבה את מאפייניה הכלליים של האוכלוסייה (התפלגות מגדר, גיל, קבוצות אתניות וכד'). <strong>מגבלת הכללה:</strong> ניתן להסיק מן המדגם <em>רק</em> על אוכלוסייה שהוא מייצג נאמנה (בדוגמת הספר: במחקר השוואה על שקרים בין בני 4 לבני 6 — אם השתתפו רק בנים, אסור להסיק מסקנות על בנות!).</li></ul></li>
+</ol>
+<ol>
+<li><strong>מערך בתוך-נבדקים (Within-Subjects Design) — כל נבדק כביקורת לעצמו (שאלות 26–27 במדריך):</strong><br>במערך זה <strong>כל משתתף נחשף לכל תנאי הניסוי ומשמש כביקורת של עצמו</strong> (למשל מדידה לפני ההתערבות מול מדידה אחריה, או ביצוע המשימה בתנאי א' ואחר כך בתנאי ב'). יתרונו העצום הוא ניטרול מוחלט של הבדלים אישיים בין קבוצות (כי אלו <em>אותם אנשים</em> בכל התנאים!).</li>
+</ol>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי במערך תוך-נבדקי (ספר עמ' 50–51, תרשים 2.4): תינוקות לומדים רגשות מהטלוויזיה — מאמי ופרלנד (Mumme &amp; Ferland, 2003)</span></div><div class='callout-body'><ul>
+<li><strong>שאלת המחקר:</strong> האם וכיצד תינוקות בני שנה לומדים אילו חפצים בסביבתם נעימים ואילו דוחים מתוך התבוננות בתגובות רגשיות של אחרים על מסך טלוויזיה?</li>
+<li><strong>מהלך הניסוי (מערך תוך-נבדקי):</strong> תינוקות בני 12 חודשים הושבו מול טלוויזיה כשבהישג ידם שני חפצים <strong>חדשים לחלוטין</strong> עבורם (כדור גבשושי ושסתום פלסטיק): אחד הוגדר כ<strong>חפץ המטרה</strong> והשני כ<strong>חפץ מסיח</strong>. כל תינוק צפה בשני סרטונים (ולכן שימש כביקורת לעצמו!):</li>
+</ul>
+<ol>
+<li><em>סרטון 1 (קו בסיס — נימה ניטרלית):</em> שחקנית התייחסה לחפץ המטרה בקול ובהבעת פנים <strong>ניטרליים</strong>, והתעלמה מהחפץ המסיח.</li>
+<li><em>סרטון 2 (תנאי הניסוי — נימה שלילית):</em> אותה שחקנית הביעה <strong>רגשות שליליים</strong> (בטון ובפנים) כלפי חפץ המטרה, ושוב התעלמה מהחפץ המסיח.</li>
+</ol>
+<ul>
+<li><strong>המשתנה התלוי:</strong> משך הזמן היחסי שבו נגע התינוק בכל חפץ (זמן נגיעה בחפץ חלקי סך זמן המשחק).</li>
+<li><strong>התוצאה והבקרה החכמה על שעמום:</strong> לאחר הסרטון עם הנימה השלילית, התינוקות <strong>נגעו משמעותית פחות בחפץ המטרה והתרחקו ממנו</strong>. האם ייתכן שהם סתם <em>השתעממו</em> עם הזמן? <strong>לא!</strong> משך הנגיעה ב<strong>חפץ המסיח</strong> (שהשחקנית לא הזכירה) <strong>לא השתנה כלל</strong> — מה ששלל את ההסבר החלופי של שעמום!</li>
+<li><strong>ממצא התפתחותי מרתק:</strong> כשהחוקרים חזרו על הניסוי עם תינוקות בני <strong>10 חודשים</strong>, הם <em>לא</em> שינו את התנהגותם בעקבות הבעות השחקנית. מסקנה: בחלון הזמן הקריטי שבין <strong>10 ל-12 חודשים</strong>, תינוקות מתחילים לווסת את התנהגותם לפי תגובות רגשיות של אחרים!</li>
+<li><strong>תשובה לשאלת החשיבה הביקורתית בספר (עמ' 55):</strong> <em>"מדוע היה חשוב שלתינוקות לא יהיה שום ניסיון קודם עם החפצים?"</em> — משום שניסיון קודם (חיובי או שלילי) עם החפץ היה משמש כ<strong>משתנה מתערב</strong> (הסבר חלופי)! אם לתינוק הייתה העדפה מוקדמת לכדור או פחד קודם ממנו, אי-אפשר היה לדעת אם השינוי בנגיעה נבע מהבעות השחקנית או מניסיון העבר שלו.</li>
+</ul></div></div>
+<h4 id="sec-11">השוואת מערך בין-נבדקי מול מערך תוך-נבדקי — ודגש חובה ממדריך הלמידה!</h4>
+<div class='table-wrap'><table><thead><tr><th>ממד השוואה</th><th>מערך בין-נבדקי (Between-Subjects)</th><th>מערך תוך-נבדקי (Within-Subjects)</th></tr></thead><tbody><tr><td><strong>עקרון פעולה</strong></td><td>קבוצות נבדקים <strong>שונות</strong> נחשפות לתנאים השונים (ניסוי מול ביקורת).</td><td><strong>אותו נבדק</strong> נחשף לכל התנאים ומשמש כ<strong>ביקורת לעצמו</strong>.</td></tr><tr><td><strong>איך מנטרלים הבדלים אישיים?</strong></td><td>באמצעות <strong>הקצאה מקרית</strong> (Random Assignment) שמאזנת את הקבוצות מראש.</td><td>ההבדלים האישיים מנוטרלים אוטומטית כי משווים כל אדם לעצמו.</td></tr><tr><td><strong>יתרונות וחסרונות</strong></td><td>אין "השפעת סדר" או זליגה מתנאי אחד לאחר, אך דורש יותר נבדקים ותלוי באיזון מקרי.</td><td>יעיל ומדויק יותר מול הבדלים אישיים (ופחות נבדקים), אך רגיש להשפעות סדר, עייפות, שעמום או תרגול (לכן אצל מאמי ופרלנד שילבו חפץ מסיח!).</td></tr><tr><td><strong>שימוש גם במחקר לא-ניסויי! <em>(מדריך עמ' 25)</strong></em></td><td>השוואה בין קבוצות קיימות ללא תפעול — למשל <strong>נשים מול גברים</strong>, או <strong>צעירים מול מבוגרים</strong>.</td><td>בחינת קשר בין שני מדדים באותו אדם (<strong>השמנה וחרדה</strong>), או אותו מדד בזמנים שונים (<strong>אינטליגנציה בינקות ובבגרות</strong> — מחקר אורך בפרק 9).</td></tr></tbody></table></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>שאלה 29 ממדריך הלמידה (עמ' 25) — מוקש נפוץ במיוחד במבחן!</span></div><div class='callout-body'><p><strong>השאלה:</strong> <em>"מדוע השוואה בין גברים לנשים איננה עונה על ההגדרה של שיטת הניסוי?"</em> <strong>התשובה המדויקת:</strong> אמנם השוואה בין גברים לנשים היא <strong>מערך בין-נבדקי</strong> (משווים בין שתי קבוצות נפרדות), אך היא <strong>אינה מחקר ניסויי</strong> משום שלא מתקיים בה התנאי ההכרחי של הניסוי: <strong>החוקר אינו יכול לתפעל (לבצע מניפולציה ב-) את המשתנה "מגדר" ואינו יכול לבצע הקצאה מקרית</strong> של נבדקים להיות גברים או נשים! הוא רק <em>מודד</em> משתנה קיים. לכן זהו מערך בין-נבדקי <strong>לא-ניסויי (מתאמי)</strong>, ואי-אפשר להסיק ממנו סיבתיות ביולוגית טהורה (כי גברים ונשים נבדלים בעוד שלל משתנים מתערבים כמו חינוך, נורמות ותפקידים חברתיים).</p></div></div>
+<h4 id="sec-12">סיכום תנאי המינימום של מחקר ניסויי — ומגבלותיו (מצגת שקפים 21–22, ספר עמ' 51)</h4>
+<p><strong>תנאי המינימום של מערך מחקר ניסויי (שקף 21):</strong></p>
+<ol>
+<li><strong>תפעול (מניפולציה)</strong> יזום של המשתנה הבלתי-תלוי בידי החוקר.</li>
+<li><strong>סדר זמנים ברור:</strong> המשתנה הבלתי-תלוי מתופעל <em>לפני</em> מדידת המשתנה התלוי.</li>
+<li><strong>קבוצת ביקורת</strong> אחת לפחות (או השוואה תוך-נבדקית שבה הנבדק הוא ביקורת לעצמו).</li>
+<li><strong>הקצאה אקראית</strong> לקבוצות הניסוי והביקורת (במערך בין-נבדקים).</li>
+<li><strong>הליכי בקרה</strong> לשלילת הסברים חלופיים ומשתנים מתערבים, לצד <strong>סטנדרטיזציה</strong> ו<strong>אופרציונליזציה</strong>.</li>
+</ol>
+<p><strong>ארבע המגבלות המרכזיות של המחקר הניסויי (ספר עמ' 51, מצגת שקף 22, שאלה 28 במדריך):</strong></p>
+<ol>
+<li><strong>מלאכותיות סביבת המעבדה:</strong> הבקרה המחמירה יוצרת תנאים מלאכותיים העלולים לסלף את ההתנהגות, כך שלא תהיה דומה להתנהגות בסביבה הטבעית; בנוסף, עושר התופעה ומורכבותה הולכים לאיבוד לטובת בדיקת <strong>מספר מוגבל של משתנים</strong> ותגובות בלבד.</li>
+<li><strong>מודעות המשתתפים (תגובתיות):</strong> המשתתפים יודעים לרוב שהם בניסוי ושבוחנים אותם, ולכן הם עלולים לשנות התנהגות, לנסות "לנחש" את מטרת המחקר ולרצות את החוקר.</li>
+<li><strong>מגבלות אתיות:</strong> אי-אפשר לתפעל משתנים הפוגעים בנבדקים — למשל, אי-אפשר להקצות ילדים באקראי לקבוצה שתחווה <em>התעללות</em> כדי לבדוק אם התעללות עוברת מדור לדור!</li>
+<li><strong>מגבלות מעשיות (יישומיות):</strong> יש משתנים חשובים שפשוט אי-אפשר לתפעל אותם בפועל — כגון גיל, מגדר, שיוך תרבותי, היסטוריה משפחתית או אירועי חיים טבעיים.</li>
+</ol>
+<hr class='divider'>
+<h3 id="sec-13">2.1.3 שיטות מתאמיות והשוואה מלאה למחקר ניסויי</h3>
+<p>כאשר אי-אפשר (מסיבות אתיות או מעשיות) לתפעל את המשתנה הבלתי-תלוי, או כאשר החוקרים רוצים לבחון קשרים בין תכונות ותהליכים כפי שהם מתרחשים <strong>בסביבתם הטבעית</strong> — למשל: <em>האם אינטליגנציה קשורה ליצירתיות? האם אופטימיים בריאים מפסימיים? האם יש קשר בין התעללות בילדות לבין מחלות נפש בבגרות?</em> — פונים אל <strong>שיטות מתאמיות (Correlational Methods)</strong> (ספר עמ' 51–53, מדריך עמ' 26–27).</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>שיטות מתאמיות ומקדם מתאם (r) | Correlational Methods &amp; Correlation Coefficient</span></div><div class='callout-body'><ul>
+<li><strong>שיטות מתאמיות (Correlational Methods):</strong> שיטות מחקר המשמשות לקבוע <strong>האם ובאיזו מידה</strong> שני משתנים או שתי תכונות קשורים זה בזה, באמצעות <strong>מדידת</strong> המשתנים (ללא תפעול המשתנה הבלתי-תלוי).</li>
+<li><strong>מקדם מתאם (<code>r</code>, Correlation Coefficient):</strong> מדד סטטיסטי מספרי המבטא את <strong>עוצמת הקשר וכיוונו</strong> בין שני משתנים כמותיים. ערכו נע תמיד בין <strong><code>-1.0</code></strong> לבין <strong><code>+1.0</code></strong>:<ul><li><strong><code>+1.0</code> (מתאם חיובי מושלם) ומתאם חיובי (<code>r &gt; 0</code>):</strong> ככל שערכי משתנה אחד <strong>גדלים</strong>, כך ערכי המשתנה השני <strong>גדלים</strong> (ולהפך — שניהם נעים באותו כיוון). <em>דוגמה מהספר:</em> גובה ומשקל.</li><li><strong><code>-1.0</code> (מתאם שלילי מושלם) ומתאם שלילי (<code>r &lt; 0</code>):</strong> ככל שערכי משתנה אחד <strong>עולים</strong>, ערכי המשתנה השני <strong>יורדים</strong> (כיוונים מנוגדים). <em>דוגמה מהספר:</em> שעות פעילות גופנית ומשקל גוף; או בדוגמת תרגול הספר (עמ' 70): חפצי עתיקות — ככל שהחפץ קטן יותר, מחירו גבוה יותר.</li><li><strong><code>0.0</code> (מתאם אפס / קרוב ל-0):</strong> אין קשר (או קשר רופף מאוד) בין שני המשתנים.</li></ul></li>
+</ul></div></div>
+<div class='callout callout-example' data-callout='example' style='--c-bg:#ecfdf5;--c-border:#059669;--c-title:#065f46;'><div class='callout-header'><span class='callout-icon'>💡</span><span class='callout-badge'>דוגמה יומיומית ויישום</span><span class='callout-title'>תרשים 2.5 בספר (עמ' 52): שחקני כדורת (באולינג) מול שחקני גולף</span></div><div class='callout-body'><p>הספר ממחיש את ההבדל בין מתאם חיובי לשלילי באמצעות שני ענפי ספורט:</p>
+<ul>
+<li><strong>שחקני כדורת מקצועיים — מתאם חיובי:</strong> בכדורת, המטרה היא לצבור כמה שיותר נקודות; לכן ככל ששחקן כדורת צובר <strong>יותר נקודות</strong>, הוא מרוויח <strong>יותר כסף</strong> (נקודות ↑ ← כסף ↑).</li>
+<li><strong>שחקני גולף מקצועיים — מתאם שלילי:</strong> בגולף, המטרה היא לסיים ב<em>כמה שפחות</em> חבטות (נקודות); לכן ככל ששחקן גולף צובר <strong>פחות נקודות</strong>, הוא מרוויח <strong>יותר כסף</strong> (נקודות ↓ ← כסף ↑).</li>
+</ul>
+<p><strong>כלל קריטי למבחן לגבי עוצמת המתאם:</strong> הסימן (<code>+</code> או <code>-</code>) מציין רק את <strong>כיוון</strong> הקשר, ואילו הערך המוחלט (הקרבה ל-<code>1.0</code>) מציין את <strong>עוצמת</strong> הקשר ואת דיוק הניבוי! לכן, מתאם של <strong><code>-0.85</code></strong> הוא קשר <strong>חזק יותר ומנבא טוב יותר</strong> ממתאם של <strong><code>+0.40</code></strong>! ככל שמקדם המתאם קרוב יותר ל-<code>+1.0</code> או ל-<code>-1.0</code>, כך הניבוי של משתנה אחד על סמך המשתנה האחר מדויק יותר (ספר עמ' 52).</p></div></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>חוק הברזל של פרק 02: מתאם אינו מעיד על סיבתיות! (ספר עמ' 52–53, מדריך עמ' 26)</span></div><div class='callout-body'><p>זוהי הנקודה הנשאלת ביותר בבחינות הקורס! כשנמצא מתאם גבוה בין שני משתנים <code>A</code> ו-<code>B</code>, <strong>אסור להסיק ש-<code>A</code> גורם ל-<code>B</code></strong> משום שקיימות תמיד <strong>שלוש אפשרויות לפחות</strong>:</p>
+<ol>
+<li><strong>כיוון א':</strong> <code>A</code> גורם ל-<code>B</code>.</li>
+<li><strong>כיוון ב' (סיבתיות הפוכה):</strong> <code>B</code> גורם ל-<code>A</code>.</li>
+<li><strong>משתנה שלישי (<code>C</code>):</strong> גורם שלישי שאינו נמדד משפיע גם על <code>A</code> וגם על <code>B</code> יחד (ללא כל קשר סיבתי ישיר בין <code>A</code> ל-<code>B</code>!).</li>
+</ol>
+<p><strong>דוגמת החובה מהספר (עמ' 52–53): הרגלי שינה וממוצע ציונים של סטודנטים.</strong> נניח שנמצא מתאם חיובי גבוה בין מספר שעות השינה הממוצע בלילה לבין ממוצע הציונים. אמנם נוכל <strong>לנבא</strong> בקירוב את הציונים על סמך שעות השינה, אך האם נכון להתערב ולהכריח סטודנטים לישון יותר כדי שציוניהם יעלו? <strong>לא!</strong> הספר מונה 3 הסברים חלופיים לקשר הזה:</p>
+<ol>
+<li><em>יעילות למידה (משתנה שלישי):</em> סטודנטים הלומדים ביעילות רבה יותר מסיימים מוקדם (ולכן גם משיגים ציונים טובים וגם הולכים לישון מוקדם יותר).</li>
+<li><em>סיבתיות הפוכה דרך חרדה:</em> סטודנטים שציוניהם נמוכים חשים חרדה לגבי הלימודים ולכן אינם מצליחים להירדם וישנים מעט!</li>
+<li><em>קושי הקורסים (משתנה שלישי):</em> סטודנטים הלומדים קורסים קלים יותר גם מקבלים ציונים גבוהים יותר וגם ישנים טוב יותר.</li>
+</ol>
+<p><strong>המסקנה (מדריך עמ' 26):</strong> כדי להוכיח קשר סיבתי (מהי הסיבה ומהי התוצאה), <strong>חייבים לערוך מחקר ניסויי</strong> ולהפעיל בו הליכי בקרה ניסויים!</p></div></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>מחקר מתאמי חשוב מהספר (עמ' 53): קונפליקט בין אחים ותוקפנות — גרסיה ושות' (Garcia et al., 2000)</span></div><div class='callout-body'><p>הספר מדגיש שגם בלי הסקת סיבתיות ישירה, מחקרים מתאמיים מניבים תובנות מדעיות ומעשיות עצומות.</p>
+<ul>
+<li><strong>שאלת המחקר:</strong> אילו גורמים בסביבה מסבירים מדוע כבר בגיל 5 חלק מהבנים מתנהגים באופן בעייתי ותוקפני ואחרים לא?</li>
+<li><strong>מהלך המחקר:</strong> צוות החוקרים צילם בווידיאו מפגשי משחק של שעה אחת שבהם שיחק כל אחד מ-<strong>180 בנים בני 5</strong> עם אחיו ואחיותיו, ודירג את <strong>מספר העימותים ועוצמתם</strong> (הגדרה אופרציונלית ל"קונפליקט הרסני בין אחים"). את התנהגות הבנים בחיי היומיום מדדו באמצעות <strong>שאלונים לאימהות ולגננות/מורות</strong>.</li>
+<li><strong>הממצא:</strong> נמצא מתאם מובהק התומך בניבוי — בנים שחוו רמות גבוהות של קונפליקט הרסני עם אחיהם נטו להפגין יותר התנהגויות תוקפניות ועברייניות בחיי היומיום.</li>
+<li><strong>מדוע היה הכרח במחקר מתאמי?</strong> אי-אפשר מבחינה אתית ומעשית להקצות באקראי ילדים לקבוצה שבה "יתעמתו בעוצמה" עם אחיהם מול קבוצה שלא תתעמת — נותר רק למדוד את ההבדלים הקיימים בסביבתם הטבעית.</li>
+</ul></div></div>
+<h4 id="sec-14">טבלת ההשוואה המרכזית: מחקר מתאמי מול מחקר ניסויי (טבלה 1 ממדריך הלמידה, עמ' 26–27)</h4>
+<p>טבלה זו היא אחד מכלי העבודה החשובים ביותר למבחן — עלייך לדעת להשתמש בקריטריונים שלה כדי <strong>לנמק</strong> בחירת מערך מחקר בכל שאלת יישום:</p>
+<div class='table-wrap'><table><thead><tr><th>קריטריון להשוואה</th><th>מחקר מתאמי (Correlational)</th><th>מחקר ניסויי (Experimental — בין-נבדקי או תוך-נבדקי)</th></tr></thead><tbody><tr><td><strong>מדגם ואוכלוסייה</strong></td><td>בשניהם שואפים ללמוד על <strong>האוכלוסייה</strong> מתוך <strong>מדגם מייצג</strong> שלה.</td><td><em>(כנ"ל — הכללה מהמדגם לאוכלוסייה).</em></td></tr><tr><td><strong>סוג שאלת המחקר</strong></td><td><strong>מהו הקשר</strong> בין משתנים? (מתאם חיובי, שלילי או היעדר קשר).</td><td><strong>מהי ההשפעה</strong> של המשתנה הבלתי-תלוי על המשתנה התלוי? (הבדל בין קבוצות או בתוך נבדקים — <strong>סיבה ותוצאה</strong>).</td></tr><tr><td><strong>הליכי בקרה</strong></td><td><strong>סטנדרטיזציה</strong> ו<strong>אופרציונליזציה</strong>.</td><td><strong>סטנדרטיזציה</strong>, <strong>אופרציונליזציה</strong>, <strong>תפעול המשתנה הבלתי-תלוי</strong>, ו<strong>בקרה על משתנים מתערבים</strong> (הקצאה מקרית, כפל-עיוורון, בקרת פלסבו).</td></tr><tr><td><strong>תפקיד החוקר</strong></td><td><strong>מודד</strong> את המשתנים בלבד (אינו מתפעל).</td><td><strong>מתפעל</strong> את המשתנה הבלתי-תלוי (לפני המדידה — סדר זמנים) ו<strong>מודד</strong> את המשתנה התלוי.</td></tr><tr><td><strong>סביבת המחקר</strong></td><td>סביבה <strong>טבעית</strong> או <strong>מלאכותית</strong>.</td><td>סביבה <strong>מלאכותית ומבוקרת</strong> (או שדה מבוקר המאפשר תפעול ובקרה).</td></tr><tr><td><strong>מתי נערוך מחקר מסוג זה?</strong></td><td>(1) כש<strong>אי-אפשר לתפעל</strong> את המב"ת — מסיבות <strong>אתיות</strong> (התעללות) או <strong>יישומיות/מעשיות</strong> (גיל, מגדר); (2) כשמעוניינים לזהות תהליכים <strong>כפי שהם מתרחשים במציאות</strong> ולערוך מחקר בסביבה טבעית.</td><td>כאשר רוצים <strong>להסיק על קשר סיבתי (סיבה ותוצאה)</strong> וניתן לתפעל את המב"ת ולהפעיל הליכי בקרה מתאימים.</td></tr></tbody></table></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>מיומנות למידה: כיצד עונים על שאלת יישום? + פתרון מלא לשאלה למחשבה 2 (מדריך עמ' 27 ו-34–35)</span></div><div class='callout-body'><p>במדריך (עמ' 27) ובמצגת (שקף 28) מודגשת <strong>מיומנות שאלת היישום</strong>: המוקד של התשובה הוא <strong>הקישור המפורש והמנומק בין המקרה (הדוגמה) לבין המושגים והקריטריונים מהתיאוריה</strong> (ולא רק זריקת תשובה של מילה אחת כמו "מתאמי" או "ניסויי"!). בואי נפתור וננמק בעזרת טבלה 1 את ארבע שאלות המחקר שב<strong>שאלה למחשבה 2</strong>:</p>
+<ol>
+<li><strong>האם נוער בגיל העשרה מאמץ עמדות פוליטיות קיצוניות יותר מאשר מבוגרים?</strong><ul><li><strong>המשתנים:</strong> גיל (ערכים: נוער / מבוגר) ועמדה פוליטית (מידת קיצוניות).</li><li><strong>מערך מומלץ ונימוק:</strong> <strong>מחקר מתאמי</strong> (בסביבה טבעית). אף שעמדה פוליטית בוודאי אינה גורמת לגיל (ולכן גיל עשוי להיות גורם מסביר), <strong>אי-אפשר לתפעל את המשתנה "גיל"</strong> — החוקר אינו יכול לקבוע את גילו של משתתף אלא רק <em>למדוד</em> אותו. בנוסף, קשה לייצג נאמנה גיל ועמדות פוליטיות בסביבה מלאכותית.</li></ul></li>
+<li><strong>האם כדאי להתחיל את הוראת המתמטיקה בגיל הגן?</strong><ul><li><strong>המשתנים:</strong> גיל התחלת הוראת המתמטיקה (מב"ת) ויכולת מתמטית (מת"ל).</li><li><strong>מערך מומלץ ונימוק:</strong> <strong>מחקר ניסויי</strong>. שימי לב לדקות המבריקה של המדריך (עמ' 35): אף שאי-אפשר לתפעל <em>גיל ביולוגי</em>, <strong>בהחלט אפשר לתפעל את "גיל התחלת הוראת המתמטיקה"</strong> (להקצות אקראית קבוצה שתתחיל בגן וקבוצה שתתחיל בכיתה א')! כדי לשלול הסברים חלופיים, יש לשמור על <strong>סביבה מבוקרת</strong> — למשל להשוות בין כיתות באותו בית ספר/יישוב ולא בין בתי ספר שונים (השוואה בין בתי ספר היא אמנם טבעית אך <em>לא מבוקרת</em> כי בתי ספר נבדלים באוכלוסייה ובמורים!). כיוון שאנו מבקשות מסקנה סיבתית ויכולות לתפעל ולבקר — נבחר במחקר ניסויי.</li></ul></li>
+<li><strong>איזו שיטה עדיפה להפחתת אלימות בקרב בני נוער: שיחה במליאה או צפייה בסרט?</strong><ul><li><strong>המשתנים:</strong> סוג ההתערבות להפחתת אלימות (מב"ת, שני ערכים: שיחה במליאה / צפייה בסרט) ומידת האלימות (מת"ל).</li><li><strong>מערך מומלץ ונימוק:</strong> <strong>מחקר ניסויי</strong>. השאלה בודקת <strong>השפעה סיבתית</strong> של סוג ההתערבות על רמת האלימות, והחוקר יכול לתפעל באופן מלא את סוג ההתערבות בסביבה מבוקרת (עם הקצאה מקרית).</li></ul></li>
+<li><strong>מה הקשר בין עושר לאושר?</strong><ul><li><strong>המשתנים:</strong> מידת העושר ומידת האושר.</li><li><strong>מערך מומלץ ונימוק:</strong> <strong>מחקר מתאמי</strong>. ראשית, השאלה עצמה מתמקדת ב<strong>קשר</strong> ולא בסיבתיות. שנית, כדי למדוד עושר אמיתי יש לפעול בסביבה טבעית — תפעול מלאכותי של "עושר" במעבדה (למשל לתת כסף רב לקבוצה אחת וכסף מועט לאחרת במהלך ניסוי) אינו מייצג נאמנה הבדלי עושר אמיתיים בחיים.</li></ul></li>
+</ol></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>תרגול זהב מהמצגת (שקפים 29–32): איך נראית תשובה "חלקית" לעומת תשובה "מופתית" בבחינה?</span></div><div class='callout-body'><p>במצגת המפגש מציג צוות הקורס שני תרגולי מחקר קריטיים המדגימים בדיוק על מה מורידים נקודות במבחן!</p>
+<p><strong>תרגול א' (שקפים 29–31): חשיפה לאינטרנט ודיכאון</strong> <em>הסיפור:</em> חוקר רצה לבדוק האם חשיפה לאינטרנט במשך שעות ארוכות מובילה לדיכאון. הוא דגם 120 סטודנטים וחילק אותם אקראית לשתי קבוצות: קבוצה א' גלשה באינטרנט במעבדות האו"פ 4 שעות ביום במשך שבועיים; קבוצה ב' הגיעה אף היא למעבדה 4 שעות ביום במשך שבועיים אך <em>לא</em> גלשה באינטרנט. בסוף השבועיים מילאו כולם שאלון דיכאון של בק (1982). קבוצה א' הפגינה רמת דיכאון גבוהה יותר.</p>
+<div class='table-wrap'><table><thead><tr><th>סעיף בשאלה</th><th>תשובה חלשה / שגויה (שקף 30 — מורידים נקודות!)</th><th>תשובה מופתית ומלאה (שקף 31 — 100% נקודות!)</th></tr></thead><tbody><tr><td><strong>1. משתנים</strong></td><td>"חשיפה לאינטרנט ודיכאון" <em>(חסר סיווג!)</em></td><td><strong>משתנה בלתי-תלוי:</strong> חשיפה לאינטרנט; <strong>משתנה תלוי:</strong> רמת דיכאון.</td></tr><tr><td><strong>2. הגדרות אופרציונליות</strong></td><td>"דיכאון הוא עד כמה האדם עצוב" <em>(מופשט! לא אופרציונלי!)</em></td><td>מגדירות תחילה מהי הגדרה אופרציונלית, ואז: <strong>מב"ת</strong> = כמות השעות שהנבדק גלש באינטרנט במעבדה במשך שבועיים (4 שעות ביום מול 0 שעות); <strong>מת"ל</strong> = הציון שקיבל הנבדק בשאלון הדיכאון של בק.</td></tr><tr><td><strong>3. מערך המחקר</strong></td><td>"מחקר ניסויי" <em>(בלי שום נימוק!)</em></td><td><strong>מחקר ניסויי בין-נבדקי.</strong> <em>נימוק:</em> החוקר בדק השפעה סיבתית, <strong>תפעל</strong> את המב"ת (חשיפה לאינטרנט) <em>לפני</em> מדידת המת"ל, השתמש ב<strong>הקצאה אקראית</strong> לשתי קבוצות (ניסוי וביקורת), והפעיל <strong>בקרה על משתנים מתערבים</strong> (גם קבוצת הביקורת שהתה במעבדה 4 שעות ביום כדי לשלול הסבר חלופי של עצם השהייה במעבדה).</td></tr><tr><td><strong>4. מסקנה</strong></td><td>"יש קשר בין גלישה באינטרנט לדיכאון" <em>(חלש מדי! ניסוח של מחקר מתאמי!)</em></td><td><strong>שימוש ממושך באינטרנט גורם (מוביל) לדיכאון.</strong> כיוון שזהו מחקר ניסויי עם תפעול ובקרה, ניתן להסיק <strong>קשר סיבתי</strong> (ולא רק "קשר").</td></tr></tbody></table></div>
+<p><strong>תרגול ב' (שקף 32): החוקרת הבלונדינית — צבע שיער ומשכל</strong> <em>הסיפור:</em> חוקרת בלונדינית רצתה לבחון האם יש קשר בין צבע השיער לרמת המשכל. היא דגמה אקראית 200 סטודנטים — מחציתם בלונדינים ומחציתם כהי שיער — ולכל נבדק הועבר מבחן וכסלר (מבחן אינטליגנציה) ע"י פסיכולוג. לא נמצא קשר בין צבע השיער למשכל.</p>
+<ul>
+<li><strong>1. המשתנים:</strong> צבע שיער (ערכים: בלונדיני / כהה) ורמת משכל (הגדרה אופרציונלית: הציון במבחן וכסלר).</li>
+<li><strong>2. מערך המחקר:</strong> <strong>מחקר מתאמי</strong> (בין-נבדקי לא-ניסויי). <em>נימוק:</em> השאלה בודקת <em>קשר</em>, והחוקרת <strong>לא תפעלה</strong> את צבע השיער ולא הקצתה אנשים אקראית לצבע שיער מסוים — היא רק <em>מדדה</em> משתנה קיים (שימי לב למוקש בשקף: כתוב "דגמה אקראית" — דגימה אקראית מהאוכלוסייה איננה <strong>הקצאה אקראית</strong> לתנאי ניסוי!).</li>
+<li><strong>3. המסקנה:</strong> לא נמצא קשר בין צבע השיער לבין רמת המשכל (וגם לו היה נמצא קשר, לא ניתן היה להסיק סיבתיות ממערך מתאמי). <em>בונוס לחדות עין:</em> מדוע השקף הזכיר שהחוקרת היא "בלונדינית" ושאת המבחן העביר "פסיכולוג"? כדי להזכיר את הסיכון ל<strong>הטיית הצופה / אפקט הציפייה</strong> מצד חוקרת עם עניין אישי, ואת החשיבות של כפל-עיוורון והעברה סטנדרטית!</li>
+</ul></div></div>
+<hr class='divider'>
+<h3 id="sec-15">2.1.4 שני מחקרי יישום מרכזיים: השפעה תת-ספית ו"הפסיכולוגיה בחיינו" (טוני בלייר)</h3>
+<p>בסיום סעיף 2.1 משלב הספר שני מחקרים מפורסמים מאוד שמאגדים יחד את כל מושגי הסעיף — ומדריך הלמידה מקדיש לשניהם טבלה ותרגיל ניתוח מלאים (עמ' 27–28).</p>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי ההשפעה התת-ספית — גרינוולד ושות' (Greenwald et al., 1991; ספר עמ' 53–55, תרשים 2.6)</span></div><div class='callout-body'><p><strong>הרקע והמיתוס התרבותי:</strong> בשנת <strong>1957</strong> יועץ השיווק <strong>ג'יימס ויקרי (James Vicary)</strong> עשה כותרות כשטען שהבהוב המסר התת-ספי <em>"קנו פופקורן"</em> על מסך קולנוע העלה את מכירות הפופקורן ב-<strong>58%</strong> — טענה שהתבררה כ"מתיחה" (Rogers, 1993). סיפור נוסף ב-<em>Wall Street Journal</em> טען שמסר תת-ספי במערכת הכריזה במרכול בניו אורלינס (<em>"מי שגונב הולך לכלא"</em>) הפחית גנבות. בסקר טלפוני בעיר טולדו, אוהיו בקרב 400 מבוגרים (<em>Rogers &amp; Smith, 1993</em>), כמעט <strong>75%</strong> הכירו פרסום תת-ספי וכמעט <strong>75%</strong> האמינו שהוא עובד — ובאופן מפתיע, <strong>ככל שההשכלה של המשיבים הייתה גבוהה יותר, כך גדלה הסבירות שיאמינו ביעילותו!</strong></p>
+<p><strong>מהלך הניסוי של גרינוולד ושות' (1991):</strong></p>
+<ul>
+<li><strong>המשתתפים:</strong> <strong>237 מתנדבים</strong> (גברים ונשים, בגילאי 18–60).</li>
+<li><strong>מדידה מוקדמת (Pre-test):</strong> לפני ההתערבות מילאו כולם מבחנים סטנדרטיים לערך עצמי (<strong>3 סולמות</strong>) ולזיכרון (<strong>4 מבחני זיכרון</strong>).</li>
+<li><strong>הקצאה מקרית והתערבות (5 שבועות):</strong> המשתתפים חולקו אקראית להאזנה במשך 5 שבועות לקלטות שמע מסחריות עם מסרים תת-ספיים: מחציתם לקלטת <strong>זיכרון</strong> ומחציתם לקלטת <strong>הערכה עצמית</strong>.</li>
+<li><strong>ההברקה המחקרית (היפוך התוויות — בדיקת אפקט הפלסבו!):</strong> החוקרים הוסיפו מב"ת נוסף — למחצית מהמשתתפים בכל קבוצה <strong>החליפו את התווית על גבי הקלטת</strong>! כך חלק קיבלו קלטת זיכרון עם התווית <em>"ערך עצמי"</em>, וחלק קיבלו קלטת ערך עצמי עם התווית <em>"זיכרון"</em>. בנוסף הופעלה <strong>בקרת כפל-עיוורון</strong> (לא הנבדקים ולא החוקרים שמדדו ידעו איזו קלטת באמת קיבל כל משתתף).</li>
+<li><strong>מדידה חוזרת (Post-test) והתוצאות:</strong></li>
+</ul>
+<ol>
+<li><strong>במדדים האובייקטיביים:</strong> לא חל <strong>שום שיפור של ממש</strong> לא בזיכרון ולא בערך העצמי!</li>
+<li><strong>בדיווח הסובייקטיבי (אפקט הפלסבו):</strong> המשתתפים <em>האמינו</em> שהערך העצמי שלהם השתפר כאשר התווית אמרה "ערך עצמי", ו<em>חשו</em> שזיכרונם השתפר כאשר התווית אמרה "זיכרון" — <strong>בהתאם לתווית (לציפייה), ולא לתוכן הקלטת בפועל!</strong></li>
+</ol>
+<ul>
+<li><strong>המסקנה המעשית:</strong> חסכו את כספכם — קלטות תת-ספיות לעזרה עצמית אינן מציעות דבר מלבד <strong>אפקט פלסבו</strong>!</li>
+</ul></div></div>
+<h4 id="sec-16">טבלה 2 ממדריך הלמידה (שאלה 35, עמ' 28) — פתורה במלואה: הליכי הבקרה בניסוי ההשפעה התת-ספית</h4>
+<div class='table-wrap'><table><thead><tr><th>הליך הבקרה</th><th>הבעיה שהוא פותר ואופן יישומו (הגדרה)</th><th>כיצד יושם במחקר ההשפעה התת-ספית (גרינוולד, 1991) ומדוע?</th></tr></thead><tbody><tr><td><strong>בקרת כפל-עיוורון</strong></td><td><strong>פותר:</strong> את <strong>אפקט הציפייה</strong> (הטיית החוקר/עוזר הניסוי המשדר ציפיות לנבדקים) ואת ציפיות הנבדק. <strong>יישום:</strong> גם המשתתפים וגם החוקרים/עוזרי הניסוי אינם יודעים לאיזו קבוצה שובץ כל משתתף.</td><td>לא הנבדקים ולא החוקרים שערכו את מבחני הזיכרון והערך העצמי ידעו איזה תוכן קלטת קיבל כל נבדק — כדי למנוע מהחוקרים להשפיע בלי מודע על ביצועי הנבדקים או על נקידת המבחנים.</td></tr><tr><td><strong>בקרת פלסבו</strong></td><td><strong>פותר:</strong> את <strong>אפקט הפלסבו</strong> (שינוי הנובע מאמונת הנבדק ביעילות הטיפול ולא מהטיפול עצמו). <strong>יישום:</strong> מתן טיפול דמה/השוואה לבסיס ללא החומר הפעיל כדי לבדוק אם השיפור עולה על אפקט הציפייה.</td><td>החוקרים השוו בין התוכן האמיתי לבין <strong>היפוך התוויות</strong> (קלטת זיכרון שסומנה "ערך עצמי" ולהפך). כך הוכח שהתחושה הסובייקטיבית של שיפור נבעה אך ורק מהתווית (פלסבו) ולא מהמסרים התת-ספיים!</td></tr><tr><td><strong>הקצאה מקרית</strong></td><td><strong>פותר:</strong> <strong>הבדלים אישיים מקדימים</strong> בין קבוצות הניסוי (משתנים מתערבים כגון גיל, יכולת זיכרון או ערך עצמי ראשוני). <strong>יישום:</strong> שיבוץ אקראי של כל משתתף לאחת הקבוצות בסיכוי שווה.</td><td>237 המתנדבים חולקו אקראית לקלטת זיכרון או ערך עצמי (ולתווית נכונה או הפוכה), כדי להבטיח שהקבוצות יהיו שקולות מראש ושכל הבדל בסוף ייוחס לטיפול הניסויי בלבד.</td></tr></tbody></table></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>"הפסיכולוגיה בחיינו" (ספר עמ' 56): האם סקר יכול להשפיע על עמדותינו? — מחקר טוני בלייר (Haddock, 2002)</span></div><div class='callout-body'><p>סוקרים פוליטיים שמתקשרים אלינו לפני בחירות לא תמיד רק "מודדים" דעות — לעיתים הם <strong>מעצבים</strong> אותן דרך ניסוח השאלות!</p>
+<ul>
+<li><strong>מהלך הניסוי (באנגליה):</strong> נבדקים מילאו שאלון שנפתח בשאלה: <em>"באיזו מידה אתה מתעניין בפוליטיקה הבריטית?"</em>. לאחר מכן קיבל כל משתתף באקראי אחת מ-<strong>4 גרסאות שאלון</strong> על ראש הממשלה דאז, <strong>טוני בלייר</strong>:<ul><li>למנות <strong>2 תכונות חיוביות</strong> של בלייר; או <strong>5 תכונות חיוביות</strong>;</li><li>למנות <strong>2 תכונות שליליות</strong> של בלייר; או <strong>5 תכונות שליליות</strong>.</li></ul></li>
+</ul>
+<p>לבסוף דירגו כולם את מידת אהדתם לבלייר על סולם בן 7 נקודות (ציון גבוה = הערכה רבה יותר).</p>
+<ul>
+<li><strong>ההיגיון התיאורטי המפתיע (Schwarz et al., 2003 — קלות השליפה מהזיכרון):</strong> קל לחשוב על 2 תכונות שליליות של פוליטיקאי, אך <strong>קשה</strong> למצוא 5 תכונות שליליות. כשאדם מתקשה למצוא 5 תכונות שליליות הוא מסיק לעצמו: <em>"אם אני לא מצליח למצוא 5 דברים רעים עליו — כנראה שהוא דווקא די מוצלח!"</em> ולהפך: הקושי למצוא 5 תכונות חיוביות גורם לו להעריך את הפוליטיקאי <em>פחות</em>!</li>
+<li><strong>התוצאה המפתיעה:</strong> הדפוס ההפוך הזה התקיים <strong>רק בקרב משתתפים שלא התעניינו בפוליטיקה</strong>! אצלם, ניסיון למנות 5 תכונות שליליות הוביל ל<strong>אהדה גבוהה יותר</strong> לבלייר מאשר מניית 2 שליליות (וניסיון למנות 5 חיוביות הוביל לאהדה נמוכה יותר מ-2 חיוביות). לעומת זאת, אצל משתתפים <strong>שכן התעניינו בפוליטיקה</strong>, לא הייתה השפעה — כי היה להם די ידע לשלוף בקלות 5 תכונות או שהיו להם עמדות מוצקות מראש.</li>
+<li><strong>ההבדל האתי החשוב:</strong> חוקרים במעבדה חייבים לקיים <strong>שיחת הבהרה</strong> בסיום הניסוי ולהסביר למשתתפים כיצד השאלות ניסו להשפיע על עמדותיהם; סוקרים פוליטיים בטלפון <strong>אינם</strong> עושים זאת — מטרתם האמיתית היא לשנות את הצבעתך מאחורי הפרגוד!</li>
+</ul></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון מודרך לשאלות 36–42 ממדריך הלמידה (עמ' 28): קריאה ביקורתית של מחקר טוני בלייר (Haddock, 2002)</span></div><div class='callout-body'><ol>
+<li><strong>השערת המחקר (שאלה 36):</strong> ניתן להשפיע על עמדה פוליטית כלפי מועמד באמצעות מספר התכונות (חיוביות או שליליות) שהמשיב מתבקש למנות — כך שבקרב אנשים שאינם מתעניינים בפוליטיקה, קושי למנות 5 תכונות שליליות יעלה את האהדה למועמד (וקושי למנות 5 חיוביות יוריד אותה), ואילו אצל מתעניינים בפוליטיקה ההשפעה תהיה חלשה או לא קיימת.</li>
+<li><strong>משתני המחקר (שאלה 37):</strong><ul><li><strong>משתנים בלתי-תלויים (שלושה גורמים):</strong> (א) סוג התכונות שהתבקשו למנות (<em>חיוביות / שליליות</em> — מתופעל); (ב) מספר התכונות שהתבקשו למנות (<em>2 / 5</em> — מתופעל); (ג) מידת העניין בפוליטיקה (<em>מתעניין / לא מתעניין</em> — משתנה נמדד/מסווג, לא מתופעל).</li><li><strong>משתנה תלוי:</strong> מידת האהדה לטוני בלייר.</li></ul></li>
+<li><strong>הגדרות אופרציונליות (שאלה 38):</strong><ul><li><em>סוג ומספר התכונות:</em> איזו מ-4 גרסאות השאלון קיבל המשתתף (2 חיוביות / 5 חיוביות / 2 שליליות / 5 שליליות).</li><li><em>עניין בפוליטיקה:</em> תשובת המשתתף לשאלת הפתיחה "באיזו מידה אתה מתעניין בפוליטיקה הבריטית?".</li><li><em>מידת האהדה לבלייר:</em> הציון שסימן המשתתף על סולם דירוג בן 7 נקודות (1–7).</li></ul></li>
+<li><strong>מערך המחקר (שאלה 39 + דגש משאלה 45 במדריך עמ' 31):</strong> <strong>מחקר ניסויי בין-נבדקי</strong>! <em>שימי לב לשאלת המדריך בעמ' 31:</em> מדוע זהו מחקר ניסויי אף שהוא עוסק בפוליטיקאי אמיתי? משום שהחוקר <strong>תפעל</strong> את סוג ומספר התכונות שהנבדקים התבקשו למנות והקצה אותם אקראית ל-4 קבוצות שונות, <em>לפני</em> שמדד את האהדה (סדר זמנים + תפעול + השוואה בין קבוצות).</li>
+<li><strong>הליכי בקרה (שאלה 40):</strong> סטנדרטיזציה של השאלון והסולם (7 נקודות), אופרציונליזציה ברורה, תפעול מבוקר של 4 הגרסאות, הקצאה מקרית לגרסאות, והשוואה בין קבוצות מתעניינים מול לא-מתעניינים.</li>
+<li><strong>תוצאות המחקר (שאלה 41):</strong> אצל לא-מתעניינים בפוליטיקה — מניית 5 תכונות שליליות הביאה לדירוג אהדה גבוה יותר ממניית 2 שליליות, ומניית 5 חיוביות הביאה לאהדה נמוכה יותר מ-2 חיוביות. אצל מתעניינים בפוליטיקה — לא נמצאה השפעה דומה.</li>
+<li><strong>מסקנות המחקר (שאלה 42):</strong> עצם ניסוח השאלות בסקר (ובפרט הקושי הקוגניטיבי לשלוף נימוקים רבים) יכול להטות ולשנות עמדות פוליטיות של אנשים בעלי עניין נמוך או עמדות בלתי מגובשות — ולכן על צרכנים להיות ערניים לכוונות העומדות מאחורי "סקרים".</li>
+</ol></div></div>
+<hr class='divider'>
+<h2 id="sec-17">2.2 מדדים פסיכולוגיים</h2>
+<p>האתגר הגדול של המדידה הפסיכולוגית (ספר עמ' 57) הוא <strong>להפוך את הבלתי-נראה לנראה, את הפנימי לחיצוני ואת הפרטי לגלוי</strong>: בעוד שקל לצפות בפעולה גלויה כמו לחיצה על כפתור, תופעות כמו חרדה, חלימה, מוטיבציה או אהדה אינן נראות ישירות לעין. באמצעות הגדרות אופרציונליות אנו מתרגמות אותן למספרים ולמדדים כמותיים. אך איך נדע האם כלי המדידה שבחרנו הוא כלי <strong>טוב</strong> שאפשר לסמוך עליו? לשם כך קיימים שני קריטריוני-על: <strong>מהימנות</strong> ו<strong>תוקף</strong>.</p>
+<h3 id="sec-18">2.2.1 מהימנות ותוקף של כלי מדידה</h3>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>מהימנות ותוקף | Reliability &amp; Validity</span></div><div class='callout-body'><ol>
+<li><strong>מהימנות (Reliability):</strong> המידה שבה ניתן לסמוך על כלי המדידה שייתן <strong>ציונים עקביים ויציבים</strong> (ואמינים), כך שהמדידה לא תהיה רגישה לגורמים מקריים שאינם קשורים למה שנמדד (מדריך עמ' 29, ספר עמ' 57, מצגת שקף 33).<ul><li>במכשיר מדידה: שימוש חוזר (כאשר מה שנמדד לא השתנה) יניב אותם ציונים.</li><li>במחקר ניסויי (כמו ניסוי הקלטות של גרינוולד, 237 נבדקים): תוצאה "מהימנה" פירושה שניתן לחזור על הניסוי עם קבוצת משתתפים חדשה דומה ולקבל שוב את אותו דפוס נתונים.</li></ul></li>
+<li><strong>תוקף (Validity):</strong> המידה שבה כלי המדידה (או הניסוי) <strong>אכן מודד בדייקנות את המשתנה התיאורטי או התכונה שהוא אמור למדוד</strong> — ולא משתנה אחר (מדריך עמ' 29, ספר עמ' 57, מצגת שקף 33).<ul><li>במדד: מדד תקף של אושר אמור לאפשר לנבא עד כמה האדם יהיה מאושר במצבים ממשיים.</li><li>בניסוי: ניסוי תקף מאפשר להקיש ולהכליל מן המעבדה אל החיים האמיתיים שמחוצה לה.</li></ul></li>
+</ol></div></div>
+<h4 id="sec-19">כיצד בודקים מהימנות ותוקף בפועל? (מדריך הלמידה עמ' 29–30, מצגת שקף 33)</h4>
+<p><strong>1. המחשת מהימנות ובדיקתה:</strong></p>
+<ul>
+<li><strong>דוגמת המאזניים (מדריך עמ' 29):</strong> אם תעלי על מאזניים שלוש פעמים באותו בוקר ותקבלי בכל פעם משקל אחר (למשל 50 ק"ג, 20 ק"ג ו-90 ק"ג) — המאזניים אינם מהימנים. <strong>ושימי לב להרחבה החשובה במדריך!</strong> גם אם המאזניים עצמם תקינים ומציגים את אותו מספר, אך <strong>הספרות מטושטשות ולא ברורות</strong> כך שחוקרים שונים קוראים מספרים שונים על אותה מדידה — גם זו בעיית <strong>מהימנות</strong> (חוסר עקביות בין מודדים / שופטים!).</li>
+<li><strong>בדיקת מהימנות במבחן פסיכולוגי (מהימנות מבחן-חוזר — Test-Retest):</strong> נניח שפיתחנו מבחן אינטליגנציה (תכונה שאנו מניחים שהיא יציבה לאורך זמן). נעביר את המבחן לאותם נבדקים <strong>פעמיים בהפרש זמן</strong> (למשל חודשיים), ונחשב את <strong>המתאם</strong> בין הציונים בשני המועדים. מתאם גבוה (מי שהיה מעל הממוצע בפעם הראשונה נותר מעל הממוצע בפעם השנייה, ומי שהיה מתחת נותר מתחת) מעיד על יציבות ומהימנות גבוהה. אם אין התאמה — הציונים מושפעים מגורמים מקריים והכלי אינו מהימן.</li>
+</ul>
+<p><strong>2. המחשת תוקף ובדיקתו (שתי דרכים משלימות — מדריך עמ' 29, מצגת שקף 33):</strong> נניח שאנו בודקות תוקף של <strong>שאלון מצב רוח</strong>:</p>
+<ul>
+<li><strong>התכנסות עם מדד דומה (השוואה למדדים דומים):</strong> נבדוק האם ציונים המעידים על מצב רוח חיובי בשאלון אכן מתואמים עם <strong>הבעות פנים של שמחה</strong> (וציון שלילי עם הבעות עצב) — כלומר שני מדדים שונים של אותו מושג מובילים לאותה מסקנה.</li>
+<li><strong>הבחנה ממשתנים אחרים (שהכלי אינו מודד משהו אחר):</strong> נבדוק שאין מתאם חזק בין שאלון מצב הרוח לבין מדד של <strong>עייפות פיזית</strong>. אם יש מתאם גבוה עם עייפות, אנו חושדות שהשאלון שלנו "מתערבב" ומודד עייפות במקום מצב רוח — מה שפוגע בתוקפו!</li>
+</ul>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>כלל הברזל למבחן — היחס הא-סימטרי בין מהימנות לתוקף (שקף 34, ספר עמ' 57–58, מדריך עמ' 30)</span></div><div class='callout-body'><p>חובה לזכור בעל-פה את שני המשפטים הללו ולהבין את ההיגיון שלהם:</p>
+<ol>
+<li><strong>מדד מהימן יכול להיות לא תקף!</strong> (מהימנות היא תנאי <em>הכרחי</em> אך <em>לא מספיק</em> לתוקף).<ul><li><em>דוגמת הספר (עמ' 58):</em> שימוש ב<strong>מידת הנעליים</strong> של אדם כמדד ל<strong>מידת האושר</strong> שלו! המדד <strong>מהימן לחלוטין</strong> (בכל פעם שתמדדי תקבלי בדיוק את אותה מידת נעליים, נניח 39), אך הוא <strong>חסר תוקף לחלוטין</strong> (מידת נעליים אינה מודדת אושר!). דוגמה נוספת: מאזניים שמראים בעקביות בדיוק 5 ק"ג יותר מהמשקל האמיתי.</li></ul></li>
+<li><strong>מדד לא מהימן אינו יכול להיות תקף!</strong> (היעדר מהימנות תמיד פוגע בתוקף!).<ul><li><em>מדוע? (מדריך עמ' 30):</em> כלי לא מהימן נותן תוצאות אקראיות ולא יציבות (כמו מאזניים שמראים 50, 20 ו-90 ק"ג באותו בוקר). אם הערכים מקריים ומשתנים ללא סיבה, אין לנו שום דרך לדעת איזה מספר משקף את המשתנה התיאורטי האמיתי — ולכן הכלי לא יכול להיות תקף!</li></ul></li>
+</ol></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון וניתוח מלא לשאלה למחשבה 3 ושאלה 43 (מדריך עמ' 29–30 ו-35)</span></div><div class='callout-body'><p>זהו תרגיל אהוב במיוחד בבחינות — שימי לב לנימוק המדויק של כל אחד מארבעת המקרים:</p>
+<div class='table-wrap'><table><thead><tr><th>המקרה (מדריך עמ' 29)</th><th>הבעיה העיקרית (תשובה 3)</th><th>הסבר מלא ומדויק (כולל תשובה לשאלה 43!)</th></tr></thead><tbody><tr><td>1. בחברת "חושן" שני מראיינים בריאיון עבודה <strong>אינם מסכימים ביניהם</strong> על התאמת המועמד לתפקיד.</td><td><strong>מהימנות (ולכן גם תוקף!)</strong></td><td>חוסר הסכמה בין שני מודדים/שופטים על אותו מועמד מעיד שכלי המדידה <strong>אינו עקבי</strong> ומושפע מגורמים מקריים/סובייקטיביים — כלומר בעיית <strong>מהימנות</strong>. ובהתאם לכלל הברזל (שאלה 43): מאחר ש<strong>מדד לא מהימן אינו יכול להיות תקף</strong>, חוסר המהימנות פוגע אוטומטית גם בתוקף (לא ניתן לדעת אם המועמד באמת מתאים לתפקיד).</td></tr><tr><td>2. מבחן אינטליגנציה הדורש ריכוז ממושך גורם לכך שציונם של אנשים עם <strong>הפרעות קשב</strong> אינו משקף את האינטליגנציה שלהם.</td><td><strong>תוקף</strong></td><td>המבחן עשוי להיות עקבי ויציב (מהימן — הם יקבלו ציון נמוך בכל פעם), אך עבור אוכלוסייה זו הוא מודד בפועל <strong>יכולת ריכוז/קשב ממושך</strong> במקום <strong>אינטליגנציה</strong> — כלומר הוא אינו מודד את המשתנה התיאורטי שהוא אמור למדוד.</td></tr><tr><td>3. במבחן במתמטיקה יש שאלות מילוליות, ותלמידים מצטיינים במתמטיקה ש<strong>עברית אינה שפת אמם</strong> מקבלים בהן ציונים נמוכים.</td><td><strong>תוקף</strong></td><td>שוב — המדד עקבי אך אינו מודד נקי את היכולת המתמטית; הוא מודד בטעות <strong>שליטה בשפה העברית / הבנת הנקרא</strong>, ולכן תוקפו כמבחן מתמטיקה נפגע.</td></tr><tr><td>4. השוואת אורך שיער של תינוקות בני חודשיים באמצעות סרגל ב<strong>סנטימטרים</strong> במקום ב<strong>מילימטרים</strong>.</td><td><strong>מהימנות</strong> <em>(ורגישות מדידה)</em></td><td>אורך שיער של תינוקות בני חודשיים הוא זעיר מאוד; מדידה גסה בסנטימטרים יוצרת אי-דיוק, עיגול שרירותי ושגיאות מקריות בין מודדים (חוסר יציבות ועקביות במדידה). <em>(הערה: וכפי שלמדנו בשאלה 43, כשמדידה גסה מדי ומאבדת דיוק ועקביות, עלולה להיפגע בסופו של דבר גם היכולת להסיק מסקנות תקפות!).</em></td></tr></tbody></table></div></div></div>
+<hr class='divider'>
+<h3 id="sec-20">2.2.2 מדדים של דיווח עצמי ומדדי התנהגות ותצפיות (למידה עצמית — חובה לבחינה!)</h3>
+<blockquote class='quote-box'><strong>דגש חשוב:</strong> במצגת הקורס (שקפים 3 ו-35) מוגדר סעיף זה (ספר עמ' 58–62, מדריך עמ' 30–31) כ<strong>למידה עצמית</strong>, אך הוא <strong>נכלל במלואו בחומר הבחינה</strong> (כולל שאלות יישום על בחירת מדדים והשוואה ביניהם!).</blockquote>
+<p>כלי המדידה הפסיכולוגיים מתחלקים לשתי משפחות-על שכל אחת מהן מספקת הצצה לעולמו של האדם — עם הנחת יסוד שונה ויתרונות וחסרונות הפוכים (מדריך עמ' 30):</p>
+<ul>
+<li><strong>מדדי דיווח עצמי (Self-Report):</strong> נשענים על ההנחה שאין מי שמכיר את האדם טוב יותר מעצמו, ולכן עדותו היא מקור ישיר וייחודי לעולמו הפנימי. <em>החיסרון המובנה:</em> תלוי במודעות עצמית, בזיכרון וביכולת/נכונות לדווח ללא הטיות.</li>
+<li><strong>מדדי התנהגות ותצפיות (Behavioral Measures):</strong> הנבדק אינו נדרש לנתח מה עומד מאחורי התנהגותו — <em>ההתנהגות מעידה בעד עצמה</em>. <em>החיסרון המובנה:</em> לא תמיד קל לחוקרים להסיק בוודאות מהי המשמעות הפנימית של ההתנהגות הגלויה.</li>
+</ul>
+<h4 id="sec-21">א. מדדי דיווח עצמי (Self-Report Measures — ספר עמ' 58–59)</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>מדדי דיווח עצמי | Self-Report Measures</span></div><div class='callout-body'><p>תשובות מילוליות — <strong>בכתב או בעל-פה</strong> — על שאלות החוקר. משמשים במיוחד כשרוצים מידע על:</p>
+<ol>
+<li><strong>מצבים פסיכולוגיים פנימיים</strong> שאינם ניתנים לצפייה ישירה (אמונות, עמדות, רגשות).</li>
+<li><strong>התנהגויות גלויות שאינן ראויות או אפשריות לצפייה ישירה</strong> (כגון פעילות מינית או מעשים פליליים).</li>
+</ol></div></div>
+<p>הספר מפרט ארבעה כלים עיקריים של דיווח עצמי:</p>
+<ol>
+<li><strong>שאלון / סקר (Questionnaire / Survey) — קבוצה של שאלות כתובות</strong> (על עובדות כמו <em>"האם אתה רשום כבוחר?"</em>, על התנהגות בעבר/הווה כמו <em>"כמה סיגריות אתה מעשן ביום?"</em>, או על עמדות ורגשות כמו <em>"באיזו מידה אתה מרוצה מעבודתך?"</em>). קיימים שני סוגי שאלות:<ul><li><strong>שאלות פתוחות (Open-Ended Questions):</strong> המשתתף עונה בחופשיות במילותיו שלו (עושר פרטים, אך קשה יותר לסטנדרטיזציה ולכימות).</li><li><strong>שאלות רב-ברירה (Multiple Choice Questions):</strong> בחירה מתוך חלופות קבועות מראש (כמו <em>"כן" / "לא" / "לא החלטתי"</em>, או סולם דירוג 1–7) — קל מאוד לכימות, לסטנדרטיזציה ולהשוואה בין אנשים.</li></ul></li>
+<li><strong>ריאיון (Interview) — דיאלוג אינטראקטיבי בין חוקר למשתתף</strong> לקבלת מידע מפורט. בניגוד לשאלון, בריאיון יש <strong>אינטראקציה חברתית</strong>, והמראיין יכול להתאים את השאלות לתשובות המרואיין. <strong>שאלת "בחנו את עצמכם" בספר (עמ' 63):</strong> <em>מדוע חשוב שמראיינים ייצרו קשר בין-אישי חיובי ויחסי אמון עם המרואיינים?</em> משום שרק אמון מעודד את המרואיין להיפתח ולשתף במידע אישי וכנה. קיים רצף סטנדרטיזציה בין שני קצוות:<ul><li><strong>ריאיון מובנה (Structured Interview):</strong> המראיין צמוד לשאלון קבוע מראש (סטנדרטיזציה גבוהה).</li><li><strong>ריאיון פתוח (Unstructured / Open Interview):</strong> שיחה חופשית סביב שאלה כללית, שבה המראיין מוסיף שאלות ספונטניות שלא הוכנו מראש.</li></ul></li>
+</ol>
+<p><strong>ארבע מגבלות קריטיות של מדדי דיווח עצמי (ספר עמ' 58–59 — פוטנציאל גבוה לשאלות מבחן!):</strong></p>
+<ol>
+<li><strong>אוכלוסיות שאינן מתאימות לדיווח עצמי:</strong> ילדים בשלב קדם-שפתי, מבוגרים אנאלפביתים (בשאלון כתוב), דוברי שפות אחרות, בעלי הפרעות נפשיות מסוימות, ובעלי חיים.</li>
+<li><strong>בעיות הבנה וזיכרון:</strong> משתתפים עלולים לא להבין את השאלות או לא לזכור בבהירות את חוויותיהם בעבר.</li>
+<li><strong>רצייה חברתית (Social Desirability) והטיה מכוונת:</strong> נטיית אנשים להשיב תשובות שקריות או מטעות כדי להציג את עצמם ב<strong>אור חיובי</strong> (או לעיתים <strong>שלילי</strong> — כדי להשיג מטרה כמו פטור, פיצוי או להפך: להסתיר תסמינים כדי להשתחרר מבית חולים פסיכיאטרי או לזכות במשרה!), או מתוך מבוכה לדווח על רגשותיהם האמיתיים. <strong>שימי לב:</strong> רצייה חברתית פוגעת בעיקר ב<strong>תוקף</strong> המדד!</li>
+<li><strong>הטיות ודעות קדומות בריאיון:</strong> באינטראקציה חיה, דעות קדומות של המראיין משפיעות על האופן שבו הוא שואל שאלות, וגם על האופן שבו המרואיין עונה עליהן.</li>
+</ol>
+<h4 id="sec-22">ב. מדדי התנהגות ותצפיות בהתנהגות (Behavioral Measures — ספר עמ' 59–62)</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>מדדי התנהגות ותצפית | Behavioral Measures &amp; Observation</span></div><div class='callout-body'><p>דרכים שבאמצעותן חוקרים <strong>פעולות גלויות ותגובות</strong> שניתן לצפות בהן ולתעדן באופן מתוכנן, מדויק ושיטתי. <strong>הבחנה דקה מהספר (עמ' 59):</strong> תצפיות יכולות להתמקד ב<strong>תהליך ההתנהגות</strong> (למשל: <em>כמה פעמים</em> שינן הנבדק את רשימת המילים) או ב<strong>תוצרי ההתנהגות</strong> (למשל: <em>כמה מילים</em> זכר במבחן הסופי).</p></div></div>
+<p>הספר מפרט <strong>ארבע שיטות מרכזיות</strong> במשפחת מדדי ההתנהגות:</p>
+<ol>
+<li><strong>תצפית ישירה (Direct Observation):</strong> תיעוד שיטתי של התנהגות גלויה, נראית לעין וקלה לתיעוד (לרוב במעבדה, למשל צפייה בהבעות פנים בתגובה לגירוי רגשי). כיום תצפיות ישירות מתוגברות ב<strong>טכנולוגיה</strong> — מחשבים המודדים בדיוק של אלפיות שנייה את משך הזמן הנדרש לקריאת משפט או פתרון בעיה, וטכנולוגיות הדמיה של המוח בפעולה (שנלמד בפרק 3!).</li>
+<li><strong>תצפית בסביבה הטבעית (Naturalistic Observation):</strong> החוקר צופה בהתנהגות כפי שהיא מתרחשת באופן טבעי, <strong>מבלי להתערב ומבלי לנסות לשנותה</strong> (למשל צפייה בילדים משחקים מבעד ל<strong>מראה חד-כיוונית</strong> כך שאינם מודעים שצופים בהם — מונע שינוי התנהגות בשל מודעות לצפייה!).<ul><li><strong>מתי היא חיונית?</strong> כאשר ניסוי הוא בלתי אתי או בלתי מעשי (למשל אי-אפשר לחשוף ילד לחסך חמור בניסוי), וכן <strong>בשלבים המוקדמים של מחקר</strong> כדי לגלות את היקף התופעה, לזהות משתנים חשובים ולקבל רמזים לניסוח השערות.</li><li><strong>החיסרון המרכזי:</strong> אין בקרה על משתנים מתערבים (ולכן אי-אפשר להסיק סיבתיות), והיא עלולה לדרוש זמן ממושך מאוד.</li></ul></li>
+</ol>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>מחקר שדה חובה בתצפית בסביבה הטבעית (ספר עמ' 60–61): ג'יין גודול והשימפנזים בגומבה (Goodall, 1986, 1990)</span></div><div class='callout-body'><p><strong>ג'יין גודול</strong> בילתה <strong>יותר מ-30 שנה</strong> בשמורת גומבה (על שפת אגם טנגנייקה באפריקה) בצפייה בשימפנזים בסביבתם הטבעית. גודול הדגישה נקודה מתודולוגית אדירה: <strong>אילו סיימה את מחקרה לאחר 10 שנים בלבד (כפי שתכננה במקור), הייתה מסיקה מסקנה שגויה לחלוטין!</strong> בעשור הראשון השימפנזים נראו שלווים בהרבה מבני אדם. רק הודות להמשך התצפית הטבעית ארוכת הטווח מעבר לעשור הראשון, הצליחה לתעד פילוג של קבוצה חברתית לשני פלגים, <strong>תוקפנות אלימה, הרג ואף קניבליזם</strong> (טריפת בני מינם), ולצדם גם <strong>קשרי חיבה משפחתיים ממושכים, יכולות קוגניטיביות מפותחות ומסורות תרבותיות</strong> — דפוסים מורכבים שלעולם לא ניתן היה לגלות בתנאי מעבדה מלאכותיים וקצרי טווח!</p></div></div>
+<ol>
+<li><strong>נתונים ארכיוניים (Archival Data):</strong> שימוש בתיעוד ורישומים שכבר קיימים בספריות, מוסדות או ברשת האינטרנט וש<strong>לא נאספו במקור לצורך המחקר</strong> — כגון רישומי לידות ומיתות, נתוני מזג אוויר, מספר ביקורים בקולנוע או דפוסי הצבעה של מחוקקים (וגם בדוגמת התרגול בספר עמ' 70: בדיקת הקשר בין מזג אוויר נאה לתרומות לצדקה!).</li>
+</ol>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>מחקר חובה בנתונים ארכיוניים (ספר עמ' 61): הבדלי מגדר בגבורה — בקר ואיגלי (Becker &amp; Eagly, 2004)</span></div><div class='callout-body'><ul>
+<li><strong>שאלת המחקר:</strong> האם קיים הבדל בין גברים לנשים בביטויי גבורה?</li>
+<li><strong>מדוע נדרשו נתונים ארכיוניים?</strong> חוקרים כמובן אינם יכולים להצית בניין באש במעבדה כדי לבדוק אם יותר גברים או נשים ירוצו פנימה להציל אנשים!</li>
+<li><strong>מהלך המחקר והממצא:</strong> החוקרים הגדירו מראש התנהגויות המוסכמות כגבורה ובחנו רישומים ארכיוניים — כולל רישומי ארגון <strong>"רופאי העולם" (<em>Doctors of the World</em>)</strong>, שבו צוותי רפואה מסכנים את עצמם באזורי אלימות ובתנאי תברואה ירודים. <strong>הממצא המפתיע:</strong> למעלה ממחצית המתנדבים (<strong>65.8%</strong>) היו <strong>נשים</strong>!</li>
+</ul></div></div>
+<ol>
+<li><strong>ניתוח מקרה (Case Study):</strong> מחקר מעמיק, אינטנסיבי וממושך המתמקד ב<strong>אדם אחד או בקבוצה קטנה מאוד</strong> (במקום במדגם גדול).<ul><li><strong>יתרון:</strong> מניב תובנות ייחודיות ועמוקות במיוחד בתופעות נדירות (קדימון לפרק 3: תצפיות מדוקדקות במספר קטן של מטופלים עם נזק מוחי סיפקו את הבסיס לתיאוריות מרכזיות על מיקום אזורי השפה במוח!).</li><li><strong>חיסרון:</strong> קשה להכליל ממצאים מאדם יחיד לכלל האוכלוסייה, והשיטה רגישה לפרשנות סובייקטיבית.</li></ul></li>
+</ol>
+<p><strong>שילוב שיטות (ספר עמ' 61):</strong> מחקרים רבים וטובים משלבים <strong>גם דיווח עצמי וגם תצפית התנהגותית</strong> — במיוחד כשרוצים לבדוק את הפער בין <em>מה שאנשים אומרים שיעשו</em> לבין <em>מה שהם עושים בפועל</em>.</p>
+<h4 id="sec-23">טבלה 3 ממדריך הלמידה (שאלה 44, עמ' 31) — פתורה ומורחבת למבחן</h4>
+<div class='table-wrap'><table><thead><tr><th>משפחת מדדים</th><th>כלי המדידה</th><th>תיאור ומאפיינים מרכזיים</th><th>דוגמת מדידה</th><th>יתרון מרכזי / חיסרון מרכזי</th></tr></thead><tbody><tr><td><strong>דיווח עצמי</strong></td><td><strong>שאלון/סקר — שאלות פתוחות</strong></td><td>שאלות כתובות שהמשיב עונה עליהן בחופשיות במילותיו.</td><td>"תארי במילותייך מה גורם לך לחרדת בחינות."</td><td>עושר מידע וגמישות / קשה לסטנדרטיזציה ולכימות אחיד.</td></tr><tr><td><strong>דיווח עצמי</strong></td><td><strong>שאלון/סקר — שאלות רב-ברירה</strong></td><td>שאלות כתובות עם חלופות סגורות ("כן"/"לא") או סולם דירוג (1–7).</td><td>דירוג שביעות רצון מהעבודה בסולם 1–5.</td><td>סטנדרטיזציה גבוהה והשוואה קלה / רצייה חברתית וצמצום האפשרויות.</td></tr><tr><td><strong>דיווח עצמי</strong></td><td><strong>ריאיון מובנה</strong></td><td>דיאלוג פנים אל פנים/טלפוני שבו המראיין צמוד לנוסח וסדר שאלות קבוע.</td><td>ריאיון אבחון קליני לפי סדרת שאלות קבועה.</td><td>אחידות גבוהה יותר מריאיון פתוח + יצירת אמון / עדיין חשוף להטיות מראיין ורצייה חברתית.</td></tr><tr><td><strong>דיווח עצמי</strong></td><td><strong>ריאיון פתוח</strong></td><td>שיחה חופשית סביב שאלה כללית עם שאלות המשך ספונטניות.</td><td>ריאיון עומק על חוויית הגירה למדינה חדשה.</td><td>מאפשר העמקה והתאמה למרואיין / סטנדרטיזציה נמוכה וקושי בהשוואה בין נבדקים.</td></tr><tr><td><strong>מדדי התנהגות</strong></td><td><strong>תצפית ישירה</strong></td><td>תיעוד שיטתי של התנהגות גלויה ונצפית (לרוב במעבדה, לעיתים בסיוע מחשב).</td><td>מדידת זמן תגובה במחשב או קידוד הבעות פנים מול תמונות.</td><td>מדידה אובייקטיבית ומדויקת ללא תלות בדיווח / תנאים מלאכותיים ומודעות הנבדק.</td></tr><tr><td><strong>מדדי התנהגות</strong></td><td><strong>תצפית בסביבה הטבעית</strong></td><td>צפייה בהתנהגות טבעית ללא התערבות (כגון מראה חד-כיוונית או מחקר שדה).</td><td>צפייה במשחק ילדים במגרש משחקים; ג'יין גודול עם שימפנזים.</td><td>משקף מציאות אותנטית (ואתי במקרים רגישים) / אין בקרה ניסויית ולוקח זמן רב.</td></tr><tr><td><strong>מדדי התנהגות</strong></td><td><strong>נתונים ארכיוניים</strong></td><td>ניתוח תיעוד קיים שלא נאסף לצורך המחקר.</td><td>בדיקת אחוז הנשים ב"רופאי העולם" (בקר ואיגלי); נתוני מזג אוויר ותרומות.</td><td>חוסך איסוף ובודק תופעות שלא ניתן לביים / החוקר תלוי בטיב התיעוד הקיים ואין בקרה.</td></tr><tr><td><strong>מדדי התנהגות</strong></td><td><strong>ניתוח מקרה (Case Study)</strong></td><td>חקר מעמיק וממושך של אדם יחיד או קבוצה קטנה מאוד.</td><td>חקר חולה נדיר עם פגיעה באזור שפה במוח.</td><td>מאפשר עומק בלתי רגיל בתופעות נדירות / קושי חמור בהכללה לאוכלוסייה.</td></tr></tbody></table></div>
+<h4 id="sec-24">טבלה 2.1 מהספר (עמ' 62): "שם מהו?" — שילוב שיטות מחקר × סוגי מדדים על אותה שאלה!</h4>
+<p>כדי להראות כיצד אותה סוגיה פסיכולוגית (שאלת יוליה ב"רומיאו ויוליה" של שייקספיר: <em>"נקרא לשושנה בשם אחר, האם יאבד לה ריח ניחוחה?"</em> — כלומר האם שמו של אדם משפיע על חייו ועל היחס אליו?) יכולה להיחקר ב-4 דרכים שונות, מציג הספר מטריצה מעולה שכדאי להכיר היטב:</p>
+<div class='table-wrap'><table><thead><tr><th>שיטת המחקר</th><th>מדד <strong>דיווח עצמי</strong></th><th>מדד <strong>תצפית בהתנהגות</strong></th></tr></thead><tbody><tr><td><strong>שיטות מתאמיות</strong></td><td><strong>מטרה:</strong> לאמוד מתאם בין שכיחות השם של אנשים לבין האושר שלהם — <strong>מדד תלוי:</strong> הערכה עצמית של כל משתתף על מידת האושר שלו.</td><td><strong>מטרה:</strong> לאמוד מתאם בין שכיחות שמם של ילדים לבין התקבלותם בידי בני גילם — <strong>מדד תלוי:</strong> כמות האינטראקציות החברתיות של ילדים בגן המשחקים.</td></tr><tr><td><strong>שיטות ניסוי</strong></td><td><strong>מטרה:</strong> לקבוע אם אנשים שופטים תצלומים <em>זהים</em> אחרת כשמצמידים להם שמות שונים — <strong>מדד תלוי:</strong> דירוג המשתתפים את תצלומי התינוקות שיוחסו להם שמות מקריים.</td><td><strong>מטרה:</strong> לקבוע אם אינטראקציות חברתיות ממשיות משתנות בגלל ציפיות משמות — <strong>מדד תלוי:</strong> מספר הבעות הפנים החיוביות בשיחה עם זר שהציג עצמו כ"יוסי" או כ"יוסף".</td></tr></tbody></table></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון מעמיק לשאלה 45 במדריך הלמידה (עמ' 31): מדדים, מהימנות ותוקף במחקר טוני בלייר</span></div><div class='callout-body'><p>בשאלה 45 חוזר המדריך אל מחקר האדוק (טוני בלייר, עמ' 56) כדי לתרגל חיבור בין מדדי דיווח עצמי, מדדי התנהגות, מהימנות ותוקף:</p>
+<ol>
+<li><strong>באיזה סוג מדד (מטבלה 3) השתמשו החוקרים למדידת האהדה לבלייר?</strong><ul><li>במדד <strong>דיווח עצמי</strong> מסוג <strong>שאלון/סקר בשאלות רב-ברירה</strong> (סולם דירוג סגור של 7 נקודות).</li></ul></li>
+<li><strong>הטענה שהמשתתפים ענו כפי שחשבו שמצפים מהם (רצייה חברתית) ולא לפי רגשותיהם האמיתיים — האם זו בעיית מהימנות או תוקף?</strong><ul><li>זוהי בעיית <strong>תוקף</strong>! <em>נימוק:</em> גם אם המשתתפים יענו כך בצורה עקבית, המדד אינו מודד בפועל את המשתנה התיאורטי שהוא אמור למדוד ("מידת האהדה האמיתית לבלייר"), אלא מודד <strong>רצייה חברתית</strong> / ניסיון לרצות את החוקר.</li></ul></li>
+<li><strong>מדד חלופי מוצע — לשאול את המשתתפים בסיום המחקר כמה כסף הם מעוניינים לתרום למסע הבחירות של בלייר (או לאפשר להם לתרום בפועל):</strong><ul><li><strong>סיווג המדד:</strong> אם רק <em>שואלים</em> אותם כמה היו מוכנים לתרום — זה עדיין <strong>דיווח עצמי</strong> (שאלה פתוחה על כוונת התנהגות); ואם נותנים להם <strong>לתרום כסף ממשי בפועל</strong> (תצפית על סכום התרומה) — זהו <strong>מדד התנהגות (תצפית ישירה)</strong>! (חשוב לציין במבחן את ההבחנה החדה הזו!).</li></ul></li>
+<li><strong>דיון ביתרונות ובחסרונות במונחי מהימנות ותוקף — שאלון אהדה מול תרומה כספית:</strong><ul><li><strong>שאלון אהדה (1–7):</strong> <em>יתרונות</em> — קל וזול להעברה, מהימנות גבוהה (סולם סטנדרטי), ומאפשר למדוד אהדה גם אצל אנשים חסרי יכולת כלכלית. <em>חסרונות</em> — חשוף ל<strong>רצייה חברתית</strong> (פגיעה בתוקף), ולפער בין "אמירה קלה" לבין עמדה אמיתית.</li><li><strong>תרומה כספית לבלייר:</strong> <em>יתרונות</em> — אם זו תרומה ממשית (מדד התנהגותי), היא פחות חשופה למילים ריקות ("ההתנהגות מעידה בעד עצמה" — תוקף התנהגותי גבוה יותר למידת מחויבות). <em>חסרונות קריטיים בתוקף ובמהימנות</em> — <strong>(א) פגיעה בתוקף:</strong> סכום התרומה אינו מודד רק אהדה אלא מושפע מאוד מ<strong>מצב כלכלי/הכנסה</strong> (סטודנט עני שמעריץ את בלייר יתרום 0 ₪, ועשיר שאוהד אותו קלות יתרום 100 ₪!), וכן מעקרונות אישיים (אנשים שלא מאמינים בתרומות לפוליטיקאים); <strong>(ב) פגיעה במהימנות:</strong> אם המשתתף בדיוק קיבל משכורת או היה ללא מזומן באותו יום, הסכום ישתנה מגורמים מקריים!</li></ul></li>
+</ol></div></div>
+<hr class='divider'>
+<h2 id="sec-25">2.3 סוגיות אתיות בחקר בני אדם ובעלי חיים</h2>
+<p>כפי שראינו בניסוי הקלטות התת-ספיות של גרינוולד ושות' (1991), החוקרים <strong>הטעו</strong> במתכוון את המשתתפים כשהחליפו את התוויות על הקלטות — כדי שיוכלו למדוד את אפקט הפלסבו. הדבר מעורר מיד דילמה מוסרית יסודית: <em>היכן עובר הגבול בין החתירה לידע מדעי חשוב לבין שמירה על כבודם, פרטיותם ובריאותם הנפשית והגופנית של המשתתפים במחקר?</em> (ספר עמ' 63–66, מדריך עמ' 32, מצגת שקפים 36–37).</p>
+<p><strong>הרקע ההיסטורי והמוסדי:</strong></p>
+<ul>
+<li>בשנת <strong>1953</strong> פרסמה <strong>האגודה האמריקנית לפסיכולוגיה (APA)</strong> קוד אתי רשמי להנחיית פסיכולוגים (חוקרים ומטפלים כאחד), שעודכן ב-<strong>2002</strong> ומשמש עד היום לפיקוח מחמיר על מחקרים.</li>
+<li><strong>מדוע הפיקוח החיצוני חיוני?</strong> בעבר, לפני קביעת ההנחיות המחמירות, נערכו ניסויים קלאסיים שגרמו למצוקה חמורה — למשל <strong>ניסויי הציות לסמכות (מילגרם, פרק 16)</strong>, שבהם הוטעו משתתפים לחשוב שהם נותנים מכות חשמל מסוכנות לזרים וחוו <em>"מצוקה רגשית חמורה"</em>. אף שערכם המדעי רב, שום פסיכולוג אחראי כיום לא היה מאשר לערוך אותם מחדש!</li>
+<li><strong>ועדות האתיקה (Ethics Committees):</strong> חוקרים כיום <strong>אינם מחליטים לבדם</strong> אם מותר להשתמש בהטעיה או לחשוף נבדקים לסיכון. בכל אוניברסיטה, מכללה, בית חולים ומכון מחקר (בארה"ב לפי הנחיות משרד הבריאות ושירותי הרווחה, וכן <strong>בישראל</strong>) פועלת <strong>ועדת אתיקה</strong> שבוחנת מראש כל הצעת מחקר בבני אדם או בבעלי חיים, ומאשרת, מגבילה או דוחה אותה. ועדות האתיקה אינן "אויבות המחקר" — הן מסייעות לחוקרים לעבוד באופן מיטבי תוך הגנה על המשתתפים (מדריך עמ' 32).</li>
+</ul>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>עקרון העל של הקוד האתי (APA): Beneficence and Nonmaleficence | להיטיב ולא לפגוע</span></div><div class='callout-body'><p><strong>הגדרה (מדריך עמ' 32):</strong> העיקרון הראשון והחשוב ביותר בקוד האתי של ה-APA הוא עקרון ה-<strong>Beneficence and Nonmaleficence</strong> — מחויבותם העליונה של פסיכולוגים (מטפלים וחוקרים כאחד) <strong>לעשות למען אחרים, לעזור ולהיטיב עמם (<code>Beneficence</code>), וחלילה לא לפגוע בהם או לגרום להם נזק (<code>Nonmaleficence</code>)</strong>. מתוך עיקרון זה נגזרות כל הסוגיות האתיות המרכזיות בפרק.</p></div></div>
+<h3 id="sec-26">2.3.1 ארבע הסוגיות האתיות המרכזיות בחקר בני אדם (תשובה מלאה לשאלה 46 במדריך עמ' 32)</h3>
+<p>במבחן פתוח (כגון שאלה 46 במדריך) נדרש ממך לא רק להגדיר כל אחת מארבע הסוגיות, אלא גם <strong>לקשר כל אחת מהן במפורש לעקרון ה-Beneficence and Nonmaleficence</strong>:</p>
+<div class='table-wrap'><table><thead><tr><th>סוגיה אתית</th><th>הגדרה ומרכיבי חובה (ספר עמ' 64–65)</th><th>כיצד היא משרתת את עקרון Beneficence &amp; Nonmaleficence?</th></tr></thead><tbody><tr><td><strong>1. הסכמה מדעת (<code>Informed Consent</code>)</strong></td><td>לפני תחילת הניסוי החוקר מציג למשתתף תיאור ברור של <strong>ההליכים</strong>, <strong>הסיכונים האפשריים</strong> ו<strong>התועלת הצפויה</strong>; מבטיח <strong>פרטיות וחיסיון מלא</strong> (פרסום רק באישור); מחתים על הצהרת הסכמה; מבטיח <strong>זכות להפסיק את ההשתתפות בכל עת ללא כל סנקציה</strong>; ומוסר את <strong>שמות האחראים ומספרי הטלפון שלהם</strong> לפניות.</td><td>מגנה על האוטונומיה של הנבדק ומונעת פגיעה (<code>Nonmaleficence</code>) בכך שהיא מאפשרת לו לבחור בחופשיות אם להשתתף תוך ידיעת הסיכונים, ולפרוש מיד אם הוא חש אי-נוחות.</td></tr><tr><td><strong>2. הערכת רווח מול הפסד (<code>Risk/Gain Assessment</code>)</strong></td><td>רוב המחקרים אינם מסוכנים, אך מחקרים העוסקים בנושאים אישיים (תגובות רגשיות, דימוי עצמי, קונפורמיות, לחץ, תוקפנות) עלולים לעורר חרדה או אי-נוחות. החוקר חייב <strong>למזער סיכונים</strong>, <strong>ליידע מראש</strong> ו<strong>להיערך לתגובות חריפות</strong>; וועדת האתיקה שוקלת אם הנזק/הסיכון האפשרי מוצדק מול <strong>התועלת לנבדקים, לקידום המדע ולרווחת החברה</strong>.</td><td>מאזנת ישירות בין התועלת (<code>Beneficence</code> — קידום מדע ורווחת החברה) לבין החובה למנוע או למזער פגיעה בנבדק (<code>Nonmaleficence</code>). אם הסיכון גובר על התועלת — המחקר נדחה.</td></tr><tr><td><strong>3. הטעיה מכוונת (<code>Intentional Deception</code>)</strong></td><td>לעיתים ידיעת מטרת הניסוי מראש תטה את התוצאות (למשל ניסוי אלימות בטלוויזיה או קלטות תת-ספיות). הקוד האתי (APA, 2002) <strong>אוסר לחלוטין</strong> הטעיה במחקר הצפוי לגרום <strong>כאב גופני או מצוקה רגשית חמורה</strong>, ומטיל <strong>4 תנאים מחייבים</strong> בכל הטעיה אחרת (ראי פירוט להלן!).</td><td>מתירה חריגה זמנית מהגילוי המלא <em>רק</em> כשאין פגיעה חמורה (<code>Nonmaleficence</code>) ורק כאשר התועלת המדעית והחינוכית משמעותית ומצדיקה זאת (<code>Beneficence</code>), תוך תיקון מיידי בסיום.</td></tr><tr><td><strong>4. שיחת הבהרה (<code>Debriefing</code>)</strong></td><td>בסיום <strong>כל ניסוי</strong> מתקיימים חילופי מידע דו-כיווניים: החוקר לומד מתגובות הנבדק, והנבדק מקבל מידע מלא על <strong>מטרת המחקר, ההשערה והתועלות הצפויות</strong>. החוקר מוודא שהנבדק אינו יוצא <strong>מבולבל, מוטרד או נבוך</strong>; חושף ומסביר בפירוט כל <strong>הטעיה</strong> שבוצעה; ומעניק לנבדק <strong>זכות להוציא את נתוניו מהמחקר</strong>.</td><td>משלימה את ההגנה מפני נזק רגשי מתמשך (<code>Nonmaleficence</code>) ומעניקה לנבדק ערך לימודי וכבוד מלא (<code>Beneficence</code>) — במיוחד במקרים שבהם בוצעה הטעיה.</td></tr></tbody></table></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>ארבע ההגבלות המחייבות של ה-APA (2002) על הטעיה מכוונת (ספר עמ' 64 — פירוט חובה!)</span></div><div class='callout-body'><p>מעבר לאיסור המוחלט על הטעיה במחקר העלול לגרום <strong>כאב גופני או מצוקה רגשית חמורה</strong>, ה-APA מחייבת את קיומם של <strong>כל ארבעת התנאים</strong> הבאים:</p>
+<ol>
+<li><strong>הצדקה מדעית/חינוכית:</strong> חשיבותו המדעית והחינוכית של המחקר גבוהה דייה כדי להצדיק את ההטעיה.</li>
+<li><strong>היעדר חלופה:</strong> על החוקרים להוכיח שאין מנוס מהטעיה — כלומר אין שום הליך יעיל אחר לבדיקת ההשערה בלעדיה.</li>
+<li><strong>חשיפה והסבר בסיום:</strong> מיד לאחר סיום המחקר, על החוקר להסביר למשתתפים את ההטעיה ואת הסיבות לה (במסגרת שיחת הבהרה).</li>
+<li><strong>זכות למשוך נתונים:</strong> יש לאפשר למשתתפים <strong>להוציא את הנתונים שלהם מהמחקר</strong> לאחר ההסבר על ההטעיה, אם הם חשים שהולכו שולל או שזכויותיהם נפגעו.</li>
+</ol></div></div>
+<h3 id="sec-27">2.3.2 סוגיות אתיות בחקר בעלי חיים (ספר עמ' 65–66)</h3>
+<p>סוגיית הניסויים בבעלי חיים מעוררת ויכוח עקרוני וערכי חריף בפסיכולוגיה וברפואה. חשוב שתכירי את שני צדי המטבע ואת ממצאי הסקר הרשמי של פלאוס:</p>
+<ul>
+<li><strong>הטיעונים התומכים במחקר בבעלי חיים:</strong><ul><li><em>פריצות דרך לתועלת האדם:</em> מחקרים בבעלי חיים הובילו לגילוי תרופות לטיפול בחרדה ובמחלות נפש, ולידע חיוני על התמכרויות לסמים (<em>Miller, 1985; Domjan &amp; Purdy, 1995; Petrinovich, 1998</em>).</li><li><em>תועלת לבעלי החיים עצמם:</em> מחקרים פסיכולוגיים הראו כיצד להפחית לחץ של חיות הכלואות בגני חיות, והובילו לתכנון משופר ובריא יותר של מרחבים, מתקנים ושירותים המשפרים את רווחת החיות (<em>Nicoll et al., 1988</em>).</li></ul></li>
+<li><strong>הטיעונים המתנגדים והקריאה לרפורמה:</strong><ul><li>תומכי זכויות בעלי החיים דוחים את ההנחה ש"קיים הבדל מהותי המייחד את המין האנושי מיצורים אחרים" (<em>Bowd &amp; Shapiro, 1993; Shapiro, 1998</em>).</li><li><strong>מהם התנאים שאנשי אתיקה וחוקרים ממליצים עליהם? (שאלת "בחנו את עצמכם" עמ' 66!):</strong> לעבור ממחקר פולשני במעבדה ל<strong>מחקר שבו מינימום מניפולציות</strong>, ולהעדיף <strong>מחקר בסביבה טבעית או טבעית-למחצה</strong> תוך הקפדה על סביבה הומאנית, מזעור כאב וציות לקווים המנחים האתיים של ה-APA (2002).</li></ul></li>
+</ul>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>סקר העמדות לגבי מחקר בבעלי חיים — פלאוס (Plous, 1996a, 1996b; ספר עמ' 66)</span></div><div class='callout-body'><p>סקר נרחב שבחן <strong>1,188 סטודנטים לפסיכולוגיה</strong> ו-<strong>3,982 חברי APA</strong> מצא תמיכה רחבה ב<strong>פיקוח קפדני</strong> ודפוס עמדות מובחן מאוד (שימי לב לפרטים — מופיע גם במבחן התרגול בספר עמ' 70!):</p>
+<ul>
+<li><strong>~80%</strong> מהמשתתפים סברו ש<strong>מחקרי תצפית בסביבה טבעית</strong> בבעלי חיים הם ראויים.</li>
+<li><strong>30%–70%</strong> (שיעור קטן יותר, ותלוי במין בעל החיים — חולדות ויונים מול כלבים וקופים) תמכו במחקרים שבהם כולאים חיות בכלובים או שטחים מגודרים.</li>
+<li><strong>התנגדות משותפת:</strong> הן הסטודנטים והן המרצים/חברי ה-APA <strong>התנגדו למחקרים הכרוכים בכאב גופני או במוות</strong>.</li>
+<li><strong>לימודי תואר ראשון:</strong> כ-<strong>60%</strong> תמכו בשימוש בבעלי חיים בקורסים לתואר ראשון בפסיכולוגיה, אך <strong>רק כשליש</strong> סברו שעבודת מעבדה עם בעלי חיים צריכה להיות חלק מ<strong>לימודי החובה</strong>.</li>
+</ul></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון מלא לתרגיל האתיקה מהמצגת (שקף 36): חוקר החרדה ב-5 מרכזי המבחנים!</span></div><div class='callout-body'><p><strong>המקרה מהמצגת:</strong> חוקר רצה לבדוק האם חרדה משפיעה על ביצוע במבחנים. הוא נכנס ל-5 מרכזי מבחן בארץ והודיע למחצית מהסטודנטים ש<em>המבחן שבו הם נבחנים כעת יקבע את המשך לימודיהם — ואם ייכשלו בו לימודיהם יופסקו</em>. למחצית השנייה לא נתן הוראות אלה, והשווה את ציוני שתי הקבוצות. <strong>ניתוח אתי מלא (כך עונים ב-100% במבחן!):</strong></p>
+<ol>
+<li><strong>פגיעה בעקרון העל (<code>Beneficence and Nonmaleficence</code>):</strong> החוקר גרם באופן מכוון ללחץ קיצוני ול<strong>פגיעה פוטנציאלית ממשית בציון ובעתיד האקדמי</strong> של סטודנטים במבחן אמת!</li>
+<li><strong>הפרה חמורה של הסכמה מדעת (<code>Informed Consent</code>):</strong> הסטודנטים כלל לא ידעו שהם משתתפים בניסוי, לא קיבלו מידע על ההליכים והסיכונים, לא חתמו על הסכמה ולא ניתנה להם הזכות לסרב או לפרוש ללא סנקציה.</li>
+<li><strong>כישלון בהערכת רווח מול הפסד (<code>Risk/Gain Assessment</code>):</strong> הנזק הישיר לסטודנטים (מצוקה רגשית קשה + סיכון להורדת ציונים במבחן אמיתי) עולה בהרבה על התועלת המדעית — במיוחד שאפשר לחקור חרדת מבחנים בדרכים בלתי מזיקות (כגון שאלונים או מבחן דמה במעבדה שלא משפיע על הציון האקדמי).</li>
+<li><strong>הטעיה מכוונת בלתי-אתית (<code>Intentional Deception</code>):</strong> ההטעיה כאן מפרה ישירות את קוד ה-APA (2002) כי היא גורמת <strong>מצוקה רגשית חמורה</strong>, וכי קיימות חלופות מחקריות יעילות שאינן דורשות הטעיה פוגענית כזו במבחן אמת.</li>
+<li><strong>הצורך הדחוף בשיחת הבהרה (<code>Debriefing</code>) ובתיקון הנזק:</strong> גם בדיעבד, חובה לקיים שיחת הבהרה מיידית, לחשוף שההודעה הייתה שקרית, להרגיע את הסטודנטים, לאפשר להם להסיר את נתוניהם מהמחקר — ובפועל וועדת אתיקה מעולם לא הייתה מאשרת ניסוי כזה מלכתחילה!</li>
+</ol></div></div>
+<hr class='divider'>
+<h2 id="sec-28">2.4 היו צרכני מחקר נבונים יותר (למידה עצמית — חובה לבחינה!)</h2>
+<blockquote class='quote-box'><strong>דגש חשוב:</strong> במצגת הקורס (שקף 3) מוגדר סעיף זה (ספר עמ' 66–68, מדריך עמ' 32–34) כ<strong>למידה עצמית</strong>, אך הוא <strong>נכלל במלואו בחומר הבחינה</strong> — ובמיוחד הקישור בין הכללים המנחים למושגי הפרק (טבלה 4 במדריך) ותהליך <strong>ביקורת העמיתים (<code>Peer Review</code>)</strong> בהערכת מידע באינטרנט!</blockquote>
+<p>אנו חיים בחברה המוצפת במיתוסים "פסיכולוגיים", ספרי <em>"פסיכולוגיה בגרוש"</em>, ספרי <em>"עשה זאת בעצמך"</em> ופרסומות בעלי אינטרס מסחרי (כמו מתיחת הפופקורן של יועץ השיווק <strong>ג'יימס ויקרי</strong>, שממשיכה לסחוט כסף מאנשים עשרות שנים לאחר שהופרכה לחלוטין במעבדה!). <strong>חשיבה ביקורתית</strong> פירושה לא לקבל מידע כפשוטו, אלא לרדת לעומק הדברים ו<strong>לקרוא בין השיטין</strong>, בלי להסתנוור מסגנון מרשים, תדמית או סמכות (ספר עמ' 66–67).</p>
+<h3 id="sec-29">2.4.1 תשעת הכללים המנחים לקונה המתוחכמת ב"סופרמרקט המידע" (ספר עמ' 67)</h3>
+<p>הספר מנסח <strong>תשעה כללים מעשיים</strong> ההופכים אותך לצרכנית מחקר נבונה. שישה מהם מופיעים ב<strong>טבלה 4 במדריך הלמידה</strong> (עמ' 33), ושלושה נוספים משלימים את התמונה החשובה:</p>
+<ol>
+<li><strong>הימנעו מן ההיקש שלפיו מתאם הוא סיבתיות</strong> ← <em>מבוסס על <strong>בקרה ניסויית</strong> (רק מחקר ניסויי עם תפעול ובקרה מאפשר הסקת סיבתיות).</em></li>
+<li><strong>דאגו שמונחים חשובים ומושגי מפתח יוגדרו אופרציונלית</strong>, כדי שתהיה תמימות דעים לגבי משמעותם ← <em>מבוסס על <strong>הגדרות אופרציונליות</strong>.</em></li>
+<li><strong>קודם שאתם מחפשים ראיות לאישוש תיאוריה, השערה או אמונה — נסו להפריך אותן</strong> (קל מאוד למצוא "הוכחות" כשמחפשים הצדקה!) ← <em>מבוסס על <strong>הטיית הצופה</strong> (ניסיון הפרכה מנוגד להטיית החוקר המחפש אישוש לתיאוריה שלו).</em></li>
+<li><strong>חפשו תמיד הסברים חלופיים</strong> לאלה המובנים מאליהם, במיוחד אם ההסבר המוצע מועיל למי שמציג אותו ← <em>מבוסס על <strong>משתנים מתערבים</strong> (ושלילת הסברים חלופיים).</em></li>
+<li><strong>שימו לב כיצד הטיות אישיות עלולות לשנות את תפיסת המציאות</strong> ← <em>מבוסס על <strong>אפקט הציפייה</strong> (האופן שבו ציפיות החוקר משפיעות על התנהגות הנחקרים ותוצאות המחקר — ראי פתרון רשמי בטבלה 4 להלן!).</em></li>
+<li><strong>הטילו ספק בכל קביעה על יעילות טיפול, התערבות או מוצר — שאלו תמיד: "בהשוואה לְמה?"</strong> (מצאו בסיס השוואה!) ← <em>מבוסס על <strong>אפקט הפלסבו</strong> (ללא קבוצת בקרת פלסבו אין לדעת אם הטיפול באמת עבד).</em></li>
+<li><strong>היו חשדנים כלפי תשובות פשוטות לשאלות מורכבות</strong>, או כשמייחסים לבעיה מורכבת סיבה אחת בלבד ופתרון יחיד (זכרי את שילוב הגורמים מפרק 1!).</li>
+<li><strong>היו פתוחים לרעיונות חדשים, אך בו-בזמן ספקנים ("פתיחות ספקנית"):</strong> רוב המסקנות המדעיות הן ראשוניות ואינן ודאיות לחלוטין — חפשו ראיות חדשות והיו מוכנות לתקן עמדות כשהראיות משתנות.</li>
+<li><strong>היו נכונים לערער על בעלי סמכות</strong> הקובעים מסקנות על סמך דעתם האישית בלבד ולא על סמך ראיות, ושאינם פתוחים לביקורת בונה.</li>
+</ol>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון רשמי לשאלה למחשבה 4 — טבלה 4 במדריך הלמידה (עמ' 32–33 ו-35–36)</span></div><div class='callout-body'><p>שימי לב היטב להתאמה המדויקת שקבע צוות הקורס בתשובה 4 (עמ' 35–36), ובמיוחד להבחנה בין ג' (הטיית הצופה) לבין ה' (אפקט הציפייה)!</p>
+<div class='table-wrap'><table><thead><tr><th>הכלל המנחה (טבלה 4)</th><th>המונח התואם (תשובה 4)</th><th>נימוק מדויק לפי מדריך הלמידה (עמ' 35–36)</th></tr></thead><tbody><tr><td><strong>א.</strong> הימנעו מן ההיקש שמתאם הוא סיבתיות.</td><td><strong>2. בקרה ניסויית</strong></td><td>רק מחקר ניסויי שבו מתופעל המשתנה הבלתי-תלוי עם בקרה ניסויית מאפשר להסיק קשר סיבתי; מתאם אינו מאפשר זאת.</td></tr><tr><td><strong>ב.</strong> דאגו שמונחי מפתח יוגדרו אופרציונלית לתמימות דעים.</td><td><strong>4. הגדרות אופרציונליות</strong></td><td>מגדירות באופן מדיד ואובייקטיבי את משתני המחקר וכך מבטיחות תמימות דעים על משמעותם.</td></tr><tr><td><strong>ג.</strong> קודם שאתם מחפשים אישוש לתיאוריה — נסו להפריך אותה.</td><td><strong>3. הטיית הצופה</strong></td><td>הטיית הצופה מתארת השפעה של החוקר מתוך רצונו לאשש את התיאוריה שלו; ניסיון אקטיבי <strong>להפריך</strong> מנוגד להטיה זו ומפחית אותה.</td></tr><tr><td><strong>ד.</strong> חפשו תמיד הסברים חלופיים לאלה המובנים מאליהם.</td><td><strong>5. משתנים מתערבים</strong></td><td>משתנים מתערבים עלולים להשפיע על הקשר וליצור הסבר חלופי; יש לשלוט בהם ולשלול אותם כדי להבטיח קשר סיבתי.</td></tr><tr><td><strong>ה.</strong> שימו לב כיצד הטיות אישיות עלולות לשנות תפיסת מציאות.</td><td><strong>6. אפקט הציפייה</strong></td><td>לפי תשובה 4 במדריך, כלל זה מותאם לאפקט הציפייה — שבו ציפיות החוקר משפיעות על התנהגות הנחקרים ועל תוצאות המחקר.</td></tr><tr><td><strong>ו.</strong> שאלו תמיד: "בהשוואה לְמה הטיפול/המוצר יעיל יותר?"</td><td><strong>1. אפקט הפלסבו</strong></td><td>אפקט פלסבו גורם לשיפור רק בגלל אמונת הנבדק בטיפול; ללא קבוצת בקרת פלסבו ("בהשוואה למה?") יש להטיל ספק ביעילות הטיפול.</td></tr></tbody></table></div></div></div>
+<h3 id="sec-30">2.4.2 הערכת מידע פסיכולוגי באינטרנט וביקורת עמיתים (ספר עמ' 68, מדריך שאלה 48)</h3>
+<p>אנו חיים ב<strong>"עידן התפוצצות המידע"</strong>: כותבי הספר ביצעו ניסוי פשוט והקלידו במנוע חיפוש את המילה <strong>"סכיזופרניה"</strong> (פרק 14): שש שנים לפני פרסום הספר עלו <strong>83,760</strong> אתרים; שלוש שנים אחר כך עלו <strong>764,000</strong> אתרים; ובעת פרסום הספר עלו כבר <strong>30,300,000</strong> אתרים! בתוך שפע כזה, איך מבדילות בין מידע מדעי אמין לבין טענות חסרות בסיס?</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>ביקורת עמיתים | Peer Review</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 68):</strong> הליך הסינון המדעי הקפדני שעובר כל כתב-יד המוגש לפרסום ב<strong>כתב עת מקצועי/מדעי</strong> (כגון כתבי העת של ה-APA או ה-APS): כתב-היד נשלח ל<strong>שניים עד חמישה מומחים</strong> בלתי-תלויים בתחום, העורכים ניתוח מפורט של <strong>הרציונל, המתודולוגיה (שיטת המחקר) והממצאים</strong>. רק אם המומחים מאשרים שהמחקר עומד בקריטריונים המחמירים הוא מתקבל לפרסום.</p>
+<ul>
+<li><strong>עד כמה התהליך קפדני?</strong> בשנת <strong>2005</strong> דחו כתבי העת של ה-APA בממוצע <strong>69%</strong> מכל כתבי-היד שהוגשו להם!</li>
+<li><strong>מגבלת התהליך:</strong> ביקורת העמיתים אינה מושלמת (לעיתים היא מחמיצה מחקר ראוי או מאפשרת למחקר חלש יותר להסתנן), אך באופן כללי היא הערובה הטובה ביותר לעמידה בתקנים מדעיים.</li>
+</ul></div></div>
+<p><strong>איך מעריכות מידע פסיכולוגי באינטרנט — ותשובות לשאלות הספר והמדריך (עמ' 68 בספר, שאלה 48 במדריך):</strong></p>
+<ol>
+<li><strong>תשובה לשאלה 48 במדריך (עמ' 33):</strong> באיזה משבעת שלבי המחקר (תרשים 2.1 עמ' 41) עוסק הדיון על אינטרנט מול כתבי עת? — ב<strong>שלב 5: שלב הדיווח על הממצאים (פרסום בכתב עת מדעי ושיפוט פומבי)</strong>!</li>
+<li><strong>מדוע כתבי עת אינם מסתפקים בביקורת של מומחה אחד? (שאלת עמ' 68 בספר):</strong> כדי לצמצם <strong>הטיות אישיות (הטיית הצופה)</strong>, טעויות שיפוט או דעות קדומות של מומחה יחיד — הסכמה בין 2–5 מומחים בלתי-תלויים מגבירה את האובייקטיביות והמהימנות של הסינון.</li>
+<li><strong>איך תזהי מידע איכותי ברשת?</strong><ul><li>חפשי <strong>גרסאות מקוונות של כתבי עת אקדמיים</strong> (שעברו ביקורת עמיתים).</li><li>חפשי <strong>אתרים אישיים של חוקרים מאוניברסיטאות</strong> המציגים רשימת פרסומים מדעיים.</li><li>דרשי תמיד <strong>סימוכין ורשימת פרסומים</strong> המפנים אל המחקר המקורי — בדיוק כפי שספר הקורס מצטט מחקר מאחורי כל טענה.</li><li>היזהרי גם מ<strong>ראיונות חדשותיים קצרים עם מומחים</strong> (כיתוב תמונה עמ' 68): הם עלולים לכלול ציטוטים שהוצאו מהקשרם או פישוט-יתר של מסקנות מחקר "בקליפת אגוז".</li></ul></li>
+</ol>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>מיומנות למידה מסכמת (מדריך עמ' 33–34): רשימת התיוג לקריאה ביקורתית של כל מחקר בקורס!</span></div><div class='callout-body'><p>מעתה ועד סוף פרק 16, בכל פעם שאת קוראת על מחקר חדש (בספר או במבחן!), הפעילי עליו את <strong>תשע שאלות הבדיקה</strong> שממליץ מדריך הלמידה:</p>
+<ol>
+<li>מהי <strong>השערת המחקר</strong>? (ומהי התיאוריה שממנה נגזרה?)</li>
+<li>מהם <strong>משתני המחקר</strong>? (מב"ת, מת"ל — והאם המב"ת מתופעל או נמדד?)</li>
+<li>מהן <strong>ההגדרות האופרציונליות</strong> של כל משתנה?</li>
+<li>באילו <strong>מדדים</strong> נעשה שימוש (דיווח עצמי / התנהגות / ארכיון) — ומהי <strong>מהימנותם ותוקפם</strong>?</li>
+<li>מהו <strong>מערך המחקר</strong> (ניסויי או מתאמי; בין-נבדקי או תוך-נבדקי)?</li>
+<li>אילו <strong>הליכי בקרה</strong> הופעלו (סטנדרטיזציה, הקצאה מקרית, כפל-עיוורון, בקרת פלסבו) — והאם נותרו <strong>משתנים מתערבים</strong>?</li>
+<li>מהן <strong>תוצאות המחקר</strong> — ואיזו <strong>מסקנה</strong> מותר להסיק מהן (קשר בלבד או סיבתיות)?</li>
+<li>מהן <strong>מגבלות המחקר</strong> (מלאכותיות, גבולות הכללה מהמדגם לאוכלוסייה, פער תרבותי)?</li>
+<li>אילו <strong>סוגיות אתיות</strong> עולות במחקר וכיצד טופלו?</li>
+</ol></div></div>
+<div class='callout callout-deep-dive' data-callout='deep-dive' style='--c-bg:#f0f9ff;--c-border:#0284c7;--c-title:#075985;'><div class='callout-header'><span class='callout-icon'>🔗</span><span class='callout-badge'>העמקה וחיבור לקורס</span><span class='callout-title'>חיבור קדימה להמשך הקורס: היכן תפגשי שוב את מושגי פרק 02?</span></div><div class='callout-body'><p>הספר ומדריך הלמידה מסמנים כבר בפרק 02 שלוש תחנות המשך מרכזיות שבהן שיטות המחקר שלמדת חוזרות בעוצמה:</p>
+<ul>
+<li><strong>פרק 3 (הבסיס הביולוגי של ההתנהגות):</strong> טכנולוגיות הדמיית מוח כ<strong>מדדי התנהגות ישירים</strong> (עמ' 59), ושימוש ב<strong>ניתוחי מקרה</strong> של מטופלים עם נזק מוחי למיפוי אזורי השפה במוח (עמ' 61; שקף 38 במצגת מפנה ישירות לקריאת סעיף 3.3.1 לקראת השיעור הבא!).</li>
+<li><strong>פרק 9 (התפתחות האדם במהלך החיים):</strong> שימוש נרחב ב<strong>מערכים בין-נבדקיים</strong> (מחקרי חתך המשווים קבוצות גיל שונות) וב<strong>מערכים תוך-נבדקיים לא-ניסויים</strong> (מחקרי אורך העוקבים אחר אותו אדם לאורך שנים, כמו יציבות אינטליגנציה בינקות ובבגרות — מדריך עמ' 25).</li>
+<li><strong>פרק 16 (פסיכולוגיה חברתית — ציות לסמכות):</strong> הניסויים הקלאסיים של סטנלי מילגרם, שבהם הוטעו נבדקים לחשוב שהם נותנים מכות חשמל מסוכנות לזרים וחוו "מצוקה רגשית חמורה" — מקרה הבוחן המפורסם ביותר לחשיבות הקוד האתי של ה-APA (2002) (ספר עמ' 63).</li>
+</ul></div></div>
+<hr class='divider'>
+<h2 id="sec-31">סיכום אינטגרטיבי לפני התרגול: מפת-על של פרק 02</h2>
+<p>לפני שתעברי לשאלות התרגול, ודאי שאת מסוגלת לענות בעל-פה ובביטחון מלא על 7 שאלות הבדיקה העצמית הללו:</p>
+<ol>
+<li>מהו הקשר בין <strong>דטרמיניזם ← תיאוריה ← השערה</strong>, ומהם שבעת שלבי תהליך המחקר (כולל חשיבות השקיפות והשיפוט הפומבי בשלב 5)?</li>
+<li>מהי <strong>הטיית הצופה</strong>, וכיצד <strong>סטנדרטיזציה</strong> ו<strong>הגדרות אופרציונליות</strong> מצמצמות אותה? איך מבדילות בין משתנה לערך, ובין משתנה תיאורטי להגדרה אופרציונלית?</li>
+<li>מה ההבדל בין <strong>אפקט הציפייה</strong> (נפתר ב<strong>כפל-עיוורון</strong>) לבין <strong>אפקט הפלסבו</strong> (נפתר ב<strong>בקרת פלסבו</strong>), ומה תפקידה של <strong>הקצאה מקרית</strong> מול <strong>מערך תוך-נבדקי</strong>?</li>
+<li>מהם תנאי המינימום של מחקר ניסויי, מדוע השוואת גברים לנשים איננה ניסוי, ומדוע <strong>מתאם אינו מעיד על סיבתיות</strong> (שני ההסברים: כיווניות + משתנה שלישי)?</li>
+<li>מה ההבדל בין <strong>מהימנות</strong> ל<strong>תוקף</strong>, ומהו כלל הברזל הא-סימטרי ביניהם?</li>
+<li>מהם היתרונות והחסרונות של <strong>מדדי דיווח עצמי</strong> (רצייה חברתית!) לעומת <strong>מדדי התנהגות</strong> (תצפית ישירה, טבעית, ארכיון, ניתוח מקרה — סעיף 2.2.2 למידה עצמית)?</li>
+<li>מהו עקרון ה-<strong>Beneficence and Nonmaleficence</strong>, מהן 4 הסוגיות האתיות בבני אדם (כולל 4 תנאי ה-APA להטעיה), מהם ממצאי פלאוס בבעלי חיים, ומהי <strong>ביקורת עמיתים</strong> (סעיף 2.4 למידה עצמית)?</li>
+</ol>
+<hr class='divider'>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TAB 2: FLASHCARDS -->
+  <section class="tab-panel" id="tab-flashcards">
+    <div class="fc-wrap">
+      <div class="fc-stats">
+        <span class="stat-pill" id="fcPos">כרטיסייה 1 / 1</span>
+        <span class="stat-pill" style="color:var(--success)" id="fcKnownCount">יודעת: 0</span>
+        <span class="stat-pill" style="color:var(--warn)" id="fcReviewCount">לחזרה: 0</span>
+      </div>
+      <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
+        <button class="chip active" id="fcModeAll">כל המושגים</button>
+        <button class="chip" id="fcModeReview">רק לחזרה</button>
+        <button class="chip" id="fcShuffleBtn">🔀 ערבבי</button>
+        <button class="chip" id="fcResetBtn">↺ איפוס</button>
+      </div>
+      <div class="fc-stage" id="fcStage">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-face fc-front">
+            <div class="fc-term-he" id="fcHe"></div>
+            <div class="fc-term-en" id="fcEn"></div>
+            <div class="fc-hint">👆 לחצי להפיכת הכרטיסייה</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-def" id="fcDef"></div>
+            <div class="fc-cue" id="fcCue"></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row fc-actions">
+        <button class="btn btn-success" id="fcKnownBtn">✓ יודעת מצוין</button>
+        <button class="btn btn-warn" id="fcReviewBtn">↻ לחזור שוב</button>
+        <button class="btn" id="fcPrevBtn">→ הקודמת</button>
+        <button class="btn" id="fcNextBtn">הבאה ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: QUIZ -->
+  <section class="tab-panel" id="tab-quiz">
+    <div class="quiz-header">
+      <strong id="quizScoreText">ענית על 0 מתוך 14 שאלות</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-warn" id="retryWrongBtn">🔁 תרגלי טעויות</button>
+        <button class="btn" id="resetQuizBtn">↺ אתחלי בוחן</button>
+      </div>
+    </div>
+    <div id="quizList"></div>
+  </section>
+
+  <!-- TAB 4: OPEN QUESTIONS -->
+  <section class="tab-panel" id="tab-open">
+    <div id="openList"></div>
+  </section>
+</main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-nav" role="tablist" aria-label="ניווט בין לשוניות">
+  <button class="mnav-btn active" data-tab="study"><span class="mnav-ico">📖</span><span>לימוד</span></button>
+  <button class="mnav-btn" data-tab="flashcards"><span class="mnav-ico">🃏</span><span>כרטיסיות (32)</span></button>
+  <button class="mnav-btn" data-tab="quiz"><span class="mnav-ico">✅</span><span>בוחן (14)</span></button>
+  <button class="mnav-btn" data-tab="open"><span class="mnav-ico">✍️</span><span>פתוחות (4)</span></button>
+</nav>
+
+<script>
+// Immediately hide the JS-blocked banner since JS is active
+const jsWarn = document.getElementById("jsWarning");
+if (jsWarn) jsWarn.remove();
+
+const DATA = {"chapterNum": "02", "title": "שיטות מחקר בפסיכולוגיה", "toc": [{"id": "sec-1", "level": 2, "text": "מבוא ומפת הפרק: למה פרק 02 הוא \"ארגז הכלים המדעי\" של כל הקורס?"}, {"id": "sec-2", "level": 2, "text": "2.1 תהליך המחקר והשיטה המדעית"}, {"id": "sec-3", "level": 3, "text": "2.1.0 שבעת שלבי תהליך המחקר: מן הסקרנות ועד השיפוט הפומבי"}, {"id": "sec-4", "level": 3, "text": "2.1.1 הטיות הצופה, משתנים, סטנדרטיזציה והגדרות אופרציונליות"}, {"id": "sec-6", "level": 3, "text": "2.1.2 שיטות ניסוי: הסברים חלופיים, משתנים מתערבים והליכי בקרה"}, {"id": "sec-13", "level": 3, "text": "2.1.3 שיטות מתאמיות והשוואה מלאה למחקר ניסויי"}, {"id": "sec-15", "level": 3, "text": "2.1.4 שני מחקרי יישום מרכזיים: השפעה תת-ספית ו\"הפסיכולוגיה בחיינו\" (טוני בלייר)"}, {"id": "sec-17", "level": 2, "text": "2.2 מדדים פסיכולוגיים"}, {"id": "sec-18", "level": 3, "text": "2.2.1 מהימנות ותוקף של כלי מדידה"}, {"id": "sec-20", "level": 3, "text": "2.2.2 מדדים של דיווח עצמי ומדדי התנהגות ותצפיות (למידה עצמית — חובה לבחינה!)"}, {"id": "sec-25", "level": 2, "text": "2.3 סוגיות אתיות בחקר בני אדם ובעלי חיים"}, {"id": "sec-26", "level": 3, "text": "2.3.1 ארבע הסוגיות האתיות המרכזיות בחקר בני אדם (תשובה מלאה לשאלה 46 במדריך עמ' 32)"}, {"id": "sec-27", "level": 3, "text": "2.3.2 סוגיות אתיות בחקר בעלי חיים (ספר עמ' 65–66)"}, {"id": "sec-28", "level": 2, "text": "2.4 היו צרכני מחקר נבונים יותר (למידה עצמית — חובה לבחינה!)"}, {"id": "sec-29", "level": 3, "text": "2.4.1 תשעת הכללים המנחים לקונה המתוחכמת ב\"סופרמרקט המידע\" (ספר עמ' 67)"}, {"id": "sec-30", "level": 3, "text": "2.4.2 הערכת מידע פסיכולוגי באינטרנט וביקורת עמיתים (ספר עמ' 68, מדריך שאלה 48)"}, {"id": "sec-31", "level": 2, "text": "סיכום אינטגרטיבי לפני התרגול: מפת-על של פרק 02"}], "glossary": [{"he": "תיאוריה", "en": "Theory", "def": "מערכת מאורגנת של מושגים ועקרונות המסבירה תופעה או קבוצת תופעות ומאפשרת לגזור השערות חדשות", "cue": "מסבירה עובדות + מולידה השערות"}, {"he": "דטרמיניזם", "en": "Determinism", "def": "הנחת יסוד שלפיה כל האירועים הפיזיים, המנטליים וההתנהגותיים נקבעים על-ידי גורמים סיבתיים ספציפיים וחוקיים", "cue": "סיבתיות וחוקיות — לא מקריות"}, {"he": "השערה", "en": "Hypothesis", "def": "טענה זמנית, ספציפית וניתנת לבחינה (אישוש/הפרכה), המקשרת בין גורמים לתוצאות — לרוב בתבנית \"אם... אז...\"", "cue": "ניבוי \"אם... אז...\" הנגזר מתיאוריה"}, {"he": "השיטה המדעית", "en": "Scientific Method", "def": "סדרה כללית של נהלים לאיסוף ראיות ולפירושן שנועדה לצמצם טעויות ולהניב מסקנות אובייקטיביות ומוצקות", "cue": "צמצום טעויות ואובייקטיביות"}, {"he": "הטיית הצופה", "en": "Observer Bias", "def": "טעות שיטתית הנובעת מציפיות, ידע קודם ומניעים אישיים של הצופה הפועלים כמסננים לתפיסתו", "cue": "דוגמת מונסטרברג; נפתרת בסטנדרטיזציה ואופרציונליזציה"}, {"he": "סטנדרטיזציה", "en": "Standardization", "def": "שימוש במערך הליכים אחידים ועקביים בכל שלבי איסוף הנתונים, הטיפול בנבדקים והנקידה", "cue": "אחידות הליכים ותיעוד"}, {"he": "הגדרה אופרציונלית", "en": "Operational Definition", "def": "הגדרת משתנה תיאורטי מופשט במונחי הפעולות או ההליכים הספציפיים והמדידים הקובעים את הימצאותו או עוצמתו", "cue": "מעבר מרמה תיאורטית למדידה אובייקטיבית"}, {"he": "משתנה", "en": "Variable", "def": "כל גורם שחל שינוי בכמותו או באיכותו ויכול לקבל ערכים (רמות) שונים", "cue": "כותרות בתעודת זהות (מול ערכים)"}, {"he": "ערכים", "en": "Values", "def": "הביטויים או הרמות הספציפיות שמשתנה מסוים יכול לקבל (נתונים או מתופעלים)", "cue": "צמחוני/בשרי הם ערכים של \"סוג תזונה\""}, {"he": "משתנה בלתי-תלוי (מב\"ת)", "en": "Independent Variable", "def": "המשתנה המסביר (הסיבה המשוערת), שאותו החוקר מתפעל במערך ניסויי לפני מדידת המת\"ל", "cue": "סיבה / מסביר / מתופעל"}, {"he": "משתנה תלוי (מת\"ל)", "en": "Dependent Variable", "def": "משתנה התוצאה (המוסבר), שאותו החוקר מודד כדי לבחון אם הושפע מהמשתנה הבלתי-תלוי", "cue": "תוצאה / מוסבר / נמדד"}, {"he": "מניפולציה (תפעול)", "en": "Manipulation", "def": "ההליך שבו החוקר קובע באופן יזום את ערך המשתנה הבלתי-תלוי ומפעיל אותו בניסוי", "cue": "תנאי חובה להסקת סיבתיות בניסוי"}, {"he": "משתנה מתערב", "en": "Confounding Variable", "def": "גורם שלא הוכנס במכוון למערך המחקר אך משנה את התנהגות הנבדק ויוצר הסבר חלופי לנתונים", "cue": "יוצר הסבר חלופי ומבלבל פרשנות"}, {"he": "אפקט הציפייה", "en": "Expectancy Effect", "def": "משתנה מתערב שבו החוקר משדר בלי מודע את ציפיותיו לנבדקים וגורם להם להתאים התנהגותם", "cue": "חולדות רוזנטל ופוד; נפתר בכפל-עיוורון"}, {"he": "אפקט הפלסבו (אינבו)", "en": "Placebo Effect", "def": "שינוי בהתנהגות או ברווחה בהיעדר טיפול פעיל, הנובע מאמונת הנבדק או מציפיותיו בלבד", "cue": "נפתר בבקרת פלסבו (\"בהשוואה למה?\")"}, {"he": "הליכי בקרה", "en": "Control Procedures", "def": "אסטרטגיות מחקר להחזקת כל המשתנים הלא-קשורים קבועים ולשלילת הסברים חלופיים", "cue": "כפל-עיוורון, פלסבו, הקצאה מקרית"}, {"he": "בקרת כפל-עיוורון", "en": "Double-Blind Control", "def": "הליך בקרה שבו גם המשתתפים וגם עוזרי הניסוי אינם יודעים מי שובץ לאיזה תנאי ניסויי", "cue": "פותר את אפקט הציפייה (ריאן, גרינוולד)"}, {"he": "בקרת פלסבו", "en": "Placebo Control", "def": "קבוצת השוואה שאינה מקבלת טיפול פעיל (אלא טיפול דמה) לבדיקת האפקט האמיתי מעבר לציפייה", "cue": "גינקו-בילובה (14%), היפוך תוויות בגרינוולד"}, {"he": "מערך בין-נבדקים", "en": "Between-Subjects Design", "def": "מערך מחקר שבו קבוצות שונות של משתתפים נחשפות לתנאים השונים (בניסוי — באמצעות הקצאה מקרית)", "cue": "קבוצות נפרדות (גם בלא-ניסויי!)"}, {"he": "הקצאה מקרית", "en": "Random Assignment", "def": "שיבוץ אקראי של משתתפים לקבוצת ניסוי או ביקורת בסיכוי שווה לנטרול הבדלים אישיים מקדימים", "cue": "מאזנת קבוצות מראש (לא זהה לדגימה אקראית!)"}, {"he": "מדגם מייצג", "en": "Representative Sample", "def": "תת-קבוצה מהאוכלוסייה התואמת במידה רבה את מאפייניה הכלליים ומאפשרת להכליל אליה ממצאים", "cue": "תנאי להכללה מהמדגם לאוכלוסייה"}, {"he": "מערך בתוך-נבדקים", "en": "Within-Subjects Design", "def": "מערך מחקר שבו כל משתתף נחשף לכל התנאים ומשמש כביקורת לעצמו", "cue": "תינוקות מאמי ופרלנד; מנטרל הבדלים אישיים"}, {"he": "שיטות מתאמיות", "en": "Correlational Methods", "def": "שיטות מחקר לבחינת קיום ועוצמת הקשר בין משתנים באמצעות מדידתם ללא תפעול המב\"ת", "cue": "קשר בלבד — מתאם אינו סיבתיות!"}, {"he": "מקדם מתאם (r)", "en": "Correlation Coefficient", "def": "מדד סטטיסטי בין -1.0 ל-+1.0 המציין את כיוון הקשר (+ חיובי / - שלילי) ועוצמתו (קרבה ל-1.0)", "cue": "עוצמה לפי ערך מוחלט; כדורת מול גולף"}, {"he": "מהימנות", "en": "Reliability", "def": "המידה שבה כלי מדידה מספק ציונים עקביים ויציבים שאינם רגישים לגורמים מקריים", "cue": "עקביות ויציבות (מאזניים, מבחן-חוזר)"}, {"he": "תוקף", "en": "Validity", "def": "המידה שבה כלי המדידה אכן מודד בדייקנות את המשתנה התיאורטי שהוא אמור למדוד", "cue": "לא מהימן ← לא תקף; מהימן ← יכול להיות לא תקף"}, {"he": "מדדי דיווח עצמי", "en": "Self-Report Measures", "def": "תשובות מילוליות בכתב או בעל-פה על שאלות החוקר (שאלון פתוח/רב-ברירה, ריאיון מובנה/פתוח)", "cue": "גישה לעולם פנימי; רגיש לרצייה חברתית"}, {"he": "רצייה חברתית", "en": "Social Desirability", "def": "נטיית נבדקים להשיב תשובות מוטות כדי להציג עצמם באור חיובי (או להשיג מטרה) בדיווח עצמי", "cue": "פוגעת בתוקף של מדדי דיווח עצמי"}, {"he": "מדדי התנהגות", "en": "Behavioral Measures", "def": "דרכים לחקר פעולות גלויות ונצפות: תצפית ישירה, תצפית בסביבה הטבעית, נתונים ארכיוניים וניתוח מקרה", "cue": "גודול (טבעית), בקר ואיגלי (ארכיון)"}, {"he": "הסכמה מדעת", "en": "Informed Consent", "def": "חובה ליידע נבדק מראש על הליכים, סיכונים, תועלת, חיסיון וזכות פרישה ללא סנקציה לפני חתימה", "cue": "אוטונומיה ו-Nonmaleficence"}, {"he": "הטעיה מכוונת ושיחת הבהרה", "en": "Deception & Debriefing", "def": "הטעיה אסורה במצוקה חמורה ומותרת רק ב-4 תנאי APA; שיחת הבהרה בסיום חושפת מטרות ומאפשרת משיכת נתונים", "cue": "APA 2002 + זכות להוציא נתונים"}, {"he": "ביקורת עמיתים", "en": "Peer Review", "def": "בדיקה קפדנית של כתב-יד מדעי בידי 2–5 מומחים בלתי-תלויים לפני פרסום בכתב עת (דחייה ממוצעת 69% ב-APA)", "cue": "שלב 5 (דיווח) — מסנן מדע אמין מבלוגים"}], "mcqs": [{"id": "1", "topic": "תהליך המחקר — דטרמיניזם, תיאוריה והשערה", "question": "מהו הקשר המדויק בין דטרמיניזם, תיאוריה והשערה בתהליך המחקר הפסיכולוגי (לפי ספר הקורס עמ' 40 ומדריך הלמידה עמ' 23)?", "options": {"A": "דטרמיניזם פירושו שכל התנהגות אנושית היא אקראית, ולכן יש צורך בתיאוריות שינחשו מה יקרה.", "B": "הנחת הדטרמיניזם (שלכל אירוע יש גורמים סיבתיים ספציפיים וחוקיים) עומדת בבסיס ניסוחן של תיאוריות, ומתוך התיאוריות נגזרות השערות ספציפיות בתבנית \"אם... אז...\" הניתנות לבחינה במחקר.", "C": "השערה היא מערכת רחבה ומאורגנת של מושגים, ואילו תיאוריה היא ניבוי זמני וספציפי הנבדק בניסוי יחיד.", "D": "ברגע שהנתונים במחקר אינם תומכים בהשערה, חוקרים נדרשים לשמור את התוצאות בסוד כדי לא לפגוע בתיאוריה."}, "correct": "B", "explanation": "לפי הספר (עמ' 40), בבסיס רוב התיאוריות הפסיכולוגיות עומדת הנחת הדטרמיניזם שלפיה לאירועים פיזיים, מנטליים והתנהגותיים יש סיבות ספציפיות וחוקיות. התיאוריות מסבירות עובדות ידועות וגוזרות השערות זמניות (\"אם... אז...\") להעמדה למבחן אמפירי.", "why_not": {"A": "דטרמיניזם הוא ההפך המוחלט מאקראיות — הוא מניח שלכל אירוע יש סיבות ספציפיות ודפוסים חוקיים הניתנים לגילוי.", "C": "ההגדרות הפוכות! תיאוריה היא המערכת הרחבה והמאורגנת של מושגים, ואילו השערה היא הטענה הזמנית והספציפית הנגזרת ממנה.", "D": "בתהליך המחקר אין מקום לחשאיות (שלב 5 — שיפוט פומבי), וכאשר הנתונים אינם תומכים בהשערה, יש לעדכן ולחשוב מחדש על התיאוריה (שלב 6)."}}, {"id": "2", "topic": "הטיית הצופה, סטנדרטיזציה ואופרציונליזציה", "question": "שני עוזרי מחקר צופים באותו סרטון של ילדים בגן כדי לבדוק השערה על תוקפנות. עוזר א' מאמין שילדים עייפים אלימים יותר ומתעד 14 \"מקרי תוקפנות\", בעוד עוזר ב' מתעד רק 4 מקרים. אילו שני כלים של השיטה המדעית נועדו במיוחד לצמצם בעיה זו?", "options": {"A": "סטנדרטיזציה והגדרות אופרציונליות", "B": "ניתוח מקרה וריאיון פתוח", "C": "שיחת הבהרה והסכמה מדעת", "D": "מתאם שלילי ונתונים ארכיוניים"}, "correct": "A", "explanation": "התופעה המתוארת היא הטיית הצופה (כמו בדוגמת העיתונאים של מונסטרברג, עמ' 42). לפי הספר (עמ' 43–44) והמצגת (שקף 6), שני הכלים המרכזיים להתגברות על הטיית הצופה הם סטנדרטיזציה (הליכים ונקידה אחידים) והגדרות אופרציונליות (הגדרת המושג \"תוקפנות\" במונחי פעולות מדידות וספירות ברורות).", "why_not": {"B": "ניתוח מקרה וריאיון פתוח הם כלים נמוכי-סטנדרטיזציה החשופים אף יותר לפרשנות סובייקטיבית.", "C": "שיחת הבהרה והסכמה מדעת הם נהלים אתיים להגנה על נבדקים, ואינם פותרים אי-הסכמה במדידה מצד הצופים.", "D": "מתאם שלילי הוא מדד סטטיסטי לקשר ונתונים ארכיוניים הם סוג מדד, שאינם פותרים הטיית צופה בתצפית ישירה."}}, {"id": "3", "topic": "הגדרות אופרציונליות (שאלה למחשבה 1)", "question": "חוקרת בודקת את ההשערה ש\"תסכול מעלה את רמת התוקפנות\". איזו מהאפשרויות הבאות היא הגדרה אופרציונלית תקינה למשתנה התלוי (\"רמת תוקפנות\") על-פי הקריטריונים במדריך הלמידה (עמ' 25 ו-34)?", "options": {"A": "מידת האלימות שהפגין הנבדק בשעה שלאחר חוויית התסכול.", "B": "מידת העצבנות של הנבדק רבע שעה לאחר שנכשל במטלה.", "C": "עוצמת המכה שהנבדק נתן לשק אגרוף (או מספר הצעקות שהשמיע בשעה).", "D": "חסימת הנבדק מלפתור חידה בלתי-פתירה במשך 10 דקות."}, "correct": "C", "explanation": "הגדרה אופרציונלית עוברת מהרמה התיאורטית לרמת המדידה הקונקרטית כך שברור בדיוק מה נמדד וחוקרים שונים יקבלו ערכים דומים. בתשובה 1 במדריך (עמ' 34) מצוינים במפורש עוצמת המכה בשק אגרוף ומספר הצעקות בשעה כהגדרות אופרציונליות תקינות לרמת תוקפנות.", "why_not": {"A": "\"מידת האלימות\" היא עדיין משתנה תיאורטי מופשט שאינו מפרט כיצד מודדים אותו.", "B": "\"מידת העצבנות\" היא מונח מופשט; הוספת פרק הזמן (\"רבע שעה אחרי\") אינה הופכת אותו להגדרה אופרציונלית.", "D": "זוהי הגדרה אופרציונלית ל**משתנה הבלתי-תלוי** (תפעול התסכול), ולא למשתנה התלוי (רמת תוקפנות)!"}}, {"id": "4", "topic": "משתנים מתערבים והסברים חלופיים", "question": "חוקר השווה בין ילדים שצפו בסצנות קרב אלימות בטלוויזיה לבין ילדים שצפו בסצנת שיחה שקטה, ומצא שלאחר הצפייה בקרב הילדים הפגינו יותר תוקפנות. ואולם, סצנות הקרב היו גם קולניות בהרבה וכללו תנועה מהירה מאוד על המסך. מהו התפקיד המתודולוגי של \"עוצמת הקול ומהירות התנועה\" בניסוי זה?", "options": {"A": "הן המשתנה התלוי של הניסוי.", "B": "הן הליך בקרה של סטנדרטיזציה.", "C": "הן משתנה מתערב היוצר הסבר חלופי לתוצאות הניסוי.", "D": "הן הגדרה אופרציונלית להקצאה מקרית."}, "correct": "C", "explanation": "זוהי הדוגמה הקלאסית מהספר (עמ' 47): גורם שאינו חלק ממה שהחוקר התכוון לתפעל (אלימות), אך משתנה יחד איתו ועלול להשפיע על התנהגות הנבדק (עוצמת הקול והתנועה), הוא משתנה מתערב (Confounding Variable) היוצר הסבר חלופי ומונע מסקנה סיבתית נקייה.", "why_not": {"A": "המשתנה התלוי הוא התנהגות התוקפנות של הילדים, לא מאפייני הסרטון.", "B": "להפך — לו היו שומרים על עוצמת קול ותנועה זהות בשתי הסצנות, זה היה הליך בקרה/סטנדרטיזציה; העובדה שהן שונות היא בדיוק הכשל בבקרה.", "D": "הקצאה מקרית מתייחסת לשיבוץ אקראי של נבדקים לקבוצות, לא למאפייני גירוי בסרטון."}}, {"id": "5", "topic": "אפקט הציפייה ובקרת כפל-עיוורון", "question": "במחקרו של רוזנטל ופוד (1963) הצליחו חולדות שתויגו כ\"מצטיינות במבוכים\" טוב יותר מחולדות מאותו הזן שתויגו כ\"גרועות במבוכים\". איזה משתנה מתערב הומחש בניסוי זה, ואיזה הליך בקרה מנטרל אותו בניסוי שבו עוזר מחקר מעביר מבחן זיכרון לנבדקים ששתו קפה עם קפאין או נטול קפאין?", "options": {"A": "אפקט הפלסבו; נפתר באמצעות תצפית בסביבה הטבעית.", "B": "אפקט הציפייה; נפתר באמצעות בקרת כפל-עיוורון (Double-Blind Control).", "C": "רצייה חברתית; נפתרת באמצעות מערך מתאמי.", "D": "הטיית דגימה; נפתרת באמצעות שיחת הבהרה."}, "correct": "B", "explanation": "ניסוי החולדות של רוזנטל ופוד (עמ' 47) הדגים את אפקט הציפייה — הנסיינים \"שידרו\" את ציפיותיהם וטיפלו אחרת בחולדות. בניסוי הקפה של ריאן ושות' (2002, עמ' 48–49) הופעלה בקרת כפל-עיוורון שבה גם הנבדקים וגם הנסיינים שערכו את מבחן הזיכרון לא ידעו איזה קפה שתה כל נבדק.", "why_not": {"A": "אפקט פלסבו נובע מאמונת הנבדק בטיפול (לחולדות אין אמונה שהן בטיפול), ותצפית טבעית אינה הליך בקרה ניסויי לאפקט זה.", "C": "רצייה חברתית קשורה למדדי דיווח עצמי בבני אדם, ולא לאימון חולדות במבוך.", "D": "שיחת הבהרה היא הליך אתי בסיום הניסוי ואינה מונעת הטיה במהלך איסוף הנתונים."}}, {"id": "6", "topic": "אפקט הפלסבו, בקרת פלסבו וניסוי ההשפעה התת-ספית", "question": "בניסוי ההשפעה התת-ספית של גרינוולד ושות' (1991, עמ' 54–55) החליפו החוקרים את התוויות על מחצית מהקלטות (קלטות זיכרון סומנו \"ערך עצמי\" וקלטות ערך עצמי סומנו \"זיכרון\"). מה הראו התוצאות?", "options": {"A": "חל שיפור משמעותי במדדים האובייקטיביים של הזיכרון והערך העצמי, אך רק בקלטות עם התווית הנכונה.", "B": "לא חל שיפור של ממש במדדים האובייקטיביים, אך תחושת השיפור הסובייקטיבית של הנבדקים תאמה את התווית שקיבלו (אפקט פלסבו) ולא את תוכן הקלטת.", "C": "הקלטות שיפרו את הזיכרון האובייקטיבי ב-14% בדיוק כמו תוסף הגינקו-בילובה.", "D": "רק משתתפים בעלי השכלה נמוכה הושפעו מהתוויות המטעות."}, "correct": "B", "explanation": "גרינוולד ושות' מצאו שלא חל שיפור ממשי באף אחד מהמדדים האובייקטיביים (3 סולמות ערך עצמי ו-4 מבחני זיכרון), אך הנבדקים האמינו שערכם העצמי או זיכרונם השתפר בהתאם לתווית שעל הקלטת — הוכחה חותכת לאפקט הפלסבו.", "why_not": {"A": "לא נמצא כלל שיפור אובייקטיבי משמעותי באף אחת מקבוצות הקלטות.", "C": "השיפור של 14% שייך לניסוי הגינקו-בילובה (Elsabagh et al., 2005, עמ' 49) — וגם שם קבוצת הפלסבו השתפרה ב-14% בגלל תרגול!", "D": "בסקר טולדו (Rogers & Smith, 1993) נמצא דווקא ההפך — ככל שהשכלת המשיבים הייתה גבוהה יותר, כך גדלה הסבירות שיאמינו בפרסום תת-ספי."}}, {"id": "7", "topic": "מערך תוך-נבדקי וניסוי התינוקות של מאמי ופרלנד (2003)", "question": "בניסוי של מאמי ופרלנד (2003, עמ' 50–51) צפו תינוקות בני 12 חודשים תחילה בשחקנית המתייחסת לחפץ מטרה בנימה ניטרלית, ולאחר מכן באותה שחקנית המביעה רגשות שליליים כלפי חפץ המטרה — ונגעו בו פחות. מדוע הניחו החוקרים לצדו גם \"חפץ מסיח\" שהשחקנית התעלמה ממנו, ומדוע חשוב שהחפצים היו חדשים לתינוקות?", "options": {"A": "החפץ המסיח שימש לבקרת כפל-עיוורון, וחדשנות החפצים נועדה להבטיח מדגם מייצג.", "B": "החפץ המסיח שלל את ההסבר החלופי של שעמום לאורך הניסוי (כי הנגיעה בו לא ירדה), וחדשנות החפצים שללה משתנה מתערב של ניסיון רגשי קודם עם החפצים.", "C": "זהו מערך מתאמי שנועד לבדוק אם תינוקות בני 10 חודשים לומדים מהר יותר מבני 12 חודשים.", "D": "החפץ המסיח נועד לבדוק את אפקט הפלסבו של התינוקות כלפי הטלוויזיה."}, "correct": "B", "explanation": "במערך תוך-נבדקי (שבו כל תינוק הוא ביקורת לעצמו בין סרטון 1 לסרטון 2) יש סכנה שההימנעות בסרטון השני נובעת פשוט משעמום; העובדה שהנגיעה בחפץ המסיח לא ירדה שללה זאת. בנוסף, חפצים חדשים מנעו העדפה או רתיעה מוקדמת כמשתנה מתערב (שאלת חשיבה ביקורתית עמ' 55).", "why_not": {"A": "כפל-עיוורון קשור להסתרת תנאי הניסוי מהנסיין והנבדק, ומדגם מייצג קשור לייצוג אוכלוסיית הנבדקים — לא לחפצים.", "C": "זהו מערך ניסויי תוך-נבדקי (החוקרים תפעלו את נימת השחקנית), ובני 10 חודשים כלל לא שינו את התנהגותם (ולא למדו מהר יותר).", "D": "תינוקות בני שנה אינם מגיבים מתוך ציפייה ליעילות \"טיפול\" (אפקט פלסבו)."}}, {"id": "8", "topic": "מקדם מתאם (r) — כיוון, עוצמה וסיבתיות", "question": "במחקר א' נמצא מקדם מתאם של r = -0.82 בין מספר שעות פעילות גופנית בשבוע לבין רמת לחץ דם. במחקר ב' נמצא מקדם מתאם של r = +0.35 בין שעות שינה לציונים. איזו מהקביעות הבאות נכונה?", "options": {"A": "הקשר במחקר ב' חזק יותר מהקשר במחקר א', משום שהוא חיובי.", "B": "הקשר במחקר א' חזק יותר (ומאפשר ניבוי מדויק יותר) מהקשר במחקר ב', אך משני המחקרים לא ניתן להסיק קשר סיבתי ודאי.", "C": "מחקר א' מוכיח שפעילות גופנית גורמת לירידה בלחץ הדם, ואילו מחקר ב' מראה שאין קשר בין שינה לציונים.", "D": "מקדם מתאם של -0.82 מעיד על היעדר קשר בין המשתנים."}, "correct": "B", "explanation": "עוצמת המתאם ודיוק הניבוי נקבעים לפי קרבת מקדם המתאם ל-+1.0 או ל--1.0 (הערך המוחלט), ואילו הסימן (+ או -) מציין רק את כיוון הקשר. לכן |-0.82| חזק בהרבה מ-|+0.35|. עם זאת, ממתאם לבדו לעולם אין להסיק סיבתיות (ייתכנו סיבתיות הפוכה או משתנה שלישי).", "why_not": {"A": "טעות קלאסית! סימן המינוס אינו אומר \"חלש\" אלא \"כיוונים מנוגדים\" (אחד עולה ← השני יורד).", "C": "מחקר מתאמי אינו מוכיח סיבתיות גם כשהמתאם גבוה מאוד, ו-+0.35 הוא קשר חיובי בינוני ולא \"אין קשר\" (0.0).", "D": "היעדר קשר מבוטא במקדם מתאם של 0.0 (או קרוב לאפס), לא -0.82."}}, {"id": "9", "topic": "בחירת מערך מחקר — ניסויי מול מתאמי (שאלה למחשבה 2)", "question": "איזו מבין ארבע שאלות המחקר הבאות היא המתאימה ביותר לבחינה באמצעות מערך מחקר ניסויי מבוקר (לפי תשובה 2 במדריך הלמידה עמ' 34–35)?", "options": {"A": "האם בני נוער מאמצים עמדות פוליטיות קיצוניות יותר ממבוגרים?", "B": "האם קיים קשר בין מידת העושר של אזרחים לבין מידת האושר שלהם?", "C": "האם עדיף להתחיל את הוראת המתמטיקה בגיל הגן או בכיתה א' כדי לשפר יכולת מתמטית?", "D": "האם צבע השיער של סטודנטים (בלונדיני מול כהה) קשור לרמת המשכל שלהם במבחן וכסלר?"}, "correct": "C", "explanation": "לפי תשובה 2 במדריך (עמ' 35), אף שאי-אפשר לתפעל גיל ביולוגי, בהחלט ניתן לתפעל את המשתנה \"גיל התחלת הוראת המתמטיקה\" (תוך הקצאה אקראית ובקרה, למשל באותו בית ספר) כדי להסיק על קשר סיבתי לגבי היכולת המתמטית.", "why_not": {"A": "אי-אפשר לתפעל את המשתנה \"גיל\" (נוער/מבוגר) — לכן זהו מחקר מתאמי בסביבה הטבעית.", "B": "שאלת קשר בסביבה טבעית, וקשה לתפעל \"עושר אמיתי\" בצורה שתייצג את המציאות — לכן מתאמי.", "D": "זוהי בדיוק הדוגמה משקף 32 במצגת — אי-אפשר לתפעל צבע שיער מולד (ולא שאלת השפעה) ולכן זהו מחקר מתאמי (בין-נבדקי לא-ניסויי)."}}, {"id": "10", "topic": "\"הפסיכולוגיה בחיינו\" — מחקר טוני בלייר (Haddock, 2002)", "question": "דנה אינה מתעניינת כלל בקולנוע ובעלת עמדות לא-מגובשות כלפי סרטים. חברה יונתן רוצה לגרום לה לחבב יותר את הסרט האהוב עליו. בהתבסס על ממצאי מחקר טוני בלייר של האדוק (2002, עמ' 56) והסבר שוורץ ושות' (2003), איזו בקשה מדנה תהיה היעילה ביותר להעלאת האהדה שלה לסרט?", "options": {"A": "לבקש ממנה למנות חמישה מאפיינים חיוביים של הסרט.", "B": "לבקש ממנה למנות חמישה מאפיינים שליליים של הסרט.", "C": "לבקש ממנה למנות שני מאפיינים שליליים של הסרט.", "D": "לשאול אותה על הסרט רק לאחר שתתעניין מאוד בקולנוע."}, "correct": "B", "explanation": "לפי מחקר האדוק (עמ' 56) ושאלת התרגול בספר (עמ' 70), אצל אנשים שאינם מתעניינים בתחום, הניסיון למנות 5 תכונות שליליות הוא קשה קוגניטיבית, וגורם להם להסיק \"אם קשה לי למצוא 5 דברים רעים — כנראה שזה דווקא די טוב!\", וכך אהדתם עולה!", "why_not": {"A": "קושי למצוא 5 תכונות חיוביות פועל בדיוק בכיוון ההפוך — הוא מוריד את האהדה!", "C": "קל מאוד לשלוף 2 תכונות שליליות, ולכן הדבר דווקא מחזק הערכה שלילית ולא חיובית.", "D": "במחקר האדוק נמצא שאצל משתתפים המתעניינים בתחום (בעלי ידע ועמדות מוצקות) ההטיה באמצעות מספר התכונות אינה עובדת!"}}, {"id": "11", "topic": "מהימנות ותוקף והקשר ביניהם (שאלה למחשבה 3 ושקף 34)", "question": "פסיכולוגית פיתחה מבחן אינטליגנציה חדש הכולל טקסטים ארוכים מאוד ומורכבים בעברית. כשהעבירה אותו פעמיים בהפרש של חודשיים לקבוצת סטודנטים עולים חדשים, כל נבדק קיבל ציון כמעט זהה בשני המועדים — אך סטודנטים מחוננים בעלי שליטה חלשה בעברית קיבלו ציונים נמוכים מאוד. מהי האבחנה המדויקת לגבי המבחן עבור אוכלוסייה זו?", "options": {"A": "המבחן אינו מהימן, אך הוא בעל תוקף גבוה.", "B": "המבחן מהימן (עקבי לאורך זמן), אך חסר תוקף (מודד שליטה בעברית במקום אינטליגנציה).", "C": "המבחן הוא גם מהימן וגם תקף, משום שיש מתאם גבוה בין שני מועדי ההעברה.", "D": "המבחן אינו מהימן ואינו תקף משום שמהימנות נבדקת רק באמצעות הבעות פנים."}, "correct": "B", "explanation": "המתאם הגבוה בין שני המועדים מעיד על עקביות ויציבות — כלומר מהימנות גבוהה. אולם מאחר שהמבחן מודד בפועל שליטה בעברית ולא אינטליגנציה, הוא לוקה בבעיית תוקף (כמו בדוגמת המבחן במתמטיקה בשאלה למחשבה 3 במדריך עמ' 29). זוהי הדגמה קלאסית לכלל: מדד מהימן יכול להיות לא תקף!", "why_not": {"A": "לפי כלל הברזל (שקף 34, מדריך עמ' 30), מדד לא מהימן לעולם אינו יכול להיות תקף — וחוץ מזה, כאן המבחן דווקא עקבי (מהימן).", "C": "מתאם גבוה בין שני מועדים (מבחן-חוזר) מוכיח מהימנות בלבד, ואינו מבטיח תוקף!", "D": "בדיקה מול הבעות פנים (בדוגמת שאלון מצב רוח) היא בדיקת תוקף, לא מהימנות."}}, {"id": "12", "topic": "מדדי דיווח עצמי ומדדי התנהגות (סעיף 2.2.2 — למידה עצמית)", "question": "חוקרת בודקת אם נשים וגברים שונים בנטייה להסתכן למען הזולת בשעת חירום. היא פוסלת שימוש בשאלון דיווח עצמי מחשש שנבדקים יציגו את עצמם כאמיצים יותר ממה שהם בפועל, ובמקום זאת מנתחת רישומים היסטוריים של ארגוני חילוץ והצלה. איזו מגבלה של דיווח עצמי היא מנסה למנוע, ואיזה מדד התנהגותי היא בחרה?", "options": {"A": "הטיית הצופה; ובחרה בניתוח מקרה.", "B": "רצייה חברתית; ובחרה בנתונים ארכיוניים.", "C": "אפקט הציפייה; ובחרה בריאיון פתוח.", "D": "בעיית מהימנות; ובחרה בתצפית ישירה במעבדה."}, "correct": "B", "explanation": "נטיית נבדקים להשיב תשובות שיציגו אותם באור חיובי בשאלון היא רצייה חברתית (עמ' 59, הפוגעת בתוקף). ניתוח רישומים קיימים של ארגונים (בדומה למחקר \"רופאי העולם\" של בקר ואיגלי, 2004, עמ' 61) הוא שימוש בנתונים ארכיוניים.", "why_not": {"A": "הטיית הצופה היא הטיה של החוקר, לא רצון של הנבדק לעשות רושם חיובי; וניתוח רישומי ארגונים אינו ניתוח מקרה של אדם יחיד.", "C": "ריאיון פתוח הוא עצמו מדד דיווח עצמי (ואף חשוף מאוד לרצייה חברתית).", "D": "היא לא צופה ישירות בהתנהגות במעבדה (כפי שהספר מציין — אי-אפשר להצית בניין במעבדה!), אלא משתמשת בנתונים ארכיוניים."}}, {"id": "13", "topic": "סוגיות אתיות בחקר בני אדם ובעלי חיים (סעיף 2.3)", "question": "על-פי הקווים המנחים האתיים של ה-APA (2002) ועקרון העל Beneficence and Nonmaleficence, מתי מותר לחוקר להשתמש בהטעיה מכוונת במחקר בבני אדם, ומה עולה מסקר פלאוס (1996) לגבי עמדות כלפי מחקר בבעלי חיים?", "options": {"A": "הטעיה מכוונת אסורה לחלוטין בכל מצב; ובסקר פלאוס התנגדו רוב חברי ה-APA לכל מחקר בבעלי חיים, כולל תצפית טבעית.", "B": "הטעיה מכוונת מותרת בתנאי שהנבדק חתם על הסכמה מדעת, גם אם צפויה מצוקה רגשית חמורה; ורוב הנשאלים בסקר פלאוס תמכו בכליאת קופים וכלבים בכלובים.", "C": "הטעיה מכוונת אסורה כשצפויים כאב גופני או מצוקה רגשית חמורה, ומותרת רק כשאין חלופה יעילה, יש הצדקה מדעית, ומקיימים שיחת הבהרה המאפשרת משיכת נתונים; בסקר פלאוס כ-80% תמכו בתצפית טבעית בבעלי חיים והתנגדו לכאב או מוות.", "D": "הטעיה מכוונת מותרת לפי שיקול דעתו הבלעדי של החוקר ללא ועדת אתיקה; וכ-80% בסקר פלאוס תמכו בחובת עבודת מעבדה עם בעלי חיים בתואר הראשון."}, "correct": "C", "explanation": "לפי הספר (עמ' 63–66), ה-APA (2002) אוסרת הטעיה הגורמת כאב או מצוקה רגשית חמורה ומחייבת 4 תנאים (הצדקה מדעית, היעדר חלופה, שיחת הבהרה, זכות למשיכת נתונים) תחת פיקוח ועדת אתיקה. בסקר פלאוס (1996) כ-80% תמכו בתצפית בסביבה הטבעית, התנגדו לכאב או מוות, ורק שליש תמכו בחובת מעבדה עם בעלי חיים בתואר ראשון.", "why_not": {"A": "הטעיה אינה אסורה לחלוטין (כמו בניסוי גרינוולד על קלטות תת-ספיות), וכ-80% דווקא תמכו בתצפית טבעית בבעלי חיים.", "B": "הקוד של ה-APA אוסר במפורש הטעיה במחקר הצפוי לגרום למצוקה רגשית חמורה (כמו מילגרם), ותמיכה בכליאה הייתה קטנה יותר (30%–70%) ותלויה במין החיה.", "D": "חוקרים אינם מחליטים לבדם אלא מחויבים לאישור ועדת אתיקה, ורק כשליש (ולא 80%) תמכו בחובת עבודת מעבדה עם בעלי חיים בתואר ראשון."}}, {"id": "14", "topic": "צרכנות מחקר נבונה וביקורת עמיתים (סעיף 2.4 — למידה עצמית)", "question": "כתבה פופולרית באתר חדשות מציגה טענה לפיה \"שתיית מיץ סלרי במשך חודש מעלימה דיכאון ב-85% מהמקרים\", ללא הפניה לכתב עת מדעי וללא אזכור של קבוצת השוואה. אילו שני מושגים מפרק 02 מסייעים ביותר לבקר טענה זו כצרכנית מחקר נבונה?", "options": {"A": "ביקורת עמיתים (שלב 5 — היעדר סינון מדעי בידי 2–5 מומחים) ובקרת פלסבו (\"בהשוואה לְמה המיץ יעיל?\").", "B": "דטרמיניזם וניתוח מקרה.", "C": "מערך תוך-נבדקי ורצייה חברתית.", "D": "הסכמה מדעת ותצפית בסביבה הטבעית."}, "correct": "A", "explanation": "לפי סעיף 2.4 (עמ' 67–68) ותשובה 4 במדריך (עמ' 36), שני עוגנים קריטיים לצרכנות נבונה הם: (1) בדיקה אם המחקר פורסם בכתב עת שעבר ביקורת עמיתים (שבה 2–5 מומחים בוחנים מתודולוגיה ודוחים כ-69% מהמאמרים בכתבי העת של ה-APA); (2) לשאול תמיד \"בהשוואה לְמה?\" — ללא קבוצת בקרת פלסבו, אי-אפשר לדעת אם השיפור נבע מאפקט פלסבו בלבד.", "why_not": {"B": "דטרמיניזם הוא הנחת יסוד כללית של המדע וניתוח מקרה הוא מדד של פרט יחיד — אינם המנגנונים העונים ישירות לביקורת כאן.", "C": "מערך תוך-נבדקי ורצייה חברתית אינם המוקד העיקרי בהיעדר פרסום מדעי ובהיעדר קבוצת השוואה.", "D": "אלו סוגיות של אתיקה ותצפית, שאינן מוקד הבדיקה של אמינות טענה פרסומית על יעילות טיפול ללא קבוצת השוואה."}}], "openQs": [{"id": "1", "type": "שאלת יישום וניתוח מחקר מלא (בסגנון שקפים 29–31 במצגת ושאלות 36–42 במדריך)", "topic": "משתנים, הגדרות אופרציונליות, מערך מחקר, הליכי בקרה ומסקנות", "question": "חוקרת ביקשה לבדוק את ההשערה שלפיה תרגול מיינדפולנס יומי מפחית רמת חרדת בחינות אצל סטודנטים. היא גייסה 100 סטודנטים וחילקה אותם באמצעות הגרלה לשתי קבוצות: קבוצה א' האזינה להקלטת הנחיית מיינדפולנס במשך 15 דקות בכל יום למשך שלושה שבועות; קבוצה ב' האזינה להקלטה רגועה של הקראת פרקים מספר טבע במשך 15 דקות בכל יום למשך שלושה שבועות. בתום שלושת השבועות מילאו כל הנבדקים שאלון סטנדרטי לחרדת בחינות, שבו נבדק הציון על-ידי עוזר מחקר שלא ידע מי השתייך לאיזו קבוצה. נמצא כי ממוצע ציוני החרדה בקבוצה א' היה נמוך משמעותית מזה שבקבוצה ב'. א. זהי את המשתנה הבלתי-תלוי והמשתנה התלוי, ונסחי הגדרה אופרציונלית מדויקת לכל אחד מהם (הגדירי תחילה מהי הגדרה אופרציונלית). ב. מהו מערך המחקר? נמקי על בסיס מאפייני המערך. ג. זהי שלושה הליכי בקרה שהופעלו במחקר והסבירי איזו בעיה פותר כל אחד מהם. ד. איזו מסקנה ניתן להסיק מתוצאות המחקר? נמקי.", "rubric": ["הגדרה תיאורטית קצרה של הגדרה אופרציונלית (תרגום משתנה מופשט לפעולות/מדדים ספציפיים ואובייקטיביים).", "זיהוי נכון של מב\"ת (תרגול מיינדפולנס / סוג ההקלטה) ומת\"ל (רמת חרדת בחינות) וניסוח הגדרות אופרציונליות מדידות לשניהם.", "זיהוי מדויק של המערך: מחקר ניסויי בין-נבדקי, מנומק ב-3+ קריטריונים (תפעול המב\"ת לפני מדידת המת\"ל, הקצאה אקראית לשתי קבוצות, קבוצת ביקורת ובקרה).", "זיהוי והסבר של 3 הליכי בקרה מתוך המופיעים: הקצאה מקרית (מנטרלת הבדלים אישיים מראש), בקרת פלסבו/ביקורת פעילה (האזנה 15 דקות לספר טבע — שוללת שהשיפור נובע מעצם המנוחה/האזנה או מציפיית טיפול), כפל-עיוורון/עיוורון הנסיין (מנטרל אפקט ציפייה והטיית נקידה), וסטנדרטיזציה (15 דקות ליום ל-3 שבועות ושאלון זהה).", "מסקנה סיבתית מפורשת (תרגול מיינדפולנס הפחית/גרם לירידה בחרדת הבחינות) מנומקת בהיות המחקר ניסויי ומבוקר."], "modelAnswerHtml": "<p><strong>א. משתנים והגדרות אופרציונליות:<\/strong> <strong>הגדרה אופרציונלית<\/strong> מגדירה משתנה תיאורטי מופשט במונחי הפעולות או ההליכים המדידים והאובייקטיביים שבאמצעותם נקבעת הימצאותו או עוצמתו במחקר.<\/p>\n<ul>\n<li><strong>משתנה בלתי-תלוי (מב\"ת):<\/strong> סוג ההתערבות / תרגול מיינדפולנס. <em>הגדרה אופרציונלית:<\/em> האזנה להקלטת מיינדפולנס למשך 15 דקות ביום במשך 3 שבועות (קבוצת ניסוי) לעומת האזנה להקלטת ספר טבע למשך 15 דקות ביום במשך 3 שבועות (קבוצת ביקורת).<\/li>\n<li><strong>משתנה תלוי (מת\"ל):<\/strong> רמת חרדת בחינות. <em>הגדרה אופרציונלית:<\/em> הציון שקיבל כל סטודנט בשאלון הסטנדרטי לחרדת בחינות בתום שלושת השבועות.<\/li>\n<\/ul>\n<p><strong>ב. מערך המחקר ונימוק:<\/strong> זהו <strong>מחקר ניסויי בין-נבדקי<\/strong>. <em>נימוק:<\/em> החוקרת בדקה שאלה של השפעה סיבתית; היא <strong>תפעלה<\/strong> באופן יזום את המשתנה הבלתי-תלוי (סוג ההקלטה) <strong>לפני<\/strong> מדידת המשתנה התלוי (סדר זמנים); היא השתמשה בשתי קבוצות נפרדות (ניסוי וביקורת) שאליהן שובצו הנבדקים ב<strong>הקצאה מקרית<\/strong> (הגרלה); והיא הפעילה הליכי בקרה על משתנים מתערבים.<\/p>\n<p><strong>ג. שלושה הליכי בקרה והבעיה שכל אחד מהם פותר:<\/strong><\/p>\n<ol>\n<li><strong>הקצאה מקרית (הגרלה לשתי הקבוצות):<\/strong> מנטרלת משתנים מתערבים הקשורים ל<strong>הבדלים אישיים מקדימים<\/strong> בין הנבדקים (כגון רמת חרדה בסיסית, מוטיבציה או יכולת לימודית), ומבטיחה שהקבוצות שקולות בתחילת הניסוי.<\/li>\n<li><strong>בקרת פלסבו / קבוצת ביקורת שקולה (האזנה ל-15 דקות של ספר טבע):<\/strong> שוללת את <strong>אפקט הפלסבו<\/strong> והסברים חלופיים כגון עצם הקדשת 15 דקות ביום למנוחה ולהאזנה רגועה — וכך מאפשרת לבודד את השפעת <em>תוכן המיינדפולנס עצמו<\/em>.<\/li>\n<li><strong>עיוורון הנסיין / בקרת כפל-עיוורון (עוזר המחקר המנקד אינו יודע מי באיזו קבוצה):<\/strong> מנטרלת את <strong>אפקט הציפייה<\/strong> ו<strong>הטיית הצופה<\/strong>, כך שעוזר המחקר לא יוכל להטות את מתן הציונים או לשדר ציפיות בהתאם לקבוצה. <em>(ניתן לציין גם <strong>סטנדרטיזציה<\/strong>: משך זמן זהה של 15 דקות ליום למשך 3 שבועות ושימוש בשאלון אחיד לכל הנבדקים).<\/em><\/li>\n<\/ol>\n<p><strong>ד. המסקנה שניתן להסיק:<\/strong> ניתן להסיק <strong>קשר סיבתי<\/strong>: תרגול מיינדפולנס יומי <strong>גרם להפחתה<\/strong> ברמת חרדת הבחינות של הסטודנטים (בתנאי המחקר). בניגוד למחקר מתאמי שבו מותר לדבר רק על \"קשר\", כאן נערך ניסוי מבוקר עם תפעול, סדר זמנים ושלילת הסברים חלופיים — ולכן מותר להסיק סיבתיות.<\/p>"}, {"id": "2", "type": "שאלת השוואה ויישום (בסגנון טבלה 1 ושאלה למחשבה 2 במדריך)", "topic": "מחקר ניסויי מול מחקר מתאמי ובעיית הסיבתיות", "question": "א. השווי בין מחקר ניסויי לבין מחקר מתאמי לפי ארבעה קריטריונים (סוג שאלת המחקר, תפקיד החוקר, הליכי בקרה, וסביבת המחקר). ב. הסבירי מדוע אי-אפשר להסיק קשר סיבתי ממחקר מתאמי, והדגימי בעזרת דוגמה מהספר (הקשר בין שעות שינה לממוצע ציונים). ג. חוקר ביקש לבדוק שתי שאלות: (1) האם יש הבדל ברמת האמפתיה בין גברים לנשים? (2) האם צפייה בסרטון הסברה מפחיתה עישון יותר מהרצאה פרונטלית? קבעי לכל שאלה איזה מערך מחקר (ניסויי או מתאמי) מתאים לה, ונמקי בפירוט.", "rubric": ["השוואה מדויקת לפי כל 4 הקריטריונים מטבלה 1 במדריך (שאלת קשר מול השפעה; מדידה בלבד מול תפעול ומדידה; סטנדרטיזציה ואופרציונליזציה בלבד מול תוספת תפעול ובקרת משתנים מתערבים; סביבה טבעית/מלאכותית מול מלאכותית ומבוקרת).", "הסבר מלא מדוע מתאם ≠ סיבתיות: בעיית הכיווניות (אי-אפשר לדעת מה הסיבה ומה התוצאה) + בעיית המשתנה השלישי.", "הדגמה מדויקת מדוגמת הספר (עמ' 52–53): שעות שינה וציונים (לפחות 2 הסברים חלופיים מתוך 3: למידה יעילה, חרדה מציונים נמוכים שמונעת שינה, או קורסים קלים).", "שאלה 1 (גברים מול נשים באמפתיה): מתאמי (מערך בין-נבדקי לא-ניסויי) — לא ניתן לתפעל מגדר ולא ניתן להקצות אקראית.", "שאלה 2 (סרטון מול הרצאה לעישון): ניסויי — שאלת השפעה סיבתית שניתן לתפעל את סוג ההתערבות ולהקצות אקראית בסביבה מבוקרת."], "modelAnswerHtml": "<p><strong>א. השוואה בין מחקר מתאמי למחקר ניסויי (לפי טבלה 1 במדריך עמ' 26–27):<\/strong><\/p>\n<ol>\n<li><strong>סוג שאלת המחקר:<\/strong> מחקר מתאמי בודק <strong>מהו הקשר<\/strong> בין משתנים (מתאם חיובי, שלילי או אפס); מחקר ניסויי בודק <strong>מהי ההשפעה<\/strong> של המשתנה הבלתי-תלוי על התלוי (סיבה ותוצאה).<\/li>\n<li><strong>תפקיד החוקר:<\/strong> במתאמי החוקר <strong>מודד<\/strong> בלבד את המשתנים הקיימים; בניסויי החוקר <strong>מתפעל<\/strong> באופן יזום את המב\"ת (לפני מדידת המת\"ל) ו<strong>מודד<\/strong> את המת\"ל.<\/li>\n<li><strong>הליכי בקרה:<\/strong> בשניהם מפעילים סטנדרטיזציה ואופרציונליזציה, אך במחקר ניסויי מוסיפים <strong>תפעול של המב\"ת ובקרה על משתנים מתערבים<\/strong> (הקצאה מקרית, כפל-עיוורון, בקרת פלסבו).<\/li>\n<li><strong>סביבת המחקר:<\/strong> מחקר מתאמי נערך בסביבה <strong>טבעית<\/strong> או מלאכותית; מחקר ניסויי נערך בדרך כלל בסביבה <strong>מלאכותית ומבוקרת<\/strong> (או שדה מבוקר).<\/li>\n<\/ol>\n<p><strong>ב. מדוע מתאם אינו מעיד על סיבתיות?<\/strong> מתאם מציין רק ששני משתנים (<code>A<\/code> ו-<code>B<\/code>) משתנים יחד באופן שיטתי, אך אינו מגלה: <strong>(1) מהו כיוון הסיבתיות<\/strong> (האם <code>A<\/code> גורם ל-<code>B<\/code> או <code>B<\/code> גורם ל-<code>A<\/code>), ו-<strong>(2) האם קיים משתנה שלישי (<code>C<\/code>)<\/strong> המשפיע על שניהם גם יחד ללא קשר סיבתי ישיר ביניהם. <em>הדגמה מהספר (עמ' 52–53):<\/em> גם אם יימצא מתאם חיובי גבוה בין <strong>שעות שינה<\/strong> ל<strong>ממוצע ציונים<\/strong>, אין להסיק ששינה מרובה גורמת לציונים גבוהים, משום שייתכן ש: (1) סטודנטים הלומדים ביעילות גם מצליחים יותר וגם מספיקים לישון יותר (משתנה שלישי); (2) סטודנטים שציוניהם נמוכים חשים חרדה ולכן מתקשים להירדם וישנים מעט (סיבתיות הפוכה); או (3) סטודנטים הלומדים קורסים קלים יותר גם מקבלים ציונים גבוהים וגם ישנים טוב יותר (משתנה שלישי).<\/p>\n<p><strong>ג. בחירת מערך מחקר לשתי השאלות:<\/strong><\/p>\n<ol>\n<li><strong>אמפתיה אצל גברים מול נשים ← מחקר מתאמי (מערך בין-נבדקי לא-ניסויי):<\/strong> החוקר אינו יכול לתפעל את המשתנה \"מגדר\" או להקצות נבדקים אקראית להיות גברים או נשים (מגבלה מעשית). תפקידו למדוד בלבד, ולכן זוהי השוואה מתאמית ולא ניסוי.<\/li>\n<li><strong>סרטון הסברה מול הרצאה להפחתת עישון ← מחקר ניסויי:<\/strong> השאלה בודקת <strong>השפעה סיבתית<\/strong> (איזו שיטה מפחיתה עישון יותר), והחוקר יכול <strong>לתפעל<\/strong> את המב\"ת (סוג ההתערבות: סרטון / הרצאה) באמצעות הקצאה מקרית ובקרה בסביבה מבוקרת לפני מדידת שיעור העישון.<\/li>\n<\/ol>"}, {"id": "3", "type": "שאלת ניתוח מדידה (בסגנון שאלה למחשבה 3 ושאלה 45 במדריך)", "topic": "מהימנות, תוקף, מדדי דיווח עצמי ומדדי התנהגות", "question": "א. הגדירי מהימנות ותוקף, והסבירי את הקשר הא-סימטרי ביניהם (\"מדד מהימן יכול להיות לא תקף, אך מדד לא מהימן אינו יכול להיות תקף\") תוך שימוש בדוגמה אחת לכל חלק של הכלל. ב. חוקרת רוצה למדוד את רמת \"הנדיבות\" של סטודנטים. היא מתלבטת בין שני מדדים: (1) שאלון דיווח עצמי שבו הסטודנט מדרג מ-1 עד 7 עד כמה הוא רואה עצמו כאדם נדיב; (2) תצפית ישירה שבה נותנים לכל סטודנט 50 ₪ תמורת השתתפותו וצופים כמה כסף הוא בוחר לתרום לקופת צדקה אנונימית ביציאה מהחדר. סווגי כל אחד משני המדדים (לפי טבלה 3 במדריך) ודוני ביתרונות ובחסרונות של כל מדד במונחי מהימנות ותוקף.", "rubric": ["הגדרה מדויקת של מהימנות (עקביות ויציבות, אי-רגישות לגורמים מקריים) ותוקף (מידת המדידה המדויקת של המשתנה התיאורטי שהוא אמור למדוד).", "הסבר והדגמה ל-\"מהימן אך לא תקף\" (למשל מידת נעליים כמדד לאושר או מבחן מתמטיקה מילולי ללא-דוברי עברית).", "הסבר והדגמה ל-\"לא מהימן אינו יכול להיות תקף\" (למשל מאזניים מקולקלים או שני מראיינים שאינם מסכימים — תוצאות מקריות מונעות מדידה אמיתית של המשתנה).", "סיווג מדויק: מדד 1 = דיווח עצמי (שאלון רב-ברירה/סולם); מדד 2 = מדד התנהגות (תצפית ישירה).", "דיון מנומק ביתרונות ובחסרונות (רצייה חברתית ופגיעה בתוקף במדד 1; אותנטיות התנהגותית מול הטיות של מצב כלכלי/גורמים מקריים במדד 2 הפוגעים בתוקף ובמהימנות)."], "modelAnswerHtml": "<p><strong>א. מהימנות, תוקף והקשר הא-סימטרי ביניהם:<\/strong><\/p>\n<ul>\n<li><strong>מהימנות (Reliability):<\/strong> המידה שבה ניתן לסמוך על כלי המדידה שייתן ציונים <strong>עקביים ויציבים<\/strong>, ללא רגישות לגורמים מקריים.<\/li>\n<li><strong>תוקף (Validity):<\/strong> המידה שבה כלי המדידה אכן <strong>מודד את המשתנה התיאורטי שהוא אמור למדוד<\/strong> (ולא משתנה אחר).<\/li>\n<li><strong>מדד מהימן יכול להיות לא תקף:<\/strong> כלי יכול להיות עקבי לחלוטין אך למדוד דבר לא נכון. <em>דוגמה מהספר (עמ' 58):<\/em> מדידת <strong>מידת הנעליים<\/strong> כמדד ל<strong>אושר<\/strong> — תמיד נקבל את אותה מידה (מהימנות מושלמת), אך היא אינה אומרת דבר על אושר (חוסר תוקף).<\/li>\n<li><strong>מדד לא מהימן אינו יכול להיות תקף:<\/strong> אם הכלי אינו יציב ומפיק תוצאות מקריות, אי-אפשר לסמוך עליו שהוא משקף את המשתנה התיאורטי האמיתי. <em>דוגמה מהמדריך (עמ' 29–30):<\/em> מאזניים שמראים באותו בוקר 50 ק\"ג, 20 ק\"ג ו-90 ק\"ג (או שני מראיינים ב\"חושן\" שאינם מסכימים ביניהם) — חוסר היציבות מונע כל יכולת לדעת מהו הערך האמיתי ופוגע בהכרח גם בתוקף.<\/li>\n<\/ul>\n<p><strong>ב. סיווג וניתוח שני המדדים ל\"נדיבות\":<\/strong><\/p>\n<ol>\n<li><strong>שאלון דירוג עצמי (1–7) — מדד דיווח עצמי (שאלון שאלות רב-ברירה/סולם):<\/strong><ul><li><em>יתרונות:<\/em> מהיר, זול, סטנדרטיזציה גבוהה (נוטה למהימנות טובה), ומאפשר גישה לתפיסה העצמית של הנבדק ללא תלות במצבו הכספי באותו רגע.<\/li><li><em>חסרונות:<\/em> חשוף מאוד ל<strong>רצייה חברתית<\/strong> (סטודנטים רוצים להצטייר כנדיבים ועלולים להגזים בדירוגם) ולפער במודעות העצמית — דבר הפוגע ישירות ב<strong>תוקף<\/strong> המדד.<\/li><\/ul><\/li>\n<li><strong>תרומה בפועל מתוך 50 ₪ לקופת צדקה — מדד התנהגות (תצפית ישירה):<\/strong><ul><li><em>יתרונות:<\/em> הנבדק אינו נדרש להעיד על עצמו (\"ההתנהגות מעידה בעד עצמה\"), העובדה שהקופה אנונימית מצמצמת רצייה חברתית ומחזקת את ה<strong>תוקף<\/strong> ההתנהגותי של נכונות לתת בפועל.<\/li><li><em>חסרונות:<\/em> עלול להיפגע ב<strong>תוקף<\/strong> משום שסכום התרומה מושפע ממשתנים אחרים שאינם \"נדיבות\" — בעיקר <strong>מצב כלכלי<\/strong> (סטודנט נדיב אך בחסרון כיס יתקשה לתרום, וסטודנט עשיר יתרום בקלות) או מידת האמון במטרת הצדקה הספציפית; ועלול להיפגע ב<strong>מהימנות<\/strong> אם התרומה מושפעת מגורמים מקריים באותו יום (מצב רוח רגעי, שטרות עודף בכיס). לכן במחקרים רבים משלבים את שני סוגי המדדים יחד!<\/li><\/ul><\/li>\n<\/ol>"}, {"id": "4", "type": "שאלת אתיקה וצרכנות מחקר נבונה (בסגנון שאלה 46, שקף 36 ושאלה 48 במדריך)", "topic": "סוגיות אתיות (APA) וביקורת עמיתים", "question": "צוות שיווק של אפליקציית כושר פרסם בבלוג מסחרי באינטרנט כי \"מחקר פורץ דרך מוכיח שהאפליקציה מורידה לחץ נפשי ב-90%\". מבדיקה עולה כי הצוות שיקר לנבדקים (בלי ליידע אותם שמדובר במחקר) שפוטרו מעבודתם כביכול כדי \"ליצור לחץ אמיתי\", נתן להם להשתמש באפליקציה בלי קבוצת ביקורת, ומעולם לא שוחח עמם לאחר מכן ולא פרסם את הנתונים בכתב עת מדעי. א. זהי ונתחי את כל הסוגיות האתיות המופרות כאן על בסיס עקרון העל של ה-APA (Beneficence and Nonmaleficence) וארבע הסוגיות האתיות בבני אדם. ב. הסבירי כצרכנית מחקר נבונה (על-פי סעיף 2.4) שתי סיבות מתודולוגיות ומדעיות לכך שאין לסמוך על הפרסום בבלוג (התייחסי לבקרת פלסבו ולשלב 5 בתהליך המחקר — ביקורת עמיתים).", "rubric": ["אזכור והגדרת עקרון העל Beneficence and Nonmaleficence והסבר ההפרה הבוטה שלו (גרימת מצוקה נפשית קשה במכוון).", "ניתוח מלא של 4 הסוגיות האתיות: הסכמה מדעת (הנבדקים לא ידעו שמשתתפים, אין זכות פרישה/חיסיון), הערכת רווח מול הפסד (נזק רגשי קשה עולה בהרבה על התועלת, אין פיקוח ועדת אתיקה), הטעיה מכוונת (הפרה ישירה של כלל ה-APA 2002 האוסר הטעיה הגורמת מצוקה רגשית חמורה, וכן היעדר תנאי ההצדקה וההיעדר חלופה), שיחת הבהרה (היעדר מוחלט — הנבדקים נותרו מוטעים ובמצוקה ללא זכות משיכת נתונים).", "ביקורת צרכנית 1 (בקרת פלסבו / \"בהשוואה למה?\"): ללא קבוצת ביקורת/פלסבו אי-אפשר לדעת אם הירידה בלחץ נבעה מהאפליקציה, מחלוף הזמן או מאפקט פלסבו.", "ביקורת צרכנית 2 (שלב 5 וביקורת עמיתים — Peer Review): פרסום בבלוג מסחרי לא עבר סינון של 2–5 מומחים הבוחנים מתודולוגיה ונתונים (דחייה ממוצעת של 69% בכתבי עת של ה-APA) ואין שקיפות ושיפוט פומבי."], "modelAnswerHtml": "<p><strong>א. ניתוח אתי מלא על בסיס הקוד האתי של ה-APA:<\/strong> המקרה מפר בצורה קיצונית את עקרון העל של ה-APA — <strong>Beneficence and Nonmaleficence<\/strong> (מחויבות להיטיב ולא לפגוע):<\/p>\n<ol>\n<li><strong>הסכמה מדעת (<code>Informed Consent<\/code>):<\/strong> הופרה לחלוטין — הנבדקים לא יודעו מראש שהם משתתפים במחקר, לא נמסרו להם ההליכים והסיכונים, לא הובטחה להם פרטיות, ולא ניתנה להם הזכות לסרב או לפרוש בכל עת ללא סנקציה.<\/li>\n<li><strong>הערכת רווח מול הפסד (<code>Risk/Gain Assessment<\/code>):<\/strong> הצוות לא פנה לוועדת אתיקה ולא מזער סיכונים; יצירת פאניקה של \"פיטורים\" גורמת נזק רגשי חמור העולה לאין שיעור על תועלת שיווקית-מדעית של אפליקציה.<\/li>\n<li><strong>הטעיה מכוונת (<code>Intentional Deception<\/code>):<\/strong> קוד ה-APA (2002) <strong>אוסר באופן מוחלט<\/strong> הטעיה במחקר הצפוי לגרום <strong>מצוקה רגשית חמורה<\/strong>. בנוסף, גם 4 התנאים הנוספים להטעיה הופרו (אין הצדקה מדעית מספקת, יש חלופות לא מזיקות למדידת לחץ, לא נמסר הסבר בסיום, ולא ניתנה אפשרות להוציא את הנתונים מהמחקר).<\/li>\n<li><strong>שיחת הבהרה (<code>Debriefing<\/code>):<\/strong> לא התקיימה כלל — הנבדקים נותרו מבולבלים, מוטרדים ותחת רושם כוזב שפוטרו, בניגוד גמור לחובה לחשוף את ההטעיה בסיום ולוודא שאינם יוצאים במצוקה.<\/li>\n<\/ol>\n<p><strong>ב. שתי סיבות מתודולוגיות-מדעיות מדוע אין לסמוך על הפרסום (צרכנות מחקר נבונה — סעיף 2.4):<\/strong><\/p>\n<ol>\n<li><strong>היעדר קבוצת ביקורת ובקרת פלסבו (\"בהשוואה לְמה?\"):<\/strong> על-פי כללי סעיף 2.4, יש להטיל ספק בכל טענה על יעילות מוצר שלא נבחנה מול בסיס השוואה. ללא קבוצת ביקורת/פלסבו (שאינה משתמשת באפליקציה), אי-אפשר לדעת האם הירידה בלחץ נבעה מהאפליקציה עצמה, מאפקט הפלסבו (אמונת הנבדקים במוצר), או פשוט מכך שהלחץ נרגע טבעית עם הזמן. בנוסף, ההסבר מועיל כלכלית למי שמציג אותו — סיבה כפולה לחפש <strong>הסברים חלופיים<\/strong>!<\/li>\n<li><strong>היעדר ביקורת עמיתים (<code>Peer Review<\/code> — שלב 5 בתהליך המחקר):<\/strong> בלוג מסחרי באינטרנט אינו עובר את שלב הדיווח והשיפוט הפומבי בכתב עת מדעי. בכתב עת מקצועי (כגון APA/APS) כל מאמר נבחן בקפדנות בידי <strong>2–5 מומחים בלתי-תלויים<\/strong> הבודקים רציונל, מתודולוגיה ונתונים (ודוחים כ-69% מכתבי-היד). בהיעדר שקיפות, נתונים פתוחים לביקורת ושחזור וביקורת עמיתים — אין לפרסום תוקף מדעי.<\/li>\n<\/ol>"}]};
+const STORE_KEY = "openu_psych_ch" + DATA.chapterNum + "_v2";
+const HEB_L = { A: "א'", B: "ב'", C: "ג'", D: "ד'" };
+
+let state = {
+  doneSecs: {},
+  fcStatus: {},
+  quizAnswers: {},
+  openDrafts: {},
+  theme: "light",
+  fontScale: 1
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved) state = Object.assign(state, saved);
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// Collapse TOC by default on small mobile screens so content starts immediately
+if (window.innerWidth <= 820) {
+  const det = document.getElementById("tocDetails");
+  if (det) det.open = false;
+}
+
+// Add subtle scroll hint above wide tables on mobile
+document.querySelectorAll("#studyContent .table-wrap").forEach(tw => {
+  const hint = document.createElement("div");
+  hint.className = "scroll-hint";
+  hint.textContent = "↔️ החליקי לצד לצפייה בכל עמודות הטבלה";
+  tw.parentNode.insertBefore(hint, tw);
+});
+
+// Theme & Font
+function applyPrefs() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.style.setProperty("--font-scale", state.fontScale);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyPrefs();
+  saveState();
+});
+document.getElementById("fontDownBtn").addEventListener("click", () => {
+  state.fontScale = Math.max(0.84, +(state.fontScale - 0.08).toFixed(2));
+  applyPrefs();
+  saveState();
+});
+document.getElementById("fontUpBtn").addEventListener("click", () => {
+  state.fontScale = Math.min(1.36, +(state.fontScale + 0.08).toFixed(2));
+  applyPrefs();
+  saveState();
+});
+
+// Synchronized Tabs (desktop topbar + mobile bottom nav)
+function switchTab(tabName) {
+  document.querySelectorAll("[data-tab]").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".tab-panel").forEach(p => {
+    p.classList.toggle("active", p.id === "tab-" + tabName);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll("[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+// TAB 1: TOC & Progress & Filtering
+function renderToc() {
+  const ul = document.getElementById("tocList");
+  ul.innerHTML = "";
+  DATA.toc.forEach(item => {
+    const li = document.createElement("li");
+    li.className = "toc-item lvl" + item.level + (state.doneSecs[item.id] ? " done" : "");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!state.doneSecs[item.id];
+    cb.addEventListener("change", () => {
+      state.doneSecs[item.id] = cb.checked;
+      li.classList.toggle("done", cb.checked);
+      updateProgress();
+      saveState();
+    });
+    const a = document.createElement("a");
+    a.href = "#" + item.id;
+    a.textContent = item.text;
+    a.addEventListener("click", () => {
+      if (window.innerWidth <= 820) {
+        const det = document.getElementById("tocDetails");
+        if (det) det.open = false;
+      }
+    });
+    li.appendChild(cb);
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = DATA.toc.length || 1;
+  const done = DATA.toc.filter(t => state.doneSecs[t.id]).length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById("progPct").textContent = pct + "% (" + done + "/" + total + ")";
+  document.getElementById("progFill").style.width = pct + "%";
+}
+
+let activeCalloutFilter = "all";
+document.querySelectorAll("#filterChips .chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    activeCalloutFilter = chip.dataset.filter;
+    document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    filterStudy();
+  });
+});
+document.getElementById("studySearch").addEventListener("input", filterStudy);
+
+function filterStudy() {
+  const q = document.getElementById("studySearch").value.trim().toLowerCase();
+  const children = Array.from(document.getElementById("studyContent").children);
+  children.forEach(el => {
+    const ctype = el.getAttribute("data-callout");
+    let show = true;
+    if (activeCalloutFilter !== "all") {
+      show = (ctype === activeCalloutFilter);
+    }
+    if (show && q) {
+      show = el.textContent.toLowerCase().includes(q);
+    }
+    el.classList.toggle("hidden-by-filter", !show);
+  });
+}
+
+// TAB 2: Flashcards
+let fcOrder = DATA.glossary.map((_, i) => i);
+let fcMode = "all";
+let fcIndex = 0;
+
+function getVisibleFcIndices() {
+  if (fcMode === "review") {
+    const list = fcOrder.filter(idx => state.fcStatus[idx] !== "known");
+    return list.length ? list : fcOrder;
+  }
+  return fcOrder;
+}
+
+function renderFc() {
+  const list = getVisibleFcIndices();
+  if (fcIndex >= list.length) fcIndex = 0;
+  if (fcIndex < 0) fcIndex = list.length - 1;
+  const term = DATA.glossary[list[fcIndex]];
+  document.getElementById("fcCard").classList.remove("flipped");
+  document.getElementById("fcHe").textContent = term.he;
+  document.getElementById("fcEn").textContent = term.en;
+  document.getElementById("fcDef").textContent = term.def;
+  document.getElementById("fcCue").textContent = term.cue ? ("מילת מפתח למבחן: " + term.cue) : "";
+  document.getElementById("fcPos").textContent = "כרטיסייה " + (fcIndex + 1) + " / " + list.length;
+  const known = DATA.glossary.filter((_, i) => state.fcStatus[i] === "known").length;
+  const rev = DATA.glossary.length - known;
+  document.getElementById("fcKnownCount").textContent = "יודעת: " + known;
+  document.getElementById("fcReviewCount").textContent = "לחזרה: " + rev;
+}
+document.getElementById("fcStage").addEventListener("click", () => {
+  document.getElementById("fcCard").classList.toggle("flipped");
+});
+document.getElementById("fcNextBtn").addEventListener("click", () => { fcIndex++; renderFc(); });
+document.getElementById("fcPrevBtn").addEventListener("click", () => { fcIndex--; renderFc(); });
+document.getElementById("fcKnownBtn").addEventListener("click", () => {
+  const list = getVisibleFcIndices();
+  state.fcStatus[list[fcIndex]] = "known";
+  saveState();
+  fcIndex++;
+  renderFc();
+});
+document.getElementById("fcReviewBtn").addEventListener("click", () => {
+  const list = getVisibleFcIndices();
+  state.fcStatus[list[fcIndex]] = "review";
+  saveState();
+  fcIndex++;
+  renderFc();
+});
+document.getElementById("fcModeAll").addEventListener("click", () => {
+  fcMode = "all"; fcIndex = 0;
+  document.getElementById("fcModeAll").classList.add("active");
+  document.getElementById("fcModeReview").classList.remove("active");
+  renderFc();
+});
+document.getElementById("fcModeReview").addEventListener("click", () => {
+  fcMode = "review"; fcIndex = 0;
+  document.getElementById("fcModeReview").classList.add("active");
+  document.getElementById("fcModeAll").classList.remove("active");
+  renderFc();
+});
+document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+  for (let i = fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+  }
+  fcIndex = 0;
+  renderFc();
+});
+document.getElementById("fcResetBtn").addEventListener("click", () => {
+  state.fcStatus = {};
+  saveState();
+  fcIndex = 0;
+  renderFc();
+});
+
+// TAB 3: MCQ Quiz
+function renderQuiz() {
+  const container = document.getElementById("quizList");
+  container.innerHTML = "";
+  let answered = 0, correctCount = 0;
+  DATA.mcqs.forEach(q => {
+    const ans = state.quizAnswers[q.id];
+    if (ans) {
+      answered++;
+      if (ans === q.correct) correctCount++;
+    }
+  });
+  document.getElementById("quizScoreText").textContent =
+    "ענית על " + answered + "/" + DATA.mcqs.length + " • נכונות: " + correctCount +
+    (answered ? (" (" + Math.round((correctCount / answered) * 100) + "%)") : "");
+
+  DATA.mcqs.forEach(q => {
+    const chosen = state.quizAnswers[q.id];
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    const metaEl = document.createElement("div");
+    metaEl.className = "quiz-meta";
+    metaEl.textContent = "שאלה " + q.id + " • " + q.topic;
+    const qEl = document.createElement("p");
+    qEl.className = "quiz-q";
+    qEl.textContent = q.question;
+    card.appendChild(metaEl);
+    card.appendChild(qEl);
+
+    ["A", "B", "C", "D"].forEach(L => {
+      if (!q.options[L]) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      if (chosen) {
+        btn.disabled = true;
+        if (L === q.correct) btn.classList.add("correct");
+        else if (L === chosen) btn.classList.add("wrong");
+      }
+      btn.innerHTML = "<strong>" + HEB_L[L] + ".</strong> " + q.options[L];
+      btn.addEventListener("click", () => {
+        state.quizAnswers[q.id] = L;
+        saveState();
+        renderQuiz();
+      });
+      card.appendChild(btn);
+    });
+
+    if (chosen) {
+      const ok = chosen === q.correct;
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (ok ? "is-ok" : "is-bad");
+      const wn = ["A", "B", "C", "D"].filter(L => q.why_not && q.why_not[L]).map(L =>
+        "<li><strong>למה " + HEB_L[L] + " שגויה?</strong> " + q.why_not[L] + "</li>"
+      ).join("");
+      fb.innerHTML =
+        "<p><strong>" + (ok ? "✅ תשובה נכונה!" : ("❌ לא מדויק — התשובה הנכונה היא " + HEB_L[q.correct])) + "</strong></p>" +
+        "<p><strong>נימוק:</strong> " + q.explanation + "</p>" +
+        (wn ? ("<ul>" + wn + "</ul>") : "");
+      card.appendChild(fb);
+    }
+    container.appendChild(card);
+  });
+}
+document.getElementById("retryWrongBtn").addEventListener("click", () => {
+  const wrongIds = DATA.mcqs.filter(q => state.quizAnswers[q.id] && state.quizAnswers[q.id] !== q.correct).map(q => q.id);
+  if (!wrongIds.length) {
+    alert("אין כרגע שאלות שטעית בהן!");
+    return;
+  }
+  wrongIds.forEach(id => delete state.quizAnswers[id]);
+  saveState();
+  renderQuiz();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  state.quizAnswers = {};
+  saveState();
+  renderQuiz();
+});
+
+// TAB 4: Open Questions
+function renderOpenQs() {
+  const container = document.getElementById("openList");
+  container.innerHTML = "";
+  DATA.openQs.forEach(oq => {
+    const card = document.createElement("div");
+    card.className = "open-card";
+    const metaEl = document.createElement("div");
+    metaEl.className = "quiz-meta";
+    metaEl.textContent = "שאלה פתוחה " + oq.id + " • " + oq.type + " • " + oq.topic;
+    const qEl = document.createElement("p");
+    qEl.className = "quiz-q";
+    qEl.textContent = oq.question;
+    const ta = document.createElement("textarea");
+    ta.className = "open-textarea";
+    ta.placeholder = "כתבי כאן את הטיוטה שלך לפני בדיקה מול המחוון (נשמר אוטומטית)...";
+    ta.value = state.openDrafts[oq.id] || "";
+    ta.addEventListener("input", () => {
+      state.openDrafts[oq.id] = ta.value;
+      saveState();
+    });
+
+    const btnRow = document.createElement("div");
+    btnRow.className = "btn-row";
+    btnRow.style.justifyContent = "flex-start";
+    btnRow.style.marginTop = "4px";
+
+    const rubricBox = document.createElement("div");
+    rubricBox.className = "reveal-box rubric-panel";
+    rubricBox.innerHTML = "<strong>מחוון בודק — בדקי שכללת את כל הנקודות:</strong><div style='margin-top:8px;'>" +
+      oq.rubric.map(r => "<label class='rubric-check'><input type='checkbox'> <span>" + r + "</span></label>").join("") +
+      "</div>";
+
+    const modelBox = document.createElement("div");
+    modelBox.className = "reveal-box model-panel";
+    modelBox.innerHTML = "<strong>תשובה מופתית מלאה:</strong><div style='margin-top:8px;'>" + oq.modelAnswerHtml + "</div>";
+
+    const rubBtn = document.createElement("button");
+    rubBtn.type = "button";
+    rubBtn.className = "btn btn-warn";
+    rubBtn.textContent = "📋 מחוון בודק";
+    rubBtn.addEventListener("click", () => rubricBox.classList.toggle("open"));
+
+    const modBtn = document.createElement("button");
+    modBtn.type = "button";
+    modBtn.className = "btn btn-success";
+    modBtn.textContent = "✨ תשובה מופתית";
+    modBtn.addEventListener("click", () => modelBox.classList.toggle("open"));
+
+    btnRow.appendChild(rubBtn);
+    btnRow.appendChild(modBtn);
+    card.appendChild(metaEl);
+    card.appendChild(qEl);
+    card.appendChild(ta);
+    card.appendChild(btnRow);
+    card.appendChild(rubricBox);
+    card.appendChild(modelBox);
+    container.appendChild(card);
+  });
+}
+
+// Init
+applyPrefs();
+renderToc();
+renderFc();
+renderQuiz();
+renderOpenQs();
+
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
+</script>
+</body>
+</html>

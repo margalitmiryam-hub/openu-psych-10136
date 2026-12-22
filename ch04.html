@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="פסיכולוגיה 10136">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<title>חוברת אינטראקטיבית | פרק 04 — חישה ותפיסה</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a5f;
+    --primary-soft: #eff6ff;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --primary-soft: #1e3a5f;
+    --success: #34d399;
+    --success-bg: #064e3b;
+    --danger: #f87171;
+    --danger-bg: #7f1d1d;
+    --warn: #fbbf24;
+    --warn-bg: #78350f;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: "Noto Sans Hebrew", "Heebo", "Assistant", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.7;
+    direction: rtl;
+  }
+  button { touch-action: manipulation; font-family: inherit; }
+
+  /* Banner shown ONLY if JS is blocked (e.g. Google Drive Preview) */
+  .js-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border-bottom: 2px solid #f59e0b;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 100%);
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(15,23,42,0.18);
+  }
+  .topbar-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 10px 16px 0 16px;
+  }
+  .topbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  .brand { min-width: 0; flex: 1; }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand small {
+    display: block;
+    opacity: 0.88;
+    font-size: 0.78rem;
+  }
+  .controls {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    min-height: 36px;
+    padding: 4px 9px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.28); }
+
+  /* Desktop Tabs in Topbar */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: transparent;
+    color: rgba(255,255,255,0.84);
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 10px 14px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    color: #fff;
+    border-bottom-color: #fde047;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px 8px 0 0;
+  }
+  .badge-count {
+    background: rgba(255,255,255,0.22);
+    padding: 1px 6px;
+    border-radius: 99px;
+    font-size: 0.76rem;
+    margin-right: 4px;
+  }
+
+  /* Mobile Bottom Nav Bar */
+  .mobile-nav {
+    display: none;
+  }
+
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 18px 16px 70px 16px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Tab 1: Study layout */
+  .study-grid {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 104px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    max-height: calc(100vh - 124px);
+    overflow-y: auto;
+  }
+  .toc-details > summary {
+    list-style: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 0;
+  }
+  .toc-details > summary::-webkit-details-marker { display: none; }
+  .progress-wrap { margin: 8px 0 10px 0; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #2563eb);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .toc-ul { list-style: none; padding: 0; margin: 0; }
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+  .toc-item:hover { background: var(--surface-2); }
+  .toc-item.lvl3 { padding-right: 18px; font-size: 0.82rem; color: var(--muted); }
+  .toc-item a { color: inherit; text-decoration: none; flex: 1; }
+  .toc-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
+  .toc-item.done a { text-decoration: line-through; opacity: 0.65; }
+
+  .study-main {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-input {
+    flex: 1 1 220px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.94rem;
+  }
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    min-height: 36px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .id-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .id-item {
+    background: var(--surface-2);
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 0.88rem;
+  }
+  .id-item strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+  }
+
+  .study-content { min-width: 0; overflow-wrap: break-word; }
+  .study-content h2 {
+    font-size: 1.38rem;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 6px;
+    margin: 26px 0 12px 0;
+  }
+  .study-content h3 {
+    font-size: 1.14rem;
+    color: var(--primary);
+    margin: 20px 0 8px 0;
+  }
+  .study-content h4 { font-size: 1.02rem; margin: 16px 0 6px 0; }
+  .study-content ul, .study-content ol { padding-right: 20px; }
+  .study-content li { margin-bottom: 6px; }
+  .quote-box {
+    background: var(--surface-2);
+    border-right: 4px solid var(--muted);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-style: italic;
+    margin: 14px 0;
+  }
+  .diagram-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    white-space: pre-wrap;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .callout {
+    background: var(--c-bg);
+    border: 1px solid var(--border);
+    border-right: 5px solid var(--c-border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin: 16px 0;
+  }
+  [data-theme="dark"] .callout { background: var(--surface-2); }
+  .callout-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(128,128,128,0.2);
+  }
+  .callout-badge {
+    background: var(--c-border);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .callout-title { font-weight: 700; color: var(--c-title); }
+  [data-theme="dark"] .callout-title { color: var(--text); }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: right;
+    border-bottom: 1px solid #1e3a5f;
+  }
+  td {
+    padding: 8px 10px;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    vertical-align: top;
+  }
+  td:last-child { border-left: none; }
+  tbody tr:nth-child(even) { background: var(--surface-2); }
+  .scroll-hint {
+    display: none;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .hidden-by-filter { display: none !important; }
+
+  /* Tab 2: Flashcards (CSS Grid auto-height — never clips text on mobile!) */
+  .fc-wrap { max-width: 680px; margin: 0 auto; text-align: center; }
+  .fc-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .fc-stage { perspective: 1000px; margin: 14px 0; cursor: pointer; }
+  .fc-card {
+    display: grid;
+    transition: transform 0.4s;
+    transform-style: preserve-3d;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    grid-area: 1 / 1;
+    min-height: 240px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .fc-term-he { font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+  .fc-term-en { font-size: 1rem; color: var(--muted); direction: ltr; }
+  .fc-hint { margin-top: 18px; font-size: 0.84rem; color: var(--muted); }
+  .fc-def { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+  .fc-cue {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.88rem;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn {
+    min-height: 44px;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+  .btn-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+
+  /* Tab 3: MCQ Quiz */
+  .quiz-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .quiz-meta { font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+  .quiz-q { font-weight: 700; font-size: 1rem; margin: 0 0 12px 0; }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    text-align: right;
+    background: var(--bg);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+  .opt-btn.correct { background: var(--success-bg); border-color: var(--success); font-weight: 700; }
+  .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border-right: 4px solid var(--primary);
+    font-size: 0.91rem;
+  }
+  .feedback.is-ok { border-right-color: var(--success); }
+  .feedback.is-bad { border-right-color: var(--danger); }
+
+  /* Tab 4: Open Questions */
+  .open-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: 5px solid #7c3aed;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .open-textarea {
+    width: 100%;
+    min-height: 110px;
+    margin: 10px 0;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .reveal-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .reveal-box.open { display: block; }
+  .rubric-panel { background: var(--warn-bg); }
+  .model-panel { background: var(--success-bg); }
+  .rubric-check { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 7px; font-size: 0.92rem; }
+  .rubric-check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+
+  /* Mobile Responsive Rules (<= 820px) */
+  @media (max-width: 820px) {
+    .topbar-inner { padding: 8px 12px; }
+    .topbar-row { padding-bottom: 0; }
+    .tabs { display: none; }
+    .mobile-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+      box-shadow: 0 -2px 12px rgba(15,23,42,0.1);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .mnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 4px 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mnav-btn .mnav-ico { font-size: 1.2rem; line-height: 1.1; }
+    .mnav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .container { padding: 12px 10px 84px 10px; }
+    .study-grid { grid-template-columns: 1fr; gap: 12px; }
+    .sidebar {
+      position: static;
+      max-height: none;
+      padding: 10px 12px;
+    }
+    .study-main { padding: 14px 13px; border-radius: 12px; }
+    .chip-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: 100%;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .scroll-hint { display: block; }
+    .fc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .fc-actions .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="js-warning" id="jsWarning">
+  <strong>⚠️ שמת לב שהכפתורים לא לחיצים?</strong> התצוגה המקדימה של Google Drive חוסמת הרצת JavaScript מטעמי אבטחה. כדי להשתמש בכרטיסיות, בבוחן ובחיפוש — פתחי את החוברת דרך <strong>הקישור החי בדפדפן</strong> או הורידי את הקובץ ופתחי אותו ישירות בכרום/ספארי.
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <div class="brand">
+        <small>מבוא לפסיכולוגיה (10136) • חוברת אינטראקטיבית</small>
+        <h1>פרק 04 — חישה ותפיסה</h1>
+      </div>
+      <div class="controls">
+        <a href="./index.html" class="icon-btn" style="text-decoration:none;display:inline-flex;align-items:center;" title="חזרה לכל הפרקים">🏠 פרקים</a>
+        <button class="icon-btn" id="fontDownBtn" aria-label="הקטנת גופן">א-</button>
+        <button class="icon-btn" id="fontUpBtn" aria-label="הגדלת גופן">א+</button>
+        <button class="icon-btn" id="themeBtn" aria-label="מצב כהה">🌙</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="study">📖 לימוד מעמיק</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 כרטיסיות <span class="badge-count">34</span></button>
+      <button class="tab-btn" data-tab="quiz">✅ בוחן <span class="badge-count">14</span></button>
+      <button class="tab-btn" data-tab="open">✍️ שאלות פתוחות <span class="badge-count">4</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: STUDY -->
+  <section class="tab-panel active" id="tab-study">
+    <div class="study-grid">
+      <aside class="sidebar">
+        <details class="toc-details" id="tocDetails" open>
+          <summary>
+            <span>📑 תוכן עניינים והתקדמות</span>
+            <span id="progPct">0%</span>
+          </summary>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+          </div>
+          <ul class="toc-ul" id="tocList"></ul>
+        </details>
+      </aside>
+      <article class="study-main">
+        <div class="id-grid">
+          <div class="id-item"><strong>עמודי חובה בספר</strong>כרך א', פרק 4: עמ' 149–163 וכן עמ' 192–211</div>
+          <div class="id-item"><strong>מדריך למידה ומצגת</strong>מדריך למידה: עמ' 51–60 • מצגת פרק 4 (40 שקפים)</div>
+          <div class="id-item"><strong>למידה עצמית (חובה!)</strong>שני נושאים מוגדרים במצגת כלמידה עצמית ונכללים במלואם בחומר החובה לבחינה: (1) סעיף 4.3.2 — עקרונות ההקבצה התפיסתית של פסיכולוגיית הגשטאלט (דמות ורקע, סמיכות, דמיון, המשכיות טובה, סגירות וגורל משותף, עמ' 195–197); (2) סעיף 4.3.4 — רמזי תמונה לתפיסת מרחק (הסתרה/חסימה, גודל יחסי, פרספקטיבה קווית ואילוזיית פונזו, ודחיסות המרקם, עמ' 202–203 — למידה עצמית ותרגול בכיתה).</div>
+          <div class="id-item"><strong>מה ירד מהבחינה</strong>שימי לב היטב לגבולות החומר! ירדו מחומר הלימוד ולא נכללים בבחינה: (1) עמ' 164–191 בספר הקורס — האנטומיה והפיזיולוגיה של מערכת הראייה (העין, קנים ומדוכים, ראיית צבע), השמיעה (האוזן, השבלול, תיאוריית המקום והתדירות) והחושים האחרים (ריח, טעם, מגע, שיווי משקל, קינסתזיה וכאב); (2) המונחים 'גירוי קרוב' (proximal stimulus) ו'גירוי רחוק' (distal stimulus) בעמ' 150–152 — צוינו במפורש במצגת הקורס (שקף 2) כחומר שירד.</div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" class="search-input" id="studySearch" placeholder="חיפוש בפרק (למשל: אינטרוספקציה, ניבוי, פרויד)...">
+          <div class="chip-row" id="filterChips">
+            <button class="chip active" data-filter="all">הכול</button>
+            <button class="chip" data-filter="definition">📘 הגדרות</button>
+            <button class="chip" data-filter="exam-focus">⚠️ מוקשים</button>
+            <button class="chip" data-filter="experiment">🔬 מחקרים</button>
+            <button class="chip" data-filter="study-guide">🧭 מדריך למידה</button>
+          </div>
+        </div>
+
+        <div class="study-content" id="studyContent">
+          <h2 id="sec-1">מבוא ומפת הפרק: איך המוח בונה עולם שלם מתוך חלל חשוך ודומם?</h2>
+<p>המוח האנושי כלוא בתוך החלל החשוך והדומם של הגולגולת — לא חודרת אליו אף קרן אור, לא מגיע אליו אף גל קול, והוא אינו נוגע ישירות בשום חפץ. ובכל זאת, בתוך החושך והשקט הללו אנו חוות את הצבעים העזים בציוריו של ון-גוך, את המקצב של מוזיקת רוק'נרול, את טעמו המרענן של פלח אבטיח ביום חם, את המגע הרך של נשיקת ילד ואת ניחוחם של פרחי בר באביב (ספר עמ' 149).</p>
+<p>תהליכי ה<strong>חישה והתפיסה</strong> הם הגשר שמחבר בין המציאות הפיזיקלית שסביבנו לבין החוויה המנטלית, הרגש וההתנהגות שלנו. הספר (עמ' 149) מציין שהם משרתים <strong>פונקציה כפולה</strong>:</p>
+<ol>
+<li><strong>הישרדות (Survival):</strong> לאסוף מידע מהימן על הסביבה כדי למצוא מזון ומחסה, לבנות קשרים חברתיים, לקבל אותות אזהרה בעת סכנה ולפעול במהירות כדי להדוף סיכונים.</li>
+<li><strong>חושניות (Sensuality):</strong> היכולת להפיק הנאה וסיפוק מן החושים — ממראות, קולות, מגעים, טעמים וריחות נעימים.</li>
+</ol>
+<p>מדריך הלמידה (עמ' 51) ממחיש זאת בדוגמה חיה: דמייני שאת יוצאת לרחוב שטוף גירויים — מכוניות, אורות, עוברים ושבים — ופתאום את רואה שכל האנשים ברחוב מתחילים לרוץ בבת אחת ימינה. מה תרגישי ומה תעשי? אם תפרשי את המראה כבריחה מסכנה, תחושי פחד ואולי תצטרפי למנוסה; אך אם תביני שאת עדה למרוץ שכונתי, תחייכי ותעודדי את הרצים מהצד! אותו קלט פיזיקלי בדיוק מוביל לרגש ולהתנהגות הפוכים לחלוטין — משום ש<strong>המשמעות שאנו מייחסות למידע החושי היא שקובעת את חווייתנו ואת פעולתנו</strong>.</p>
+<p>במדריך זה נכסה לעומק את ארבעת חלקי הפרק לפי סדר מדריך הלמידה (עמ' 51–60), בשילוב מלא של ספר הקורס (עמ' 149–163 ו-192–211) ומצגת המפגש (40 שקפים):</p>
+<ol>
+<li><strong>תפיסה: חישה, ארגון, זיהוי והיכר + דו-משמעות ואילוזיות</strong> (סעיף 4.1, עמ' 149–156).</li>
+<li><strong>הכרת העולם דרך מערכת החושים: פסיכופיזיקה, תיאוריית גילוי האותות, חוק ובר והתמרה</strong> (סעיף 4.2, עמ' 156–163).</li>
+<li><strong>תהליכי ארגון התפיסה: קשב, עקרונות הגשטאלט (למידה עצמית), אינטגרציה של מרחב-זמן-תנועה, תפיסת מרחב ורמזי תמונה (למידה עצמית), וקביעויות תפיסה</strong> (סעיף 4.3, עמ' 192–206).</li>
+<li><strong>תהליכי זיהוי והיכר: עיבוד מלמטה-למעלה מול מלמעלה-למטה, שחזור פונמי, הקשר ומערכים, וטבלת המיפוי הרשמית של הפרק</strong> (סעיף 4.4, עמ' 207–211).</li>
+</ol>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>גבולות החומר בפרק 04 — אל תבזבזי זמן על מה שירד, ואל תפספסי למידה עצמית!</span></div><div class='callout-body'><p>לפרק 4 יש חלוקת היקף ייחודית שחשוב מאוד להכיר לפני שמתחילות ללמוד:</p>
+<ul>
+<li><strong>ירד מהחומר (לא נבחנים על זה!):</strong></li>
+</ul>
+<ol>
+<li><strong>עמ' 164–191 בספר הקורס</strong> — כל פרקי האנטומיה של החושים (מבנה העין, קנים ומדוכים, תיאוריית הצבע הטריכרומטית והתהליך המנוגד, מבנה האוזן, שבלול, תיאוריית המקום ותיאוריית התדירות, וכן פירוט האנטומיה של ריח, טעם, עור, שיווי משקל, קינסתזיה וכאב). במדריך הלמידה יש קפיצה ישירה מעמ' 163 לעמ' 192!</li>
+<li><strong>המונחים "גירוי קרוב" ו"גירוי רחוק"</strong> (עמ' 150–152) — צוינו במפורש במצגת (שקף 2) כנושא שירד מחומר הלימוד. אין צורך לשנן אותם (למרות שהם מופיעים בטקסט המקורי של הספר).</li>
+</ol>
+<ul>
+<li><strong>למידה עצמית חובה (נכלל בבחינה במלואו!):</strong></li>
+</ul>
+<ol>
+<li><strong>סעיף 4.3.2 — עקרונות ההקבצה התפיסתית (גשטאלט)</strong> (דמות ורקע + 5 עקרונות ההקבצה, עמ' 195–197).</li>
+<li><strong>סעיף 4.3.4 — רמזי תמונה לתפיסת מרחב</strong> (הסתרה/חסימה, גודל יחסי, פרספקטיבה קווית + אילוזיית פונזו, דחיסות המרקם, עמ' 202–203).</li>
+</ol></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>שתי מיומנויות הלמידה של פרק 04 ממדריך הלמידה (עמ' 53 ו-55)</span></div><div class='callout-body'><ol>
+<li><strong>הדגמה באמצעות תרשים (מדריך עמ' 53):</strong> בפרק 3 השתמשנו בתרשימים כדי לסכם. בפרק 4, התרשימים בספר (כמו תרשים 4.2, 4.3, 4.6, 4.7, 4.8, 4.25, 4.26, 4.28, 4.35, 4.39) משמשים ל<strong>הדגמת תופעות, ניסויים ותיאוריות</strong>. מדריך הלמידה מבקש: ודאי שאת מבינה מה מודגם בכל תרשים ברמה כזו שתוכלי להראות אותו לחברה ולהסביר לה בעל-פה את המונח, הניסוי או התיאוריה המוצגים בו.</li>
+<li><strong>כיצד מסבירים מונח? (מדריך עמ' 55):</strong> עלייך ללמוד רק את המונחים המופיעים במדריך ובעמודי הספר שהמדריך מפנה אליהם (בשולי הדף). מומלץ לבנות מילון על גבי כרטיסיות: מצד אחד שם המונח, ומהצד השני הגדרה במילים שלך + דוגמה משלך. <strong>שימי לב:</strong> אין חובה לשנן את המונחים באנגלית, אך הכרתם מסייעת מאוד להבין ולזכור (כמו <code>Top-Down</code> / <code>Bottom-Up</code>, <code>JND</code>, <code>SDT</code>).</li>
+</ol></div></div>
+<hr class='divider'>
+<h2 id="sec-2">4.1 תפיסה: חישה, ארגון, זיהוי והיכר</h2>
+<h3 id="sec-3">4.1.1 שלושת שלבי התפיסה ומושג המִתפס (עמ' 149–152; מדריך עמ' 51–52; שקפים 5–7)</h3>
+<p>בחיי היומיום נדמה לנו שהתפיסה מתרחשת באופן מיידי וללא שום מאמץ — אנו פוקחות עיניים ו"פשוט רואות" חדר, חברים או תפוח. הספר (עמ' 150) מכנה זאת <strong>"אשליית הקלות"</strong>: מאחורי הקלעים מתבצעת עבודה מנטלית וחישובית מתוחכמת, מהירה ולרוב בלתי-מודעת, שניתן להבין בצורה הטובה ביותר באמצעות חלוקה ל<strong>שלושה שלבים</strong> עוקבים הפועלים גם ביחסי גומלין דו-כיווניים.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>תפיסה, מִתפס ושלושת שלבי התפיסה | Perception, Percept &amp; Stages</span></div><div class='callout-body'><ul>
+<li><strong>תפיסה (Perception):</strong> התהליך הכולל של הכרת העצמים וההתרחשויות בסביבה — לחוש אותם, לארגן אותם, להבינם, לזהותם, לקרוא להם בשמות ולהתכונן להגיב עליהם (ספר עמ' 149).</li>
+<li><strong>מִתפס (Percept):</strong> מה שנתפס בפועל — התופעה, הייצוג הפנימי או ההתנסות שהיא <strong>התוצאה</strong> של תהליך התפיסה (עמ' 149).</li>
+<li><strong>שלב 1 — חישה (Sensation):</strong> התהליך שבו בעקבות גרייה פיזיקלית של <strong>קולטני חישה</strong> (בעיניים, באוזניים או באיברים אחרים) נוצרים <strong>דחפים עצביים</strong>, שבעקבותיהם חווים מצבים בתוך הגוף או מחוצה לו (או נעשים מודעים להם). בשלב זה נקלטות "העובדות הבסיסיות" בלבד — מאפיינים ראשוניים כמו קווים, פינות, כתמי צבע, מתיקות או עסיסיות (עמ' 149, שקף 5).</li>
+<li><strong>שלב 2 — ארגון התפיסה (Perceptual Organization):</strong> השלב שבו מאוחדים ומתחברים (סינתזה/אינטגרציה) מאפיינים חישתיים פשוטים (צבעים, גבולות, קווים) לכדי <strong>ייצוג פנימי שלם ומאורגן (מִתפס)</strong> של עצם בסביבה. בשלב זה נוצרים אומדנים של גודל, צורה, תנועתיות, מרחק וכיוון — תוך מיזוג העדויות העכשוויות מהחושים עם ידע קודם והקשר תפיסתי (עמ' 150, שקף 5).</li>
+<li><strong>שלב 3 — זיהוי והיכר (Identification &amp; Recognition):</strong> השלב שבו המתפסים <strong>מקבלים משמעות</strong> באמצעות תהליכים קוגניטיביים גבוהים יותר (תיאוריות, זיכרונות, ערכים, אמונות ועמדות).<ul><li><strong>זיהוי (Identification):</strong> עונה על השאלה <strong><em>"מהו עצם זה?"</em></strong> (לדעת את שמו ולקטגוריה שאליה הוא שייך — למשל "תפוח", "תמונה", "כדור בייסבול", "חבר").</li><li><strong>היכר (Recognition):</strong> עונה על השאלה <strong><em>"מה תפקידו של העצם וכיצד ראוי להגיב אליו?"</em></strong> (למשל "אפשר לאכול אותו", "אפשר לזרוק אותו", "לקדם את פניו בחיבוק").</li></ul></li>
+</ul></div></div>
+<p>שימי לב כיצד שלושת השלבים באים לידי ביטוי בשתי הדוגמאות המרכזיות שבמצגת (שקפים 6–7) ובספר (עמ' 152, תרשים 4.2):</p>
+<div class='table-wrap'><table><thead><tr><th>שלב בתהליך התפיסה</th><th>השאלה המרכזית בשלב</th><th>מה מתרחש במערכת?</th><th>דוגמת התפוח (מצגת שקף 6)</th><th>דוגמת התמונה על הקיר (תרשים 4.2, שקף 7)</th></tr></thead><tbody><tr><td><strong>1. חישה (Sensation)</strong></td><td>אילו פיסות קלט פיזיקלי מגיעות לקולטנים?</td><td>גרייה סביבתית מותמרת לדחפים עצביים; חילוץ תכונות גולמיות בלבד.</td><td>עגול, אדום-ירוק, מתוק, עסיסי.</td><td>בבואה דו-ממדית על הרשתית: רק קטעי חישה של קווים ופינות היוצרים טרפז.</td></tr><tr><td><strong>2. ארגון התפיסה (Perceptual Organization)</strong></td><td><strong><em>"כיצד נראה העצם?"</em></strong></td><td>סינון (קשב), הקבצה, הפרדת דמות מרקע, חישוב עומק, קביעות גודל וצורה.</td><td>עצם תלת-ממדי עגול, שלם ומופרד מהשולחן.</td><td>הטרפז מאורגן כ<strong>מלבן</strong> תלת-ממדי שצלעותיו שוות והוא <strong>מתרחק מאיתנו</strong> על הקיר.</td></tr><tr><td><strong>3. זיהוי והיכר (Identification &amp; Recognition)</strong></td><td>זיהוי: <strong><em>"מהו עצם זה?"</em></strong> • היכר: <strong><em>"מה תפקידו?"</em></strong></td><td>התאמת המִתפס לזיכרון, לשפה, לידע ולציפיות כדי להקנות משמעות ופעולה.</td><td>"זה <strong>תפוח</strong> (זיהוי) — הוא טעים וראוי למאכל (היכר)".</td><td>העצם המלבני מזוהה כשייך לקטגוריית <strong>"תמונה"</strong> (זיהוי) שנועדה להתבוננות וקישוט (היכר).</td></tr></tbody></table></div>
+<pre class='diagram-box'>[גרייה סביבתית]
+      ↓
+[1. חישה (Sensation)] — קליטת תכונות פיזיקליות ראשוניות והתמרה לדחפים עצביים
+      ↓
+[2. ארגון התפיסה (Perceptual Organization)] — קשב, הקבצה, עומק, תנועה וקביעויות
+      ↓
+[3. זיהוי והיכר (Identification &amp; Recognition)] — מתן שם, קטגוריה ומשמעות (&quot;מהו?&quot; ו&quot;מה תפקידו?&quot;)
+      ↓
+[תהליכים מנטליים גבוהים] — ידע, זיכרון, שפה, ציפיות, אמונות ומניעים
+      ↕
+• מלמטה-למעלה (Bottom-Up): מונע ע&quot;י נתונים פיזיקליים (מהסביבה ↑ אל המוח)
+• מלמעלה-למטה (Top-Down): מונע ע&quot;י מושגים וציפיות (מהידע והזיכרון ↓ אל החישה והארגון)</pre>
+<p><strong>החצים הדו-כיווניים בתרשים 4.2 (מדריך עמ' 52):</strong> מדריך הלמידה מפנה את תשומת לבך במפורש לשני החצים שבצדו הימני של תרשים 4.2 — חץ אחד עולה כלפי מעלה וחץ אחד יורד כלפי מטה:</p>
+<ul>
+<li><strong>מסלול מלמטה-למעלה (Bottom-Up):</strong> מתחיל "מלמטה" — מתהליך החישה והתכונות הפיזיקליות של הגירוי בסביבה — ועולה כלפי מעלה אל הארגון ואל התהליכים הקוגניטיביים הגבוהים (זיהוי והיכר).</li>
+<li><strong>מסלול מלמעלה-למטה (Top-Down):</strong> מתחיל "מלמעלה" — מתהליכים קוגניטיביים גבוהים כמו ידע קודם, זיכרון, ציפיות, אמונות והקשר — ויורד למטה כדי לכוון ולהשפיע על ארגון התפיסה ואפילו על תהליכי החישה עצמם. (בסעיף 4.4 נעמיק בהבחנה זו ונמפה את כל מונחי הפרק לשני המסלולים!).</li>
+</ul>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>חיבור הכרחי לפרק 3 — שאלה 3 במדריך הלמידה (עמ' 52): התהליך העצבי מאחורי שלבי התפיסה</span></div><div class='callout-body'><p>במדריך הלמידה (עמ' 52, שאלה 3) תתבקשי להוסיף לתרשים שלבי התפיסה (תרשים 1) את <strong>המסלול העצבי</strong> שלמדנו בפרק 3, תוך שילוב כל המונחים הבאים: <em>נוירוני חישה, אינטרנוירונים, מוח השדרה, תלמוס, אונות החישה במוח (אונת העורף לראייה, אונת הרקה לשמיעה), וקורטקס סומטו-סנסורי</em>.</p>
+<pre class='diagram-box'>[גירוי פיזיקלי בסביבה] (אור / קול / מגע)
+      ↓  (שלב החישה — התמרה בקולטני החישה)
+[נוירוני חישה (Sensory Neurons)] — קולטים מידע מאיברי החוש ומוליכים אותו פנימה
+      ↓
+[מוח השדרה ואינטרנוירונים (Spinal Cord &amp; Interneurons)] — מקשרים ומעבירים מעלה מידע חושי מהגוף
+      ↓
+[התלמוס (Thalamus)] — &quot;תחנת הממסר המרכזית&quot; המנתבת את כל החושים (פרט לריח!)
+      ↓  (שלב ארגון התפיסה — חילוץ מאפיינים ראשוניים וארגונם)
+[אונות החישה בקליפת המוח]:
+  • אונת העורף (Occipital) — עיבוד ראייה
+  • אונת הרקה (Temporal) — עיבוד שמיעה
+  • קורטקס סומטו-סנסורי (באונה הקודקודית) — עיבוד מגע וגוף
+      ↓  (שלב הזיהוי וההיכר — הקניית משמעות)
+[קורטקס אסוציאטיבי ותהליכים מנטליים גבוהים: זיכרון, שפה, ציפיות]</pre>
+<p>זכרי תמיד את הקשר בין הפרקים: <strong>פרק 3</strong> ענה על שאלת <em>"איך המידע עובר כחשמל במוח?"</em>, ואילו <strong>פרק 4</strong> עונה על שאלת <em>"איך המוח מסנן, מארגן ומפרש את האותות הללו לעולם בעל משמעות?"</em>.</p></div></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>מוקשי מבחן בסעיף 4.1: זיהוי מול היכר, וגבולות החומר (גירוי קרוב/רחוק)</span></div><div class='callout-body'><ol>
+<li><strong>אל תתבלבלי בין "זיהוי" ל"היכר"!</strong> שניהם שייכים לשלב השלישי, אך הספר (עמ' 150) מבדיל ביניהם בעדינות: בשלב ארגון התפיסה שואלים <em>"כיצד נראה העצם?"</em>; ב<strong>זיהוי</strong> שואלים <em>"מהו עצם זה?"</em> (שם וקטגוריה); וב<strong>היכר</strong> שואלים <em>"מה תפקידו של העצם ואיך להגיב אליו?"</em>.</li>
+<li><strong>אל תלמדי את המונחים "גירוי קרוב" ו"גירוי רחוק" כחומר חובה:</strong> הם מופיעים בעמ' 150–152 בספר (ובכמה אזכורים בהמשך הספר, למשל בעמ' 204), אך במצגת (שקף 2) נכתב במפורש <strong>"גירוי קרוב, גירוי רחוק — ירד מחומר הלימוד"</strong>. מספיק שתביני את הרעיון האינטואיטיבי שמופיע בשקף 7 ובשקף 35: יש פער בין <strong>העצם הממשי התלת-ממדי בסביבה</strong> לבין <strong>הבבואה הדו-ממדית המשתנה שלו על הרשתית</strong>.</li>
+</ol></div></div>
+<hr class='divider'>
+<h3 id="sec-4">4.1.2 מציאות, דו-משמעות ואילוזיות (עמ' 153–156; מדריך עמ' 52–53; שקפים 8–13)</h3>
+<p>אם המציאות החיצונית הייתה "מועתקת" למוח כמו צילום מדויק, לעולם לא היינו טועות במה שאנו רואות. העובדה שקיים פער בין המציאות הפיזיקלית לבין הייצוג שלה במוח נחשפת באופן המובהק ביותר בשתי תופעות מרתקות: <strong>דו-משמעות</strong> ו<strong>אילוזיות</strong>.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>דו-משמעות ואילוזיה | Ambiguity &amp; Illusion</span></div><div class='callout-body'><ul>
+<li><strong>דו-משמעות (Ambiguity):</strong> תכונה של עצמים או גירויים נתפסים שיכולה להיות להם <strong>יותר מפרשנות תפיסתית אחת</strong> (ספר עמ' 153, שקף 8). אותו קלט חושי יחיד ברמת החישה יכול להוביל לפרשנויות שונות ברמת ארגון התפיסה או ברמת הזיהוי וההיכר.</li>
+<li><strong>אילוזיה (Illusion):</strong> התנסות בדפוס של גירוי באופן <strong>מוטעה בעליל</strong>, ש<strong>שותפים לו בני אדם אחרים</strong> הנמצאים באותו מצב תפיסתי (ספר עמ' 155, שקף 13). מקור המילה בלטינית <code>illudere</code> — "להתל ב...".</li>
+</ul></div></div>
+<h4 id="sec-5">א. צלילה לעומק: דו-משמעות תפיסתית (עמ' 153–154; מדריך עמ' 53)</h4>
+<p>כשאת מתבוננת בגירוי דו-משמעי, אפשר לפרש אותו בשני אופנים חד-משמעיים שאינם מתיישבים זה עם זה בו-זמנית — כלומר, <strong>אי-אפשר לחוות את שתי הפרשנויות בעת ובעונה אחת</strong>. הספר (עמ' 153–154, תרשים 4.3) מציג <strong>הבחנה חשובה מאוד למבחן</strong> בין שני סוגי דו-משמעות המתרחשים בשלבים שונים של תהליך התפיסה:</p>
+<div class='table-wrap'><table><thead><tr><th>דוגמה מהספר (תרשים 4.3 ו-4.4)</th><th>באיזה שלב של התפיסה מתרחשת הדו-משמעות?</th><th>מה קורה בתפיסה?</th></tr></thead><tbody><tr><td><strong>קוביית נקר (Necker Cube)</strong> <em>(על שם לואי אלברט נקר, 1786–1861)</em></td><td><strong>שלב ארגון התפיסה</strong></td><td>אותו איור של קווים נתפס כשתי <strong>צורות ארגון פיזיקליות שונות במרחב התלת-ממדי</strong>: קובייה חלולה הנמצאת <strong>מתחתינו</strong> ופונה שמאלה, או קובייה הנמצאת <strong>מעלינו</strong> ופונה ימינה.</td></tr><tr><td><strong>ברווז או ארנב (Duck / Rabbit)</strong></td><td><strong>שלב הזיהוי וההיכר</strong></td><td>בשתי הפרשנויות הגירוי נתפס כ<strong>אותה צורה פיזית בדיוק</strong>! הדו-משמעות מתעוררת רק כשמנסות לקבוע <strong>מהו העצם וכיצד לסווג אותו</strong> (מקור של ברווז או אוזניים של ארנב).</td></tr><tr><td><strong>ציורו של סלוואדור דאלי</strong> <em>"שוק עבדים עם אנדרטת הראש החבויה של וולטר"</em> (תרשים 4.4)</td><td><strong>דו-משמעות מורכבת (ארגון מחדש + פירוש מחדש)</strong></td><td>השמים הלבנים מתחת לקשת הם מצחו ושערו של וולטר, והחלקים הלבנים בשמלות שתי הגבירות הם לחייו, אפו וסנטרו. מרגע שמצליחים לראות את וולטר פעם אחת — קשה שלא לראות אותו שוב!</td></tr><tr><td><strong>דו-משמעות בשפה</strong> (מצגת שקף 12)</td><td><strong>שלב הזיהוי וההיכר (משמעות)</strong></td><td>מילה או משפט בעלי שתי משמעויות אפשריות (כמו <em>"שקלתי הרבה לפני שהחלטתי לעשות דיאטה"</em> — התלבטתי מול משקל גוף; או <em>"המזגן לא מקרר"</em> בשקף 38–39).</td></tr></tbody></table></div>
+<p><strong>שאלה קריטית ממדריך הלמידה (עמ' 53): מדוע בצפייה ראשונה בגירוי דו-משמעי אנו רואות רק פירוש אחד בלבד?</strong> מדריך הלמידה מקדיש לפסקה זו דגש מיוחד ("שימו לב!"):</p>
+<ol>
+<li>כשאנו מתבוננות לראשונה בגירוי דו-משמעי, נבחין ב<strong>פירוש אחד בלבד</strong> — בהתאם לתכונות הבולטות של הגירוי (<strong>מלמטה-למעלה</strong>) או בהתאם לידע הקודם ולציפיות שלנו (<strong>מלמעלה-למטה</strong>).</li>
+<li><strong>מדוע?</strong> המערכת התפיסתית <strong>מייצבת את העולם התפיסתי</strong> וממירה אי-ודאות בפירוש ברור אחד. ייצוב זה <strong>חוסך אנרגיה</strong> ובעל <strong>יתרון הישרדותי</strong> מובהק: קל ובטוח יותר להגיב במהירות לגירוי חד-משמעי וברור (למשל "זה נמר, לברוח!") מאשר להתלבט בין שתי פרשנויות.</li>
+<li><strong>מתי נראה את הפירוש השני?</strong> רק כאשר מסבים את תשומת לבנו לכך שהגירוי דו-משמעי או מכוונים אותנו לפירוש הנוסף — <strong>תהליך מלמעלה-למטה</strong>. מרגע שהבחנו בשני הפירושים, אין עוד קושי לראותם והתפיסה נעה הלוך ושוב ביניהם (<strong>חוסר יציבות תפיסתית</strong> — תכונה בולטת של גירויים דו-משמעיים).</li>
+</ol>
+<h4 id="sec-6">ב. צלילה לעומק: אילוזיות — אילוזיה מול הזיה ואילוזיות ביומיום (עמ' 155–156)</h4>
+<p>באילוזיה, להבדיל מדו-משמעות, התפיסה שלנו פשוט <strong>מוטעית בעליל</strong> — למשל שני קווים שווים לגמרי באורכם נראים שונים באורכם (כמו ב<strong>אילוזיית מולר-לייר</strong> או ב<strong>אשליית הכובע</strong>), שני עיגולים מרכזיים זהים נראים בגודל שונה בגלל העיגולים שמקיפים אותם (<strong>אילוזיית אבינגהאוס</strong>), קו אלכסוני ישר מאחורי פס נראה שבור (<strong>אילוזיית פוגנדורף</strong>), או קווים מקבילים נראים עקומים בגלל קווים אלכסוניים חוצים (<strong>אילוזיית זולנר</strong> — כל חמש האילוזיות מוצגות בתרשים 4.5, עמ' 155).</p>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>הבחנה קריטית למבחן (ספר עמ' 155): אילוזיה מול הזיה, וכל החושים!</span></div><div class='callout-body'><ol>
+<li><strong>אילוזיה (Illusion) מול הזיה (Hallucination):</strong><ul><li><strong>אילוזיה</strong> היא עיוות תפיסתי ש<strong>רוב בני האדם חווים יחד באותו מצב תפיסתי</strong>, משום שהפיזיולוגיה של מערכות החישה שלנו דומה וכך גם ההנחות שלנו על העולם. יש לה תמיד <strong>גירוי חיצוני ממשי</strong> שמתפרש בצורה מוטעית.</li><li><strong>הזיה</strong> (שנפגוש גם בפרק 5) היא עיוות תפיסה <strong>חריג ופרטי</strong>, שאנשים חווים במצבים פיזיים או מנטליים בלתי-רגילים, ו<strong>אינו משותף לכול</strong> (לרוב ללא גירוי חיצוני תואם).</li></ul></li>
+<li><strong>אילוזיות אינן רק חזותיות!</strong> אמנם קל להדגים אילוזיות בציור, אך הספר (עמ' 155) מדגיש במפורש שאילוזיות מתקיימות בכל ה<strong>אפנויות החושיות (Modalities — מערכות חושיות)</strong>: גם ב<strong>שמיעה</strong>, ב<strong>טעם</strong> וב<strong>מגע</strong>!</li>
+</ol></div></div>
+<p><strong>מדוע פסיכולוגים חוקרים אילוזיות ודו-משמעות? (מדריך עמ' 53, ספר עמ' 155–156):</strong> זוהי אחת השאלות האהובות בקורס! פסיכולוגים אינם חוקרים אילוזיות בתור "טריקים משעשעים", אלא משום ש<strong>אנו לומדים איך המערכת התפיסתית עובדת באופן שוטף ותקין — דווקא מתוך המקום שבו היא כושלת</strong>. עיוותים וטעויות חושפים את השילוב הקבוע המתרחש במוח בכל תפיסה של כל גירוי בעולם: שילוב בין <strong>מאפייני הגירוי</strong> (גודל יחסי, זווית ראייה — <strong>מלמטה-למעלה</strong>) לבין <strong>הנחות, ידע קודם, מטרות וציפיות</strong> (מודעות או לא-מודעות — <strong>מלמעלה-למטה</strong>). הנטייה שלנו להעניק פרשנות לכל גירוי טבועה בנו כה עמוק, שאנו רואות צורות מוכרות אפילו כשאנו מביטות בעננים (מדריך עמ' 53).</p>
+<div class='callout callout-example' data-callout='example' style='--c-bg:#ecfdf5;--c-border:#059669;--c-title:#065f46;'><div class='callout-header'><span class='callout-icon'>💡</span><span class='callout-badge'>דוגמה יומיומית ויישום</span><span class='callout-title'>אילוזיות בחיי היומיום ובשימוש מכוון (ספר עמ' 156)</span></div><div class='callout-body'><ul>
+<li><strong>אילוזיות טבעיות בחיי היומיום:</strong> אנו רואות מדי יום את השמש "זורחת" ו"שוקעת", אף שכדור הארץ הוא שמסתובב סביב צירו; לאורך הדורות האמינו בני אדם באילוזיה שכדור הארץ שטוח, ולכן מסעותיו של קולומבוס נחשבו למעשה גבורה יוצא דופן.</li>
+<li><strong>ניצול מכוון של אילוזיות:</strong> אדריכלים ומעצבי פנים גורמים לדירה קטנה להיראות מרווחת יותר באמצעות צבעים בהירים ומעט רהיטים נמוכים המוצבים במרכז החדר ולא צמודים לקירות; פסיכולוגים ב-<strong>NASA</strong> חוקרים תפיסה כדי לעצב תאי חלל בעלי מאפיינים חישתיים נעימים; ובמאים ותאורנים בקולנוע ובתיאטרון מייצרים אילוזיות מכוונות על הבמה ועל המסך.</li>
+</ul></div></div>
+<hr class='divider'>
+<h2 id="sec-7">4.2 הכרת העולם דרך מערכת החושים: פסיכופיזיקה, תיאוריית גילוי האותות והתמרה</h2>
+<p>לאחר שראינו את שלושת שלבי התפיסה, אנו מתמקדות כעת ב<strong>שלב הראשון — החישה</strong> (ספר עמ' 156–163; מדריך עמ' 54–55; שקפים 14–21). השאלות המרכזיות כאן הן כמותיות ופיזיולוגיות: כמה חלש יכול להיות אור או צליל ועדיין נבחין בו? בכמה צריך לשנות את כמות הסוכר או המלח כדי שנרגיש בהבדל? כיצד החלטות ומוטיבציה מתערבבות בתוך "זיהוי חושי"? ואיך אנרגיה פיזיקלית הופכת לאות עצבי במוח?</p>
+<h3 id="sec-8">4.2.1 פסיכופיזיקה, סף מוחלט והפונקציה הפסיכומטרית (עמ' 157–158; מדריך שאלות 6–7; שקפים 14–16)</h3>
+<p>באיזו עוצמה חייב גלאי אש בבית חרושת לצלצל כדי שהעובדים ישמעו אותו מעל רעש המכונות? כמה סוכר צריך להוסיף לכוס קפה כדי שנחוש במתיקות? שאלות אלו שייכות לתחום ה<strong>פסיכופיזיקה</strong>, אחד מתחומי המחקר הוותיקים ביותר בפסיכולוגיה.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>פסיכופיזיקה, סף מוחלט ופונקציה פסיכומטרית | Psychophysics, Absolute Threshold &amp; Psychometric Function</span></div><div class='callout-body'><ul>
+<li><strong>פסיכופיזיקה (Psychophysics):</strong> חקר הקשרים בין <strong>גירויים פיזיקליים</strong> (הנמדדים ביחידות פיזיקליות) לבין <strong>ההתנהגות או החוויה המנטלית/החושית</strong> שהם מעוררים (הנמדדת ביחידות פסיכולוגיות). התחום נוסד על-ידי הפיזיקאי הגרמני <strong>גוסטב פכנר (Gustav Fechner, 1860)</strong>, שבנה <strong>סולמות פסיכו-פיזיקליים</strong> הזהים בטכניקתם לכל החושים (אור, קול, טעם, ריח ומגע).</li>
+<li><strong>סף מוחלט / סף גילוי (Absolute Threshold):</strong> הכמות המינימלית של אנרגיה פיזיקלית הנדרשת ליצירת חוויה חושית. <strong>ההגדרה האופרציונלית (חובה למבחן!):</strong> רמת עוצמת הגירוי שבה האות החושי מאותר/מובחן ב-<strong>50% מהמקרים לפחות</strong> (ספר עמ' 157–158, שקף 15).</li>
+<li><strong>פונקציה פסיכומטרית (Psychometric Function):</strong> גרף המסכם את תוצאות מדידת הסף ומציג את <strong>אחוז האיתורים (תשובות "כן")</strong> על הציר האנכי כפונקציה של <strong>עוצמת הגירוי הפיזיקלית</strong> על הציר האופקי (עמ' 157–158, תרשים 4.6).</li>
+</ul></div></div>
+<h4 id="sec-9">מדוע האיתור אינו "מוחלט" באמת, ומדוע העקומה הפסיכומטרית היא בצורת האות S? (תרשים 4.6, שקף 16)</h4>
+<p>אילו היה קיים "סף מוחלט אמיתי" וחד (הקו התיאורטי המקווקו), היינו מצפות ל-0% זיהוי מתחת לסף וקפיצה חדה ל-100% זיהוי בדיוק בנקודת הסף. בפועל, העקומה המתקבלת בניסויים (כגון בדיקת שמיעה) היא <strong>הדרגתית ובצורת האות <code>S</code></strong> — מ-0% זיהוי, דרך אזור מעבר של זיהוי מדי פעם, ועד 100% זיהוי.</p>
+<pre class='diagram-box'>קריאת הסף המוחלט מתוך הפונקציה הפסיכומטרית (תרשים 4.6):
+  • ציר אנכי (Y): שיעור ההבחנות — אחוז תשובות &quot;כן&quot; (מ-0% עד 100%)
+  • ציר אופקי (X): עוצמת הגירוי הפיזיקלית (מנמוך עד גבוה)
+  • צורת העקומה: צורת האות S (מעבר הדרגתי — לא קפיצה חדה מ-0% ל-100%!)
+      ↓
+[שלב 1] מאתרות את נקודת 50% האיתור על הציר האנכי (Y)
+      ↓
+[שלב 2] נעות אופקית עד לנקודת המפגש עם עקומת ה-S שהושגה בפועל
+      ↓
+[שלב 3] יורדות אנכית אל הציר האופקי (X) וקוראות את עוצמת הגירוי = הסף המוחלט!</pre>
+<p><strong>כיצד מזהים את הסף המוחלט מתוך הפונקציה הפסיכומטרית? (שאלה 7 במדריך):</strong> מאתרים את נקודת <strong>50% האיתור</strong> על הציר האנכי (שיעור תשובות "כן"), עוברים אופקית עד למפגש עם העקומה (צורת ה-S), ויורדים אנכית לציר האופקי כדי לקרוא את <strong>עוצמת הגירוי</strong> המתאימה — זוהי נקודת הסף המוחלט!</p>
+<p><strong>שתי הסיבות לכך שהאיתור אינו מוחלט (ספר עמ' 157, שקף 16 — שאלה קלאסית במבחן!):</strong></p>
+<ol>
+<li><strong>המשתתפים עצמם משתנים מרגע לרגע:</strong> שינויים ברמת ה<strong>קשב</strong>, ה<strong>עייפות</strong>, הריכוז והערנות גורמים לאותו אדם להבחין בגירוי חלש בצעד אחד ולהחמיץ אותו בצעד הבא.</li>
+<li><strong>המשתתפים מגיבים "כן" גם בהיעדר גירוי:</strong> לעיתים הצופה מדווח שהרגיש בגירוי גם כשלא הוצג שום גירוי (תופעה שהיא סוג של <strong>אזעקת שווא</strong>, שמיד תוביל אותנו לתיאוריית גילוי האותות).</li>
+</ol>
+<p>לכן, בבדיקת שמיעה (עמ' 158) חייבים לחזור על צעדי ניסוי רבים בכל עוצמה ולא להסתפק בצעד אחד!</p>
+<p><strong>טבלה 4.1 בספר (עמ' 158) — ספים מוחלטים מקורבים של אירועים מוכרים (להמחשת הרגישות המדהימה של חושינו):</strong></p>
+<div class='table-wrap'><table><thead><tr><th>אפנות החוש</th><th>סף הגילוי המוחלט המקורב (בתנאים אידיאליים)</th></tr></thead><tbody><tr><td><strong>אור (ראייה)</strong></td><td>להבת נר הנראית ממרחק <strong>48 ק"מ</strong> בלילה חשוך וצלול.</td></tr><tr><td><strong>קול (שמיעה)</strong></td><td>תקתוק שעון בתנאי שקט ממרחק <strong>6 מטרים</strong>.</td></tr><tr><td><strong>טעם</strong></td><td>כפית סוכר מומסת ב-<strong>5.7 ליטרים</strong> מים.</td></tr><tr><td><strong>ריח</strong></td><td>טיפת בושם אחת מותזת בחלל דירה של <strong>שלושה חדרים</strong>.</td></tr><tr><td><strong>מגע</strong></td><td>כנף דבורה הנופלת על הלחי ממרחק <strong>סנטימטר אחד</strong>.</td></tr></tbody></table></div>
+<hr class='divider'>
+<h3 id="sec-10">4.2.2 הסתגלות חישתית (עמ' 158; מדריך שאלה 8; שקף 16)</h3>
+<p>למרות הרגישות העצומה של מערכות החישה, הן אינן "מכשירי מדידה קבועים" — הן דינמיות ומותאמות לשינויים.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>הסתגלות חישתית | Sensory Adaptation</span></div><div class='callout-body'><p><strong>ההגדרה המדויקת (ספר עמ' 158, שקף 16):</strong> תופעה שבה <strong>כוחה של תגובתיות קולטני החישה (המערכות החושיות) הולכת ופוחתת</strong> לאחר תקופה של <strong>גרייה מתמשכת וקבועה</strong>.</p></div></div>
+<p><strong>מדוע ההסתגלות החישתית היא יתרון אבולוציוני עצום, וכיצד היא משפיעה על זיהוי גירויים? (שאלה 8 במדריך):</strong> הסביבה רוויה תמיד בגירויים חישתיים קבועים (מגע הבגדים על העור, רעש המזגן, ריח החדר). אילו המוח היה ממשיך להגיב בעוצמה מלאה לכל גירוי קבוע, היינו מוצפות במידע ישן וחסר תועלת. מנגנון ההסתגלות החישתית גורם למערכת החישה להיות <strong>רגישה יותר לשינויים מאשר למצבים קבועים</strong>: הוא "מנמיך" את התגובה לקלט הישן והמתמשך, ובכך מפנה משאבים ומאפשר לנו <strong>להבחין מהר יותר ולהגיב ביעילות למקורות מידע חדשים</strong> ולאתגרים משתנים בסביבה!</p>
+<ul>
+<li><strong>דוגמאות מהספר (עמ' 158):</strong><ul><li>אור שמש מסנוור שנראה פחות מסנוור כעבור שהייה קצרה בחוץ.</li><li><strong>חוש הריח (ההסתגלות החזקה ביותר!):</strong> כשנכנסות לחדר שיש בו ריח רע או ריח חזק של בישול, הריח בולט מאוד בהתחלה, אך כעבור כמה דקות מערכת הריח מסתגלת והריח "נמוג ונעלם" מתודעתנו.</li></ul></li>
+</ul>
+<hr class='divider'>
+<h3 id="sec-11">4.2.3 הטיית תגובה ותיאוריית גילוי האותות (SDT) (עמ' 158–160; מדריך שאלות 9–13 ושאלה למחשבה 1; שקפים 17–19)</h3>
+<p>הפסיכופיזיקה הקלאסית הניחה שסף הגילוי משקף רק את היכולת החושית של הצופה. אך מה קורה כשאותו אדם בדיוק משנה את תשובותיו רק בגלל כסף, עייפות, פחד או ציפיות?</p>
+<div class='callout callout-example' data-callout='example' style='--c-bg:#ecfdf5;--c-border:#059669;--c-title:#065f46;'><div class='callout-header'><span class='callout-icon'>💡</span><span class='callout-badge'>דוגמה יומיומית ויישום</span><span class='callout-title'>ניסוי התגמול בספר (עמ' 159) — כיצד הטיית תגובה משנה את התוצאות?</span></div><div class='callout-body'><p>דמייני ניסוי שבו עלייך לזהות אור חלש מאוד:</p>
+<ul>
+<li><strong>שלב 1:</strong> הנסיין משלם לך <strong>20 ש"ח</strong> על כל תשובת <strong>"כן"</strong> נכונה, וקונס ב-<strong>8 ש"ח</strong> על כל טעות. מה תעשי כשאינך בטוחה? תיטי לומר הרבה יותר <strong>"כן"</strong>!</li>
+<li><strong>שלב 2:</strong> הנסיין משלם לך <strong>20 ש"ח</strong> על כל תשובת <strong>"לא"</strong> נכונה, וקונס ב-<strong>8 ש"ח</strong> על כל טעות. כעת, בלי שהראייה שלך השתנתה אפילו במילימטר, תיטי לומר הרבה יותר <strong>"לא"</strong>!</li>
+</ul></div></div>
+<p>כדי לפתור בעיה זו פיתחו <strong>גרין וסווטס (Green &amp; Swets, 1966)</strong> את <strong>תיאוריית גילוי האותות (SDT)</strong> — אחד המושגים החשובים והנשאלים ביותר בבחינה בפרק 4!</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>הטיית תגובה ותיאוריית גילוי האותות | Response Bias &amp; Signal Detection Theory (SDT)</span></div><div class='callout-body'><ul>
+<li><strong>הטיית תגובה (Response Bias):</strong> הנטייה השיטתית של צופה מסוים להעדיף תגובה מסוימת ("כן" או "לא") בשל <strong>גורמים שאינם חישתיים</strong> — כגון ציפיות, תגמולים, מחיר הטעות, מוטיבציה או ניסיון קודם (ספר עמ' 158–159, שקף 17).</li>
+<li><strong>תיאוריית גילוי האותות (Signal Detection Theory — SDT):</strong> גישה שיטתית לבעיית ההטיה בתגובה (Green &amp; Swets, 1966), המדגישה את תהליך ה<strong>שיפוט (Judgment)</strong> בדבר קיומו או היעדרו של אות, ומאפשרת לחוקר <strong>להפריד מתמטית</strong> בין <strong>רגישות הצופה לגירוי החושי</strong> לבין <strong>רמת הקריטריון (הטיית התגובה)</strong> ביצירת התגובה הסופית (עמ' 159–160, שקף 17).</li>
+</ul></div></div>
+<h4 id="sec-12">שני תהליכי האיתור הנפרדים ב-SDT והחיבור למסלולי התפיסה (שאלות 11–12 במדריך)</h4>
+<p>בניגוד לפסיכופיזיקה הקלאסית שדיברה על "סף מוחלט אחד", תיאוריית גילוי האותות מפרידה בין <strong>שני תהליכים נפרדים</strong>:</p>
+<ol>
+<li><strong>תהליך חישה ראשוני (Sensory Process):</strong> משקף את <strong>הרגישות החושית</strong> של הצופה לחוזקו של האות ולהבחנה בין אות לבין רעש רקע ← שייך למסלול <strong>מלמטה-למעלה (Bottom-Up)</strong> (מבוסס על הנתונים הפיזיקליים והקולטנים).</li>
+<li><strong>תהליך החלטה / רמת קריטריון (Decision Process):</strong> תהליך נפרד המגיע בעקבות תהליך החישה, ומשקף את <strong>הטיית התגובה</strong> של הצופה — הקריטריון הפנימי שהוא קובע לעצמו (לפי מוטיבציה, ציפיות, תגמולים ומחיר הטעויות) כדי להכריע האם לומר "כן" או "לא" ← שייך למסלול <strong>מלמעלה-למטה (Top-Down)</strong>.</li>
+</ol>
+<h4 id="sec-13">ארבעת המצבים במטריצת גילוי האותות (תרשים 4.7, עמ' 159; שאלה 13 במדריך)</h4>
+<p>בניסוי SDT טיפוסי, גירוי חלש (אות) מוצג במחצית מהצעדים, ובמחצית השנייה אין גירוי כלל (רעש בלבד). שילוב המציאות האובייקטיבית (אות מופעל / לא מופעל) עם תגובת הצופה ("כן" / "לא") יוצר <strong>4 מצבים (תאים)</strong>:</p>
+<div class='table-wrap'><table><thead><tr><th>מצב המציאות (הגירוי / האות)</th><th>הצופה ענה <strong>"כן"</strong> (דיווח שהאות קיים)</th><th>הצופה ענה <strong>"לא"</strong> (דיווח שאין אות)</th></tr></thead><tbody><tr><td><strong>האות מופעל (הגירוי נוכח)</strong></td><td><strong>פגיעה (Hit)</strong> — תגובה נכונה! האות קיים והצופה זיהה אותו.</td><td><strong>החטאה (Miss)</strong> — טעות! האות קיים אך הצופה פספס אותו.</td></tr><tr><td><strong>האות לא מופעל (אין גירוי — רעש בלבד)</strong></td><td><strong>אזעקת שווא (False Alarm)</strong> — טעות! אין אות אך הצופה דיווח שזיהה אות.</td><td><strong>דחייה נכונה (Correct Rejection)</strong> — תגובה נכונה! אין אות והצופה דחה אותו.</td></tr></tbody></table></div>
+<p><strong>דוגמאות מהספר (עמ' 159–160):</strong></p>
+<ul>
+<li><strong>"דורית מאומרי ההן" (קריטריון נדיב / הטיית "כן"):</strong> עונה "כן" כמעט בכל הזדמנות. התוצאה: יהיו לה <strong>פגיעות רבות</strong> (תזהה כמעט כל אות אמיתי), אך במחיר של <strong>אזעקות שווא רבות</strong> (תגיב "כן" גם כשאין גירוי).</li>
+<li><strong>"בנימין מאומרי הלא" (קריטריון מחמיר / הטיית "לא"):</strong> עונה "לא" לעיתים קרובות. התוצאה: יהיו לו <strong>דחיות נכונות רבות</strong> ו<strong>מעט אזעקות שווא</strong>, אך במחיר של <strong>החטאות רבות</strong> (ופחות פגיעות).</li>
+<li><strong>דוגמת ההזמנה לארוחת ערב (עמ' 160):</strong> כשאת דוחה הזמנה לארוחת ערב ("לא") — האם ניצלת מערב משעמם (<strong>דחייה נכונה</strong>) או שמא החמצת הזדמנות לאהבת נצח (<strong>החטאה</strong>)?</li>
+</ul>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>תרגיל חובה ממדריך הלמידה (שאלה 10, עמ' 54): רוני ויוני טועמים מיץ חדש</span></div><div class='callout-body'><p><strong>השאלה:</strong> רוני ויוני טעמו מיץ בטעם חדש. כיצד ייתכן שהמיץ היה מתוק לטעמו של רוני ואילו יוני לא הרגיש מתיקות כלל? הציעי הסבר אחד הקשור ל<strong>סף מוחלט</strong>, הסבר אחד הקשור ל<strong>הסתגלות חישתית</strong> והסבר אחד הקשור ל<strong>הטיית תגובה</strong>.</p>
+<ol>
+<li><strong>הסבר באמצעות סף מוחלט:</strong> הסף המוחלט למתיקות (כמות הסוכר המינימלית המזוהה ב-50% מהמקרים לפחות) עשוי להיות שונה בין אנשים (וגם אצל אותו אדם בתנאים שונים). ריכוז הסוכר במיץ היה גבוה מהסף המוחלט של רוני — ולכן הוא חש מתיקות — אך היה <strong>נמוך מהסף המוחלט של יוני</strong>, ולכן קולטני הטעם שלו לא הפיקו תחושת מתיקות.</li>
+<li><strong>הסבר באמצעות הסתגלות חישתית:</strong> ייתכן שרגע לפני הטעימה אכל יוני מאכל מתוק מאוד (למשל עוגת שוקולד או ממתק). בעקבות הגרייה המתמשכת והחזקה של סוכר, חלה <strong>הסתגלות חישתית</strong> — ירידה בתגובתיות של קולטני המתיקות של יוני — ולכן כשטעם מיד אחר-כך את המיץ (שהיה מתוק פחות מהממתק), הוא לא הרגיש מתיקות כלל. אצל רוני לא הייתה גרייה קודמת כזו ולכן קולטניו הגיבו כרגיל.</li>
+<li><strong>הסבר באמצעות הטיית תגובה:</strong> ייתכן ששניהם חוו רמת גרייה חושית דומה ועמומה, אך פעלו לפי קריטריוני החלטה שונים שמקורם בגורמים לא-חישתיים. למשל, ייתכן שרוני ציפה שהמיץ יהיה מתוק או רצה להחמיא ליצרן ולכן אימץ <strong>קריטריון נדיב</strong> (הטיה לדווח "כן, מתוק"), בעוד יוני הוא טועם ביקורתי או שאינו אוהב להודות שמשהו מתוק אלא אם הוא מתוק מאוד, ולכן אימץ <strong>קריטריון מחמיר</strong> (הטיה לדווח "לא מתוק").</li>
+</ol></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון וניתוח שאלה למחשבה 1 (מדריך עמ' 54 ו-59): מוקד המשטרה — פניות אמת מול פניות פיקטיביות</span></div><div class='callout-body'><p><strong>המקרה:</strong> מנהל מוקד המשטרה רוצה לשפר את תפקוד המוקד: גם לתת מענה לפניות מצוקה אמיתיות וגם לחסוך במשאבי המשטרה ולא לשלוח ניידות לפניות פיקטיביות. המוקדנים טוענים שקשה להבחין בין פנייה אמיתית לפיקטיבית ומבקשים הנחיה ברורה: <strong>מה חשוב יותר — לטפל בכל פניית מצוקה אמיתית או לחסוך במשאבים?</strong></p>
+<p><strong>הניתוח לפי תיאוריית גילוי האותות (עמ' 59):</strong> בעולם מושלם הרגישות הייתה אינסופית והמוקדנים היו מבחינים תמיד בין <strong>אות</strong> (פניית מצוקה אמיתית) ל<strong>רעש</strong> (פנייה פיקטיבית). אולם בעולם האמיתי הגירוי <strong>עמום</strong>, ולכן התגובה תלויה ב<strong>קריטריון ההחלטה (הטיית התגובה)</strong> — שנקבע לפי ה"תגמול" וה"מחיר" של כל טעות:</p>
+<div class='table-wrap'><table><thead><tr><th>מצב המציאות / החלטת המוקדן</th><th><strong>"כן" — לשלוח ניידת / לטפל בפנייה</strong></th><th><strong>"לא" — לא לשלוח ניידת / לסנן</strong></th></tr></thead><tbody><tr><td><strong>פניית מצוקה אמיתית (אות קיים)</strong></td><td><strong>פגיעה (Hit):</strong> טיפול מוצלח באדם במצוקה.</td><td><strong>החטאה (Miss):</strong> סכנה חמורה — אדם במצוקה אמיתית אינו מקבל מענה!</td></tr><tr><td><strong>פנייה פיקטיבית (אין אות / רעש)</strong></td><td><strong>אזעקת שווא (False Alarm):</strong> בזבוז משאבי משטרה על פניית שווא.</td><td><strong>דחייה נכונה (Correct Rejection):</strong> חיסכון מוצדק במשאבי המשטרה.</td></tr></tbody></table></div>
+<p><strong>מדוע המוקדנים חייבים הנחיה ממנהל המוקד? (הטרייד-אוף הבלתי נמנע):</strong></p>
+<ul>
+<li>אם ההנחיה תהיה להעדיף <strong>טיפול בכל פניית מצוקה</strong> (קריטריון נדיב / הטיית <strong>"כן"</strong>) ← יעלה מספר ה<strong>פגיעות</strong>, אך בהכרח יעלה גם מספר <strong>אזעקות השווא</strong> (בזבוז משאבים).</li>
+<li>אם ההנחיה תהיה להעדיף <strong>חיסכון במשאבים</strong> (קריטריון מחמיר / הטיית <strong>"לא"</strong>) ← יעלה מספר <strong>הדחיות הנכונות</strong>, אך בהכרח יעלה גם מספר <strong>ההחטאות</strong> (סכנה לאנשים במצוקה אמיתית).</li>
+</ul>
+<p>לא ניתן למקסם את שניהם בו-זמנית בלי לשנות את הרגישות עצמה — ולכן המנהל חייב להחליט איזו טעות "יקרה" ומסוכנת יותר!</p></div></div>
+<div class='callout callout-example' data-callout='example' style='--c-bg:#ecfdf5;--c-border:#059669;--c-title:#065f46;'><div class='callout-header'><span class='callout-icon'>💡</span><span class='callout-badge'>דוגמה יומיומית ויישום</span><span class='callout-title'>תרגול מהמצגת (שקף 19): הסטודנט העייף והשעון המעורר</span></div><div class='callout-body'><p><strong>השאלה בשקף 19:</strong> בהסתמך על תיאוריית גילוי האותות, אילו <strong>שתי טעויות</strong> יכולות לקרות לסטודנט שחזר עייף ממסיבה לילית וכיוון שעון מעורר שלוש שעות קדימה במטרה לקום מוקדם לעבודה? (חשבי תחילה בטבלה, ולאחר מכן כתבי תשובה שוטפת ללא טבלה — בדיוק כפי שדורש שקף 19!).</p>
+<p><strong>מיפוי מלא בטבלה:</strong></p>
+<div class='table-wrap'><table><thead><tr><th>מצב המציאות / תגובת הסטודנט</th><th><strong>הסטודנט התעורר (תגובת "כן")</strong></th><th><strong>הסטודנט המשיך לישון (תגובת "לא")</strong></th></tr></thead><tbody><tr><td><strong>השעון צלצל (אות קיים)</strong></td><td><strong>פגיעה (Hit):</strong> שמע את השעון וקם בזמן לעבודה.</td><td><strong>החטאה (Miss) — טעות 1:</strong> השעון צלצל אך הסטודנט לא שמע/לא קם ואיחר לעבודה.</td></tr><tr><td><strong>השעון לא צלצל (אין אות)</strong></td><td><strong>אזעקת שווא (False Alarm) — טעות 2:</strong> השעון לא צלצל, אך הסטודנט קפץ בבהלה כי חשב ששמע צלצול.</td><td><strong>דחייה נכונה (Correct Rejection):</strong> השעון לא צלצל והסטודנט המשיך לישון בשקט.</td></tr></tbody></table></div>
+<p><strong>תשובה מנוסחת למבחן (ללא טבלה):</strong> על-פי תיאוריית גילוי האותות, קיימות שתי טעויות אפשריות במצבו של הסטודנט (כאשר צלצול השעון הוא האות): <strong>(1) החטאה (Miss)</strong> — השעון המעורר צלצל בפועל (האות נוכח), אך בשל עייפותו הסטודנט לא הגיב והמשיך לישון ("לא"), וכתוצאה מכך איחר לעבודה; <strong>(2) אזעקת שווא (False Alarm)</strong> — השעון לא צלצל כלל (האות אינו נוכח, אלא רק רעשי רקע), אך הסטודנט התעורר בבהלה ("כן") כי סבר ששמע את השעון. אם העבודה חשובה לו מאוד ומחיר ההחטאה גבוה בעיניו, הוא עשוי לישון בשינה דרוכה עם <strong>קריטריון נדיב</strong> (הטיית "כן"), מה שיגדיל את הסיכוי לפגיעה אך גם לאזעקות שווא חוזרות לאורך שלוש השעות.</p></div></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>מוקש מבחן ב-SDT: שינוי קריטריון תמיד מזיז שני תאים יחד!</span></div><div class='callout-body'><p>בשאלות אמריקאיות בודקים שוב ושוב אם הבנת את הדינמיקה של הקריטריון:</p>
+<ul>
+<li><strong>הורדת הקריטריון (קריטריון נדיב / הטיית "כן"):</strong> מגדילה את <strong>פגיעות (Hits)</strong> + <strong>אזעקות שווא (False Alarms)</strong>, ומקטינה את <strong>החטאות (Misses)</strong> + <strong>דחיות נכונות (Correct Rejections)</strong>.</li>
+<li><strong>העלאת הקריטריון (קריטריון מחמיר / הטיית "לא"):</strong> מגדילה את <strong>דחיות נכונות (Correct Rejections)</strong> + <strong>החטאות (Misses)</strong>, ומקטינה את <strong>פגיעות (Hits)</strong> + <strong>אזעקות שווא (False Alarms)</strong>.</li>
+<li><strong>זכרי:</strong> שינוי בתגמולים או במחיר הטעות משנה את <strong>תהליך ההחלטה (הקריטריון)</strong> בלבד, ו<strong>אינו משנה</strong> את הרגישות החושית של הצופה!</li>
+</ul></div></div>
+<hr class='divider'>
+<h3 id="sec-14">4.2.4 סף ההבדל (JND) וחוק ובר (עמ' 160–162; מדריך שאלות 14–15 ושאלה למחשבה 2; שקף 20)</h3>
+<p>עד עכשיו בדקנו מתי אנו מזהות גירוי חלש לעומת כלום (סף מוחלט). כעת נשאל שאלה אחרת: מתי אנו מזהות <strong>שינוי או הבדל</strong> בין שני גירויים קיימים? בספר (עמ' 160) מובאת דוגמת חברת משקאות שרוצה לייצר קולה מתוקה יותר מהרגיל, אך כדי לחסוך כסף היא רוצה להוסיף את <strong>הכמות הקטנה ביותר של סוכר</strong> שהצרכנים עדיין יצליחו להבחין בה.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>סף ההבדל, JND, חוק ובר והקבוע של ובר | Difference Threshold, JND &amp; Weber's Law</span></div><div class='callout-body'><ul>
+<li><strong>סף ההבדל (Difference Threshold):</strong> ההבדל הפיזיקלי הקטן ביותר בין שני גירויים שעדיין אפשר להבחין בו. <strong>ההגדרה האופרציונלית:</strong> הנקודה שבה מזהים את שני הגירויים כשונים ב-<strong>50% מהמקרים לפחות</strong> (ספר עמ' 160–161, שקף 20).</li>
+<li><strong>הפער המינימלי המובחן (JND — Just Noticeable Difference):</strong> שמו הנוסף של ערך סף ההבדל — יחידה כמותית למדידת עוצמתם של הבדלים פסיכולוגיים בין כל שתי תחושות (עמ' 161).</li>
+<li><strong>חוק ובר (Weber's Law — ארנסט ובר, 1834):</strong> הפער המינימלי המובחן (<code>ΔI</code>) בין שני גירויים עומד ב<strong>יחס קבוע</strong> (<code>k</code>) לעוצמת הגירוי הסטנדרטי (<code>I</code> — הגירוי שאליו משווים):</li>
+</ul>
+<p><code>ΔI / I = k</code> כלומר: <strong>ככל שהגירוי הסטנדרטי חזק/גדול יותר, כך נדרשת תוספת (או הפחתה) פיזיקלית גדולה יותר כדי להשיג פער מינימלי מובחן</strong> (עמ' 161, שקף 20).</p>
+<ul>
+<li><strong>הקבוע של ובר (Weber's Constant — <code>k</code>):</strong> היחס הקבוע האופייני לכל ממד גירוי וחוש (למשל <code>k = 0.20</code> לטעם, <code>k = 0.003</code> לתדירות קול).</li>
+</ul></div></div>
+<h4 id="sec-15">הבנת תרשים 4.8 (עמ' 161) ומגבלת חוק ובר</h4>
+<p>בניסוי אורך הקווים שבתרשים 4.8, הקבוע של ובר הוא <code>k = 0.1</code> (עשירית מאורך הקו הסטנדרטי):</p>
+<ul>
+<li>לקו באורך <strong>10 מ"מ</strong> יש להוסיף <strong>1.0 מ"מ</strong> (11 מ"מ) כדי שנבחין בהבדל ב-50% מהמקרים.</li>
+<li>לקו באורך <strong>15 מ"מ</strong> יש להוסיף <strong>1.5 מ"מ</strong> (16.5 מ"מ).</li>
+<li>לקו באורך <strong>20 מ"מ</strong> יש להוסיף <strong>2.0 מ"מ</strong> (22 מ"מ).</li>
+<li>לקו באורך <strong>25 מ"מ</strong> יש להוסיף <strong>2.5 מ"מ</strong> (27.5 מ"מ).</li>
+<li>ולכן ניתן לנבא שלקו באורך <strong>5 מ"מ</strong> סף ההבדל יהיה <strong>0.5 מ"מ</strong>! הקשר הוא <strong>ליניארי</strong> (קו ישר על הגרף).</li>
+<li><strong>מגבלה חשובה (עמ' 161):</strong> חוק ובר נותן אומדן טוב מאוד ברוב הטווח, אך <strong>אינו מושלם</strong> — רוב הקשיים והסטיות מתעוררים כאשר <strong>עוצמות הגירוי הן קיצוניות</strong> (חלשות מאוד או חזקות מאוד).</li>
+</ul>
+<h4 id="sec-16">טבלה 4.2 (עמ' 162) — הקבועים של ובר לחושים שונים (מוקש נפוץ במבחן!)</h4>
+<div class='table-wrap'><table><thead><tr><th>ממד הגרייה</th><th>הקבוע של ובר (<code>k</code>)</th><th>אחוז השינוי הנדרש להבחנה</th><th>משמעות מבחינת רגישות</th></tr></thead><tbody><tr><td><strong>תדירות קול (גובה צליל)</strong></td><td><strong>0.003</strong></td><td><strong>0.3%</strong></td><td><strong>הרגישות הגבוהה ביותר!</strong> מבחינות בשינויים זעירים (למשל זיוף קל בשירה).</td></tr><tr><td><strong>עוצמת אור</strong></td><td><strong>0.01</strong></td><td><strong>1%</strong></td><td>רגישות גבוהה מאוד לשינויי תאורה.</td></tr><tr><td><strong>ריכוז ריח</strong></td><td><strong>0.07</strong></td><td><strong>7%</strong></td><td>רגישות בינונית-גבוהה.</td></tr><tr><td><strong>עוצמת לחץ (מגע)</strong></td><td><strong>0.14</strong></td><td><strong>14%</strong></td><td>רגישות בינונית.</td></tr><tr><td><strong>עוצמת קול</strong></td><td><strong>0.15</strong></td><td><strong>15%</strong></td><td>נדרש שינוי גדול בהרבה מעוצמת קול לעומת תדירות קול!</td></tr><tr><td><strong>ריכוז טעם</strong></td><td><strong>0.20</strong></td><td><strong>20%</strong></td><td><strong>הרגישות הנמוכה ביותר בטבלה!</strong> נדרש שינוי של חמישית כדי לחוש בהבדל.</td></tr></tbody></table></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>מוקש הפוך בחוק ובר: קבוע <code>k</code> נמוך = רגישות גבוהה יותר!</span></div><div class='callout-body'><p>הרבה סטודנטיות מתבלבלות במבחן וחושבות ש-"0.20 גדול יותר מ-0.003, אז חוש הטעם רגיש יותר". <strong>הפוך לגמרי!</strong> קבוע ובר <code>k</code> מייצג את <strong>גודל השינוי היחסי שנדרש</strong> כדי שנרגיש הבדל. לכן, <strong>ככל ש-<code>k</code> קטן/נמוך יותר, אנו זקוקות לשינוי קטן יותר כדי להבחין בו — כלומר החוש רגיש ומדויק יותר!</strong></p>
+<ul>
+<li>תדירות קול (<code>0.003</code>) ← רגישות גבוהה מאוד (מבחינים בהבדל זעיר של 0.3%).</li>
+<li>ריכוז טעם (<code>0.20</code>) ← רגישות נמוכה יחסית (חברת הקולה חייבת להוסיף כמות גדולה יחסית של סוכר כדי שהמתיקות תורגש!).</li>
+</ul></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון וניתוח שאלה למחשבה 2 (מדריך עמ' 54–55 ו-59): הפחתת 25% מלח בחטיפים</span></div><div class='callout-body'><p><strong>השאלה:</strong> משרד הבריאות דרש מיצרניות החטיפים להפחית ב-<strong>25%</strong> את כמות המלח בחטיפים. היצרניות חששו מפגיעה במכירות והציעו לבצע זאת בשני שלבים: בשלב ראשון להפחית רק <strong>15%</strong>, להמתין לתקופת הסתגלות, ובשלב השני להפחית <strong>10% נוספים</strong>. הסבירי מדוע הציעו זאת בעזרת <strong>סף ההבדל</strong> ו<strong>חוק ובר</strong>.</p>
+<p><strong>הפתרון המלא לפי מדריך הלמידה (עמ' 59):</strong></p>
+<ol>
+<li><strong>מדוע הפחתה חד-פעמית של 25% מסוכנת למכירות?</strong> לפי טבלה 4.2 בספר (עמ' 162), <strong>הקבוע של ובר לריכוז טעם הוא 20% (<code>k = 0.20</code>)</strong>. כלומר, כל שינוי של 20% ומעלה עובר את <strong>סף ההבדל (JND)</strong> וצפוי להיות מורגש על-ידי הלקוחות. הפחתה מיידית של 25% חורגת מסף ההבדל, הצרכנים ירגישו מיד שהחטיף תפל יותר והמכירות עלולות לרדת.</li>
+<li><strong>מדוע שלב ראשון של 15% עובד?</strong> הפחתה של 15% היא <strong>מתחת לקבוע ובר (20%)</strong> — כלומר מתחת לסף ההבדל — ולכן רוב הצרכנים לא יחושו כלל שהטעם השתנה. בנוסף, לפי חוק ובר, כשהגירוי הראשוני (כמות המלח) גבוה, אפשר להפחית כמות מוחלטת גדולה יחסית של מלח בלי שזה יורגש.</li>
+<li><strong>תפקיד תקופת ההסתגלות והשלב השני (עוד 10%):</strong> לאחר תקופת <strong>הסתגלות חישתית</strong>, הצרכנים מתרגלים לכמות המלח הנמוכה יותר כ"גירוי הסטנדרטי" החדש. כעת ניתן לבצע הפחתה נוספת של 10% שגם היא <strong>מתחת לסף ההבדל (20%)</strong> ביחס לסטנדרט החדש. שימי לב לדקות מחוק ובר: מכיוון שבשלב השני כמות המלח הסטנדרטית כבר קטנה יותר, גם השינוי המוחלט בגרמים שניתן להפחית בלי שיוּרגש קטן יותר — אבל מבחינה <strong>יחסית (באחוזים)</strong>, הפחתה של 10% עדיין נשארת בבטחה מתחת ל-20%!</li>
+</ol></div></div>
+<hr class='divider'>
+<h3 id="sec-17">4.2.5 מאירועים פיזיקליים לאירועים מנטליים: התמרה (עמ' 162–163; מדריך שאלה 16; שקף 21)</h3>
+<p>איך קורה שגלי אור, גלי קול ומולקולות כימיות — שכולם צורות שונות של אנרגיה פיזיקלית — מתורגמים בסוף לחוויה של קשת בענן, מנגינה או ריח קפה? התשובה טמונה בתהליך ה<strong>התמרה</strong>.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>התמרה, גירוי וקולטני חישה | Transduction, Stimulus &amp; Sensory Receptors</span></div><div class='callout-body'><ul>
+<li><strong>התמרה (Transduction):</strong> המרת צורה אחת של אנרגיה פיזיקלית (כמו גלי אור, גלי קול, לחץ מכני או חומרים כימיים) לצורה אחרת — <strong>אותות תאיים / דחפים עצביים (פעילות אלקטרוכימית)</strong> שמערכת העצבים יכולה לעבד (ספר עמ' 162, שקף 21).</li>
+<li><strong>גירוי (Stimulus):</strong> התרחשות סביבתית המפעילה מערכת חושית.</li>
+<li><strong>קולטני חישה (Sensory Receptors):</strong> תאים מיוחדים באיברי החוש המגלים את הגירוי הסביבתי ומבצעים את פעולת ההתמרה לאותות עצביים.</li>
+</ul></div></div>
+<p><strong>זרם המידע האחיד בכל מערכות החושים (עמ' 162–163):</strong></p>
+<ol>
+<li><strong>גירוי</strong> בסביבה מתגלה על-ידי <strong>קולטני החישה</strong>.</li>
+<li>הקולטנים מבצעים <strong>התמרה</strong> של האנרגיה הפיזיקלית לדחפים עצביים אלקטרוכימיים.</li>
+<li>האותות עוברים ל<strong>נוירונים ממעלה גבוהה יותר</strong>, הממזגים מידע ממקורות קליטה ומחלצים מאפיינים בסיסיים (גודל, עוצמה, צורה, מרחק).</li>
+<li>עמוק יותר במערכת, המידע מתחבר לצפנים מורכבים המועברים ל<strong>אזורים ספציפיים בקורטקס הסנסורי ובקורטקס האסוציאטיבי</strong> במוח.</li>
+</ol>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>שאלת הבנה קלאסית (ספר עמ' 162): אם כל החושים הופכים לאותו סוג דחף עצבי — איך המוח מבחין בין ראייה לשמיעה?</span></div><div class='callout-body'><p>זו נקודה קצרה אך מבריקה בעמ' 162: מכיוון שכל המידע החושי (אור, קול, טעם, ריח, מגע) מותמר בסופו של דבר ל<strong>אותו סוג בדיוק של דחפים עצביים חשמליים-כימיים</strong>, איך המוח יודע שדחף מסוים הוא "צבע אדום" ולא "צליל תוף"? <strong>התשובה:</strong> המוח מבחין בין החוויות החושיות השונות באמצעות <strong>הקצאת אזורים ספציפיים נפרדים בקליפת המוח (הקורטקס)</strong> לכל אחד מן החושים (כפי שראינו בחיבור לפרק 3: אונת העורף לראייה, אונת הרקה לשמיעה, קורטקס סומטו-סנסורי למגע)!</p></div></div>
+<p><em>(תזכורת גבולות חומר: כאן בספר מופיעים עמ' 164–191 העוסקים באנטומיה של העין, האוזן והחושים האחרים — עמודים אלו <strong>ירדו מחומר הלימוד</strong> ומדריך הלמידה מדלג ישירות לעמ' 192: תהליכי ארגון התפיסה!)</em></p>
+<hr class='divider'>
+<h2 id="sec-18">4.3 תהליכי ארגון התפיסה</h2>
+<p>דמייני עולם שבו מיליוני קולטני החישה ברשתית שלך קולטים אינספור נקודות של אור וצבע, אך המוח אינו מסנן ואינו מחבר ביניהן — היית חווה <strong>קלידוסקופ מבלבל של פיסות צבע נעות וחגות</strong> מול עינייך (ספר עמ' 192). השלב השני של התפיסה — <strong>תהליכי ארגון התפיסה</strong> (עמ' 192–206; מדריך עמ' 55–57; שקפים 22–35) — אחראי להפוך את שטף הגירויים המציף הזה לתמונה יציבה, עקבית ותלת-ממדית.</p>
+<p>נעבור בצורה שיטתית על חמשת תתי-הנושאים של ארגון התפיסה:</p>
+<ol>
+<li><strong>תהליכי קשב (4.3.1)</strong> — איך המוח בוחר במה להתמקד ומה לסנן?</li>
+<li><strong>עקרונות ההקבצה התפיסתית — גשטאלט (4.3.2 — למידה עצמית חובה!)</strong> — איך מפרידים דמות מרקע ומחברים פרטים לשלם?</li>
+<li><strong>אינטגרציה של מרחב, זמן ותפיסת תנועה (4.3.3)</strong> — איך מחברים מבטים שונים לאורך זמן, מהו עיוורון לשינוי ומהי תופעת פי?</li>
+<li><strong>תפיסת המרחב (4.3.4 — כולל רמזי תמונה בלמידה עצמית חובה!)</strong> — איך בונים עולם תלת-ממדי מתוך בבואה דו-ממדית?</li>
+<li><strong>קביעויות תפיסה (4.3.5)</strong> — איך העצמים שומרים על גודל, צורה ובהירות יציבים למרות שהבבואה משתנה ללא הרף?</li>
+</ol>
+<hr class='divider'>
+<h3 id="sec-19">4.3.1 תהליכי קשב (עמ' 192–195; מדריך עמ' 55–56, שאלות 17–23; שקפים 23–26)</h3>
+<p>בכל רגע נתון קולטת מערכת החושים שלנו אלפי גירויים (הכתם על הקיר, תקתוק השעון, רעש מהרחוב, מגע הכיסא), אך למערכת הקוגניטיבית שלנו יש <strong>קיבולת מוגבלת (Limited Capacity)</strong>. לכן דרוש מנגנון סינון שמחליט איזה מידע יעובד לעומק ואיזה מידע יוזנח — זהו ה<strong>קשב</strong>.</p>
+<h4 id="sec-20">א. קביעת מוקד הקשב: בחירה מכוונת-מטרה מול לכידה שמקורה בגירוי</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>קשב, בחירה מכוונת-מטרה ולכידה שמקורה בגירוי | Attention, Goal-Directed Selection &amp; Stimulus-Driven Capture</span></div><div class='callout-body'><ul>
+<li><strong>קשב (Attention):</strong> המיקוד של המערכת הקוגניטיבית בחלק מן הגירויים ברגע נתון (וסינון שאר הגירויים) כדי שמידע רלוונטי יעובד לעומק ומידע לא-רלוונטי יוזנח (שקף 23, מדריך עמ' 55).</li>
+<li><strong>בחירה מכוונת-מטרה (Goal-Directed Selection — Yantis, 1993):</strong> הפניית הקשב <strong>במודע ומרצון</strong> אל עצמים או מאפיינים מסוימים בסביבה, <strong>כפונקציה של המטרות, התכניות והציפיות שלנו</strong> (שייך לעיבוד <strong>מלמעלה-למטה</strong>). <em>דוגמה מהספר (עמ' 192):</em> התבוננות בחלון ראווה גדוש במאפים והתמקדות רק בקינוחים המצופים שוקולד.</li>
+<li><strong>לכידה שמקורה בגירוי (Stimulus-Driven Capture):</strong> מצב שבו <strong>מאפיינים בולטים של הגירויים עצמם בסביבה</strong> (כמו הופעה פתאומית של עצם חדש, שינוי חד בצבע, אור מהבהב או רעש פתאומי) <strong>"חוטפים" ולוכדים את הקשב שלנו אוטומטית</strong>, בלי תלות במטרות המיידיות שלנו ואף בניגוד להן (שייך לעיבוד <strong>מלמטה-למעלה</strong>). <em>דוגמה מהספר (עמ' 192):</em> כשאת חולמת בהקיץ בעצירה ברמזור, ההתחלפות הפתאומית מאדום לירוק לוכדת אוטומטית את הקשב שלך.</li>
+</ul></div></div>
+<p>כעת נשאלת שאלה ניסויית מרתקת: <strong>כאשר שני הכוחות מתנגשים ומתחרים ביניהם — מי מנצח?</strong></p>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי התחרות בין בחירה מכוונת-מטרה ללכידה שמקורה בגירוי (Theeuwes et al., 1998; Yantis &amp; Jonides, 1996 — תרשים 4.25, עמ' 192–193; שאלה 19 במדריך)</span></div><div class='callout-body'><p><strong>מטרת הניסוי:</strong> לבדוק האם גירוי חדש ובולט בסביבה לוכד את הקשב באופן אוטומטי אפילו כשהוא מנוגד למטרתו המודעת של הנבדק.</p>
+<p><strong>מהלך הניסוי (3 שלבים בתרשים 4.25):</strong></p>
+<ol>
+<li><strong>תצוגת פתיחה (חלק א'):</strong> למשתתפים מוצגים <strong>שישה עיגולים אפורים</strong>, ובתוך כל אחד מהם מופיעה בעמימות הספרה <code>8</code>.</li>
+<li><strong>התנאי הרגיל — בחירה מכוונת-מטרה (חלק ב' — מחצית הצעדים):</strong> כעבור שנייה אחת משתנה צבעם של <strong>חמישה מהעיגולים</strong> מאפור לאפור כהה יותר, ורק <strong>עיגול אחד נשאר אפור</strong>. מטלת המשתתפים היא להסיט במודע את מבטם אל העיגול היחיד שנותר אפור ולדווח האם האות <code>C</code> שבתוכו כתובה נכון או במהופך (זוהי <strong>בחירה מכוונת-מטרה</strong>).</li>
+<li><strong>תנאי התחרות — הוספת גירוי חדש (חלק ג' — המחצית השנייה של הצעדים):</strong> בדיוק באותו רגע שבו העיגולים משנים צבע, החוקרים מוסיפים לתצוגה <strong>עצם חדש — עיגול כהה נוסף</strong> שלא היה שם קודם. המשתתפים יודעים שהעיגול החדש אינו רלוונטי כלל למשימה ורוצים להתעלם ממנו כדי להצליח במשימת העיגול האפור היחיד.</li>
+</ol>
+<p><strong>התוצאות:</strong> ברוב המקרים, <strong>העצם החדש משך (לכד) אוטומטית את מבטם ואת הקשב של המשתתפים</strong>, אף-על-פי שהוא לא היה רלוונטי כלל ואף הפריע למטרתם!</p>
+<p><strong>המסקנה (עמ' 193, שאלה 19 במדריך):</strong> מכיוון שהמשתתפים רצו להצליח במטלה ולא הצליחו למנוע מעיניהם להימשך לעצם החדש, הניסוי מוכיח כי <strong>לכידה שמקורה בגירוי פועלת אוטומטית וגוברת (בתנאים אלה) על בחירה מכוונת-מטרה</strong>. למערכת התפיסה שלנו יש מנגנון הישרדותי מובנה המושך את הקשב אוטומטית אל <strong>עצמים חדשים</strong> המופיעים פתאום בסביבה!</p></div></div>
+<h4 id="sec-21">ב. גורלו של המידע הלא-קשוב: מודל הפילטר של ברודבנט מול תופעת מסיבת הקוקטייל</h4>
+<p>נניח שהפנית את הקשב שלך למרצה בהרצאה, בעוד סטודנטים לידך משוחחים ביניהם. מה קורה למידע שמגיע מאוזנייך מן השיחות שאינך מקשיבה להן? האם הוא נמחק לחלוטין או מעובד איפשהו ברקע?</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>מודל הפילטר של ברודבנט, האזנה דיכוטית ותופעת מסיבת הקוקטייל | Filter Model, Dichotic Listening &amp; Cocktail Party Phenomenon</span></div><div class='callout-body'><ul>
+<li><strong>מודל הפילטר (Filter Model — Donald Broadbent, 1958):</strong> תיאוריית קשב מוקדמת הטוענת כי מאחר שלתודעה יש <strong>קיבולת מוגבלת</strong>, הקשב פועל כ<strong>פילטר (מסנן) בשלב מוקדם מאוד</strong> של העיבוד — על בסיס תכונות פיזיקליות (כמו מיקום אוזן או גוון קול) ו<strong>עוד לפני שמשמעות הקלט מטופלת</strong>. לפי ברודבנט, מידע בערוץ הלא-קשוב <strong>נחסם לחלוטין</strong> ואינו מגיע לעיבוד משמעות או למודעות (ספר עמ' 194, שקף 25).</li>
+<li><strong>האזנה דיכוטית (Dichotic Listening):</strong> שיטת מחקר מעבדתית שבה משדרים לנבדק דרך אוזניות, <strong>בו-זמנית</strong>, מסר שונה לכל אוזן, ומבקשים ממנו להתמקד ולחזור בקול רק על אחד המסרים ולהתעלם מהאוזן השנייה (עמ' 194, תרשים 4.26).</li>
+<li><strong>תופעת מסיבת הקוקטייל (Cocktail Party Phenomenon — Cherry, 1953; Wood &amp; Cowan, 1995a):</strong> התופעה המוכרת שבה גם כשאנו מרוכזות בשיחה אחת בתוך חדר רועש ואיננו מקשיבות לשיחות סביבנו, ברגע שמישהו בחדר מזכיר את <strong>שמנו הפרטי</strong> — אנו קולטות אותו מיד והקשב שלנו מוסט אליו (עמ' 195).</li>
+</ul></div></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>מטלת ההאזנה הדיכוטית של ברודבנט (תרשים 4.26, עמ' 194) והאתגר שלה (עמ' 195)</span></div><div class='callout-body'><p><strong>ניסוי ברודבנט (1958):</strong> לנבדק הושמעו בו-זמנית ספרות שונות בשתי האוזניים: באוזן שמאל <code>2, 6, 1</code> ובאוזן ימין <code>7, 9, 5</code>. כאשר התבקש לחזור על שתי הסדרות הצליח לדווח עליהן, אך כאשר התבקש למקד קשב רק באוזן ימין, הוא דיווח ששמע רק <code>795</code> וחסם את המסר שבאוזן שמאל. מכאן הסיק ברודבנט שהקשב חוסם כפילטר קשיח את הערוץ הלא-קשוב לפני עיבוד המשמעות.</p>
+<p><strong>הביקורת — תופעת מסיבת הקוקטייל (Cherry, 1953; Wood &amp; Cowan, 1995a):</strong> ממצאים במעבדה ובחיי היומיום הראו שאנשים אכן קולטים את <strong>שמם הפרטי</strong> (או מידע בעל משמעות אישית חריגה) מתוך הערוץ הלא-קשוב!</p>
+<ul>
+<li><strong>מדוע תופעת מסיבת הקוקטייל קוראת תיגר על מודל הפילטר של ברודבנט? (שאלה 21 במדריך):</strong> אילו הפילטר של ברודבנט אכן היה חוסם לחלוטין את המידע הלא-קשוב <strong>לפני</strong> עיבוד המשמעות, לא היינו מסוגלות כלל להבחין שדווקא המילה שנאמרה בשיחה הסמוכה היא שמנו! העובדה שזיהינו את השם מוכיחה שהמידע הלא-קשוב <strong>עבר עיבוד מסוים שהגיע עד לרמת המשמעות</strong>!</li>
+<li><strong>איזה תהליך תפיסתי מודגם בתופעת מסיבת הקוקטייל? (שאלה 22 במדריך — חשוב מאוד!):</strong> זוהי דוגמה מובהקת ל<strong>לכידה שמקורה בגירוי (Stimulus-Driven Capture)</strong> — שכן המטרה המודעת שלנו הייתה להקשיב לבן-השיח שלנו, ואילו הגירוי הבולט והמיוחד מן הסביבה (שמנו) "חטף" ולכד את הקשב שלנו אוטומטית!</li>
+<li><strong>מהי עמדת החוקרים כיום לגבי גורל המידע בערוץ הלא-קשוב? (Wood &amp; Cowan, 1995b, עמ' 195; שאלה 23 במדריך):</strong> חוקרים כיום גורסים כי המידע בערוץ הלא-קשוב <strong>אינו נחסם לחלוטין</strong>, אלא <strong>עובר מידה מסוימת של עיבוד (חלקי/מוחלש)</strong> — אך עיבוד זה לרוב אינו מספיק כדי שנהיה מודעות לו. רק אם המידע הלא-קשוב כולל מאפיינים מיוחדים ובעלי חשיבות (כמו שמנו), הוא חוצה את הסף והופך למוקד קשב מודע. (ולכן גם הדגשת הספר והמצגת שקף 26 עם הטקסט המשולב בשני צבעים על "תיבת הזהב ליד העיר קולוראדו": בהכללה לא נהיה מודעות למידע שאיננו קשובות אליו — אם דעתך מוסחת בהרצאה, החומר לא ייכנס מעצמו!).</li>
+</ul></div></div>
+<hr class='divider'>
+<h3 id="sec-22">4.3.2 עקרונות ההקבצה התפיסתית — פסיכולוגיית הגשטאלט (למידה עצמית חובה! עמ' 195–197; מדריך עמ' 56, שאלה 24)</h3>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>שימי לב — נושא למידה עצמית חובה למבחן!</span></div><div class='callout-body'><p>במצגת הקורס (שקף 3) מוגדר סעיף 4.3.2 כ<strong>"למידה עצמית"</strong> — כלומר לא תמיד מרחיבים עליו בהרצאה, אך הוא <strong>נכלל במלואו בחומר לבחינה</strong> ומופיע בשאלה 24 במדריך הלמידה! אל תדלגי עליו — זהו נושא קל יחסית שמעניק נקודות בטוחות במבחן.</p></div></div>
+<p>ברגע שהקשב מתמקד באזור מסוים בסביבה, מערכת התפיסה צריכה לקבץ את שפע הקווים והנקודות לכדי עצמים נפרדים וברורים. המשימה הראשונה והבסיסית ביותר היא להחליט מהי ה<strong>דמות</strong> ומהו ה<strong>רקע</strong>:</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>דמות, רקע ופסיכולוגיית הגשטאלט | Figure, Ground &amp; Gestalt Psychology</span></div><div class='callout-body'><ul>
+<li><strong>דמות (Figure):</strong> החלק בתמונה שנתפס כ<strong>צורת העצם</strong> המוגדר שעליו מתמקדים, והוא בולט קדימה.</li>
+<li><strong>רקע (Ground):</strong> החלק האחורי והפחות מוגדר שעל פניו בולטת הדמות (למשל בתרשים 4.27 בעמ' 195: <strong>אגרטל לבן על רקע שחור</strong>, או לאחר היפוך דמות-רקע — <strong>שתי צדודיות פנים שחורות על רקע לבן</strong>).</li>
+<li><strong>פסיכולוגיית הגשטאלט (Gestalt Psychology):</strong> אסכולה פסיכולוגית שהובילו <strong>מקס ורטהיימר (Max Wertheimer, 1923)</strong>, <strong>קורט קופקה (Kurt Koffka, 1935)</strong> ו<strong>וולפגנג קוהלר (Wolfgang Köhler, 1947)</strong>. משמעות המילה הגרמנית "גשטאלט" היא בקירוב <em>"צורה"</em>, <em>"שלם"</em>, <em>"תצורה"</em> או <em>"מהות"</em>. טענתם המרכזית (כפי שכבר פגשנו בפרק 1 מול הסטרוקטורליזם): <strong>אפשר להבין תופעות פסיכולוגיות רק כשבוחנים אותן כשלמויות (Wholes) מאורגנות ומובנות</strong> — <strong>"השלם עולה על סך כל החלקים המרכיבים אותו"</strong>.</li>
+</ul></div></div>
+<p>באמצעות ניסויים שבהם שינו בהדרגה גורם אחד במערך חזותי ובדקו כיצד משתנה תפיסת המערך כולו, ניסחו חוקרי הגשטאלט <strong>חמישה עקרונות הקבצה תפיסתית</strong> (עמ' 196–197, שאלה 24 במדריך):</p>
+<div class='table-wrap'><table><thead><tr><th>#</th><th>שם העיקרון (עברית ואנגלית)</th><th>הגדרה מדויקת מהספר</th><th>הדוגמה הרשמית מהספר (עמ' 196–197)</th><th>תרומת העיקרון לארגון התפיסה ודוגמה יומיומית</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>עקרון הסמיכות</strong> <em>(Law of Proximity)</em></td><td>נטייה לקבץ יחד עצמים ה<strong>סמוכים (קרובים)</strong> זה לזה במרחב.</td><td>עיגולים המוצגים במרחק אנכי קטן ממרחק אופקי נתפסים כ<strong>חמישה טורים</strong> ולא כארבע שורות.</td><td>מאפשר לזהות קבוצות נפרדות לפי מיקום (למשל זוגות אנשים העומדים יחד במסיבה, או מילים המופרדות ברווחים בטקסט).</td></tr><tr><td><strong>2</strong></td><td><strong>עקרון הדמיון</strong> <em>(Law of Similarity)</em></td><td>נטייה לקבץ יחד עצמים ה<strong>דומים ביותר</strong> זה לזה (בצורה, בצבע, בגודל או במרקם).</td><td>ריבוע של אותיות <code>O</code> בתוך ריבוע של אותיות <code>X</code> נתפס כשתי קבוצות (ריבוע בתוך ריבוע) ולא כטורים מעורבים של <code>O</code> ו-<code>X</code>.</td><td>מאפשר להפריד במהירות בין קבוצות לפי מאפיין משותף (למשל שחקני שתי קבוצות כדורגל לפי צבע החולצה).</td></tr><tr><td><strong>3</strong></td><td><strong>עקרון ההמשכיות הטובה</strong> <em>(Law of Good Continuation)</em></td><td>נטייה לתפוס קווים כ<strong>רצופים וחלקים</strong>, אפילו אם הם קטועים או נחצים על-ידי עצם אחר.</td><td>איור של <strong>חץ המפלח לב</strong> נתפס כחץ אחד רצוף ולב אחד שלם, ולא כשלושה חלקים שבורים ונפרדים.</td><td>מונע "התפרקות" של עצמים כאשר עצם אחד חוצה או מסתיר לרגע חלק מקו מתאר של עצם אחר (למשל חוטי חשמל החוצים מאחורי עמוד).</td></tr><tr><td><strong>4</strong></td><td><strong>עקרון הסגירות</strong> <em>(Law of Closure)</em></td><td>נטייה <strong>למלא (להשלים) פערים קטנים</strong> בקווי מתאר כדי לתפוס עצמים שלמים וסגורים.</td><td>עיגול מקוטע (עם רווחים קטנים בהיקפו) נתפס מיד כ<strong>עיגול שלם</strong>.</td><td>מאפשר לזהות עצמים שלמים גם כשהמידע החזותי חלקי או חסר (כמו שלט שחלק ממנו מוסתר מאחורי ענף, או ציור בקו מקווקו).</td></tr><tr><td><strong>5</strong></td><td><strong>עקרון הגורל המשותף</strong> <em>(Law of Common Fate)</em></td><td>נטייה לקבץ יחד אובייקטים ה<strong>נתפסים כנעים יחד לאותו כיוון</strong> (ובאותה מהירות).</td><td>שתי שורות של עיגולים שהחצים מראים כי כל שורה נעה לכיוון אופקי הפוך נתפסות כשתי קבוצות מתרחקות זו מזו.</td><td>מאפשר לזהות יחידה אחת בתנועה גם כשהיא מוסווית על הרקע (כגון להקת ציפורים עפות יחד, או רקדנים הנעים בסנכרון).</td></tr></tbody></table></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>מוקש מבחן קלאסי בגשטאלט: "המשכיות טובה" מול "סגירות"</span></div><div class='callout-body'><p>שני העקרונות הללו מבלבלים לפעמים סטודנטיות כי בשניהם יש "קטיעה" כלשהי. הנה כלל הבחנה חד-משמעי:</p>
+<ul>
+<li><strong>המשכיות טובה (Good Continuation):</strong> מתמקדת ב<strong>כיוון ורציפות של קווים</strong> החוצים או נקטעים — אנו מעדיפות לפרש קו כנמשך בקו חלק ורצוף ולא כמתעקל בחדות (דוגמת הספר: <strong>חץ מפלח לב</strong>, או שני קווים מצטלבים שנתפסים כ-<code>X</code> ולא כשני משולשים הנוגעים בקודקוד).</li>
+<li><strong>סגירות (Closure):</strong> מתמקדת ב<strong>השלמת רווחים חסרים כדי לסגור צורה שלמה</strong> (דוגמת הספר: <strong>מילוי פערים קטנים כדי לראות עיגול שלם</strong>, או מילוי קווים חסרים באותיות מודפסות מטושטשות).</li>
+</ul></div></div>
+<hr class='divider'>
+<h3 id="sec-23">4.3.3 אינטגרציה של מרחב, זמן ותפיסת תנועה (עמ' 197–199; מדריך עמ' 56–57, שאלה 25 ושאלה למחשבה 3; שקפים 27–30)</h3>
+<p>עקרונות הגשטאלט עוזרים לנו לארגן מה שנמצא מול עינינו ברגע אחד. אבל העולם החזותי רחב הרבה יותר ממבט יחיד, והוא גם משתנה ללא הרף: כשאנו משוחחות עם חבר, אנו זזות, הוא זז, שפתיו נעות ושערו מתנופף ברוח (מדריך עמ' 56) — ובכל זאת אנו חוות דמות יציבה אחת. לשם כך נחוצים שני תהליכי חיבור:</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>אינטגרציה של מרחב וזמן, עיוורון לשינוי ותופעת פי | Spatial/Temporal Integration, Change Blindness &amp; Phi Phenomenon</span></div><div class='callout-body'><ul>
+<li><strong>אינטגרציה מרחבית (Spatial Integration) ואינטגרציה של זמן (Temporal Integration):</strong> החיבור של מידע חזותי המתקבל ממיקוד המבט ב<strong>אתרים מרחביים שונים</strong> (אינטגרציה מרחבית) וב<strong>נקודות זמן שונות</strong> (אינטגרציה של זמן), כדי ליצור תמונה כוללת ויציבה של הסביבה (ספר עמ' 197, שקף 27).</li>
+<li><strong>עיוורון לשינוי (Change Blindness):</strong> תופעה שבה צופים מתקשים להבחין בשינויים בולטים (ואף בהחלפת עצם שלם) המתרחשים בסצנה חזותית בין מבט אחד למשנהו — משום שהזיכרון החזותי אינו שומר בדייקנות את כל הפרטים בין מיקודי מבט (Simons, 1996; Simons &amp; Ambinder, 2005; עמ' 197–198).</li>
+<li><strong>תופעת פי (Phi Phenomenon):</strong> אילוזיית תנועה המתרחשת כאשר שתי נקודות אור נייחות (או יותר) הממוקמות במקומות שונים בשדה הראייה נדלקות וכבות לסירוגין בקצב מתאים (<strong>4–5 פעמים בשנייה</strong>), ונתפסות כ<strong>נקודת אור יחידה הנעה הלוך ושוב</strong> ביניהן (עמ' 199, שקף 30).</li>
+</ul></div></div>
+<h4 id="sec-24">א. ניסוי עיוורון לשינוי (Simons, 1996 — תרשים 4.28, עמ' 197–198)</h4>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי עיוורון לשינוי (Simons, 1996 — תרשים 4.28; שאלה 25 ושאלה למחשבה 3 במדריך)</span></div><div class='callout-body'><p><strong>מהלך הניסוי:</strong> המשתתפים צפו במשך <strong>2 שניות</strong> בתצוגה שבה <strong>חמישה עצמים מוכרים</strong>. כעבור הפסקה של <strong>4 שניות</strong> הוצגה להם תצוגה שנייה, והם נדרשו להכריע האם התצוגה השנייה <strong>זהה</strong> לראשונה או <strong>שונה</strong> ממנה (רמת ניחוש אקראי = 50%). במחצית מהצעדים התצוגה הייתה זהה, ובמחצית השנייה בוצע אחד מ<strong>שלושה סוגי שינויים</strong> (חובה להכיר את שלושתם למבחן — שאלה 25א' במדריך!):</p>
+<ol>
+<li><strong>חילופי זהות (Identity Change):</strong> זהותו של אחד העצמים הוחלפה בעצם אחר לגמרי (למשל <strong>מהדק סיכות</strong> שהופיע בתצוגה הראשונה הוחלף ב<strong>חולץ סיכות</strong> בתצוגה השנייה).</li>
+<li><strong>חילופי מקום (Position Swap):</strong> הוחלפו המיקומים של שני עצמים קיימים במרחב (אותם עצמים ואותה מסגרת כללית, רק שניים החליפו מקומות ביניהם).</li>
+<li><strong>שינוי תצורה (Configuration Change):</strong> כל העצמים בתצוגה הונחו ב<strong>תצורה מרחבית חדשה</strong> (המבנה הגיאומטרי הכולל של פריסת העצמים השתנה).</li>
+</ol>
+<p><strong>התוצאות (תרשים 4.28ב', שאלה 25ב' במדריך):</strong> המשתתפים <strong>לא היו רגישים לשלושת השינויים באותה המידה!</strong></p>
+<ul>
+<li>ב<strong>שינוי תצורה</strong> ← אחוזי הדיוק היו <strong>הגבוהים ביותר</strong> (כמעט 100% הצלחה!).</li>
+<li>ב<strong>חילופי מקום</strong> וב<strong>חילופי זהות</strong> ← אחוזי הדיוק היו <strong>נמוכים בהרבה</strong> (רחוקים משלמות — פעמים רבות המשתתפים היו ממש "עיוורים" לכך שמהדק סיכות הפך לחולץ סיכות או ששני חפצים החליפו מקום!).</li>
+</ul></div></div>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>שני ההסברים ההכרחיים למבחן: שאלה למחשבה 3 (מדריך עמ' 57 ו-60) + הסבר אורגן (ספר עמ' 198)</span></div><div class='callout-body'><ol>
+<li><strong>תשובה 3 במדריך (עמ' 60) — מדוע הדיוק גבוה יותר בשינוי תצורה לעומת חילופי מקום וחילופי זהות?</strong><br>מממצאי הניסוי עולה כי אנו נוטות לארגן גירויים ויזואליים בעיקר על-פי <strong>עיקרון מרחבי</strong> — היכן ממוקמים הגירויים זה לעומת זה כחלק ממכלול — כלומר <strong>אינטגרציה מרחבית</strong>. לכן, כאשר המבנה המרחבי הכולל (התצורה) משתנה, השינוי מפר את הארגון המרחבי ואנו מזהות אותו בקלות רבה; ואילו חילופי מקום בין שתי נקודות באותה תצורה או החלפת זהות חפץ בודד אינם משנים את המבנה המרחבי הכולל ולכן קל יותר לפספסם.</li>
+<li><strong>הסבר אורגן (O'Regan, 1992 — ספר עמ' 198) — מדוע מלכתחילה איננו שומרות את כל פרטי הסצנה בזיכרון?</strong><br>מדוע לא התפתחו אצלנו משאבי עיבוד חזותי השומרים כל פרט בין מבט למבט? התשובה מבריקה: <strong>העולם הפיזי עצמו משמש לנו "מקור מידע חיצוני יציב"!</strong> מכיוון שהמידע זמין תמיד בסביבה החיצונית ובכל רגע אפשר פשוט להפנות אליו שוב את המבט, חסכוני יותר למוח לא לבזבז אנרגיה על אחסון מפורט של כל פרט בסצנה.</li>
+</ol></div></div>
+<h4 id="sec-25">ב. תפיסת תנועה ותופעת פי (עמ' 198–199; שקף 30)</h4>
+<p>תפיסת תנועה דורשת לחבר בין "צילומי מצב" קצרים המתקבלים על הרשתית בנקודות זמן עוקבות (כמו מסגרות בסרט נע — מדריך עמ' 57), והיא קריטית להישרדות (למשל לא לחצות כביש כשמכונית דוהרת לכיווננו):</p>
+<ol>
+<li><strong>שינוי גודל הבבואה על הרשתית (Gibson, 1979):</strong> כאשר חבר עומד בקצה הכיתה ואת מתקרבת אליו (או כשעצם מתקרב אלייך), בבואת דמותו על הרשתית <strong>הולכת וגדלה</strong>. מתוך <strong>קצב הגידול</strong> של הבבואה על הרשתית המוח מחשב את <strong>מהירות ההתקרבות</strong>!</li>
+<li><strong>תופעת פי (Phi Phenomenon):</strong> הדגמה קלאסית לכך שהמוח <strong>משלים ומחבר אקטיבית</strong> מבטים נפרדים לתנועה רציפה. כאשר שתי נקודות אור נייחות נדלקות וכבות לסירוגין בקצב של <strong>4–5 פעמים בשנייה</strong> (כמו בשלטי חוצות מוארים או במועדוני דיסקו), אנו רואות נקודת אור אחת שנעה הלוך ושוב!<ul><li><strong>פרט מעניין למבחן (ספר עמ' 199):</strong> בדרך-כלל, כאשר יש יותר מדרך אחת לחבר בין שתי נקודות האור, המוח בוחר את <strong>המסלול הפשוט ביותר — קו ישר</strong> (Cutting &amp; Proffitt, 1982; Shepard, 1984). <strong>אולם עקרון הקו הישר מופר כאשר מציגים גוף אדם בתנועה!</strong> במקרה זה מערכת הראייה משלימה את <strong>מסלול התנועה הביולוגית הטבעי והאפשרי</strong> של הגוף (למשל תנועה עגולה של זרוע סביב הגוף, ולא קו ישר שעובר "דרך" הגוף! — Shiffrar, 1994; Stevens et al., 2000).</li></ul></li>
+</ol>
+<hr class='divider'>
+<h3 id="sec-26">4.3.4 תפיסת המרחב — עומק ומרחק (עמ' 199–203; מדריך עמ' 57, שאלות 26–29; שקפים 31–34)</h3>
+<p>אחד האתגרים הגדולים ביותר של הראייה הוא שהבבואה הנופלת על הרשתית היא <strong>דו-ממדית (שטוחה)</strong>, ואילו העולם שבו אנו פועלות הוא <strong>תלת-ממדי</strong>. בלי תפיסת תלת-ממד לא היינו מסוגלות להתקרב לעבר יעד או להתחמק מרכב דוהר או מפסנתר נופל!</p>
+<p><strong>שימי לב להערת השוליים החשובה בספר (עמ' 199):</strong></p>
+<ul>
+<li><strong>תפיסת המרחב:</strong> התפיסה התלת-ממדית הכוללת — <strong>תפיסת מרחק וכיוון גם יחד</strong>.</li>
+<li><strong>תפיסת עומק:</strong> כלולה בתוך <strong>תפיסת מרחק</strong> (המרחק בינינו לבין העצם).</li>
+<li><em>(אנקדוטה חשובה מעמ' 199: כדי לקבוע את <strong>כיוון</strong> העצם נוכל להיעזר גם באוזניים, אך האוזניים אינן מסייעות לנו לקבוע במדויק את ה<strong>מרחק</strong>!)</em></li>
+</ul>
+<p>המוח מחשב מרחק ועומק באמצעות <strong>רמזי מרחק (Depth Cues)</strong> המתחלקים ל<strong>שלוש קבוצות עיקריות</strong>:</p>
+<h4 id="sec-27">קבוצה 1: רמזים דו-עיניים / בינוקולריים (Binocular Cues — מחייבים שתי עיניים; שאלה 26 במדריך; שקף 32)</h4>
+<p>מדוע יש לנו שתי עיניים ולא רק אחת? העין השנייה אינה "עין רזרבית למקרה חירום" — המרחק האופקי של <strong>5–7 סנטימטרים</strong> בין שתי העיניים מספק שני רמזי עומק אמינים במיוחד:</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>רמזים דו-עיניים: פער בין-רשתי והתכנסות | Retinal Disparity &amp; Convergence</span></div><div class='callout-body'><ol>
+<li><strong>פער בין-רשתי (Retinal Disparity — תרשים 4.29, עמ' 200):</strong> התזוזה (ההבדל) בין המיקומים האופקיים של בבואות מקבילות של אותו עצם על רשתיות שתי העיניים.<ul><li><strong>איך זה מספק מידע על מרחק?</strong> כיוון שכל עין מביטה על העולם מזווית שונה במקצת, עצם קרוב יוצר פער (העתקה אופקית) <strong>גדול יותר</strong> בין שתי הרשתיות לעומת עצם רחוק (וככל שהמרחק בין שני עצמים — כמו נרקיס וצבעוני בתרשים 4.29 — גדל, כך גדל הפער הבין-רשתי ביניהם). מערכת הראייה משווה בין שתי הבבואות, ממזגת אותן (כשהפער קטן מספיק; כשהוא גדול מדי רואים כפול, כמו בפזילה) ומתרגמת את הפער האופקי ל<strong>תפיסת עומק תלת-ממדית</strong>!</li><li><em>ניסוי עצמי מהספר:</em> הושיטי אצבע אחת רחוק ושנייה ב-30 ס"מ מהפנים, ועצמי לסירוגין עין ימין ושמאל — האצבע הקרובה "תקפוץ" הרבה יותר הצדה!</li></ul></li>
+<li><strong>התכנסות (Convergence — תרשים 4.30, עמ' 200–201):</strong> המידה שבה <strong>שתי העיניים פונות פנימה זו כלפי זו</strong> כדי למקד את בבואת העצם על שתי הגומות שבעיניים.<ul><li><strong>איך זה מספק מידע על מרחק?</strong> ככל שהעצם קרוב יותר (סנטימטרים ספורים מהפנים), העיניים צריכות להתכנס פנימה ב<strong>זווית גדולה יותר</strong>; ככל שהוא רחוק יותר, הזווית קטנה והעיניים מתיישרות. <strong>המוח משתמש במידע המגיע משרירי העין</strong> (תחושת המאמץ/הזווית) כדי לחשב את המרחק!</li><li><strong>מגבלת טווח קריטית למבחן (עמ' 201):</strong> ההתכנסות יעילה <strong>רק למרחק של עד 3 מטרים!</strong> מעבר ל-3 מטרים העיניים כבר כמעט מקבילות, והבדלי הזווית קטנים מכדי שהמוח יוכל להיעזר בהם.</li></ul></li>
+</ol></div></div>
+<h4 id="sec-28">קבוצה 2: רמז תנועה (חד-עיני!) — היסט תנועה יחסי (עמ' 201; שאלה 27 במדריך; שקף 33)</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>היסט תנועה יחסי | Relative Motion Parallax</span></div><div class='callout-body'><p><strong>ההגדרה המדויקת (ספר עמ' 201, שקף 33):</strong> מקור מידע על מרחק (הפועל גם ב<strong>עין אחת בלבד</strong>!) שבו <strong>המרחקים היחסיים של עצמים מן הצופה</strong> בזמן תנועה קובעים את <strong>עוצמת (מהירות) התנועה היחסית ואת כיוונה</strong> בבבואה הרשתית.</p>
+<ul>
+<li><strong>הדוגמה הקלאסית:</strong> בעת נסיעה במכונית או ברכבת (או כשאת מזיזה את ראשך הצדה בעין אחת עצומה מול שתי אצבעותייך), <strong>עצמים קרובים</strong> נראים חולפים <strong>מהר מאוד</strong> (ובכיוון ההפוך לכיוון התנועה), ואילו <strong>עצמים רחוקים</strong> (כמו הרים באופק או העצם המרוחק שאת ממוקדת בו) נראים נעים <strong>לאט מאוד או מקובעים במקומם</strong>.</li>
+</ul></div></div>
+<h4 id="sec-29">קבוצה 3: רמזי תמונה — חד-עיניים (למידה עצמית חובה! עמ' 202–203; מדריך שאלות 28–29; שקף 34)</h4>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>שימי לב — גם רמזי תמונה הם למידה עצמית חובה למבחן!</span></div><div class='callout-body'><p>במצגת (שקפים 3 ו-34) מופיעים רמזי התמונה כ"למידה עצמית + תרגול בכיתה", ומדריך הלמידה (שאלות 28–29) דורש ממך במפורש להגדיר מהם רמזי תמונה ולמנות ולהסביר את <strong>ארבעת רמזי התמונה</strong> המופיעים בספר!</p></div></div>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>רמזי תמונה | Pictorial Cues</span></div><div class='callout-body'><p><strong>רמזי תמונה (Pictorial Cues):</strong> מקורות מידע <strong>חד-עיניים</strong> (פועלים היטב גם בעין אחת בלבד) על מרחק ועומק, הזהים לסוגי המידע שבהם משתמשים אמנים כדי ליצור תחושת תלת-ממד על פני <strong>משטח דו-ממדי שטוח</strong> כמו ציור או תצלום (ספר עמ' 202).</p></div></div>
+<p><strong>ארבעת רמזי התמונה בספר הקורס (עמ' 202–203 — שאלה 29 במדריך):</strong></p>
+<ol>
+<li><strong>הסתרה / חסימה (Interposition / Occlusion — תרשים 4.31):</strong> מתקיימת כאשר עצם אטום מסתיר חלק מעצם אחר. המוח מסיק מיד ש<strong>העצם המוסתר חלקית רחוק יותר מהעצם החוסם</strong> (למשל האישה מאחורי הסורגים בתרשים 4.31). הספר מוסיף כי המשטחים המסתירים חוסמים גם אור ויוצרים <strong>צל</strong>, המשמש מקור מידע נוסף על מרחק.</li>
+<li><strong>גודל יחסי (Relative Size — תרשים 4.32):</strong> מבוסס על <strong>עקרון היחס בין גודל למרחק (Size/Distance Relation)</strong> — עצמים שגודלם הפיזי זהה אך הם במרחקים שונים מטילים בבואות בגדלים שונים על הרשתית: הקרוב מטיל את הבבואה הגדולה ביותר והרחוק את הקטנה ביותר. לכן, כשמביטות בתצוגה שבה עצמים זהים, <strong>העצמים הקטנים ביותר מתפרשים כרחוקים ביותר</strong>.</li>
+<li><strong>פרספקטיבה קווית (Linear Perspective — תרשים 4.33):</strong> מבוססת אף היא על היחס בין גודל למרחק. כאשר <strong>שני קווים מקבילים</strong> (כמו פסי רכבת או שולי כביש) מתרחקים מאיתנו, הם נראים <strong>מתכנסים (מתלכדים) לקראת נקודה באופק</strong> על הרשתית. ככל שהקווים מתכנסים יותר — המרחק הנתפס גדול יותר!<ul><li><strong>אילוזיית פונזו (Ponzo Illusion — Ponzo, 1913; תרשים 4.33ב'):</strong> שני קווים אופקיים שווים לגמרי באורכם מונחים בין שני קווים מתלכדים (כמו פסי רכבת). <strong>הקו העליון נראה ארוך בהרבה מהקו התחתון!</strong> מדוע? משום שהפרספקטיבה הקווית גורמת לנו לפרש את הקו העליון כ<strong>מרוחק יותר</strong>; ומכיוון ששני הקווים מטילים בבואה באותו גודל על הרשתית, מערכת הראייה מסיקה שהקו הרחוק יותר חייב להיות <strong>ארוך יותר במציאות</strong>!</li></ul></li>
+<li><strong>דחיסות המרקם / מדרג מרקם (Texture Gradients — תרשים 4.34):</strong> גם הוא נגזרת של היחס בין גודל למרחק. ככל שפני שטח בעלי מרקם אחיד (כמו <strong>שדה חיטה</strong> בתרשים 4.34, אבני מדרכה או חלוקי נחל) מתרחקים מאיתנו במרחב, היחידות המרכיבות את המרקם נראות <strong>קטנות יותר וצפופות (דחוסות) יותר</strong>, ומערכת הראייה מפרשת עלייה זו בדחיסות כעלייה במרחק!</li>
+</ol>
+<p><strong>טבלת השוואה מרכזת לכל רמזי המרחק (עמ' 199–203):</strong></p>
+<div class='table-wrap'><table><thead><tr><th>קטגוריה</th><th>שם הרמז</th><th>חד-עיני או דו-עיני?</th><th>איך עובד המנגנון?</th><th>דוגמה / מגבלה חשובה למבחן</th></tr></thead><tbody><tr><td><strong>דו-עיני</strong></td><td><strong>פער בין-רשתי</strong> <em>(Retinal Disparity)</em></td><td><strong>דו-עיני</strong></td><td>השוואת ההבדל האופקי בין הבבואות בשתי הרשתיות (מרחק 5–7 ס"מ בין העיניים).</td><td>עצם קרוב = פער גדול יותר; פער גדול מדי = ראייה כפולה (פזילה).</td></tr><tr><td><strong>דו-עיני</strong></td><td><strong>התכנסות</strong> <em>(Convergence)</em></td><td><strong>דו-עיני</strong></td><td>מידע משרירי העין על זווית פניית העיניים פנימה בעת מיקוד.</td><td><strong>יעיל רק עד 3 מטרים!</strong> מעבר לכך העיניים מקבילות כמעט.</td></tr><tr><td><strong>תנועה</strong></td><td><strong>היסט תנועה יחסי</strong> <em>(Motion Parallax)</em></td><td><strong>חד-עיני</strong> <em>(בעת תנועה)</em></td><td>הבדל במהירות ובכיוון התנועה של עצמים קרובים (מהירים) מול רחוקים (איטיים/קבועים) על הרשתית.</td><td>נסיעה ברכבת/מכונית; הזזת ראש הצדה מול שתי אצבעות.</td></tr><tr><td><strong>רמז תמונה (1)</strong></td><td><strong>הסתרה / חסימה</strong> <em>(Interposition)</em></td><td><strong>חד-עיני</strong></td><td>עצם אטום המסתיר חלק מעצם אחר נתפס כקרוב יותר (+ צל).</td><td>אישה מאחורי סורגים (תרשים 4.31).</td></tr><tr><td><strong>רמז תמונה (2)</strong></td><td><strong>גודל יחסי</strong> <em>(Relative Size)</em></td><td><strong>חד-עיני</strong></td><td>מבין עצמים דומים/זהים, הקטן יותר נתפס כרחוק יותר (יחס גודל-מרחק).</td><td>סדרת עצמים זהים בגדלים שונים (תרשים 4.32).</td></tr><tr><td><strong>רמז תמונה (3)</strong></td><td><strong>פרספקטיבה קווית</strong> <em>(Linear Perspective)</em></td><td><strong>חד-עיני</strong></td><td>קווים מקבילים מתרחקים נראים מתכנסים אל נקודה באופק.</td><td>פסי רכבת; מסביר את <strong>אילוזיית פונזו (1913)</strong> (תרשים 4.33).</td></tr><tr><td><strong>רמז תמונה (4)</strong></td><td><strong>דחיסות המרקם</strong> <em>(Texture Gradients)</em></td><td><strong>חד-עיני</strong></td><td>יחידות המרקם נעשות קטנות וצפופות יותר ככל שהמשטח מתרחק.</td><td>שדה החיטה (תרשים 4.34).</td></tr></tbody></table></div>
+<p><em>(סיכום עמ' 203: בתנאי ראייה רגילים, מערכת הראייה משלבת <strong>באופן אוטומטי ולא-מודע</strong> את כל הרמזים יחד לכדי חוויה תלת-ממדית אחת קוהרנטית — אנו חוות "עומק" ולא את החישובים עצמם).</em></p>
+<hr class='divider'>
+<h3 id="sec-30">4.3.5 קביעויות תפיסה (עמ' 203–206; מדריך עמ' 57, שאלות 30–33; שקף 35)</h3>
+<p>נסי את הניסוי הקצר שבספר (עמ' 203): קרבי את ספר הקורס לפנים עד למרחק של סנטימטרים ספורים, ואז הרחיקי אותו למרחק קריאה רגיל — הבבואה שלו על הרשתית התכווצה דרמטית, ובכל זאת הספר לא "התכווץ" בעינייך! כעת הטי את ראשך הצדה עם כיוון השעון — תמונת הספר הסתובבה על הרשתית נגד כיוון השעון, ובכל זאת הספר נראה לך יציב ומאונך!</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>קביעות תפיסה ושלוש הקביעויות המרכזיות | Perceptual Constancies</span></div><div class='callout-body'><ul>
+<li><strong>קביעות תפיסה (Perceptual Constancy):</strong> הנטייה של מערכת התפיסה לתפוס את תכונותיהם האמיתיות של עצמים בעולם כ<strong>בלתי-משתנות, קבועות ויציבות</strong>, חרף השינויים המתמידים בגרייה ובבבואה הנופלת על הרשתית (עמ' 204).<ul><li><strong>מדוע היא חשובה? (שאלה 30 במדריך):</strong> היא חיונית ל<strong>הישרדות</strong> ולתפקוד יומיומי יציב — היא מאפשרת לנו לזהות עצמים באופן אמין ומתמשך בעולם המשתנה, במקום לחשוב שאדם שמתרחק מאיתנו באמת מתכווץ או שדלת שנפתחת משנה את צורתה הפיזית!</li></ul></li>
+<li><strong>1. קביעות גודל (Size Constancy):</strong> היכולת לתפוס את <strong>הגודל הממשי</strong> של העצם חרף השינויים בגודל הבבואה שלו על הרשתית (עמ' 204, שקף 35).</li>
+<li><strong>2. קביעות צורה (Shape Constancy):</strong> היכולת לתפוס את <strong>צורתו הממשית</strong> של העצם חרף השינויים בצורת הבבואה שלו על הרשתית כאשר הוא מוטה או מסתובב (עמ' 205, שקף 35).</li>
+<li><strong>3. קביעות הבהירות (Lightness Constancy):</strong> הנטייה לתפוס את <strong>הגוון הלבן, האפור או השחור</strong> של עצמים כקבוע, על אף רמות משתנות של תאורה (עמ' 206, שקף 35).</li>
+</ul></div></div>
+<h4 id="sec-31">העמקה במנגנון של כל קביעות — ומתי הן נכשלות!</h4>
+<ol>
+<li><strong>קביעות גודל (עמ' 204–205) — שילוב בין גודל הבבואה, רמזי מרחק וידע קודם:</strong><ul><li><strong>דרך א' — חיבור גודל הבבואה + רמזי מרחק:</strong> המוח מחבר את גודל הבבואה על הרשתית עם רמזי המרחק כדי לחשב את הגודל האמיתי. <strong>המסקנה הקריטית:</strong> אם רמזי המרחק יתעתעו בנו — גם קביעות הגודל תתעתע בנו! (כפי שראינו באילוזיית פונזו, וכפי שמוכח בניסוי <strong>החדר של איימס</strong> להלן).</li><li><strong>דרך ב' — שימוש בידע קודם:</strong> כשאנו מזהות צורה מוכרת (בית, עץ, כלב), יש לנו כבר ידע קודם על גודלה האופייני גם בלי מידע מדויק על המרחק. <strong>מתי זה נכשל?</strong> במרחקים קיצוניים מאוד — למשל כשאנו מביטות על אנשים ממרומי <strong>גורד-שחקים</strong>, הם נראים לנו קטנים כ<strong>נמלים</strong> וקביעות הגודל נשברת (עמ' 205)!</li></ul></li>
+</ol>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>החדר של איימס (Ames Room — תרשים 4.35, עמ' 204–205)</span></div><div class='callout-body'><p><strong>מה רואים?</strong> שני אנשים (או מבוגר וילד) עומדים בשתי הפינות הרחוקות של חדר שנראה מלבני ורגיל — האחד נראה פתאום <strong>ענק</strong> והשני נראה <strong>זעיר</strong>, וכשהם מחליפים פינות, גודלם הנתפס מתהפך! <strong>הטריק ההנדסי:</strong> החדר של איימס אינו מלבני כלל — הוא בנוי ממשטחים טרפזיים בזוויות משונות בעומק ובגובה, כך שפינה אחת <strong>קרובה לצופה פי שניים</strong> מהפינה השנייה (ולכן האדם בה מטיל בבואה גדולה בהרבה על הרשתית). <strong>תנאי חובה לחוויית האילוזיה (חשוב למבחן!):</strong> יש לצפות בחדר ב<strong>עין אחת בלבד</strong> מבעד ל<strong>חריר הצצה</strong> (מה שמנטרל רמזים דו-עיניים והיסט תנועה!). אילו יכולנו להסתובב בחדר, היינו קולטות מיד את מבנהו האמיתי. <strong>המסקנה:</strong> מכיוון שהמוח מניח מניסיון קודם שזהו חדר מלבני רגיל שבו שתי הפינות באותו מרחק, הוא אינו מתקן את הבדל הגודל של הבבואות — ולכן <strong>הטעיית רמזי המרחק שוברת את קביעות הגודל!</strong></p></div></div>
+<ol>
+<li><strong>קביעות צורה (עמ' 205–206, תרשים 4.36):</strong><ul><li>קשורה קשר הדוק לקביעות גודל ולמידע על עומק: מערכת הראייה מביאה בחשבון את <strong>המרחק השונה של חלקי העצם השונים מהצופה</strong>.</li><li><strong>דוגמאות מהספר:</strong> מלבן מוטה (כמו דלת הנפתחת) מטיל <strong>טרפז</strong> על הרשתית ועדיין נתפס כמלבן; <strong>מטבע מסתובב</strong> (תרשים 4.36) משליך על הרשתית אליפסה ההולכת ונעשית צרה עד למלבן דק וחזרה לעיגול — ובכל מצב עדיין נתפס כ<strong>מטבע עגול</strong>.</li></ul></li>
+</ol>
+<ol>
+<li><strong>קביעות הבהירות (עמ' 206, תרשים 4.37):</strong><ul><li><strong>דוגמאות מהספר:</strong> קיר לבנים שחלקו בצל וחלקו באור (Goldstein, 1999 — תרשים 4.37) נתפס כקיר מאותו חומר שחלקו מוצל ולא מלבנים בצבעים שונים; <strong>חולצת T לבנה</strong> נראית לבנה באותה מידה הן בחדר אפלולי והן בחוץ באור שמש ישיר, אף שבשמש היא מחזירה לעינינו כמות מוחלטת עצומה הרבה יותר של אור!</li><li><strong>המנגנון (חשוב מאוד למבחן!):</strong> קביעות הבהירות פועלת משום ש<strong>אחוז (היחס של) האור שעצם מחזיר נשאר קבוע</strong>, גם כאשר כמות האור המוחלטת בסביבה משתנה! חולצת ה-T הלבנה מחזירה תמיד <strong>80%–90%</strong> מכל אור זמין, ואילו מכנסי הג'ינס השחורים מחזירים תמיד רק כ-<strong>5%</strong> מן האור הזמין — ולכן היחס ביניהם נשמר והחולצה תמיד תיראה בהירה יותר מהג'ינס.</li></ul></li>
+</ol>
+<hr class='divider'>
+<h2 id="sec-32">4.4 תהליכי זיהוי והיכר: מלמטה-למעלה, מלמעלה-למטה, הקשר ומערכים</h2>
+<p>נניח ששלבי החישה וארגון התפיסה השלימו את עבודתם בהצלחה: אנו יודעות בדיוק את גודלו, צורתו, מרקמו, צבעו ומרחקו של העצם שלפנינו. ובכל זאת, בלי השלב השלישי — <strong>תהליכי זיהוי והיכר</strong> (ספר עמ' 207–211; מדריך עמ' 58–60; שקפים 36–39) — היינו מרגישות כמו מבקרות בכוכב לכת זר בחלל החיצון, שבו הכול חדש ואיננו יודעות מה אכיל, מה מסוכן ומה אפשר לחבוש על הראש! זיהוי והיכר מחברים את המִתפס ל<strong>זיכרון ולקטגוריות בעלות משמעות</strong> וכך מעניקים משמעות לעולם.</p>
+<h3 id="sec-33">4.4.1 עיבוד מלמטה-למעלה מול עיבוד מלמעלה-למטה (עמ' 207–208; מדריך שאלות 34–35; שקפים 36–37)</h3>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>עיבוד מלמטה-למעלה מול עיבוד מלמעלה-למטה | Bottom-Up vs. Top-Down Processing</span></div><div class='callout-body'><ul>
+<li><strong>עיבוד מלמטה-למעלה (Bottom-Up Processing) / עיבוד שמקורו בנתונים (Data-Driven Processing):</strong> ניתוח תפיסתי המתחיל מ<strong>הנתונים החושיים הפיזיקליים</strong> הזמינים בסביבה, מחלץ פיסות מידע ותכונות פיזיקליות ומעביר את תוצאות הניתוח כלפי מעלה לכיוון ייצוגים מופשטים יותר. נקרא "שמקורו בנתונים" משום שנקודת המוצא היא העדות החושית הישירה מהסביבה (ספר עמ' 207, שקף 36).</li>
+<li><strong>עיבוד מלמעלה-למטה (Top-Down Processing) / עיבוד שמקורו במושגים או בהשערות (Conceptually / Hypothesis-Driven Processing):</strong> תהליכי תפיסה שבהם פונקציות מנטליות גבוהות — <strong>ידע קודם, ניסיון העבר, ציפיות, מניעים (מוטיבציות), הקשר ורקע תרבותי</strong> — יורדים מטה ומשפיעים על האופן שבו אנו מפרשות, מסווגות ואף חוות גירוי חושי (עמ' 207, שקף 36).</li>
+</ul></div></div>
+<p><strong>תשובה ממוקדת לשאלה 35 במדריך (עמ' 58): מדוע עיבוד מלמעלה-למטה נקרא גם "עיבוד שמקורו במונחים / במושגים"?</strong> משום שה<strong>מושגים, ההשערות והידע המאוחסנים כבר בזיכרון</strong> שלנו הם אלה שמכוונים ומניעים את פירוש הנתונים החושיים המגיעים מהסביבה — ולא רק תכונות הגירוי הפיזיקלי עצמו!</p>
+<div class='callout callout-example' data-callout='example' style='--c-bg:#ecfdf5;--c-border:#059669;--c-title:#065f46;'><div class='callout-header'><span class='callout-icon'>💡</span><span class='callout-badge'>דוגמה יומיומית ויישום</span><span class='callout-title'>שתי דוגמאות מהספר (עמ' 207–208) לעוצמת העיבוד מלמעלה-למטה</span></div><div class='callout-body'><ol>
+<li><strong>הנמר בגן החיות מול הנמר בחצר הבית:</strong> הסיכוי שתזהי מיד נמר גבוה בהרבה בעת ביקור בגן החיות מאשר אילו הופיע פתאום בחצר ביתך — כי בגן החיות ה<strong>ציפייה</strong> שלך מכוונת אותך לכך.</li>
+<li><strong>איורי ה-Droodles (רוג'ר פרייס — Roger Price, 1953; תרשים 4.38):</strong> רישומים הומוריסטיים מינימליסטיים (<em>Doodle</em> לשרבט + <em>Riddle</em> חידה). בלי כותרת, הקווים נראים חסרי משמעות לחלוטין (כשהעיבוד הוא מלמטה-למעלה בלבד). אך ברגע שניתנת כותרת מילולית — <em>"ציפור זריזה שצדה תולעת חזקה במיוחד"</em> (איור א') או <em>"צוואר של ג'ירף"</em> (איור ב') — מושג מהזיכרון יורד מלמעלה-למטה ומעניק לקווים משמעות מיידית וברורה!</li>
+</ol></div></div>
+<hr class='divider'>
+<h3 id="sec-34">4.4.2 שחזור פונמי — הוכחה חיה למלמעלה-למטה ושילוב שני המסלולים (עמ' 208–209; מדריך שאלה 36)</h3>
+<p>כיצד אנו מצליחות להבין חברה שמדברת איתנו במסיבה רועשת, גם כששיעול, מוזיקה רועשת או פרצי צחוק בולעים חלק מההברות שלה?</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>שחזור פונמי ופונמות | Phonemic Restoration &amp; Phonemes</span></div><div class='callout-body'><ul>
+<li><strong>פונמות (Phonemes):</strong> יחידות הדיבור הקטנות ביותר בלשון הנושאות משמעות מבחינה (נרחיב עליהן בפרק 10).</li>
+<li><strong>שחזור פונמי (Phonemic Restoration — Richard Warren, 1970):</strong> תופעה בתפיסת דיבור שבה כאשר רעש חיצוני מחליף או משבש פונמה/הברה בתוך מילה, המערכת התפיסתית משתמשת ב<strong>תהליכי עיבוד מלמעלה-למטה</strong> (ידע לשוני והקשר המשפט) כדי <strong>למלא ולהשלים אוטומטית את הצליל החסר</strong> — עד שהמאזין משוכנע ש"שמע" פיזית את המילה המלאה! (ספר עמ' 208–209).</li>
+</ul></div></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסויי השחזור הפונמי (Samuel, 1981, 1991; McClelland &amp; Elman, 1986 — תרשים 4.39, עמ' 208–209)</span></div><div class='callout-body'><ol>
+<li><strong>הוכחת השחזור עצמו (Samuel, 1981, 1991 — תרשים 4.39א'):</strong> למשתתפים הושמע המשפט <em>"הרהוריו של החייל על סכנות מלח[מה] גרמו לו לחוסר שקט"</em>. בתנאי אחד הרעש <strong>התווסף</strong> על ההברה "מה" (גם ההברה וגם הרעש היו באות הקולי), ובתנאי השני הרעש <strong>החליף לחלוטין</strong> את ההברה "מה" (נשמע רעש בלבד במקום ההברה). <strong>הממצא:</strong> המשתתפים התקשו מאוד להבחין בין שני התנאים — הם ממש "שמעו" את ההברה החסרה גם כשלא הייתה קיימת כלל באות האקוסטי!</li>
+<li><strong>אינטראקציה בין מלמטה-למעלה למלמעלה-למטה (McClelland &amp; Elman, 1986 — תרשים 4.39ב'):</strong> דמייני שבן-שיחך אומר במסיבה רועשת: <strong><em>"נקרעה לי החולצה. עליי למסור אותה ל[...רעש...]קון"</em></strong>.<ul><li><strong>מלמטה-למעלה (Data-Driven):</strong> הצלילים הפיזיקליים שכן הגיעו לאוזן (<code>/קון/</code>) עולים למעלה ומעוררים בזיכרון כמה השערות של מילים אפשריות המסתיימות ב<code>/קון/</code>: <strong>תיקון</strong>, <strong>שיכון</strong>, <strong>סיכון</strong>.</li><li><strong>מלמעלה-למטה (Conceptually Driven):</strong> ה<strong>הקשר</strong> של המשפט (<em>"נקרעה לי החולצה"</em>) יורד מלמעלה ובוחר מיד במילה <strong>"תיקון"</strong> כמתאימה ביותר — עד שנדמה לך ששמעת בבירור את ההברה <code>/תי/</code> שכלל לא הגיעה לאוזנייך!</li></ul></li>
+</ol></div></div>
+<hr class='divider'>
+<h3 id="sec-35">4.4.3 השפעתם של הקשרים, ציפיות ושלושת סוגי המערכים (עמ' 209–210; מדריך שאלה 38; שקפים 38–39)</h3>
+<p>הקשר של זמן ומקום יוצר אצלנו <strong>ציפיות</strong> לגבי מה שסביר או לא סביר לראות ולשמוע. לכן:</p>
+<ul>
+<li>קשה יותר לזהות מכר ותיק כשאנו פוגשות אותו פתאום <strong>בעיר אחרת או בקבוצה חברתית לא צפויה</strong> — פניו לא השתנו, אלא ה<strong>הקשר (Context)</strong> השתנה (עמ' 209)!</li>
+<li>בתמונת הכתמים הדו-משמעית (<strong>תרשים 4.40</strong>, עמ' 209), רוב האנשים רואים רק כתמי שחור-לבן חסרי פשר — עד שמספקים את ההקשר המילולי: <em>"זוהי חצרו של השכן, שבה <strong>כלב דלמטי</strong> מרחרח סביב עץ"</em>. ברגע שנוצרת ציפייה מלמעלה-למטה, הכלב "קופץ" מתוך הכתמים!</li>
+<li><strong>דוגמת THE CAT (אוליבר סלפרידג' — Selfridge, 1955; עמ' 210):</strong> בשתי המילים <code>THE CAT</code> הסימן האמצעי בשתי המילים <strong>זהה פיזית לחלוטין</strong>, אך בהקשר <code>T_E</code> אנו "רואות" מיד את האות <code>H</code>, ובהקשר <code>C_T</code> אנו "רואות" מיד את האות <code>A</code>!</li>
+<li><strong>דוגמת רשימות המילים בעברית (עמ' 210):</strong><ul><li>קראי: <code>שועל, ינשוף, נחש, תרנגול, ברבור, פ — ל</code> ← המוח משלים מיד <strong>פיל</strong>!</li><li>קראי: <code>אורז, עדשים, חומוס, שעועית, אפונה, פ — ל</code> ← אותו גירוי בדיוק מושלם מיד כ<strong>פול</strong>!</li></ul></li>
+<li><strong>דוגמאות ההומור מהמצגת (שקפים 38–39):</strong> משפטים כמו <em>"הכנתי לך תה מהמים בשירותים. אני קורא לו: צ'אי מאסלה"</em>, <em>"שקלתי הרבה לפני שהחלטתי לעשות דיאטה"</em>, ו<em>"אשתי אמרה לי: 'מאמי המזגן לא מקרר'. אמרתי: 'נכון, אלו שני מכשירים שונים'"</em> מצחיקים אותנו בדיוק משום שהם שוברים את <strong>המערך והציפייה ההקשרית</strong> שיצר תחילת המשפט!</li>
+</ul>
+<p>כפי שמסכם הספר במשפט מפתח (עמ' 210–211): <strong><em>"לפעמים אנו 'רואים' בעזרת הזיכרון שלנו לא פחות משאנו רואים בעינינו."</em></strong></p>
+<h4 id="sec-36">שלושת סוגי המערכים (Sets — עמ' 210; מדריך שאלה 38; שקף 39)</h4>
+<p>חוקרים תיעדו את השפעת ההקשר והציפיות על התפיסה והתגובה באמצעות המושג <strong>מערך (Set)</strong>.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>מערך ושלושת סוגי המערכים | Set: Motor, Mental &amp; Perceptual Sets</span></div><div class='callout-body'><ul>
+<li><strong>מערך (Set):</strong> המוכנות הזמנית לתפוס גירוי או להגיב עליו בדרך מסוימת (ספר עמ' 210). קיימים <strong>שלושה סוגי מערכים</strong> שחובה להבחין ביניהם בדיוק במבחן:</li>
+</ul>
+<ol>
+<li><strong>מערך מוטורי (Motor Set):</strong> הנכונות <strong>להגיב במהירות בתגובה פיזית/תנועתית מוכנה מראש</strong> (עמ' 210, שקף 39).</li>
+<li><strong>מערך מנטלי (Mental Set):</strong> הנטייה או המוכנות <strong>להתמודד עם סיטואציה או בעיה חדשה באותו האופן כמו בעיה קודמת</strong> — על-פי כללים שגורים, הוראות, ציפיות או נטיות שבהרגל (עמ' 210, שקף 39).</li>
+<li><strong>מערך תפיסתי (Perceptual Set):</strong> המוכנות <strong>לאתר ולפרש גירוי מסוים בהקשר נתון</strong> (עמ' 210, שקף 39).</li>
+</ol></div></div>
+<div class='table-wrap'><table><thead><tr><th>סוג המערך</th><th>מה במוקד המוכנות?</th><th>דוגמה מהספר (עמ' 210)</th><th>דוגמה יומיומית נוספת + דגש למבחן</th></tr></thead><tbody><tr><td><strong>מערך מוטורי</strong> <em>(Motor Set)</em></td><td><strong>תגובה תנועתית מהירה</strong> מוכנה מראש.</td><td><strong>אצן בזינוק</strong> המתאמן כדי לזנק תוך שבריר שנייה ברגע הישמע יריית ההזנקה.</td><td>נהג שרגלו מוכנה מעל דוושת הבלם בכביש עמוס. <em>(מילת מפתח: תגובה פיזית/מהירה!)</em></td></tr><tr><td><strong>מערך מנטלי</strong> <em>(Mental Set)</em></td><td><strong>דרך חשיבה / פתרון בעיות</strong> לפי הרגל קודם.</td><td>פתרון בעיה חדשה לפי כללים שגורים מהעבר — <strong>עלול גם להכשיל</strong> כשהכללים הישנים אינם מתאימים למצב החדש! <em>(חיבור לפרק 9: פתרון בעיות)</em>.</td><td>סטודנטית שפותרת תרגיל חדש בנוסחה שעבדה בתרגיל הקודם, אף שיש דרך קצרה ושונה לגמרי. <em>(מילת מפתח: פתרון בעיה/כללים!)</em></td></tr><tr><td><strong>מערך תפיסתי</strong> <em>(Perceptual Set)</em></td><td><strong>איתור ופרשנות של גירוי חושי</strong> בהקשר נתון.</td><td><strong>אם צעירה</strong> בעלת מוכנות תפיסתית מוגברת לשמוע מיד את בכי תינוקה (וכן השלמת <code>פ—ל</code> ל"פיל"/"פול", ו-<code>THE CAT</code>).</td><td>שחקנית כדורגל שמזהה מיד חולצות בצבע הקבוצה שלה; ציפייה שמשפיעה על מה "רואים" או "שומעים". <em>(מילת מפתח: איתור/פירוש גירוי!)</em></td></tr></tbody></table></div>
+<hr class='divider'>
+<h3 id="sec-37">4.4.4 למה הכרחי האיזון בין מלמטה-למעלה למלמעלה-למטה? (עמ' 211; מדריך שאלה 37)</h3>
+<p>בעמ' 211 מסכם הספר את הפרק במטאפורה בלתי נשכחת: התופס ממלא שני תפקידים בו-זמנית — <strong>כמהמר (Gambler)</strong> הוא "מהמר" שהקלט הנוכחי תואם את הידע והתיאוריות הקודמות שלו (מלמעלה-למטה), ו<strong>כמעצב פנים כפייתי</strong> הוא מארגן מחדש את הגירויים כל הזמן לקווים נקיים, ברורים ועקביים במקום אי-סדר.</p>
+<p><strong>תשובה מלאה לשאלה 37 במדריך (עמ' 58) — מה היה קורה אילו היה פועל רק מסלול אחד?</strong></p>
+<ul>
+<li><strong>אילו הייתה התפיסה כולה מלמטה-למעלה בלבד:</strong> היינו מרותקות למציאות הארצית והמוחשית של "כאן ועכשיו". היינו חוות חוויות גולמיות, אך <strong>לא היינו מסוגלות להפיק תועלת מניסיון העבר</strong> בהזדמנויות חדשות, לא היינו יכולות לפרש גירויים חסרים או עמומים ביעילות, ולא לראות את העולם באופן גמיש במצבים שונים.</li>
+<li><strong>אילו הייתה התפיסה כולה מלמעלה-למטה בלבד:</strong> היינו <strong>הולכות לאיבוד בעולם פרטי ודמיוני משלנו</strong>, שכולו ציפיות, משאלות ותקוות למה שהיינו רוצות לתפוס — במנותק מהמציאות האובייקטיבית (וזה כמובן מסוכן להישרדות!).</li>
+<li><strong>המסקנה:</strong> רק <strong>איזון ושילוב מתמיד</strong> בין שני המסלולים מבטיח שנחווה את העולם בצורה מדויקת, יעילה ומסתגלת לצרכינו הביולוגיים והחברתיים.</li>
+</ul>
+<hr class='divider'>
+<h3 id="sec-38">4.4.5 טבלת המיפוי הרשמית של הפרק כולו (שאלה למחשבה 4, מדריך עמ' 58 ו-60)</h3>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>טבלת המיפוי הרשמית מהמדריך (תשובה 4, עמ' 60) — חובה לשנן ולהבין כל תא!</span></div><div class='callout-body'><p>שאלה למחשבה 4 בסוף מדריך הלמידה (עמ' 58) מבקשת למקם שבעה מושגי מפתח מהפרק בטבלה המצליבה בין <strong>שלושת שלבי התפיסה</strong> (חישה, ארגון התפיסה, זיהוי/היכר) לבין <strong>שני מסלולי העיבוד</strong> (מלמטה-למעלה מול מלמעלה-למטה). שאלה זו היא תשתית ישירה לשאלות אינטגרציה במבחן!</p>
+<div class='table-wrap'><table><thead><tr><th>שלב בתהליך התפיסה</th><th>עיבוד מלמטה-למעלה (Bottom-Up — מונע ע"י נתונים)</th><th>עיבוד מלמעלה-למטה (Top-Down — מונע ע"י מושגים/ציפיות)</th></tr></thead><tbody><tr><td><strong>1. חישה</strong></td><td>• <strong>תיאוריית גילוי האותות: תהליך חישה</strong> <em>(רגישות הקולטנים לעוצמת הגירוי הפיזיקלי)</em></td><td>• <strong>הטיית תגובה</strong>; • <strong>תיאוריית גילוי האותות: תהליך החלטה</strong> <em>(קריטריון המושפע ממוטיבציה, תגמול וציפיות)</em></td></tr><tr><td><strong>2. ארגון התפיסה</strong></td><td>• <strong>לכידה שמקורה בגירוי</strong> <em>(מאפיין בולט/חדש בסביבה חוטף קשב אוטומטית)</em></td><td>• <strong>בחירה מכוונת-מטרה</strong> <em>(הפניית קשב מרצון לפי מטרות ותכניות האדם)</em></td></tr><tr><td><strong>3. זיהוי / היכר</strong></td><td><em>(חילוץ ועלייה מתכונות פיזיקליות של העצם אל הקטגוריה — לא הופיע ברשימת 7 המונחים של השאלה)</em></td><td>• <strong>שחזור פונמי</strong> <em>(השלמת הברה חסרה בעזרת הקשר וידע לשוני)</em>; • <strong>מערך (הקשר)</strong> <em>(מוכנות המונעת מציפיות וניסיון קודם)</em></td></tr></tbody></table></div>
+<p><strong>שימי לב להפתעה חשובה בטבלה!</strong> גם בתוך שלב ה<strong>חישה</strong> פועלים תהליכי <strong>מלמעלה-למטה</strong> (הטיית תגובה ותהליך ההחלטה ב-SDT), וגם בתוך שלב <strong>ארגון התפיסה</strong> פועלים שני הכיוונים במקביל (לכידה שמקורה בגירוי = מלמטה-למעלה; בחירה מכוונת-מטרה = מלמעלה-למטה)! כלומר, <strong>אין זהות פשוטה בין "חישה = מלמטה-למעלה" ו"זיהוי = מלמעלה-למטה"</strong> — שני המסלולים פועלים ומזינים זה את זה לאורך כל שלושת השלבים!</p></div></div>
+<div class='callout callout-deep-dive' data-callout='deep-dive' style='--c-bg:#f0f9ff;--c-border:#0284c7;--c-title:#075985;'><div class='callout-header'><span class='callout-icon'>🔗</span><span class='callout-badge'>העמקה וחיבור לקורס</span><span class='callout-title'>איך פרק 04 מתחבר לכל שאר פרקי הקורס? (מפת החיבורים הרב-פרקית)</span></div><div class='callout-body'><p>הספר (עמ' 155, 195, 208, 210–211) שוזר בכוונה גשרים בין פרק 04 לפרקים אחרים בקורס — זיהוי החיבורים הללו עוזר במיוחד בשאלות אינטגרציה במבחן:</p>
+<ul>
+<li><strong>חיבור לפרק 1 (גישות בפסיכולוגיה):</strong> עקרונות ההקבצה של <strong>פסיכולוגיית הגשטאלט</strong> (ורטהיימר, קופקה וקוהלר) צמחו כתגובת-נגד לרדוקציוניזם של הסטרוקטורליזם ("השלם עולה על סך חלקיו").</li>
+<li><strong>חיבור לפרק 3 (בסיסים ביולוגיים):</strong> שלבי התפיסה יושבים על המסלול העצבי מקולטני החישה ← נוירוני חישה ← מוח השדרה/אינטרנוירונים ← <strong>תלמוס</strong> ← <strong>אונות החישה</strong> (אונת העורף לראייה, אונת הרקה לשמיעה, קורטקס סומטו-סנסורי למגע) ← קורטקס אסוציאטיבי.</li>
+<li><strong>חיבור לפרק 5 (נפש, תודעה ומצבי מודעות):</strong> ההבחנה בין <strong>אילוזיה</strong> (משותפת לכול באותו מצב תפיסתי) לבין <strong>הזיה</strong> (חוויה חריגה שאינה משותפת לכול), וכן הקשר בין <strong>קשב למודעות</strong> (מידע בערוץ הלא-קשוב אינו מודע לרוב אלא אם יש בו מאפיין מיוחד).</li>
+<li><strong>חיבור לפרק 7 (זיכרון):</strong> עיבוד <strong>מלמעלה-למטה</strong> והשפעת ה<strong>הקשר</strong> נשענים על ארגון הידע הקודם בזיכרון (<em>"לפעמים אנו 'רואים' בעזרת הזיכרון שלנו לא פחות משאנו רואים בעינינו"</em>).</li>
+<li><strong>חיבור לפרק 9 (תהליכים קוגניטיביים ופתרון בעיות):</strong> <strong>מערך מנטלי (Mental Set)</strong> עלול להכשיל פתרון בעיות חדשות כשהכללים הישנים אינם מתאימים עוד למצב החדש.</li>
+<li><strong>חיבור לפרק 10 (שפה):</strong> מושג ה<strong>פונמות</strong> (יחידות הדיבור הקטנות ביותר הנושאות משמעות) שבבסיס תופעת ה<strong>שחזור הפונמי</strong>.</li>
+</ul></div></div>
+<hr class='divider'>
+<h2 id="sec-39">4.5 טבלת-על מסכמת וצ'ק-ליסט חזרה מהירה למבחן</h2>
+<p>לפני שתעברי לתרגול השאלות, הנה ריכוז ממוקד של כל המספרים, החוקרים והמוקשים הקריטיים בפרק 04:</p>
+<div class='table-wrap'><table><thead><tr><th>מה חייבים לזכור לפני המבחן?</th><th>הנתון / הכלל המדויק</th></tr></thead><tbody><tr><td><strong>חומר שירד (לא ללמוד!)</strong></td><td>עמ' 164–191 (אנטומיית עין/אוזן/חושים אחרים) + המונחים "גירוי קרוב" ו"גירוי רחוק" (שקף 2).</td></tr><tr><td><strong>חומר למידה עצמית (חובה!)</strong></td><td>סעיף 4.3.2 (דמות-רקע + 5 עקרונות גשטאלט) + סעיף 4.3.4 (4 רמזי התמונה + אילוזיית פונזו).</td></tr><tr><td><strong>הגדרה אופרציונלית של סף מוחלט וסף הבדל</strong></td><td><strong>50% מהמקרים לפחות</strong> (עקומה פסיכומטרית בצורת <code>S</code>).</td></tr><tr><td><strong>קבוע ובר (<code>k = ΔI / I</code>)</strong></td><td><strong>תדירות קול = <code>0.003</code></strong> (הכי רגיש!); <strong>ריכוז טעם = <code>0.20</code> (20%)</strong> (הכי פחות רגיש — דוגמת המלח 25% ← 15% + 10%!). <em><code>k</code> נמוך יותר = רגישות גבוהה יותר!</em></td></tr><tr><td><strong>מגבלת ההתכנסות (Convergence)</strong></td><td>יעילה <strong>רק עד 3 מטרים</strong> (מעבר לכך העיניים כמעט מקבילות).</td></tr><tr><td><strong>קצב תופעת פי (Phi Phenomenon)</strong></td><td><strong>4–5 פעמים בשנייה</strong> (מסלול קו ישר — פרט לתנועה ביולוגית אנושית!).</td></tr><tr><td><strong>מנגנון קביעות הבהירות</strong></td><td><strong>אחוז (יחס) האור המוחזר קבוע</strong>: חולצה לבנה מחזירה <strong>80%–90%</strong>, ג'ינס שחור מחזיר <strong>~5%</strong>.</td></tr><tr><td><strong>אילוזיות ומחקרי חובה</strong></td><td><strong>קוביית נקר</strong> (דו-משמעות בארגון) מול <strong>ברווז/ארנב</strong> (דו-משמעות בהיכר); <strong>אילוזיה</strong> (משותפת לכול) מול <strong>הזיה</strong> (חריגה/פרטית); <strong>Theeuwes (1998)</strong> (לכידה גוברת על בחירה מכוונת-מטרה); <strong>Broadbent (1958)</strong> מול <strong>מסיבת הקוקטייל</strong> (עיבוד חלקי בערוץ לא-קשוב + לכידה); <strong>Simons (1996)</strong> (שינוי תצורה מזוהה הכי טוב בזכות אינטגרציה מרחבית); <strong>פונזו (1913)</strong> (פרספקטיבה קווית); <strong>החדר של איימס</strong> (הטעיית מרחק שוברת קביעות גודל בעין אחת דרך חריר); <strong>שחזור פונמי (Warren / Samuel / McClelland &amp; Elman)</strong> (מלמעלה-למטה + מלמטה-למעלה).</td></tr></tbody></table></div>
+<hr class='divider'>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TAB 2: FLASHCARDS -->
+  <section class="tab-panel" id="tab-flashcards">
+    <div class="fc-wrap">
+      <div class="fc-stats">
+        <span class="stat-pill" id="fcPos">כרטיסייה 1 / 1</span>
+        <span class="stat-pill" style="color:var(--success)" id="fcKnownCount">יודעת: 0</span>
+        <span class="stat-pill" style="color:var(--warn)" id="fcReviewCount">לחזרה: 0</span>
+      </div>
+      <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
+        <button class="chip active" id="fcModeAll">כל המושגים</button>
+        <button class="chip" id="fcModeReview">רק לחזרה</button>
+        <button class="chip" id="fcShuffleBtn">🔀 ערבבי</button>
+        <button class="chip" id="fcResetBtn">↺ איפוס</button>
+      </div>
+      <div class="fc-stage" id="fcStage">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-face fc-front">
+            <div class="fc-term-he" id="fcHe"></div>
+            <div class="fc-term-en" id="fcEn"></div>
+            <div class="fc-hint">👆 לחצי להפיכת הכרטיסייה</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-def" id="fcDef"></div>
+            <div class="fc-cue" id="fcCue"></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row fc-actions">
+        <button class="btn btn-success" id="fcKnownBtn">✓ יודעת מצוין</button>
+        <button class="btn btn-warn" id="fcReviewBtn">↻ לחזור שוב</button>
+        <button class="btn" id="fcPrevBtn">→ הקודמת</button>
+        <button class="btn" id="fcNextBtn">הבאה ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: QUIZ -->
+  <section class="tab-panel" id="tab-quiz">
+    <div class="quiz-header">
+      <strong id="quizScoreText">ענית על 0 מתוך 14 שאלות</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-warn" id="retryWrongBtn">🔁 תרגלי טעויות</button>
+        <button class="btn" id="resetQuizBtn">↺ אתחלי בוחן</button>
+      </div>
+    </div>
+    <div id="quizList"></div>
+  </section>
+
+  <!-- TAB 4: OPEN QUESTIONS -->
+  <section class="tab-panel" id="tab-open">
+    <div id="openList"></div>
+  </section>
+</main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-nav" role="tablist" aria-label="ניווט בין לשוניות">
+  <button class="mnav-btn active" data-tab="study"><span class="mnav-ico">📖</span><span>לימוד</span></button>
+  <button class="mnav-btn" data-tab="flashcards"><span class="mnav-ico">🃏</span><span>כרטיסיות (34)</span></button>
+  <button class="mnav-btn" data-tab="quiz"><span class="mnav-ico">✅</span><span>בוחן (14)</span></button>
+  <button class="mnav-btn" data-tab="open"><span class="mnav-ico">✍️</span><span>פתוחות (4)</span></button>
+</nav>
+
+<script>
+// Immediately hide the JS-blocked banner since JS is active
+const jsWarn = document.getElementById("jsWarning");
+if (jsWarn) jsWarn.remove();
+
+const DATA = {"chapterNum": "04", "title": "חישה ותפיסה", "toc": [{"id": "sec-1", "level": 2, "text": "מבוא ומפת הפרק: איך המוח בונה עולם שלם מתוך חלל חשוך ודומם?"}, {"id": "sec-2", "level": 2, "text": "4.1 תפיסה: חישה, ארגון, זיהוי והיכר"}, {"id": "sec-3", "level": 3, "text": "4.1.1 שלושת שלבי התפיסה ומושג המִתפס (עמ' 149–152; מדריך עמ' 51–52; שקפים 5–7)"}, {"id": "sec-4", "level": 3, "text": "4.1.2 מציאות, דו-משמעות ואילוזיות (עמ' 153–156; מדריך עמ' 52–53; שקפים 8–13)"}, {"id": "sec-7", "level": 2, "text": "4.2 הכרת העולם דרך מערכת החושים: פסיכופיזיקה, תיאוריית גילוי האותות והתמרה"}, {"id": "sec-8", "level": 3, "text": "4.2.1 פסיכופיזיקה, סף מוחלט והפונקציה הפסיכומטרית (עמ' 157–158; מדריך שאלות 6–7; שקפים 14–16)"}, {"id": "sec-10", "level": 3, "text": "4.2.2 הסתגלות חישתית (עמ' 158; מדריך שאלה 8; שקף 16)"}, {"id": "sec-11", "level": 3, "text": "4.2.3 הטיית תגובה ותיאוריית גילוי האותות (SDT) (עמ' 158–160; מדריך שאלות 9–13 ושאלה למחשבה 1; שקפים 17–19)"}, {"id": "sec-14", "level": 3, "text": "4.2.4 סף ההבדל (JND) וחוק ובר (עמ' 160–162; מדריך שאלות 14–15 ושאלה למחשבה 2; שקף 20)"}, {"id": "sec-17", "level": 3, "text": "4.2.5 מאירועים פיזיקליים לאירועים מנטליים: התמרה (עמ' 162–163; מדריך שאלה 16; שקף 21)"}, {"id": "sec-18", "level": 2, "text": "4.3 תהליכי ארגון התפיסה"}, {"id": "sec-19", "level": 3, "text": "4.3.1 תהליכי קשב (עמ' 192–195; מדריך עמ' 55–56, שאלות 17–23; שקפים 23–26)"}, {"id": "sec-22", "level": 3, "text": "4.3.2 עקרונות ההקבצה התפיסתית — פסיכולוגיית הגשטאלט (למידה עצמית חובה! עמ' 195–197; מדריך עמ' 56, שאלה 24)"}, {"id": "sec-23", "level": 3, "text": "4.3.3 אינטגרציה של מרחב, זמן ותפיסת תנועה (עמ' 197–199; מדריך עמ' 56–57, שאלה 25 ושאלה למחשבה 3; שקפים 27–30)"}, {"id": "sec-26", "level": 3, "text": "4.3.4 תפיסת המרחב — עומק ומרחק (עמ' 199–203; מדריך עמ' 57, שאלות 26–29; שקפים 31–34)"}, {"id": "sec-30", "level": 3, "text": "4.3.5 קביעויות תפיסה (עמ' 203–206; מדריך עמ' 57, שאלות 30–33; שקף 35)"}, {"id": "sec-32", "level": 2, "text": "4.4 תהליכי זיהוי והיכר: מלמטה-למעלה, מלמעלה-למטה, הקשר ומערכים"}, {"id": "sec-33", "level": 3, "text": "4.4.1 עיבוד מלמטה-למעלה מול עיבוד מלמעלה-למטה (עמ' 207–208; מדריך שאלות 34–35; שקפים 36–37)"}, {"id": "sec-34", "level": 3, "text": "4.4.2 שחזור פונמי — הוכחה חיה למלמעלה-למטה ושילוב שני המסלולים (עמ' 208–209; מדריך שאלה 36)"}, {"id": "sec-35", "level": 3, "text": "4.4.3 השפעתם של הקשרים, ציפיות ושלושת סוגי המערכים (עמ' 209–210; מדריך שאלה 38; שקפים 38–39)"}, {"id": "sec-37", "level": 3, "text": "4.4.4 למה הכרחי האיזון בין מלמטה-למעלה למלמעלה-למטה? (עמ' 211; מדריך שאלה 37)"}, {"id": "sec-38", "level": 3, "text": "4.4.5 טבלת המיפוי הרשמית של הפרק כולו (שאלה למחשבה 4, מדריך עמ' 58 ו-60)"}, {"id": "sec-39", "level": 2, "text": "4.5 טבלת-על מסכמת וצ'ק-ליסט חזרה מהירה למבחן"}], "glossary": [{"he": "תפיסה", "en": "Perception", "def": "התהליך הכולל של הכרת עצמים והתרחשויות בסביבה — לחוש, לארגן, להבין, לזהות ולהתכונן להגיב עליהם", "cue": "3 שלבים: חישה, ארגון, זיהוי/היכר"}, {"he": "מִתפס", "en": "Percept", "def": "מה שנתפס בפועל — הייצוג הפנימי או ההתנסות שהיא התוצאה של תהליך התפיסה", "cue": "תוצר תהליך התפיסה"}, {"he": "חישה", "en": "Sensation", "def": "השלב הראשון: גרייה פיזיקלית של קולטני חישה היוצרת דחפים עצביים המייצגים אירועים בתוך הגוף או מחוצה לו", "cue": "תכונות גולמיות (קווים, צבע, מתוק)"}, {"he": "ארגון התפיסה", "en": "Perceptual Organization", "def": "השלב השני: איחוד (סינתזה) של מאפיינים חישתיים פשוטים לייצוג פנימי מאורגן של עצם (\"כיצד נראה העצם?\")", "cue": "קשב, גשטאלט, עומק, תנועה, קביעויות"}, {"he": "זיהוי והיכר", "en": "Identification & Recognition", "def": "השלב השלישי: הקניית משמעות למתפס דרך ידע וזיכרון; זיהוי = \"מהו העצם?\", היכר = \"מה תפקידו?\"", "cue": "מתפס + זיכרון = משמעות ופעולה"}, {"he": "דו-משמעות", "en": "Ambiguity", "def": "תכונה של גירוי היכול לקבל יותר מפרשנות תפיסתית אחת (אי-אפשר לחוות את שתיהן בו-זמנית)", "cue": "קוביית נקר (ארגון) מול ברווז/ארנב (היכר)"}, {"he": "אילוזיה", "en": "Illusion", "def": "התנסות בדפוס גירוי באופן מוטעה בעליל, ששותפים לו רוב בני האדם באותו מצב תפיסתי", "cue": "משותפת לכול (מול הזיה הפרטית); בכל החושים"}, {"he": "פסיכופיזיקה", "en": "Psychophysics", "def": "חקר הקשרים בין עוצמת גירויים פיזיקליים לבין ההתנהגות או החוויה המנטלית שהם מעוררים", "cue": "גוסטב פכנר (1860), סולמות פסיכו-פיזיקליים"}, {"he": "סף מוחלט / סף גילוי", "en": "Absolute Threshold", "def": "הכמות המינימלית של אנרגיה פיזיקלית הנדרשת לייצר חוויה חושית ב-50% מהמקרים לפחות", "cue": "הגדרה אופרציונלית: 50% איתור"}, {"he": "פונקציה פסיכומטרית", "en": "Psychometric Function", "def": "גרף בצורת S המציג את אחוז האיתורים (ציר אנכי) כפונקציה של עוצמת הגירוי הפיזיקלית (ציר אופקי)", "cue": "תרשים 4.6; מאתרים 50% לקריאת הסף"}, {"he": "הסתגלות חישתית", "en": "Sensory Adaptation", "def": "ירידה הדרגתית בתגובתיות קולטני החישה בעקבות גרייה מתמשכת וקבועה", "cue": "חזקה במיוחד בריח; מעדיפה קלט חדש"}, {"he": "הטיית תגובה", "en": "Response Bias", "def": "נטייה שיטתית של צופה להעדיף תגובה מסוימת (\"כן\"/\"לא\") בשל גורמים שאינם חישתיים (ציפיות, תגמול)", "cue": "חישה × מלמעלה-למטה"}, {"he": "תיאוריית גילוי האותות", "en": "Signal Detection Theory (SDT)", "def": "גישה (גרין וסווטס, 1966) המפרידה בין תהליך חישה (רגישות) לתהליך החלטה (קריטריון) דרך 4 תאים", "cue": "פגיעה, החטאה, אזעקת שווא, דחייה נכונה"}, {"he": "סף ההבדל / הפער המינימלי המובחן", "en": "Difference Threshold / JND", "def": "ההבדל הפיזיקלי הקטן ביותר בין שני גירויים שעדיין ניתן להבחין בו ב-50% מהמקרים לפחות", "cue": "JND — יחידה כמותית להבדל תחושה"}, {"he": "חוק ובר והקבוע של ובר", "en": "Weber's Law & Constant (k)", "def": "הפער המינימלי המובחן עומד ביחס קבוע לעוצמת הגירוי הסטנדרטי (ΔI / I = k); k נמוך = רגישות גבוהה יותר", "cue": "תדירות קול 0.003; טעם 0.20 (מלח 25%)"}, {"he": "התמרה", "en": "Transduction", "def": "המרת צורה אחת של אנרגיה פיזיקלית (אור, קול, כימיקלים) לדחפים עצביים אלקטרוכימיים בקולטני החישה", "cue": "מובחנות החושים דרך אזורי קורטקס ייעודיים"}, {"he": "קשב", "en": "Attention", "def": "מיקוד המערכת הקוגניטיבית בחלק מהגירויים וסינון השאר בשל קיבולת עיבוד מוגבלת", "cue": "סינון מידע רלוונטי מול לא-רלוונטי"}, {"he": "בחירה מכוונת-מטרה", "en": "Goal-Directed Selection", "def": "הפניית קשב במודע ומרצון לעצמים בסביבה בהתאם למטרות ולציפיות של האדם", "cue": "ארגון התפיסה × מלמעלה-למטה"}, {"he": "לכידה שמקורה בגירוי", "en": "Stimulus-Driven Capture", "def": "מאפיין בולט או עצם חדש בסביבה החוטף את הקשב אוטומטית בלי תלות במטרות התופס", "cue": "ארגון × מלמטה-למעלה; ניסוי Theeuwes (1998)"}, {"he": "מודל הפילטר של ברודבנט", "en": "Broadbent's Filter Model", "def": "מודל (1958) הטוען שהקשב מסנן מידע לא-קשוב בשלב מוקדם לפני עיבוד משמעות (נבדק בהאזנה דיכוטית)", "cue": "חסימה מוקדמת מוחלטת — מאותגר ע\"י מסיבת הקוקטייל"}, {"he": "תופעת מסיבת הקוקטייל", "en": "Cocktail Party Phenomenon", "def": "קליטת השם הפרטי משיחה לא-קשובה בחדר רועש (Cherry, 1953; Wood & Cowan, 1995)", "cue": "לכידה שמקורה בגירוי; מוכיח עיבוד חלקי ללא-קשוב"}, {"he": "דמות ורקע", "en": "Figure and Ground", "def": "ההפרדה הראשונית בארגון התפיסה בין העצם הבולט שבמוקד (דמות) לבין החלק האחורי (רקע)", "cue": "אגרטל מול שתי צדודיות (למידה עצמית)"}, {"he": "עקרונות ההקבצה התפיסתית (גשטאלט)", "en": "Gestalt Grouping Principles", "def": "חמשת חוקי הארגון (ורטהיימר, קופקה, קוהלר): סמיכות, דמיון, המשכיות טובה, סגירות וגורל משותף", "cue": "\"השלם גדול מסכום חלקיו\" (למידה עצמית)"}, {"he": "עיוורון לשינוי", "en": "Change Blindness", "def": "קושי להבחין בשינויים בולטים בין שתי תצוגות עוקבות (Simons, 1996); הדיוק הגבוה ביותר בשינוי תצורה", "cue": "אינטגרציה מרחבית; העולם כמקור מידע יציב (O'Regan)"}, {"he": "תופעת פי", "en": "Phi Phenomenon", "def": "אילוזיית תנועה כששתי נקודות אור נייחות נדלקות וכבות לסירוגין (4–5 פעמים בשנייה) ונתפסות כאור נע אחד", "cue": "קו ישר (פרט לתנועה ביולוגית אנושית)"}, {"he": "פער בין-רשתי", "en": "Retinal Disparity", "def": "רמז דו-עיני: ההבדל האופקי בין מיקומי הבבואות של עצם על שתי הרשתיות (גדול יותר בעצמים קרובים)", "cue": "שתי עיניים במרחק 5–7 ס\"מ; מיזוג לעומק"}, {"he": "התכנסות", "en": "Convergence", "def": "רמז דו-עיני: זווית פניית שתי העיניים פנימה בעת מיקוד בעצם (מידע משרירי העין)", "cue": "יעיל רק עד 3 מטרים!"}, {"he": "היסט תנועה יחסי", "en": "Relative Motion Parallax", "def": "רמז תנועה חד-עיני: בתנועת הצופה, עצמים קרובים חולפים מהר ובכיוון הפוך ועצמים רחוקים נעים לאט", "cue": "נסיעה ברכבת/מכונית; עובד גם בעין אחת"}, {"he": "רמזי תמונה", "en": "Pictorial Cues", "def": "ארבעה רמזי מרחק חד-עיניים (כמו בציור דו-ממדי): הסתרה/חסימה, גודל יחסי, פרספקטיבה קווית ודחיסות המרקם", "cue": "למידה עצמית; פרספקטיבה ← אילוזיית פונזו (1913)"}, {"he": "קביעויות תפיסה", "en": "Perceptual Constancies", "def": "תפיסת תכונות אמיתיות של עצמים כיציבות (קביעות גודל, צורה ובהירות) חרף שינויים מתמידים בבבואה הרשתית", "cue": "החדר של איימס (גודל); אחוז החזר אור (בהירות: 80–90% מול 5%)"}, {"he": "עיבוד מלמטה-למעלה", "en": "Bottom-Up (Data-Driven) Processing", "def": "ניתוח תפיסתי המתחיל מן הנתונים החושיים הפיזיקליים בסביבה ועולה כלפי מעלה לייצוגים מופשטים", "cue": "שמקורו בנתונים; מבטיח אחיזה במציאות"}, {"he": "עיבוד מלמעלה-למטה", "en": "Top-Down (Conceptually Driven) Processing", "def": "תהליכי תפיסה שבהם ידע קודם, מושגים, ציפיות, הקשר ומניעים יורדים מטה ומכוונים את פירוש הגירוי", "cue": "שמקורו במושגים/השערות; Droodles, THE CAT"}, {"he": "שחזור פונמי", "en": "Phonemic Restoration", "def": "השלמה אוטומטית של הברה (פונמה) שנבלעה ברעש באמצעות הקשר וידע לשוני (Warren, 1970; Samuel, 1981)", "cue": "זיהוי/היכר × מלמעלה-למטה (+ אינטראקציה עם מלמטה-למעלה)"}, {"he": "מערך (מוטורי, מנטלי, תפיסתי)", "en": "Set (Motor, Mental, Perceptual)", "def": "מוכנות זמנית להגיב במהירות (מוטורי — אצן), לפתור בעיה לפי הרגל (מנטלי) או לאתר גירוי בהקשר (תפיסתי — בכי תינוק)", "cue": "זיהוי/היכר × מלמעלה-למטה; השפעת הקשר וציפיות"}], "mcqs": [{"id": "1", "topic": "שלושת שלבי התפיסה וזיהוי מול היכר", "question": "מאיה מביטה לעבר שולחן המטבח. בתחילה נקלטים בעיניה כתמי צבע כתום וקווי מתאר עגולים, לאחר מכן מוחה מאחד אותם לעצם כדורי תלת-ממדי המופרד מהשולחן, ולבסוף היא מבינה שזהו תפוז ושאפשר לסחוט ממנו מיץ. מהו הסדר המדויק של השלבים המתוארים, ומה ההבדל בין שני המרכיבים של השלב השלישי?", "options": {"A": "ארגון התפיסה ← חישה ← היכר; זיהוי עוסק בשאלה \"כיצד נראה העצם?\" והיכר בשאלה \"מה שמו?\".", "B": "חישה ← ארגון התפיסה ← זיהוי והיכר; זיהוי עונה על השאלה \"מהו עצם זה?\" והיכר עונה על השאלה \"מה תפקידו וכיצד להגיב אליו?\".", "C": "חישה ← זיהוי והיכר ← ארגון התפיסה; אין הבדל מושגי בין זיהוי להיכר בספר הקורס.", "D": "התמרה ← הסתגלות חישתית ← קביעות תפיסה; זיהוי פועל רק בראייה והיכר פועל רק בשמיעה."}, "correct": "B", "explanation": "תהליך התפיסה מורכב משלושה שלבים עוקבים (ספר עמ' 149–150, תרשים 4.2): (1) חישה — קליטת תכונות פיזיקליות ראשוניות ככתמי צבע וקווים; (2) ארגון התפיסה — איחודם למתפס תלת-ממדי (\"כיצד נראה העצם?\"); (3) זיהוי והיכר — הקניית משמעות, שבה זיהוי עונה על \"מהו עצם זה?\" (\"תפוז\") והיכר עונה על \"מה תפקידו?\" (\"אפשר לסחוט ממנו מיץ\").", "why_not": {"A": "הסדר שגוי (חישה קודמת לארגון התפיסה), והשאלה \"כיצד נראה העצם?\" שייכת לשלב ארגון התפיסה ולא לשלב הזיהוי.", "C": "ארגון התפיסה קודם לזיהוי ולהיכר (ולא להפך), והספר (עמ' 150) מבחין במפורש בין שאלת הזיהוי (\"מהו?\") לשאלת ההיכר (\"מה תפקידו?\").", "D": "אלו מושגים ספציפיים אחרים ולא שלושת שלבי התפיסה, וזיהוי והיכר מתקיימים בכל החושים."}}, {"id": "2", "topic": "דו-משמעות (קוביית נקר מול ברווז/ארנב) ואילוזיה מול הזיה", "question": "איזו מבין הקביעות הבאות מדויקת על-פי ספר הקורס (עמ' 153–155) ומדריך הלמידה (עמ' 53)?", "options": {"A": "קוביית נקר מדגימה דו-משמעות בשלב הזיהוי וההיכר, ואילו דמות הברווז/ארנב מדגימה דו-משמעות בשלב ארגון התפיסה.", "B": "אילוזיה היא עיוות תפיסתי פרטי וחריג שאדם חווה לבדו, ואילו הזיה משותפת לכל בני האדם באותו מצב תפיסתי.", "C": "קוביית נקר מדגימה דו-משמעות בשלב ארגון התפיסה, דמות הברווז/ארנב מדגימה דו-משמעות בשלב ההיכר, ואילוזיה משותפת לרוב בני האדם באותו מצב תפיסתי.", "D": "בצפייה ראשונה בגירוי דו-משמעי אנו תופסות את שתי הפרשנויות בו-זמנית כדי לחסוך אנרגיה הישרדותית."}, "correct": "C", "explanation": "לפי הספר (עמ' 153–155), בקוביית נקר הדו-משמעות היא באופן הארגון הפיזיקלי התלת-ממדי של העצם (שלב ארגון התפיסה); בברווז/ארנב הצורה הפיזית זהה והדו-משמעות היא בשאלה מהו העצם (שלב ההיכר); ואילוזיה מוגדרת כתפיסה מוטעית שרוב בני האדם חווים יחד באותו מצב תפיסתי (להבדיל מהזיה).", "why_not": {"A": "ההתאמה הפוכה! קוביית נקר = ארגון התפיסה; ברווז/ארנב = זיהוי/היכר.", "B": "ההבחנה הפוכה לחלוטין! אילוזיה היא שמשותפת לרוב בני האדם באותו מצב תפיסתי, ואילו הזיה (Hallucination) היא חוויה חריגה שאינה משותפת לכול.", "D": "בדיוק להפך (מדריך עמ' 53): אי-אפשר לחוות את שני הפירושים בעת ובעונה אחת, ובצפייה ראשונה אנו תופסות רק פירוש אחד כדי לייצב את העולם ולאפשר תגובה הישרדותית מהירה."}}, {"id": "3", "topic": "סף מוחלט והפונקציה הפסיכומטרית", "question": "בבדיקת שמיעה (מבחן סף מוחלט), עקומת הפונקציה הפסיכומטרית אינה קופצת בבת אחת מ-0% זיהוי ל-100% זיהוי בעוצמה מסוימת, אלא מתקבלת עקומה הדרגתית בצורת האות S. מהן שתי הסיבות המצוינות בספר (עמ' 157) ובמצגת (שקף 16) לתופעה זו, וכיצד נקבע הסף המוחלט מתוך הגרף?", "options": {"A": "מכיוון שהמכשירים אינם מדויקים ומכיוון שאין שום הבדל בין אנשים; הסף נקבע בנקודת 100% זיהוי.", "B": "מכיוון שהמשתתפים משתנים מרגע לרגע (קשב, עייפות) ומגיבים לעיתים גם בהיעדר גירוי; הסף המוחלט מוגדר אופרציונלית כעוצמת הגירוי שבה האות מאותר ב-50% מהמקרים.", "C": "מכיוון שההסתגלות החישתית מבטלת את השמיעה מיד; הסף נקבע בנקודת 20% זיהוי לפי קבוע ובר.", "D": "מכיוון שהמוח פועל רק בעיבוד מלמטה-למעלה; הסף נקבע כעוצמה החלשה ביותר שזוהתה פעם אחת בלבד."}, "correct": "B", "explanation": "לפי הספר (עמ' 157–158, תרשים 4.6) ושקף 16, האיתור אינו מוחלט משתי סיבות: (1) המשתתפים משתנים (קשב, עייפות וכדומה); (2) המשתתפים מגיבים לעיתים \"כן\" גם כשאין גירוי כלל. לכן העקומה מקבלת צורת S, והסף המוחלט מוגדר אופרציונלית כעוצמת הגירוי המאפשרת זיהוי ב-50% מהמקרים.", "why_not": {"A": "הסיבות שגויות (העקומה נובעת מתכונות הצופה ולא מקלקול מכשירים), והסף המוחלט אינו מוגדר ב-100% אלא ב-50%.", "C": "20% הוא קבוע ובר לריכוז טעם (סף הבדל) ואין לו קשר להגדרת 50% של הסף המוחלט.", "D": "מספיקה זיהוי אחד מקרי או ניחוש כדי להטות בדיקה, ולכן נדרשים צעדי ניסוי רבים וחציון זיהוי של 50%."}}, {"id": "4", "topic": "הסתגלות חישתית", "question": "נועה נכנסה למאפייה והריח החזק של הלחם הטרי היכה באפה מיד. כעבור כעשר דקות של ישיבה במקום היא שמה לב שאינה מרגישה עוד את הריח כלל, אך ברגע שמישהו פתח בקבוק חומץ לידה היא הריחה אותו מיד. איזו תופעה מדגים המקרה, ומה תפקידה המרכזי?", "options": {"A": "הטיית תגובה — תפקידה לחסוך אנרגיה על-ידי קביעת קריטריון החלטה מחמיר.", "B": "הסתגלות חישתית — ירידה בתגובתיות קולטני החישה לגרייה מתמשכת, המאפשרת למערכת להגיב מהר יותר למקורות מידע ושינויים חדשים.", "C": "קביעות בהירות — שמירה על יציבות הגירוי החושי גם כשהתנאים משתנים.", "D": "עיוורון לשינוי — חוסר יכולת לשמר פרטים בזיכרון בין שתי נקודות זמן."}, "correct": "B", "explanation": "הסתגלות חישתית (ספר עמ' 158, שקף 16) היא התגובתיות ההולכת ופוחתת של קולטני החישה בעקבות גרייה מתמשכת (והיא בולטת במיוחד בחוש הריח). תפקידה האבולוציוני הוא להעדיף קלט חדש על פני קלט ישן וקבוע, ולאפשר תגובה מהירה לשינויים חדשים (כמו ריח החומץ החדש).", "why_not": {"A": "הטיית תגובה קשורה להחלטה לא-חושית במצבי אי-ודאות (כמו תגמולים וציפיות), ולא לירידה פיזיולוגית בתגובתיות קולטני הריח.", "C": "קביעות בהירות שייכת לראייה ולשמירה על תפיסת גוון קבוע תחת שינויי תאורה, לא להיעלמות ריח.", "D": "עיוורון לשינוי מתייחס לכישלון באיתור שינוי בסצנה חזותית בין מבטים, ואינו מסביר מדוע ריח מתמשך נעלם וריח חדש מורגש מיד."}}, {"id": "5", "topic": "תיאוריית גילוי האותות (SDT) — טרייד-אוף הקריטריון", "question": "בבית חולים הוחלט להנחות רופאים המפענחים צילומי רנטגן לאמץ קריטריון החלטה נדיב יותר (הטיית \"כן\") כדי שלא לפספס שום גידול אפשרי, גם במקרים עמומים מאוד. מה תהיה ההשלכה הצפויה על ארבעת התאים של תיאוריית גילוי האותות (SDT)?", "options": {"A": "יעלה מספר הפגיעות (Hits) וגם יעלה מספר הדחיות הנכונות (Correct Rejections), בלי שום עלייה בטעויות.", "B": "יעלה מספר ההחטאות (Misses) וירד מספר אזעקות השווא (False Alarms).", "C": "יעלה מספר הפגיעות (Hits) וירד מספר ההחטאות (Misses), אך במקביל יעלה גם מספר אזעקות השווא (False Alarms) וירד מספר הדחיות הנכונות (Correct Rejections).", "D": "תשתפר הרגישות החושית האובייקטיבית של עיני הרופאים לצילום, בלי שום שינוי בתהליך ההחלטה."}, "correct": "C", "explanation": "לפי תיאוריית גילוי האותות (ספר עמ' 159–160, תרשים 4.7, שאלה למחשבה 1 במדריך עמ' 59), אימוץ קריטריון נדיב (הטיית \"כן\", כמו \"דורית מאומרי ההן\") מגדיל את שיעור התשובות \"כן\" בכלל המקרים — לכן עולים הן הפגיעות (Hits) והן אזעקות השווא (False Alarms), ויורדים ההחטאות (Misses) והדחיות הנכונות (Correct Rejections).", "why_not": {"A": "אי-אפשר להעלות פגיעות ודחיות נכונות יחד רק על-ידי הזזת קריטריון ההחלטה — תמיד יש טרייד-אוף בין אזעקות שווא להחטאות!", "B": "זו תוצאה של קריטריון מחמיר (הטיית \"לא\"), ולא של קריטריון נדיב (הטיית \"כן\").", "D": "הנחיה לשינוי קריטריון משנה את תהליך ההחלטה (הטיית תגובה — מלמעלה-למטה) ואינה משנה את הרגישות החושית הבסיסית של העיניים."}}, {"id": "6", "topic": "חוק ובר, סף ההבדל וקבוע ובר (k)", "question": "על-פי טבלה 4.2 בספר הקורס (עמ' 162), הקבוע של ובר עבור תדירות קול הוא 0.003, עבור עוצמת אור הוא 0.01, ועבור ריכוז טעם הוא 0.20. חברה המייצרת רוטב עגבניות המכיל כיום 100 גרם סוכר לליטר מעוניינת להפחית את הסוכר בלי שהלקוחות יבחינו בהבדל. איזו מהקביעות הבאות נכונה?", "options": {"A": "מכיוון שקבוע ובר לטעם (0.20) גבוה מקבוע ובר לתדירות קול (0.003), בני אדם רגישים הרבה יותר להבדלים בטעם מאשר להבדלים בגובה צליל.", "B": "הפחתה חד-פעמית של 25 גרם סוכר (25%) תחצה את סף ההבדל (20%) ותורגש על-ידי הצרכנים; לעומת זאת, הפחתה הדרגתית (למשל 15% ואחרי הסתגלות עוד 10%) נשארת מתחת לסף ההבדל בכל שלב.", "C": "לפי חוק ובר, סף ההבדל בטעם הוא תמיד כמות מוחלטת קבועה של 20 גרם סוכר, ללא קשר לכמות הסוכר ההתחלתית.", "D": "חוק ובר תקף בדיוק מושלם של 100% במיוחד כאשר עוצמות הגירוי הן קיצוניות מאוד."}, "correct": "B", "explanation": "לפי חוק ובר (ΔI / I = k) וטבלה 4.2 (עמ' 161–162, שאלה למחשבה 2 במדריך עמ' 59), קבוע ובר לריכוז טעם הוא 0.20 (20%). לכן הפחתה של 25% חורגת מסף ההבדל ותורגש, בעוד הפחתה מדורגת (15%, תקופת הסתגלות לסטנדרט החדש, ואז 10%) שומרת כל שינוי מתחת ל-20%.", "why_not": {"A": "מוקש קלאסי! קבוע ובר קטן יותר (0.003) פירושו רגישות גבוהה יותר (מספיק שינוי של 0.3% כדי להבחין!), ואילו 0.20 פירושו רגישות נמוכה יותר.", "C": "חוק ובר עוסק ביחס (אחוז) קבוע מהגירוי הסטנדרטי, ולא בכמות מוחלטת קבועה בגרמים!", "D": "הספר (עמ' 161) מציין במפורש את ההפך — רוב הקשיים והסטיות מחוק ובר מתעוררים דווקא כשעוצמות הגירוי הן קיצוניות."}}, {"id": "7", "topic": "התמרה (Transduction) וקידוד החושים במוח", "question": "הן גלי האור החודרים לעין והן גלי הקול החודרים לאוזן מומרים בקולטני החישה לאותו סוג בדיוק של דחפים עצביים אלקטרוכימיים. כיצד נקרא תהליך המרה זה, וכיצד המוח מבחין בכל זאת בין חוויה של ראייה לחוויה של שמיעה (עמ' 162)?", "options": {"A": "התהליך נקרא התמרה (Transduction); המוח מבחין בין החושים משום שכל חוש מנותב לאזורים ספציפיים וייעודיים משלו בקליפת המוח.", "B": "התהליך נקרא הסתגלות חישתית; המוח מבחין בין החושים משום שלראייה יש דחפים חשמליים ולשמיעה יש דחפים כימיים בלבד.", "C": "התהליך נקרא הקבצה תפיסתית; המוח מבחין בין החושים באמצעות שימוש בעקרון הסגירות.", "D": "התהליך נקרא שחזור פונמי; המוח מנחש לפי הציפיות בלבד האם הקלט הגיע מהעין או מהאוזן."}, "correct": "A", "explanation": "התמרה (Transduction) היא המרת אנרגיה פיזיקלית לדחפים עצביים (ספר עמ' 162, שקף 21). כיוון שכל המידע החושי מותמר לאותו סוג של דחפים עצביים, המוח מבחין בין החוויות החושיות השונות באמצעות הקצאת אזורים ספציפיים בקליפת המוח לכל אחד מהחושים (כגון אונת העורף לראייה ואונת הרקה לשמיעה).", "why_not": {"B": "הסתגלות חישתית היא ירידה בתגובתיות לגרייה מתמשכת, ובכל החושים הפעילות העצבית היא אלקטרוכימית מאותו סוג.", "C": "הקבצה תפיסתית שייכת לארגון התפיסה (גשטאלט), לא להמרת אנרגיה פיזיקלית לדחף עצבי.", "D": "שחזור פונמי הוא מילוי הברה חסרה בדיבור בתהליך מלמעלה-למטה, ואינו ההסבר להבחנה בין ראייה לשמיעה."}}, {"id": "8", "topic": "קשב — בחירה מכוונת-מטרה מול לכידה שמקורה בגירוי (ניסוי Theeuwes)", "question": "בניסוי הקשב של תאווס ועמיתיו (Theeuwes et al., 1998; תרשים 4.25, עמ' 193), התבקשו המשתתפים למקד את מבטם בעיגול היחיד שנשאר אפור (לאחר שיתר העיגולים התכהו) ולדווח על האות C שבתוכו. במחצית מהצעדים הופיע פתאום בתצוגה עיגול כהה חדש שאינו רלוונטי למטלה. מה נמצא בניסוי ומהי המסקנה המרכזית?", "options": {"A": "המשתתפים התעלמו לחלוטין מהעיגול החדש, מה שמוכיח שבחירה מכוונת-מטרה תמיד גוברת על לכידה שמקורה בגירוי.", "B": "העיגול החדש משך (לכד) אוטומטית את מבטם של המשתתפים ברוב המקרים אף שהפריע למטרתם, מה שמלמד שבתנאים אלה לכידה שמקורה בגירוי גוברת על בחירה מכוונת-מטרה.", "C": "המשתתפים לא הבחינו כלל שהעיגולים האחרים התכהו, מה שמוכיח את תופעת העיוורון לשינוי.", "D": "הניסוי בדק האזנה דיכוטית והוכיח את נכונות מודל הפילטר המוקדם של ברודבנט."}, "correct": "B", "explanation": "לפי הספר (עמ' 192–193, תרשים 4.25, שאלה 19 במדריך), החיפוש המודע אחר העיגול האפור היחיד הוא בחירה מכוונת-מטרה (מלמעלה-למטה), ואילו הופעת העיגול הכהה החדש מפעילה לכידה שמקורה בגירוי (מלמטה-למעלה). העובדה שעיני המשתתפים נמשכו אוטומטית לעצם החדש בניגוד לרצונם מוכיחה שלכידה שמקורה בגירוי פועלת אוטומטית ויכולה לגבור על בחירה מכוונת-מטרה.", "why_not": {"A": "תוצאות הניסוי הפוכות — המשתתפים לא הצליחו לעצור בעצמם מלהסיט את הקשב לעיגול החדש.", "C": "עיוורון לשינוי נבדק בניסוי של Simons (תרשים 4.28) ולא בניסוי העיגולים של Theeuwes.", "D": "האזנה דיכוטית היא מטלה שמיעתית של ברודבנט (תרשים 4.26), לא הניסוי החזותי בתרשים 4.25."}}, {"id": "9", "topic": "מודל הפילטר של ברודבנט מול תופעת מסיבת הקוקטייל", "question": "במהלך שיחה סוערת בבית קפה הומה, דנה מרוכזת בדברי חברתה ומתעלמת מהשולחן הסמוך. לפתע היא שומעת מישהו בשולחן הסמוך אומר \"דנה\" ומפנה מיד את ראשה. איזה תהליך קשב מודגם כאן, ומה התופעה מלמדת על מודל הפילטר של ברודבנט (1958)?", "options": {"A": "מודגמת בחירה מכוונת-מטרה; התופעה מאששת את מודל הפילטר של ברודבנט שלפיו מידע לא-קשוב נחסם לחלוטין לפני עיבוד משמעות.", "B": "מודגמת לכידה שמקורה בגירוי (תופעת מסיבת הקוקטייל); התופעה קוראת תיגר על מודל ברודבנט ומרמזת שמידע בערוץ הלא-קשוב עובר עיבוד חלקי (המגיע גם לרמת המשמעות) אף שלרוב איננו מודעות לו.", "C": "מודגמת הסתגלות חישתית; התופעה מוכיחה שלתודעה האנושית יש קיבולת בלתי מוגבלת לעבד את כל השיחות במלואן.", "D": "מודגם שחזור פונמי; התופעה מוכיחה שמידע לא-קשוב מגיע למודעות מלאה גם ללא שום מאפיין מיוחד."}, "correct": "B", "explanation": "זוהי תופעת מסיבת הקוקטייל (Cherry, 1953; Wood & Cowan, 1995a — ספר עמ' 195, שאלות 20–23 במדריך). היא מדגימה לכידה שמקורה בגירוי (השם שמושך קשב אוטומטית) וקוראת תיגר על מודל הפילטר של ברודבנט (שגרס חסימה מוקדמת מוחלטת לפני משמעות). כיום סבורים חוקרים שהערוץ הלא-קשוב עובר עיבוד חלקי, ורק כשמופיע מאפיין מיוחד (כמו שמנו) הוא חודר למודעות.", "why_not": {"A": "מסיבת הקוקטייל מדגימה לכידה שמקורה בגירוי (ולא בחירה מכוונת-מטרה), והיא מפריכה/קוראת תיגר על ברודבנט ולא מאששת אותו.", "C": "לקשב עדיין יש קיבולת מוגבלת (רוב השיחה הסמוכה לא נכנסת למודעות!), וזוהי תופעת קשב ולא הסתגלות חישתית.", "D": "שחזור פונמי הוא השלמת צליל חסר במילה מדוברת, ובמסיבת הקוקטייל מידע לא-קשוב מגיע למודעות רק כשיש בו מאפיין מיוחד ובולט."}}, {"id": "10", "topic": "עקרונות ההקבצה התפיסתית — גשטאלט (למידה עצמית חובה)", "question": "בשני שלטים ברחוב מופיעים עיצובים שונים: בשלט הראשון מצויר עיגול שקווי המתאר שלו מקוטעים בכמה פערים קטנים, ובכל זאת העוברים ושבים רואים מיד עיגול שלם. בשלט השני מצויר חץ העובר \"מאחורי\" לב, והצופים תופסים אותו כחץ אחד רצוף המפלח לב ולא כשלושה חלקים נפרדים. אילו שני עקרונות גשטאלט פועלים בשני השלטים בהתאמה?", "options": {"A": "בשלט הראשון — עקרון הסמיכות; בשלט השני — עקרון הדמיון.", "B": "בשלט הראשון — עקרון הגורל המשותף; בשלט השני — עקרון הסגירות.", "C": "בשלט הראשון — עקרון הסגירות; בשלט השני — עקרון ההמשכיות הטובה.", "D": "בשלט הראשון — עקרון ההמשכיות הטובה; בשלט השני — עקרון הסמיכות."}, "correct": "C", "explanation": "אלו הן בדיוק הדוגמאות הקלאסיות בספר (עמ' 196–197, למידה עצמית): השלמת פערים קטנים כדי לתפוס צורה שלמה וסגורה (עיגול שלם) היא **עקרון הסגירות (Law of Closure)**; תפיסת קווים כרצופים וחלקים גם כשהם נקטעים או נחצים (חץ המפלח לב) היא **עקרון ההמשכיות הטובה (Law of Good Continuation)**.", "why_not": {"A": "סמיכות מקבצת פריטים קרובים מרחבית ודמיון מקבץ פריטים בעלי תכונות דומות (כגון צורה/צבע).", "B": "גורל משותף מתייחס לפריטים הנעים יחד לאותו כיוון — כאן מדובר בשלטים סטטיים!", "D": "השלט הראשון מדגים סגירות (מילוי פערים בצורה סגורה), והשלט השני מדגים המשכיות טובה (ולא סמיכות)."}}, {"id": "11", "topic": "עיוורון לשינוי (ניסוי Simons) ותופעת פי", "question": "בניסוי העיוורון לשינוי של סימונס (Simons, 1996; תרשים 4.28, עמ' 197–198), נבדקים צפו בחמישה עצמים מוכרים ולאחר הפסקה צפו בתצוגה שנייה שבה שונתה זהות חפץ, הוחלפו מקומות של שני חפצים, או שונתה התצורה המרחבית כולה. מה היו ממצאי הניסוי ומה ההסבר המרכזי במדריך הלמידה (תשובה 3, עמ' 60)?", "options": {"A": "הדיוק היה הגבוה ביותר בשינוי תצורה ונמוך יותר בחילופי מקום ובחילופי זהות — משום שאנו מארגנות מידע חזותי בעיקר לפי עיקרון מרחבי (אינטגרציה מרחבית).", "B": "הדיוק היה הגבוה ביותר בחילופי זהות (מהדק לחולץ סיכות) והנמוך ביותר בשינוי תצורה — משום שאנו זוכרות שמות של חפצים אך לא את מיקומם.", "C": "הנבדקים השיגו 100% דיוק בכל שלושת התנאים, מה שהוכיח שהזיכרון החזותי שומר תמונה מדויקת של כל פרט בסצנה.", "D": "הדיוק היה זהה לרמת ניחוש (50%) בכל התנאים, כולל שינוי תצורה, בגלל תופעת פי."}, "correct": "A", "explanation": "לפי תרשים 4.28 (עמ' 198) ותשובה 3 במדריך הלמידה (עמ' 60), המשתתפים הגיעו לדיוק גבוה ביותר ב**שינוי תצורה** והיו \"עיוורים\" לעיתים קרובות ל**חילופי מקום** ול**חילופי זהות** — מכיוון שאנו מארגנות גירויים חזותיים בעיקר על בסיס **אינטגרציה מרחבית** (יחסי המיקום הכוללים של הגירויים זה לזה). בנוסף, אורגן (O'Regan, 1992) הסביר שאיננו שומרות כל פרט כי העולם החיצוני עצמו משמש כמקור מידע יציב.", "why_not": {"B": "התוצאה הפוכה בדיוק! הנבדקים נכשלו פעמים רבות לזהות שהמהדק הפך לחולץ סיכות, והצטיינו דווקא בשינוי תצורה.", "C": "הממצא המפתיע של סימונס הוא שהזיכרון החזותי אינו שומר בדייקנות את כל הפרטים בין מבט למבט.", "D": "בשינוי תצורה הדיוק היה כמעט מושלם (גבוה בהרבה מ-50%), ותופעת פי היא אשליית תנועה של אורות מהבהבים ולא הסיבה לעיוורון לשינוי."}}, {"id": "12", "topic": "תפיסת המרחב — רמזים דו-עיניים, תנועה ורמזי תמונה (למידה עצמית)", "question": "דניאל מביט על שני בתים מרוחקים הנמצאים במרחק 50 מטר ו-80 מטר ממנו, ולאחר מכן מתבונן בציור של מסילת רכבת המתכנסת אל האופק (אילוזיית פונזו). אילו קביעות נכונות לגבי רמזי המרחק הפועלים בשני המקרים?", "options": {"A": "כדי לאמוד את המרחק לבתים ב-50 ו-80 מטר, המוח מסתמך בעיקר על התכנסות (Convergence) של שרירי העין.", "B": "התכנסות אינה יעילה במרחקים של 50–80 מטר (היא יעילה רק עד 3 מטרים); ובציור אילוזיית פונזו פועל רמז התמונה החד-עיני \"פרספקטיבה קווית\", הגורם לקו האופקי העליון להיראות ארוך יותר מהתחתון.", "C": "היסט תנועה יחסי ורמזי התמונה הם רמזים דו-עיניים המחייבים שתי עיניים פקוחות, ואינם פועלים בעין אחת.", "D": "אילוזיית פונזו נגרמת אך ורק מהסתרה (חסימה) בין הקווים האופקיים, ולא מפרספקטיבה קווית."}, "correct": "B", "explanation": "לפי הספר (עמ' 201–203), **התכנסות** (רמז דו-עיני) יעילה **רק עד מרחק של 3 מטרים** (מעבר לכך העיניים כמעט מקבילות). ב**אילוזיית פונזו (1913)** פועל רמז התמונה החד-עיני **פרספקטיבה קווית** (קווים מקבילים המתכנסים לאופק), הגורם לנו לפרש את הקו העליון כרחוק יותר ולכן כארוך יותר בפועל אף שאורכו זהה לקו התחתון.", "why_not": {"A": "מוקש מספרי חשוב! מעבר ל-3 מטרים ההתכנסות מאבדת מיעילותה.", "C": "להפך! גם היסט תנועה יחסי (עמ' 201) וגם כל ארבעת רמזי התמונה (עמ' 202) הם **חד-עיניים** ופועלים גם בעין אחת בלבד!", "D": "באילוזיית פונזו אין חסימה של קו אחד על-ידי קו אחר; האשליה נובעת מפרספקטיבה קווית בשילוב עקרון היחס בין גודל למרחק."}}, {"id": "13", "topic": "קביעויות תפיסה (החדר של איימס וקביעות הבהירות)", "question": "איזה מההסברים הבאים מתאר נכונה הן את הכשל בקביעות הגודל ב\"חדר של איימס\" והן את המנגנון המאפשר את קביעות הבהירות (עמ' 204–206)?", "options": {"A": "בחדר של איימס קביעות הגודל נכשלת משום שהצפייה בעין אחת מבעד לחריר מטעה את רמזי המרחק וגורמת למוח להניח חדר מלבני רגיל; וקביעות הבהירות פועלת משום שאחוז (היחס של) האור שעצם מחזיר נשאר קבוע גם כשהתאורה המוחלטת משתנה.", "B": "בחדר של איימס קביעות הגודל נכשלת רק כשמסתובבים בתוך החדר בשתי עיניים פקוחות; וקביעות הבהירות פועלת משום שכמות האור המוחלטת המגיעה לעין נשארת קבועה בצל ובשמש.", "C": "החדר של איימס מדגים קביעות צורה (ולא קביעות גודל); וקביעות הבהירות פועלת רק בצבעים עזים כמו אדום וכחול ולא בלבן, אפור ושחור.", "D": "קביעות גודל אינה תלויה כלל ברמזי מרחק או בידע קודם, אלא רק בגודל הפיזי של הבבואה על הרשתית."}, "correct": "A", "explanation": "לפי הספר (עמ' 204–206, תרשימים 4.35 ו-4.37): בחדר של איימס, הצפייה בעין אחת דרך חריר הצצה גורמת למוח להניח שהחדר מלבני וששתי הפינות במרחק שווה — ולכן כשהמרחק מתעתע בנו, גם קביעות הגודל מתעתעת בנו! בקביעות הבהירות, חולצה לבנה מחזירה תמיד 80%–90% מהאור הזמין וג'ינס שחור כ-5% — היחס (האחוז) הקבוע הוא שמבטיח תפיסת בהירות יציבה חרף שינויים בעוצמת התאורה המוחלטת.", "why_not": {"B": "הפוך בשני החלקים! הסתובבות בחדר איימס שוברת את האילוזיה וחושפת את המבנה האמיתי; וכמות האור המוחלטת המוחזרת מחולצה לבנה בשמש גבוהה בהרבה מאשר בחדר חשוך.", "C": "החדר של איימס מדגים כשל ב**קביעות גודל** (האנשים נראים ענקים/גמדים), וקביעות הבהירות מוגדרת דווקא עבור גווני לבן, אפור ושחור (שקף 35).", "D": "אילו קביעות גודל הייתה תלויה רק בגודל הבבואה על הרשתית, כל אדם שמתרחק היה נראה מתכווץ! היא תלויה בשילוב של גודל בבואה + רמזי מרחק + ידע קודם."}}, {"id": "14", "topic": "מלמטה-למעלה מול מלמעלה-למטה, שלושת סוגי המערכים וטבלת המיפוי", "question": "שלושה אנשים חווים תופעות תפיסה ותגובה שונות: (1) אצנית על קו הזינוק מזנקת תוך שבריר שנייה למשמע יריית הפתיחה; (2) מכונאי ממשיך לנסות לפתור תקלה ברכב חשמלי חדש בדיוק באותה שיטה שעבדה לו תמיד במנועי בנזין, אף שהיא אינה מתאימה כאן; (3) אם טרייה מזהה מיד את בכיו החלש של תינוקה מתוך רעש רקע בדירה. אילו מערכים מודגמים בהתאמה, ולאיזה מסלול עיבוד הם שייכים לפי טבלת המיפוי במדריך (עמ' 60)?", "options": {"A": "(1) מערך תפיסתי, (2) מערך מוטורי, (3) מערך מנטלי — כולם עיבוד מלמטה-למעלה.", "B": "(1) מערך מוטורי, (2) מערך מנטלי, (3) מערך תפיסתי — כולם ביטויים של עיבוד מלמעלה-למטה (שלב זיהוי/היכר).", "C": "(1) מערך מנטלי, (2) מערך תפיסתי, (3) מערך מוטורי — כולם ביטויים של בחירה מכוונת-מטרה בשלב החישה.", "D": "(1) מערך מוטורי (מלמטה-למעלה), (2) מערך מנטלי (מלמעלה-למטה), (3) לכידה שמקורה בגירוי (מלמטה-למעלה)."}, "correct": "B", "explanation": "לפי הספר (עמ' 210), שקף 39 וטבלת המיפוי במדריך (עמ' 60): (1) מוכנות לתגובה פיזית מהירה מוכנה מראש (אצנית בזינוק) = **מערך מוטורי**; (2) נטייה להתמודד עם בעיה חדשה לפי כללים והרגלים ישנים (שגם עלולה להכשיל!) = **מערך מנטלי**; (3) מוכנות לאתר גירוי מסוים בהקשר נתון (אם השומעת בכי תינוקה) = **מערך תפיסתי**. בטבלת המיפוי הרשמית (עמ' 60), **מערך (הקשר)** ממוקם בעמודת **עיבוד מלמעלה-למטה** בשלב **זיהוי/היכר**.", "why_not": {"A": "הסדר שגוי לגמרי, וגם מסלול העיבוד שגוי — מערכים נובעים מציפיות, ידע קודם והקשר (מלמעלה-למטה, ולא מלמטה-למעלה).", "C": "הסדר שגוי, וגם אין לשייך מערכים לבחירה מכוונת-מטרה בשלב החישה (בחירה מכוונת-מטרה היא בשלב ארגון התפיסה).", "D": "שלושת המקרים הם שלוש הדוגמאות הקלאסיות בספר לשלושת סוגי המערכים — וכולם מונעים ממוכנות, הקשר וציפיות (מלמעלה-למטה)."}}], "openQs": [{"id": "1", "type": "שאלת יישום (בסגנון שאלה למחשבה 1 ושקף 19)", "topic": "תיאוריית גילוי האותות (SDT)", "question": "בשדה תעופה בינלאומי, מאבטחים בודקים מזוודות באמצעות מכונת שיקוף במטרה לאתר חפצים אסורים ומסוכנים. מנהלת הביטחון מבקשת מהמאבטחים גם למנוע בכל מחיר הכנסת חפץ מסוכן למטוס וגם להימנע מעיכובים מיותרים ופתיחת מזוודות של נוסעים תמימים. המאבטחים טוענים כי בתמונות השיקוף יש לעיתים חפצים עמומים, וכי הם זקוקים להנחיה ברורה על מה לשים דגש רב יותר. הסבירי את טענת המאבטחים באמצעות תיאוריית גילוי האותות (SDT): הגדירי את שני התהליכים הנפרדים בתיאוריה (וקשרי אותם למסלולי העיבוד), תארי את ארבעת המצבים האפשריים במקרה זה, והסבירי את הטרייד-אוף הנוצר מבחירת קריטריון ההחלטה.", "rubric": ["הגדרת תיאוריית גילוי האותות (SDT) כתיאוריה המפרידה בין שני תהליכים נפרדים: (1) תהליך חישה (רגישות הצופה להבחנה בין אות לרעש — מלמטה-למעלה), ו-(2) תהליך החלטה / רמת קריטריון (הטיית תגובה המושפעת מגורמים לא-חישתיים כמו תגמולים ומחיר טעויות — מלמעלה-למטה).", "הגדרת האות במקרה (חפץ מסוכן/אסור במזוודה) והרעש (מזוודה תמימה ללא חפץ מסוכן).", "פירוט מדויק של כל ארבעת המצבים ביישום למקרה: פגיעה (Hit), החטאה (Miss), אזעקת שווא (False Alarm), דחייה נכונה (Correct Rejection).", "הסבר ברור של הטרייד-אוף במצב עמום: קריטריון נדיב (הטיית \"כן\" — לעצור ולפתוח) מגדיל פגיעות אך גם אזעקות שווא (עיכובים מיותרים); קריטריון מחמיר (הטיית \"לא\" — להעביר) מגדיל דחיות נכונות (זרימה מהירה) אך גם החטאות (סכנה ביטחונית חמורה!).", "מסקנה: מדוע המאבטחים חייבים הנחיה ברורה מהמנהלת לגבי מחיר הטעויות (ובפועל בביטחון תעופה יעדיפו קריטריון נדיב כי מחיר ההחטאה קטסטרופלי)."], "modelAnswerHtml": "<p><strong>1. שני תהליכי האיתור בתיאוריית גילוי האותות (SDT) והחיבור למסלולי העיבוד:<\/strong> תיאוריית גילוי האותות (Green &amp; Swets, 1966) קובעת כי בכל מצב של גילוי גירוי עמום פועלים שני תהליכים נפרדים:<\/p>\n<ul>\n<li><strong>תהליך חישה (מלמטה-למעלה):<\/strong> משקף את רגישות המאבטח להבחין בתמונת השיקוף בין <strong>אות<\/strong> (חפץ אסור/מסוכן אמיתי) לבין <strong>רעש<\/strong> (חפצים רגילים במזוודה תמימה).<\/li>\n<li><strong>תהליך החלטה / רמת קריטריון (מלמעלה-למטה):<\/strong> משקף את <strong>הטיית התגובה<\/strong> של המאבטח — הנטייה להחליט \"כן\" (לעצור ולבדוק) או \"לא\" (להעביר הלאה) על סמך גורמים שאינם חישתיים, כגון הנחיות המנהלת והמחיר היחסי של כל טעות.<\/li>\n<\/ul>\n<p><strong>2. ארבעת המצבים במטריצת גילוי האותות (ביישום לשיקוף מזוודות):<\/strong><\/p>\n<ul>\n<li><strong>פגיעה (Hit):<\/strong> יש חפץ מסוכן במזוודה (אות מופעל), והמאבטח עצר את המזוודה (\"כן\") ואיתר אותו.<\/li>\n<li><strong>החטאה (Miss):<\/strong> יש חפץ מסוכן במזוודה (אות מופעל), אך המאבטח העביר את המזוודה (\"לא\") — <strong>טעות מסוכנת ביותר<\/strong> שעלולה לסכן את חיי הנוסעים.<\/li>\n<li><strong>אזעקת שווא (False Alarm):<\/strong> אין חפץ מסוכן במזוודה (אות לא מופעל), אך המאבטח עצר ופתח אותה (\"כן\") — <strong>טעות<\/strong> הגורמת לעיכובים, תורים ואי-נוחות לנוסעים תמימים.<\/li>\n<li><strong>דחייה נכונה (Correct Rejection):<\/strong> אין חפץ מסוכן במזוודה (אות לא מופעל), והמאבטח העביר אותה (\"לא\") — שמירה על זרימה יעילה ומהירה בשדה.<\/li>\n<\/ul>\n<p><strong>3. הטרייד-אוף והסיבה לצורך בהנחיה ברורה:<\/strong> מכיוון שבתמונות שיקוף יש חפצים עמומים שאי-אפשר להבחין בהם ברגישות מושלמת, <strong>לא ניתן למקסם בו-זמנית גם אפס החטאות וגם אפס אזעקות שווא<\/strong> רק באמצעות החלטת המאבטח:<\/p>\n<ul>\n<li>אם המנהלת תנחה להעדיף ביטחון מוחלט, המאבטחים יאמצו <strong>קריטריון נדיב (הטיית \"כן\")<\/strong>: יעלה שיעור ה<strong>פגיעות<\/strong> וירד שיעור ה<strong>החטאות<\/strong>, אך בהכרח יעלה גם שיעור <strong>אזעקות השווא<\/strong> (וירבו העיכובים ופתיחות המזוודות המיותרות).<\/li>\n<li>אם המנהלת תנחה למנוע עיכובים, המאבטחים יאמצו <strong>קריטריון מחמיר (הטיית \"לא\")<\/strong>: יעלה שיעור ה<strong>דחיות הנכונות<\/strong> ויצטמצמו התורים, אך בהכרח יעלה גם שיעור ה<strong>החטאות<\/strong> המסוכנות.<\/li>\n<\/ul>\n<p>לכן המאבטחים זקוקים להכרעה ברורה של המנהלת איזו טעות יקרה ומסוכנת יותר (ובביטחון תעופה, מאחר שמחיר ההחטאה הוא חיי אדם, סביר שתנחה לאמץ קריטריון נדיב ולקבל אזעקות שווא כמחיר הכרחי).<\/p>"}, {"id": "2", "type": "שאלת יישום והשוואה בפסיכופיזיקה (בסגנון שאלה 10 ושאלה למחשבה 2 במדריך)", "topic": "סף מוחלט, הסתגלות חישתית, הטיית תגובה, סף הבדל וחוק ובר", "question": "שני מקרים מתרחשים במסעדה: (א) שיר ואיתן טועמים מרק חדש. שיר טוענת שהמרק חריף ואילו איתן טוען שאינו מרגיש שום חריפות כלל. הציעי שלושה הסברים שונים להבדל ביניהם — האחד מבוסס על סף מוחלט, השני על הסתגלות חישתית והשלישי על הטיית תגובה. (ב) השף של המסעדה רוצה להפחית ב-25% את כמות המלח ברטבים שלו מטעמי בריאות, אך חושש שהסועדים הקבועים ירגישו שהאוכל תפל. היעזרי בסף ההבדל, בחוק ובר ובקבוע ובר לטעם (טבלה 4.2) כדי לייעץ לשף כיצד לבצע את השינוי בלי שהלקוחות ירגישו בהבדל.", "rubric": ["חלק א' — סף מוחלט: הגדרת סף מוחלט (מינימום אנרגיה פיזיקלית לזיהוי ב-50% מהמקרים) + יישום (רמת החריפות עברה את הסף של שיר אך הייתה מתחת לסף של איתן).", "חלק א' — הסתגלות חישתית: הגדרת הסתגלות חישתית (ירידה בתגובתיות הקולטנים עקב גרייה מתמשכת) + יישום (איתן אכל לפני כן מנה חריפה מאוד ולכן קולטניו הסתגלו).", "חלק א' — הטיית תגובה: הגדרת הטיית תגובה (העדפת תגובה מגורמים לא-חישתיים) + יישום (ציפיות/קריטריון נדיב של שיר לדווח \"חריף\" מול קריטריון מחמיר של איתן).", "חלק ב' — הגדרת סף ההבדל (JND — 50% הבחנה בהבדל בין שני גירויים) וחוק ובר (יחס קבוע ΔI/I = k מהגירוי הסטנדרטי).", "חלק ב' — שימוש מדויק בקבוע ובר לריכוז טעם (0.20 = 20%): הסבר מדוע הפחתה חד-פעמית של 25% תעבור את סף ההבדל ותורגש, והמלצה על הפחתה הדרגתית בשלבים הקטנים מ-20% (למשל 15%, תקופת הסתגלות לסטנדרט החדש, ואז הפחתה נוספת של 10% שגם היא מתחת ל-20%)."], "modelAnswerHtml": "<p><strong>חלק א': שלושה הסברים להבדל בין שיר לאיתן בטעימת המרק:<\/strong><\/p>\n<ol>\n<li><strong>סף מוחלט (Absolute Threshold):<\/strong> הכמות המינימלית של אנרגיה פיזיקלית הנדרשת ליצירת חוויה חושית ב-50% מהמקרים לפחות. מאחר שהסף המוחלט משתנה בין אנשים, ייתכן שכמות החומר החריף במרק עברה את הסף המוחלט של שיר (ולכן היא חשה חריפות), אך הייתה נמוכה מהסף המוחלט של איתן ולכן הוא לא הבחין בחריפות כלל.<\/li>\n<li><strong>הסתגלות חישתית (Sensory Adaptation):<\/strong> ירידה הדרגתית בתגובתיות קולטני החישה בעקבות גרייה מתמשכת. ייתכן שלפני טעימת המרק אכל איתן מאכל חריף מאוד (כמו פלפל חריף או סחוג), כך שקולטני החוש שלו עברו הסתגלות חישתית ותגובתיותם פחתה — ולכן המרק החדש לא הורגש אצלו כחריף. אצל שיר לא הייתה גרייה קודמת כזו.<\/li>\n<li><strong>הטיית תגובה (Response Bias):<\/strong> נטייה שיטתית להעדיף תגובה מסוימת בשל גורמים שאינם חישתיים (ציפיות, מוטיבציה, הרגלים). ייתכן ששניהם חוו גרייה עמומה ודומה, אך שיר ציפתה שהמרק יהיה חריף או נוטה לקריטריון נדיב (\"כן, חריף\"), בעוד איתן ספקן או אוהב להציג עצמו כמי שאינו מתרגש מחריפות ולכן מאמץ קריטריון מחמיר (\"לא חריף\").<\/li>\n<\/ol>\n<p><strong>חלק ב': ייעוץ לשף באמצעות סף ההבדל וחוק ובר:<\/strong><\/p>\n<ul>\n<li><strong>סף ההבדל (JND):<\/strong> ההבדל הפיזיקלי הקטן ביותר בין שני גירויים שעדיין ניתן להבחין בו ב-50% מהמקרים לפחות.<\/li>\n<li><strong>חוק ובר (Weber's Law):<\/strong> הפער המינימלי המובחן עומד ביחס קבוע (<code>k<\/code>) לעוצמת הגירוי הסטנדרטי (<code>ΔI / I = k<\/code>). לפי טבלה 4.2 בספר (עמ' 162), <strong>הקבוע של ובר לריכוז טעם הוא <code>0.20<\/code> (20%)<\/strong> — כלומר שינוי של 20% ומעלה חוצה את סף ההבדל ומורגש על-ידי הסועדים.<\/li>\n<li><strong>היישום וההמלצה לשף:<\/strong> אם השף יפחית בבת אחת <strong>25%<\/strong> מכמות המלח, השינוי יחרוג מקבוע ובר (20%), יעבור את סף ההבדל והלקוחות יבחינו שהאוכל תפל יותר. לכן מומלץ לבצע את ההפחתה ב<strong>שלבים מדורגים<\/strong>: בשלב הראשון להפחית רק <strong>15%<\/strong> מהמלח (מתחת לסף ההבדל של 20%, ולכן רוב הסועדים לא ירגישו בהבדל). לאחר תקופת <strong>הסתגלות<\/strong> שבה הלקוחות מתרגלים לכמות המלח הנמוכה יותר כגירוי הסטנדרטי החדש, יוכל השף לבצע שלב שני של הפחתת <strong>10% נוספים<\/strong> — שגם הוא נמוך מ-20% ביחס לסטנדרט החדש (אף שהכמות המוחלטת בגרמים המופחתת בשלב השני קטנה יותר), וכך להגיע ליעד הבריאותי מבלי לפגוע בחוויית הטעם!<\/li>\n<\/ul>"}, {"id": "3", "type": "שאלת מחקר ואינטגרציה (פרק 4.3 — קשב, עיוורון לשינוי, עומק וקביעויות)", "topic": "ארגון התפיסה — ברודבנט מול מסיבת הקוקטייל, עיוורון לשינוי וקביעות גודל", "question": "עני על שלושת הסעיפים הבאים בנושא תהליכי ארגון התפיסה: (א) תארי בקצרה את מודל הפילטר של ברודבנט (1958), והסבירי כיצד תופעת מסיבת הקוקטייל קוראת עליו תיגר ומהי עמדת החוקרים כיום לגבי מידע לא-קשוב. (ב) תארי את שלושת סוגי השינויים שנבדקו בניסוי עיוורון לשינוי (Simons, 1996), צייני באיזה שינוי היה הדיוק הגבוה ביותר והסבירי מדוע (לפי מדריך הלמידה) ומדוע בכלל איננו זוכרות כל פרט בסצנה (לפי O'Regan). (ג) הסבירי כיצד החדר של איימס או אילוזיית פונזו ממחישים את הקשר ההדוק בין רמזי מרחק לבין קביעות גודל.", "rubric": ["סעיף א': הצגת מודל הפילטר של ברודבנט (סינון מוקדם לפני עיבוד משמעות, חסימת הערוץ הלא-קשוב, האזנה דיכוטית) + מסיבת הקוקטייל (זיהוי השם הפרטי בערוץ הלא-קשוב כאתגר למודל) + עמדת החוקרים כיום (עיבוד חלקי של מידע לא-קשוב שאינו מגיע למודעות אלא אם יש לו מאפיין מיוחד/אישי).", "סעיף ב': פירוט 3 השינויים של Simons (חילופי זהות, חילופי מקום, שינוי תצורה) + ציון שהדיוק הגבוה ביותר היה בשינוי תצורה + הסבר המדריך (ארגון ויזואלי לפי אינטגרציה מרחבית) + הסבר אורגן (העולם החיצוני עצמו משמש כמקור מידע יציב).", "סעיף ג': הגדרת קביעות גודל (שילוב גודל בבואה על הרשתית עם רמזי מרחק) + הדגמה מדויקת באמצעות החדר של איימס (מבנה לא מלבני, צפייה בעין אחת דרך חריר, הטעיית מרחק ששוברת קביעות גודל) או אילוזיית פונזו (פרספקטיבה קווית המטעה מרחק וגורמת לקו העליון להיראות ארוך יותר)."], "modelAnswerHtml": "<p><strong>(א) מודל הפילטר של ברודבנט מול תופעת מסיבת הקוקטייל:<\/strong> דונלד ברודבנט (1958) טען כי בשל הקיבולת המוגבלת של התודעה, הקשב פועל כ<strong>פילטר בשלב מוקדם<\/strong> של העיבוד — עוד לפני שמשמעות הקלט מטופלת — וכך חוסם לחלוטין את המידע הלא-קשוב (כפי שהדגים במטלת ההאזנה הדיכוטית). <strong>תופעת מסיבת הקוקטייל<\/strong> (Cherry, 1953; Wood &amp; Cowan, 1995a) — שבה אדם השקוע בשיחה בחדר רועש קולט מיד את שמו הפרטי הנאמר בשיחה סמוכה לא-קשובה — <strong>קוראת תיגר<\/strong> על ברודבנט: אילו הערוץ הלא-קשוב היה נחסם לחלוטין לפני עיבוד משמעות, אי-אפשר היה לזהות דווקא את השם הפרטי! לכן, <strong>חוקרים כיום<\/strong> גורסים שהמידע בערוץ הלא-קשוב עובר <strong>עיבוד חלקי/מסוים<\/strong> (המגיע גם למשמעות), אך עיבוד זה אינו מספיק למודעות — ורק כאשר מופיע מאפיין מיוחד ובולט (כמו שמנו) הוא לוכד את הקשב והופך למודע.<\/p>\n<p><strong>(ב) ניסוי עיוורון לשינוי (Simons, 1996) ושני הסבריו:<\/strong> בניסוי הוצגו 5 עצמים מוכרים למשך 2 שניות ואחרי 4 שניות הוצגה תצוגה שנייה עם שלושה סוגי שינויים אפשריים: (1) <strong>חילופי זהות<\/strong> (החלפת חפץ באחר, כגון מהדק סיכות בחולץ סיכות), (2) <strong>חילופי מקום<\/strong> (שני חפצים החליפו מיקום ביניהם), (3) <strong>שינוי תצורה<\/strong> (הצבת כל החפצים במבנה מרחבי חדש). <strong>הממצא:<\/strong> הדיוק היה <strong>הגבוה ביותר בשינוי תצורה<\/strong> (כמעט מושלם), ונמוך בהרבה בחילופי מקום ובחילופי זהות. <strong>הסבר המדריך (תשובה 3, עמ' 60):<\/strong> אנו מארגנות גירויים חזותיים בעיקר לפי <strong>אינטגרציה מרחבית<\/strong> (יחסי המיקום של הגירויים זה לעומת זה), ולכן רגישות ביותר לשינוי במבנה המרחבי הכולל (שינוי תצורה). <strong>הסבר אורגן (O'Regan, 1992):<\/strong> איננו משמרות כל פרט בזיכרון החזותי משום ש<strong>העולם עצמו משמש לנו מקור מידע חיצוני יציב<\/strong> שזמין תמיד במבט חוזר.<\/p>\n<p><strong>(ג) הקשר בין רמזי מרחק לקביעות גודל (הדגמה דרך החדר של איימס):<\/strong> <strong>קביעות גודל<\/strong> היא היכולת לתפוס את הגודל הממשי של עצם חרף שינויים בגודל הבבואה שלו על הרשתית, והיא מתבססת על חיבור בין גודל הבבואה לבין <strong>רמזי המרחק<\/strong>. לכן, בכל פעם שרמזי המרחק מתעתעים בנו — גם קביעות הגודל נשברת! <strong>החדר של איימס (תרשים 4.35)<\/strong> בנוי ממשטחים לא-מלבניים בזוויות משונות כך שפינה אחת קרובה לצופה פי שניים מהשנייה. כאשר מביטים בחדר ב<strong>עין אחת מבעד לחריר הצצה<\/strong> (מנטרל רמזים דו-עיניים ותנועה), המוח מניח שזהו חדר מלבני רגיל שבו שתי הפינות במרחק שווה — ולכן האדם הקרוב (שמטיל בבואה גדולה יותר) נתפס כענק והאדם הרחוק כזעיר. <em>(באותו אופן, גם באילוזיית פונזו רמז הפרספקטיבה הקווית מטעה את אומדן המרחק וגורם לקו העליון להיראות ארוך יותר).<\/em><\/p>"}, {"id": "4", "type": "שאלת אינטגרציה והבחנה (סעיף 4.4 וטבלת המיפוי הרשמית)", "topic": "עיבוד מלמטה-למעלה מול מלמעלה-למטה, שחזור פונמי ומערכים", "question": "(א) הסבירי את ההבדל בין עיבוד מלמטה-למעלה לעיבוד מלמעלה-למטה (מדוע השני נקרא גם \"עיבוד שמקורו במושגים\"?), והסבירי מדוע הכרחי שילוב מאוזן בין שניהם לצורך תפיסה תקינה (מה היה קורה אילו פעל רק אחד מהם?). (ב) הדגימי באמצעות תופעת השחזור הפונמי כיצד שני המסלולים פועלים יחד בתפיסת דיבור. (ג) מקמי ארבעה מהמונחים הבאים בתאים המדויקים של טבלת המיפוי (שלב התפיסה × מסלול העיבוד, לפי מדריך עמ' 60): הטיית תגובה, לכידה שמקורה בגירוי, בחירה מכוונת-מטרה, ומערך (הקשר), ונמקי בקצרה כל מיקום.", "rubric": ["סעיף א': הגדרה מדויקת של מלמטה-למעלה (שמקורו בנתונים הפיזיקליים מהסביבה ועולה לייצוג מופשט) מול מלמעלה-למטה (שמקורו במושגים/השערות — ידע קודם, ציפיות, הקשר ומניעים המשפיעים מטה על הפירוש).", "סעיף א' — חשיבות השילוב (עמ' 211): רק מלמטה-למעלה = מרותקים ל\"כאן ועכשיו\" בלי יכולת להפיק תועלת מניסיון עבר או להשלים עמימות; רק מלמעלה-למטה = אובדן בעולם פרטי דמיוני של ציפיות במנותק מהמציאות.", "סעיף ב': הגדרת שחזור פונמי (Warren, 1970) + הדגמת שיתוף הפעולה בין המסלולים (למשל דוגמת \"נקרעה לי החולצה, אמסור אותה ל[רעש]קון\" של McClelland & Elman: מלמטה-למעלה מעלה מילים המסתיימות ב\"/קון/\" ומלמעלה-למטה ההקשר בוחר \"תיקון\" ומשלים את ההברה החסרה).", "סעיף ג': מיקום מדויק ונימוק של 4 המונחים לפי טבלת עמ' 60: הטיית תגובה (חישה × מלמעלה-למטה), לכידה שמקורה בגירוי (ארגון התפיסה × מלמטה-למעלה), בחירה מכוונת-מטרה (ארגון התפיסה × מלמעלה-למטה), מערך/הקשר (זיהוי/היכר × מלמעלה-למטה)."], "modelAnswerHtml": "<p><strong>(א) הבחנה בין שני המסלולים וחשיבות האיזון ביניהם:<\/strong><\/p>\n<ul>\n<li><strong>עיבוד מלמטה-למעלה (Bottom-Up / שמקורו בנתונים):<\/strong> מתחיל מן הנתונים החושיים הפיזיקליים הזמינים בסביבה (קלט חושי) ועולה כלפי מעלה לבניית ייצוגים מופשטים.<\/li>\n<li><strong>עיבוד מלמעלה-למטה (Top-Down / שמקורו במושגים או בהשערות):<\/strong> מתחיל מפונקציות מנטליות גבוהות — ידע קודם, ניסיון עבר, ציפיות, הקשר ומניעים — היורדות מטה ומכוונות את הפירוש והסיווג של הגירוי. הוא נקרא <strong>\"שמקורו במושגים/במונחים\"<\/strong> משום שהמושגים וההשערות המאוחסנים כבר בזיכרון הם המנחים את פירוש הקלט החושי.<\/li>\n<li><strong>מדוע הכרחי שילוב מאוזן? (ספר עמ' 211):<\/strong> אילו הייתה התפיסה <strong>מלמטה-למעלה בלבד<\/strong>, היינו מרותקות למציאות המוחשית של \"כאן ועכשיו\" בלי יכולת לנצל ניסיון קודם או לפענח גירויים עמומים. אילו הייתה <strong>מלמעלה-למטה בלבד<\/strong>, היינו הולכות לאיבוד בעולם פרטי ודמיוני שכולו ציפיות ומשאלות, במנותק מהמציאות האובייקטיבית. האיזון משרת את ההישרדות וההסתגלות לסביבה.<\/li>\n<\/ul>\n<p><strong>(ב) שילוב המסלולים בתופעת השחזור הפונמי (Warren, 1970; McClelland &amp; Elman, 1986):<\/strong> <strong>שחזור פונמי<\/strong> הוא תופעה שבה כשרעש מחליף הברה (פונמה) במילה מדוברת, המאזינים \"שומעים\" את הצליל החסר ומשלימים אותו אוטומטית. לדוגמה, במשפט <em>\"נקרעה לי החולצה, עליי למסור אותה ל[...רעש...]קון\"<\/em>:<\/p>\n<ul>\n<li><strong>מלמטה-למעלה:<\/strong> הצלילים הפיזיקליים שכן נקלטו (<code>/קון/<\/code>) עולים מהקלט הסביבתי ומפעילים כמה מילים אפשריות (<em>תיקון, שיכון, סיכון<\/em>).<\/li>\n<li><strong>מלמעלה-למטה:<\/strong> ה<strong>הקשר<\/strong> של המשפט (<em>\"נקרעה לי החולצה\"<\/em>) יורד מלמעלה, בוחר בהשערה <strong>\"תיקון\"<\/strong> ומשחזר בחוויה השמיעתית את ההברה החסרה (<code>/תי/<\/code>).<\/li>\n<\/ul>\n<p><strong>(ג) מיקום ארבעה מונחים בטבלת המיפוי הרשמית (מדריך עמ' 60):<\/strong><\/p>\n<ol>\n<li><strong>הטיית תגובה<\/strong> ← שלב ה<strong>חישה<\/strong> × מסלול <strong>מלמעלה-למטה<\/strong>: פועלת במדידת ספים וגילוי אותות (חישה), אך מונעת מציפיות, תגמולים וקריטריון החלטה פנימי ולא מהגירוי הפיזיקלי.<\/li>\n<li><strong>לכידה שמקורה בגירוי<\/strong> ← שלב <strong>ארגון התפיסה<\/strong> (תהליכי קשב) × מסלול <strong>מלמטה-למעלה<\/strong>: מאפיין פיזיקלי בולט או עצם חדש בסביבה לוכד את הקשב אוטומטית מהקלט כלפי מעלה.<\/li>\n<li><strong>בחירה מכוונת-מטרה<\/strong> ← שלב <strong>ארגון התפיסה<\/strong> (תהליכי קשב) × מסלול <strong>מלמעלה-למטה<\/strong>: הפניית קשב מכוונת ומודעת בהתאם למטרות, ציפיות ותכניות האדם.<\/li>\n<li><strong>מערך (הקשר)<\/strong> ← שלב <strong>זיהוי/היכר<\/strong> × מסלול <strong>מלמעלה-למטה<\/strong>: מוכנות זמנית (תפיסתית, מנטלית או מוטורית) הנובעת מניסיון קודם ומהקשר, ומכוונת כיצד אנו מזהות ומפרשות גירויים.<\/li>\n<\/ol>"}]};
+const STORE_KEY = "openu_psych_ch" + DATA.chapterNum + "_v2";
+const HEB_L = { A: "א'", B: "ב'", C: "ג'", D: "ד'" };
+
+let state = {
+  doneSecs: {},
+  fcStatus: {},
+  quizAnswers: {},
+  openDrafts: {},
+  theme: "light",
+  fontScale: 1
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved) state = Object.assign(state, saved);
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// Collapse TOC by default on small mobile screens so content starts immediately
+if (window.innerWidth <= 820) {
+  const det = document.getElementById("tocDetails");
+  if (det) det.open = false;
+}
+
+// Add subtle scroll hint above wide tables on mobile
+document.querySelectorAll("#studyContent .table-wrap").forEach(tw => {
+  const hint = document.createElement("div");
+  hint.className = "scroll-hint";
+  hint.textContent = "↔️ החליקי לצד לצפייה בכל עמודות הטבלה";
+  tw.parentNode.insertBefore(hint, tw);
+});
+
+// Theme & Font
+function applyPrefs() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.style.setProperty("--font-scale", state.fontScale);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyPrefs();
+  saveState();
+});
+document.getElementById("fontDownBtn").addEventListener("click", () => {
+  state.fontScale = Math.max(0.84, +(state.fontScale - 0.08).toFixed(2));
+  applyPrefs();
+  saveState();
+});
+document.getElementById("fontUpBtn").addEventListener("click", () => {
+  state.fontScale = Math.min(1.36, +(state.fontScale + 0.08).toFixed(2));
+  applyPrefs();
+  saveState();
+});
+
+// Synchronized Tabs (desktop topbar + mobile bottom nav)
+function switchTab(tabName) {
+  document.querySelectorAll("[data-tab]").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".tab-panel").forEach(p => {
+    p.classList.toggle("active", p.id === "tab-" + tabName);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll("[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+// TAB 1: TOC & Progress & Filtering
+function renderToc() {
+  const ul = document.getElementById("tocList");
+  ul.innerHTML = "";
+  DATA.toc.forEach(item => {
+    const li = document.createElement("li");
+    li.className = "toc-item lvl" + item.level + (state.doneSecs[item.id] ? " done" : "");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!state.doneSecs[item.id];
+    cb.addEventListener("change", () => {
+      state.doneSecs[item.id] = cb.checked;
+      li.classList.toggle("done", cb.checked);
+      updateProgress();
+      saveState();
+    });
+    const a = document.createElement("a");
+    a.href = "#" + item.id;
+    a.textContent = item.text;
+    a.addEventListener("click", () => {
+      if (window.innerWidth <= 820) {
+        const det = document.getElementById("tocDetails");
+        if (det) det.open = false;
+      }
+    });
+    li.appendChild(cb);
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = DATA.toc.length || 1;
+  const done = DATA.toc.filter(t => state.doneSecs[t.id]).length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById("progPct").textContent = pct + "% (" + done + "/" + total + ")";
+  document.getElementById("progFill").style.width = pct + "%";
+}
+
+let activeCalloutFilter = "all";
+document.querySelectorAll("#filterChips .chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    activeCalloutFilter = chip.dataset.filter;
+    document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    filterStudy();
+  });
+});
+document.getElementById("studySearch").addEventListener("input", filterStudy);
+
+function filterStudy() {
+  const q = document.getElementById("studySearch").value.trim().toLowerCase();
+  const children = Array.from(document.getElementById("studyContent").children);
+  children.forEach(el => {
+    const ctype = el.getAttribute("data-callout");
+    let show = true;
+    if (activeCalloutFilter !== "all") {
+      show = (ctype === activeCalloutFilter);
+    }
+    if (show && q) {
+      show = el.textContent.toLowerCase().includes(q);
+    }
+    el.classList.toggle("hidden-by-filter", !show);
+  });
+}
+
+// TAB 2: Flashcards
+let fcOrder = DATA.glossary.map((_, i) => i);
+let fcMode = "all";
+let fcIndex = 0;
+
+function getVisibleFcIndices() {
+  if (fcMode === "review") {
+    const list = fcOrder.filter(idx => state.fcStatus[idx] !== "known");
+    return list.length ? list : fcOrder;
+  }
+  return fcOrder;
+}
+
+function renderFc() {
+  const list = getVisibleFcIndices();
+  if (fcIndex >= list.length) fcIndex = 0;
+  if (fcIndex < 0) fcIndex = list.length - 1;
+  const term = DATA.glossary[list[fcIndex]];
+  document.getElementById("fcCard").classList.remove("flipped");
+  document.getElementById("fcHe").textContent = term.he;
+  document.getElementById("fcEn").textContent = term.en;
+  document.getElementById("fcDef").textContent = term.def;
+  document.getElementById("fcCue").textContent = term.cue ? ("מילת מפתח למבחן: " + term.cue) : "";
+  document.getElementById("fcPos").textContent = "כרטיסייה " + (fcIndex + 1) + " / " + list.length;
+  const known = DATA.glossary.filter((_, i) => state.fcStatus[i] === "known").length;
+  const rev = DATA.glossary.length - known;
+  document.getElementById("fcKnownCount").textContent = "יודעת: " + known;
+  document.getElementById("fcReviewCount").textContent = "לחזרה: " + rev;
+}
+document.getElementById("fcStage").addEventListener("click", () => {
+  document.getElementById("fcCard").classList.toggle("flipped");
+});
+document.getElementById("fcNextBtn").addEventListener("click", () => { fcIndex++; renderFc(); });
+document.getElementById("fcPrevBtn").addEventListener("click", () => { fcIndex--; renderFc(); });
+document.getElementById("fcKnownBtn").addEventListener("click", () => {
+  const list = getVisibleFcIndices();
+  state.fcStatus[list[fcIndex]] = "known";
+  saveState();
+  fcIndex++;
+  renderFc();
+});
+document.getElementById("fcReviewBtn").addEventListener("click", () => {
+  const list = getVisibleFcIndices();
+  state.fcStatus[list[fcIndex]] = "review";
+  saveState();
+  fcIndex++;
+  renderFc();
+});
+document.getElementById("fcModeAll").addEventListener("click", () => {
+  fcMode = "all"; fcIndex = 0;
+  document.getElementById("fcModeAll").classList.add("active");
+  document.getElementById("fcModeReview").classList.remove("active");
+  renderFc();
+});
+document.getElementById("fcModeReview").addEventListener("click", () => {
+  fcMode = "review"; fcIndex = 0;
+  document.getElementById("fcModeReview").classList.add("active");
+  document.getElementById("fcModeAll").classList.remove("active");
+  renderFc();
+});
+document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+  for (let i = fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+  }
+  fcIndex = 0;
+  renderFc();
+});
+document.getElementById("fcResetBtn").addEventListener("click", () => {
+  state.fcStatus = {};
+  saveState();
+  fcIndex = 0;
+  renderFc();
+});
+
+// TAB 3: MCQ Quiz
+function renderQuiz() {
+  const container = document.getElementById("quizList");
+  container.innerHTML = "";
+  let answered = 0, correctCount = 0;
+  DATA.mcqs.forEach(q => {
+    const ans = state.quizAnswers[q.id];
+    if (ans) {
+      answered++;
+      if (ans === q.correct) correctCount++;
+    }
+  });
+  document.getElementById("quizScoreText").textContent =
+    "ענית על " + answered + "/" + DATA.mcqs.length + " • נכונות: " + correctCount +
+    (answered ? (" (" + Math.round((correctCount / answered) * 100) + "%)") : "");
+
+  DATA.mcqs.forEach(q => {
+    const chosen = state.quizAnswers[q.id];
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    const metaEl = document.createElement("div");
+    metaEl.className = "quiz-meta";
+    metaEl.textContent = "שאלה " + q.id + " • " + q.topic;
+    const qEl = document.createElement("p");
+    qEl.className = "quiz-q";
+    qEl.textContent = q.question;
+    card.appendChild(metaEl);
+    card.appendChild(qEl);
+
+    ["A", "B", "C", "D"].forEach(L => {
+      if (!q.options[L]) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      if (chosen) {
+        btn.disabled = true;
+        if (L === q.correct) btn.classList.add("correct");
+        else if (L === chosen) btn.classList.add("wrong");
+      }
+      btn.innerHTML = "<strong>" + HEB_L[L] + ".</strong> " + q.options[L];
+      btn.addEventListener("click", () => {
+        state.quizAnswers[q.id] = L;
+        saveState();
+        renderQuiz();
+      });
+      card.appendChild(btn);
+    });
+
+    if (chosen) {
+      const ok = chosen === q.correct;
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (ok ? "is-ok" : "is-bad");
+      const wn = ["A", "B", "C", "D"].filter(L => q.why_not && q.why_not[L]).map(L =>
+        "<li><strong>למה " + HEB_L[L] + " שגויה?</strong> " + q.why_not[L] + "</li>"
+      ).join("");
+      fb.innerHTML =
+        "<p><strong>" + (ok ? "✅ תשובה נכונה!" : ("❌ לא מדויק — התשובה הנכונה היא " + HEB_L[q.correct])) + "</strong></p>" +
+        "<p><strong>נימוק:</strong> " + q.explanation + "</p>" +
+        (wn ? ("<ul>" + wn + "</ul>") : "");
+      card.appendChild(fb);
+    }
+    container.appendChild(card);
+  });
+}
+document.getElementById("retryWrongBtn").addEventListener("click", () => {
+  const wrongIds = DATA.mcqs.filter(q => state.quizAnswers[q.id] && state.quizAnswers[q.id] !== q.correct).map(q => q.id);
+  if (!wrongIds.length) {
+    alert("אין כרגע שאלות שטעית בהן!");
+    return;
+  }
+  wrongIds.forEach(id => delete state.quizAnswers[id]);
+  saveState();
+  renderQuiz();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  state.quizAnswers = {};
+  saveState();
+  renderQuiz();
+});
+
+// TAB 4: Open Questions
+function renderOpenQs() {
+  const container = document.getElementById("openList");
+  container.innerHTML = "";
+  DATA.openQs.forEach(oq => {
+    const card = document.createElement("div");
+    card.className = "open-card";
+    const metaEl = document.createElement("div");
+    metaEl.className = "quiz-meta";
+    metaEl.textContent = "שאלה פתוחה " + oq.id + " • " + oq.type + " • " + oq.topic;
+    const qEl = document.createElement("p");
+    qEl.className = "quiz-q";
+    qEl.textContent = oq.question;
+    const ta = document.createElement("textarea");
+    ta.className = "open-textarea";
+    ta.placeholder = "כתבי כאן את הטיוטה שלך לפני בדיקה מול המחוון (נשמר אוטומטית)...";
+    ta.value = state.openDrafts[oq.id] || "";
+    ta.addEventListener("input", () => {
+      state.openDrafts[oq.id] = ta.value;
+      saveState();
+    });
+
+    const btnRow = document.createElement("div");
+    btnRow.className = "btn-row";
+    btnRow.style.justifyContent = "flex-start";
+    btnRow.style.marginTop = "4px";
+
+    const rubricBox = document.createElement("div");
+    rubricBox.className = "reveal-box rubric-panel";
+    rubricBox.innerHTML = "<strong>מחוון בודק — בדקי שכללת את כל הנקודות:</strong><div style='margin-top:8px;'>" +
+      oq.rubric.map(r => "<label class='rubric-check'><input type='checkbox'> <span>" + r + "</span></label>").join("") +
+      "</div>";
+
+    const modelBox = document.createElement("div");
+    modelBox.className = "reveal-box model-panel";
+    modelBox.innerHTML = "<strong>תשובה מופתית מלאה:</strong><div style='margin-top:8px;'>" + oq.modelAnswerHtml + "</div>";
+
+    const rubBtn = document.createElement("button");
+    rubBtn.type = "button";
+    rubBtn.className = "btn btn-warn";
+    rubBtn.textContent = "📋 מחוון בודק";
+    rubBtn.addEventListener("click", () => rubricBox.classList.toggle("open"));
+
+    const modBtn = document.createElement("button");
+    modBtn.type = "button";
+    modBtn.className = "btn btn-success";
+    modBtn.textContent = "✨ תשובה מופתית";
+    modBtn.addEventListener("click", () => modelBox.classList.toggle("open"));
+
+    btnRow.appendChild(rubBtn);
+    btnRow.appendChild(modBtn);
+    card.appendChild(metaEl);
+    card.appendChild(qEl);
+    card.appendChild(ta);
+    card.appendChild(btnRow);
+    card.appendChild(rubricBox);
+    card.appendChild(modelBox);
+    container.appendChild(card);
+  });
+}
+
+// Init
+applyPrefs();
+renderToc();
+renderFc();
+renderQuiz();
+renderOpenQs();
+
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
+</script>
+</body>
+</html>

@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="פסיכולוגיה 10136">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<title>חוברת אינטראקטיבית | פרק 06 — זיכרון</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a5f;
+    --primary-soft: #eff6ff;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --primary-soft: #1e3a5f;
+    --success: #34d399;
+    --success-bg: #064e3b;
+    --danger: #f87171;
+    --danger-bg: #7f1d1d;
+    --warn: #fbbf24;
+    --warn-bg: #78350f;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: "Noto Sans Hebrew", "Heebo", "Assistant", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.7;
+    direction: rtl;
+  }
+  button { touch-action: manipulation; font-family: inherit; }
+
+  /* Banner shown ONLY if JS is blocked (e.g. Google Drive Preview) */
+  .js-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border-bottom: 2px solid #f59e0b;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 100%);
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(15,23,42,0.18);
+  }
+  .topbar-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 10px 16px 0 16px;
+  }
+  .topbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  .brand { min-width: 0; flex: 1; }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand small {
+    display: block;
+    opacity: 0.88;
+    font-size: 0.78rem;
+  }
+  .controls {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    min-height: 36px;
+    padding: 4px 9px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.28); }
+
+  /* Desktop Tabs in Topbar */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: transparent;
+    color: rgba(255,255,255,0.84);
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 10px 14px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    color: #fff;
+    border-bottom-color: #fde047;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px 8px 0 0;
+  }
+  .badge-count {
+    background: rgba(255,255,255,0.22);
+    padding: 1px 6px;
+    border-radius: 99px;
+    font-size: 0.76rem;
+    margin-right: 4px;
+  }
+
+  /* Mobile Bottom Nav Bar */
+  .mobile-nav {
+    display: none;
+  }
+
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 18px 16px 70px 16px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Tab 1: Study layout */
+  .study-grid {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 104px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    max-height: calc(100vh - 124px);
+    overflow-y: auto;
+  }
+  .toc-details > summary {
+    list-style: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 0;
+  }
+  .toc-details > summary::-webkit-details-marker { display: none; }
+  .progress-wrap { margin: 8px 0 10px 0; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #2563eb);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .toc-ul { list-style: none; padding: 0; margin: 0; }
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+  .toc-item:hover { background: var(--surface-2); }
+  .toc-item.lvl3 { padding-right: 18px; font-size: 0.82rem; color: var(--muted); }
+  .toc-item a { color: inherit; text-decoration: none; flex: 1; }
+  .toc-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
+  .toc-item.done a { text-decoration: line-through; opacity: 0.65; }
+
+  .study-main {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-input {
+    flex: 1 1 220px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.94rem;
+  }
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    min-height: 36px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .id-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .id-item {
+    background: var(--surface-2);
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 0.88rem;
+  }
+  .id-item strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+  }
+
+  .study-content { min-width: 0; overflow-wrap: break-word; }
+  .study-content h2 {
+    font-size: 1.38rem;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 6px;
+    margin: 26px 0 12px 0;
+  }
+  .study-content h3 {
+    font-size: 1.14rem;
+    color: var(--primary);
+    margin: 20px 0 8px 0;
+  }
+  .study-content h4 { font-size: 1.02rem; margin: 16px 0 6px 0; }
+  .study-content ul, .study-content ol { padding-right: 20px; }
+  .study-content li { margin-bottom: 6px; }
+  .quote-box {
+    background: var(--surface-2);
+    border-right: 4px solid var(--muted);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-style: italic;
+    margin: 14px 0;
+  }
+  .diagram-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    white-space: pre-wrap;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .callout {
+    background: var(--c-bg);
+    border: 1px solid var(--border);
+    border-right: 5px solid var(--c-border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin: 16px 0;
+  }
+  [data-theme="dark"] .callout { background: var(--surface-2); }
+  .callout-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(128,128,128,0.2);
+  }
+  .callout-badge {
+    background: var(--c-border);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .callout-title { font-weight: 700; color: var(--c-title); }
+  [data-theme="dark"] .callout-title { color: var(--text); }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: right;
+    border-bottom: 1px solid #1e3a5f;
+  }
+  td {
+    padding: 8px 10px;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    vertical-align: top;
+  }
+  td:last-child { border-left: none; }
+  tbody tr:nth-child(even) { background: var(--surface-2); }
+  .scroll-hint {
+    display: none;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .hidden-by-filter { display: none !important; }
+
+  /* Tab 2: Flashcards (CSS Grid auto-height — never clips text on mobile!) */
+  .fc-wrap { max-width: 680px; margin: 0 auto; text-align: center; }
+  .fc-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .fc-stage { perspective: 1000px; margin: 14px 0; cursor: pointer; }
+  .fc-card {
+    display: grid;
+    transition: transform 0.4s;
+    transform-style: preserve-3d;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    grid-area: 1 / 1;
+    min-height: 240px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .fc-term-he { font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+  .fc-term-en { font-size: 1rem; color: var(--muted); direction: ltr; }
+  .fc-hint { margin-top: 18px; font-size: 0.84rem; color: var(--muted); }
+  .fc-def { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+  .fc-cue {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.88rem;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn {
+    min-height: 44px;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+  .btn-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+
+  /* Tab 3: MCQ Quiz */
+  .quiz-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .quiz-meta { font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+  .quiz-q { font-weight: 700; font-size: 1rem; margin: 0 0 12px 0; }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    text-align: right;
+    background: var(--bg);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+  .opt-btn.correct { background: var(--success-bg); border-color: var(--success); font-weight: 700; }
+  .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border-right: 4px solid var(--primary);
+    font-size: 0.91rem;
+  }
+  .feedback.is-ok { border-right-color: var(--success); }
+  .feedback.is-bad { border-right-color: var(--danger); }
+
+  /* Tab 4: Open Questions */
+  .open-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: 5px solid #7c3aed;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .open-textarea {
+    width: 100%;
+    min-height: 110px;
+    margin: 10px 0;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .reveal-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .reveal-box.open { display: block; }
+  .rubric-panel { background: var(--warn-bg); }
+  .model-panel { background: var(--success-bg); }
+  .rubric-check { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 7px; font-size: 0.92rem; }
+  .rubric-check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+
+  /* Mobile Responsive Rules (<= 820px) */
+  @media (max-width: 820px) {
+    .topbar-inner { padding: 8px 12px; }
+    .topbar-row { padding-bottom: 0; }
+    .tabs { display: none; }
+    .mobile-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+      box-shadow: 0 -2px 12px rgba(15,23,42,0.1);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .mnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 4px 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mnav-btn .mnav-ico { font-size: 1.2rem; line-height: 1.1; }
+    .mnav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .container { padding: 12px 10px 84px 10px; }
+    .study-grid { grid-template-columns: 1fr; gap: 12px; }
+    .sidebar {
+      position: static;
+      max-height: none;
+      padding: 10px 12px;
+    }
+    .study-main { padding: 14px 13px; border-radius: 12px; }
+    .chip-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: 100%;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .scroll-hint { display: block; }
+    .fc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .fc-actions .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="js-warning" id="jsWarning">
+  <strong>⚠️ שמת לב שהכפתורים לא לחיצים?</strong> התצוגה המקדימה של Google Drive חוסמת הרצת JavaScript מטעמי אבטחה. כדי להשתמש בכרטיסיות, בבוחן ובחיפוש — פתחי את החוברת דרך <strong>הקישור החי בדפדפן</strong> או הורידי את הקובץ ופתחי אותו ישירות בכרום/ספארי.
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <div class="brand">
+        <small>מבוא לפסיכולוגיה (10136) • חוברת אינטראקטיבית</small>
+        <h1>פרק 06 — זיכרון</h1>
+      </div>
+      <div class="controls">
+        <a href="./index.html" class="icon-btn" style="text-decoration:none;display:inline-flex;align-items:center;" title="חזרה לכל הפרקים">🏠 פרקים</a>
+        <button class="icon-btn" id="fontDownBtn" aria-label="הקטנת גופן">א-</button>
+        <button class="icon-btn" id="fontUpBtn" aria-label="הגדלת גופן">א+</button>
+        <button class="icon-btn" id="themeBtn" aria-label="מצב כהה">🌙</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="study">📖 לימוד מעמיק</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 כרטיסיות <span class="badge-count">35</span></button>
+      <button class="tab-btn" data-tab="quiz">✅ בוחן <span class="badge-count">14</span></button>
+      <button class="tab-btn" data-tab="open">✍️ שאלות פתוחות <span class="badge-count">4</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: STUDY -->
+  <section class="tab-panel active" id="tab-study">
+    <div class="study-grid">
+      <aside class="sidebar">
+        <details class="toc-details" id="tocDetails" open>
+          <summary>
+            <span>📑 תוכן עניינים והתקדמות</span>
+            <span id="progPct">0%</span>
+          </summary>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+          </div>
+          <ul class="toc-ul" id="tocList"></ul>
+        </details>
+      </aside>
+      <article class="study-main">
+        <div class="id-grid">
+          <div class="id-item"><strong>עמודי חובה בספר</strong>כרך א', פרק 7: עמ' 320–338, עמ' 341–346, עמ' 350, עמ' 359–368</div>
+          <div class="id-item"><strong>מדריך למידה ומצגת</strong>מדריך למידה: עמ' 75–86 • מצגת פרק 6 (28 שקפים; שקפים 1–23 עוסקים בפרק הזיכרון, ושקפים 24–28 הם חידות הכנה לפרק הבא)</div>
+          <div class="id-item"><strong>למידה עצמית (חובה!)</strong>סעיף 6.3.6 ('שיפור הזיכרון למידע לא מובנה' — שינון מעמיק ונמוניות: טכניקת המקומות וטכניקת מילות המפתח, ספר עמ' 344–346) מוגדר במצגת (שקף 3) כלמידה עצמית ונכלל במלואו בבחינה!</div>
+          <div class="id-item"><strong>מה ירד מהבחינה</strong>זיכרון חושי שמיעתי (זיכרון אקואי) אינו נידון בפרק זה (מדריך עמ' 77). בנוסף, עמ' 339–340 (המשך סעיף 'תהליכי קידוד ושליפה' — מודל התאמת העיבוד) ועמ' 347–358 (מטה-זיכרון, מבנים בזיכרון לטווח ארוך כגון קטגוריות, אבות-טיפוס וסכמות, ותיאוריית הזיכרון המשחזר של בארטלט) ירדו ואינם נכללים בהפניות מדריך הלמידה — למעט עמ' 350 ('כיצד להתכונן לבחינות') שכן נדרש!</div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" class="search-input" id="studySearch" placeholder="חיפוש בפרק (למשל: אינטרוספקציה, ניבוי, פרויד)...">
+          <div class="chip-row" id="filterChips">
+            <button class="chip active" data-filter="all">הכול</button>
+            <button class="chip" data-filter="definition">📘 הגדרות</button>
+            <button class="chip" data-filter="exam-focus">⚠️ מוקשים</button>
+            <button class="chip" data-filter="experiment">🔬 מחקרים</button>
+            <button class="chip" data-filter="study-guide">🧭 מדריך למידה</button>
+          </div>
+        </div>
+
+        <div class="study-content" id="studyContent">
+          <h2 id="sec-1">מבוא ומפת הפרק: איך המוח שומר עולם שלם — ולמה לפעמים הוא משקר לנו?</h2>
+<p>בכל שנייה ממש ברגע זה את מפעילה את הזיכרון שלך בלי להרגיש: כדי להבין את המילים האלה, את שולפת מהזיכרון את משמעותן, את כללי העברית ואת הידע שצברת בפרקים הקודמים של הקורס. הזיכרון הוא אחד המנגנונים החיוניים ביותר של האורגניזם — הוא מאפשר לנו ללמוד מידע חדש, לשמר את זהותנו האישית, לבצע מיומנויות מורכבות באופן אוטומטי ולהשתמש בעבר כדי לפעול בהווה. עם זאת, הפרק הזה חושף תובנה מפתיעה שחשובה מאוד גם להבנת הפסיכולוגיה וגם להצלחה במבחן: <strong>הזיכרון אינו מצלמת וידאו ואינו כונן קשיח פסיבי</strong>. הוא מערכת דינמית, סלקטיבית ובונה מחדש — מערכת שיכולה להחזיק מידע לשבריר שנייה בלבד או לכל החיים, ושעלולה לשכוח, להתבלבל ואף "לזכור" בביטחון מלא פרטים שמעולם לא התרחשו.</p>
+<p>במדריך זה נבנה הבנה מעמיקה, מסודרת וחדה של ארבעת צירי הפרק, לפי סדר <strong>מדריך הלמידה</strong> (עמ' 75–86), בשילוב מלא של <strong>ספר הקורס</strong> (כרך א', פרק 7: עמ' 320–338, 341–346, 350, 359–368) ו<strong>מצגת המפגש</strong> (שקפים 1–23):</p>
+<ol>
+<li><strong>מהו זיכרון? (סעיף 6.1):</strong> שלושת תהליכי היסוד — קידוד, אחסון ושליפה (והאינטראקציה המפתיעה ביניהם), מטפורת הארון ממדריך הלמידה, ו<strong>מודל המאגרים המרובים</strong> של אטקינסון ושיפרין (1968).</li>
+<li><strong>זיכרון המשמש לפרק זמן מצומצם (סעיף 6.2):</strong> הזיכרון החושי ה<strong>איקוני</strong> וניסוי ספרלינג (דיווח מלא מול חלקי), <strong>הזיכרון לטווח קצר</strong> (מילר מול קואן, שינון לתחזוקה וניסוי פיטרסון ופיטרסון, הקבצה ומקרה ס"פ), ו<strong>זיכרון העבודה</strong> של אלן באדלי כמשאב פעיל "און-ליין".</li>
+<li><strong>זיכרון לטווח ארוך (סעיף 6.3):</strong> חלוקה על בסיס תוכן (תהליכי מול מוצהר: אפיזודי וסמנטי, כולל הידור ידע), שליפה בעזרת רמזים (היזכרות מול היכר), קידוד הכולל הקשר (ייחודיות הקידוד, זיכרון תלוי-הקשר ואפקט המיקום הסדרתי דרך מובחנות ההקשר, וכן רמות העיבוד), מטלות זיכרון גלוי מול חבוי והטרמה, שכחה (עקומת אבינגהאוס והפרעה למאוחר מול הפרעה למוקדם), <strong>סעיף הלמידה העצמית חובה 6.3.6</strong> (שינון מעמיק ונמוניות) ועצות ההכנה למבחן (עמ' 350), ולבסוף <strong>הזיכרון המתעתע של עדי ראייה</strong> (אליזבת לופטוס ואפקט המידע המטעה).</li>
+<li><strong>היבטים ביולוגיים של הזיכרון: היכן האנגרם? (סעיף 6.4):</strong> שלוש הגישות לחקר המוח והזיכרון (לאשלי, מחקרי אמנזיה — ניק א', H.M. ודיסוציאציות, ומחקרי הדמיה PET ו-fMRI) בחיבור ישיר לשיטות מפרק 3, וכן הבסיס הביולוגי של <strong>מחלת האלצהיימר</strong>.</li>
+</ol>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>גבולות החומר בפרק 06 — מה חובה, מה למידה עצמית ומה ירד!</span></div><div class='callout-body'><p>לפני שמתחילות ללמוד, שימי לב לגבולות המדויקים של הפרק במדריך הלמידה כדי שתשקיעי את האנרגיה בדיוק במה שייבחן:</p>
+<ul>
+<li><strong>חומר חובה בספר (כרך א', פרק 7):</strong> עמ' <strong>320–338</strong>, עמ' <strong>341–346</strong>, עמ' <strong>350</strong>, ועמ' <strong>359–368</strong>.</li>
+<li><strong>ירד / אינו נכלל בבחינה:</strong></li>
+</ul>
+<ol>
+<li><strong>זיכרון חושי שמיעתי (זיכרון אקואי — Echoic Memory):</strong> מדריך הלמידה (עמ' 77) מציין במפורש שלא נדון בו בפרק זה — מתמקדות רק בזיכרון החושי החזותי (<strong>האיקוני</strong>).</li>
+<li><strong>עמ' 339–340 בספר:</strong> המשך סעיף "תהליכי קידוד ושליפה" (מודל התאמת העיבוד / Transfer-Appropriate Processing) אינו מופיע בהפניות המדריך.</li>
+<li><strong>עמ' 347–358 בספר (למעט עמ' 350!):</strong> מטה-זיכרון תיאורטי, מבנים בזיכרון לטווח ארוך (קטגוריות, מושגים, אבות-טיפוס, סכמות) והרחבת בארטלט על בנייה מחדש — ירדו מהחומר. <strong>שימי לב לחריג החשוב:</strong> עמ' <strong>350</strong> ("חשיבה ביקורתית בחיינו: כיצד להתכונן לבחינות") <strong>כן נדרש</strong> במדריך (עמ' 84)!</li>
+</ol>
+<ul>
+<li><strong>למידה עצמית חובה (נכלל בבחינה!):</strong> סעיף <strong>6.3.6</strong> (<em>שיפור הזיכרון למידע לא מובנה — שינון מעמיק, טכניקת המקומות וטכניקת מילות המפתח</em>, עמ' 344–346) אינו נלמד בהרחבה במפגש אך מופיע בשאלות המבחן. במדריך זה נכסה אותו לעומק מלא!</li>
+</ul></div></div>
+<hr class='divider'>
+<h2 id="sec-2">6.1 מהו זיכרון? תהליכי הזיכרון ומודל המאגרים המרובים</h2>
+<h3 id="sec-3">6.1.1 סקירה כללית של תהליכי הזיכרון: קידוד, אחסון ושליפה</h3>
+<p>בספר הקורס ובמדריך הלמידה מוגדר הזיכרון מנקודת המבט של <strong>הגישה הקוגניטיבית</strong> — כ<strong>תהליך של עיבוד מידע</strong> (Information Processing), בהקבלה למחשב. כשם שמחשב מקבל קלט (קידוד), שומר קבצים בזיכרון שלו (אחסון) ופותח אותם לפי הצורך (שליפה), כך גם המוח האנושי מפעיל שלושה תהליכים מנטליים בסיסיים המשותפים לכל סוגי הזיכרונות.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>זיכרון ושלושת תהליכיו | Memory: Encoding, Storage, Retrieval</span></div><div class='callout-body'><p><strong>זיכרון (Memory):</strong> תהליך של עיבוד מידע המשלב שלושה תהליכים מנטליים בסיסיים (ספר עמ' 320–321, מדריך עמ' 75, מצגת שקף 4):</p>
+<ol>
+<li><strong>קידוד (Encoding):</strong> העיבוד הראשוני של מידע המביא להיווצרות <strong>ייצוג מנטלי (Mental Representation)</strong> חדש בזיכרון — או לקישור חדש בין ייצוגים מנטליים קיימים. <em>במילים פשוטות:</em> "הכנסת המידע פנימה" והמרתו לשפה שהמוח יודע לשמור.</li>
+<li><strong>אחסון (Storage):</strong> שמירת החומר המקודד בזיכרון לאורך זמן (עד שנזדקק לו). מבחינה ביולוגית, האחסון מצריך שינויים לטווח קצר ולטווח ארוך במבנה המוח.</li>
+<li><strong>שליפה (Retrieval):</strong> הוצאת המידע המאוחסן מן הזיכרון במועד מאוחר יותר בעת הצורך — התמורה למאמצים שהשקענו בקידוד ובאחסון, שלעיתים קרובות מתרחשת בתוך שבריר שנייה.</li>
+</ol></div></div>
+<h4 id="sec-4">מהו "ייצוג מנטלי" (Mental Representation)?</h4>
+<p>כדי להבין את המושג <strong>ייצוג מנטלי</strong> (ספר עמ' 321), הספר מבקש ממך לחשוב על המתנה המוצלחת ביותר שקיבלת ליום ההולדת האחרון, שאינה נמצאת לידך כרגע. איך תוכלי להעביר לחברה מידע על המתנה? את יכולה לתאר את תכונותיה במילים, לצייר אותה, או להעמיד פנים שאת משתמשת בה. כל אחת מהדרכים הללו היא <strong>ייצוג</strong> של החפץ המקורי: היא אינה החפץ עצמו, אך היא משמרת את תכונותיו העיקריות. <strong>ייצוגים מנטליים</strong> פועלים באופן דומה בתוך התודעה — הם משמרים מאפיינים חשובים של התנסויות העבר באופן שמאפשר לנו <strong>להציג אותן שוב לעצמנו (re-present)</strong> גם כשהגירוי כבר איננו מול עינינו.</p>
+<h4 id="sec-5">האינטראקציה המורכבת בין שלושת התהליכים (נקודת עומק מהספר עמ' 321!)</h4>
+<p>קל להציג את קידוד ← אחסון ← שליפה כרצף קווי פשוט, אך בפועל שלושת התהליכים <strong>מקיימים ביניהם אינטראקציה מורכבת</strong> ופועלים זה לצד זה.</p>
+<div class='callout callout-example' data-callout='example' style='--c-bg:#ecfdf5;--c-border:#059669;--c-title:#065f46;'><div class='callout-header'><span class='callout-icon'>💡</span><span class='callout-badge'>דוגמה יומיומית ויישום</span><span class='callout-title'>למה צריך לשלוף כדי לקודד? דוגמת "הנמר" ו"אל קפונה" (ספר עמ' 321)</span></div><div class='callout-body'><p>נניח שאת שומעת את המשפט <em>"ראיתי נמר"</em>, או את המשפט האירוני <em>"הוא תם וישר ממש כמו אל קפונה"</em>. כדי <strong>לקודד</strong> את המשפט החדש בזיכרון ולהבין את משמעותו, עלייך <strong>קודם כול לשלוף</strong> מן הזיכרון לטווח ארוך ידע שכבר מאוחסן אצלך:</p>
+<ul>
+<li>את המשמעות של המילה "נמר" או של כל מילה במשפט;</li>
+<li>את חוקי הדקדוק של השפה העברית שמחברים בין המילים;</li>
+<li>ואת הידע התרבותי שלך על <strong>אל קפונה</strong> (מראשי המאפיה האמריקנית) — שבלעדיו לא תביני שהמשפט הוא סרקסטי ומקודד למעשה את המסר ההפוך ("הוא רמאי ולא ישר")!</li>
+</ul>
+<p>המסקנה: <strong>קידוד איכותי נשען על שליפת ידע קיים</strong>, ו<strong>איכות השליפה בעתיד נשענת על איכות הקידוד בהווה</strong>.</p></div></div>
+<h4 id="sec-6">מטפורת הארון ממדריך הלמידה (עמ' 76 ו-80)</h4>
+<p>מדריך הלמידה מדמה את הזיכרון ל<strong>ארון ענק</strong> בעל מגרות אחסון רבות, שבו הבגדים הם פריטי המידע והארון הוא הזיכרון:</p>
+<ul>
+<li><strong>בתהליך הקידוד</strong> אנו מכניסים את הבגדים לארון: אפשר לדחוס אותם בערבוביה, ואפשר לקפל ולמיין אותם לפי סוג וצבע (חולצות, מכנסיים).</li>
+<li><strong>בתהליך השליפה</strong> אנו מוציאים בגד מתוך הארון — וכמובן שקל ומהיר הרבה יותר לשלוף חולצה אדומה מתוך ארון מסודר ומקודד היטב מאשר מתוך ערימה מבולגנת.</li>
+<li><strong>שני גורמים נוספים שמאיצים שליפה (מדריך עמ' 76 — חשוב לשים לב!):</strong></li>
+</ul>
+<ol>
+<li><strong>ייחודיות / מובחנות הפריט:</strong> קל ומהיר יותר למצוא חולצה אדומה <strong>אחת</strong> בתוך ערימה של חולצות שחורות (הקדמה ישירה למושג <strong>מובחנות ההקשר</strong> בסעיף 6.3.3!).</li>
+<li><strong>ריבוי פריטים העונים על קריטריון החיפוש:</strong> אם יש לנו חולצות אדומות רבות ואנו מחפשות <em>חולצה אדומה כלשהי</em> (ולא חולצה אדומה ספציפית אחת), השליפה תהיה מהירה יותר.</li>
+</ol>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון וניתוח שאלה למחשבה 1 (מדריך עמ' 76 ו-85–86): הפגישה עם רוני כהן</span></div><div class='callout-body'><p><strong>השאלה:</strong> הניחי מצב שבו ידיד מציג לך את אחותו, אישה בשם רוני כהן. למחרת את רואה אותה באוטובוס ואומרת לה: "שלום רוני כהן". כיצד באים לידי ביטוי שלושת תהליכי הזיכרון בתיאור המקרה?</p>
+<p><strong>הניתוח המדויק לפי תשובת המדריך:</strong></p>
+<ol>
+<li><strong>קידוד (Encoding):</strong> בשעה שראית את אחותו של ידידך ושמעת את השם "רוני כהן", יצרת <strong>ייצוג מנטלי</strong> המכיל את המידע שדמותה של אישה זו מקושרת לשם רוני כהן (יצירת ייצוג מנטלי חדש או קישור חדש בין ייצוגים מנטליים קיימים).</li>
+<li><strong>אחסון (Storage):</strong> בין המפגש הראשון לבין הנסיעה למחרת שמרת בזיכרונך את הקישור בין שמה של האחות לבין דמותה.</li>
+<li><strong>שליפה (Retrieval):</strong> למחרת באוטובוס, כאשר פגשת אותה, שימשה לך דמותה <strong>רמז שליפה</strong> להוצאת שמה ("רוני כהן") מתוך הייצוג המנטלי שנשמר בזיכרונך.</li>
+</ol></div></div>
+<hr class='divider'>
+<h3 id="sec-7">6.1.2 מודל המאגרים המרובים של הזיכרון (Atkinson &amp; Shiffrin, 1968)</h3>
+<p>אף ששלושת התהליכים (קידוד, אחסון, שליפה) משותפים לכל הזיכרונות, ברור שיש הבדל עצום בין תמונה שחלפה מול עינינו לשבריר שנייה, מספר טלפון שאנו מחזיקות בראש עד החיוג, וזיכרון מיום ההולדת שלנו בגיל עשר. לכן חילקו החוקרים את הזיכרון לפי <strong>טווחי זמן</strong>. המודל המרכזי שנלמד בקורס (תרשים 2 במדריך עמ' 77, תרשים 7.2 בספר עמ' 322, שקף 5 במצגת) הוא <strong>מודל המאגרים המרובים של הזיכרון</strong> של <strong>ריצ'רד אטקינסון וריצ'רד שיפרין (Atkinson &amp; Shiffrin, 1968)</strong>.</p>
+<pre class='diagram-box'>מידע מן העולם החיצוני (קלט חושי)
+        │
+        ▼
+┌────────────────────────────┐
+│  1. זיכרון חושי            │  ◄── קידוד ראשוני של מידע מהחושים (פחות משנייה; ~0.5 שנ&#x27; בראייה)
+│  (Sensory Memory)          │      רק חלק קטן מהמידע עובר הלאה! השאר דועך או נדחק.
+└────────────┬───────────────┘
+             │ (באמצעות קשב)
+             ▼
+┌────────────────────────────┐
+│  2. זיכרון עבודה           │  ◄── משאב פעיל לזמן קצר (שניות אחדות עד כמה דקות)
+│  (הכולל זיכרון לטווח קצר)  │      שינון / עיבוד / הקבצה
+└──────┬────────────▲────────┘
+       │            │
+אחסון  │            │ שליפה (חזרה לזיכרון העבודה לשימוש בהווה!)
+(קידוד │            │
+ל-LTM) ▼            │
+┌────────────────────────────┐
+│  3. זיכרון לטווח ארוך      │  ◄── מחסן קבוע (ימים, שנים ואף כל החיים); קיבולת כמעט בלתי מוגבלת
+│  (Long-Term Memory — LTM)  │
+└────────────────────────────┘</pre>
+<p><strong>עקרון הזרימה והסינון במודל:</strong></p>
+<ul>
+<li>כדי שיתגבשו זיכרונות ארוכי-טווח, המידע חייב לעבור <strong>בהדרגה</strong> דרך מנגנוני הזיכרון קצרי הטווח: תחילה הוא נקלט ב<strong>זיכרון החושי</strong>, חלק קטן ממנו עובר ל<strong>זיכרון העבודה (הכולל את הזיכרון לטווח קצר)</strong>, וחלק מהמידע בזיכרון העבודה מאוחסן ב<strong>זיכרון לטווח ארוך</strong>.</li>
+<li><strong>שימי לב לחץ הדו-כיווני (ספר עמ' 322, תרשים 7.2)!</strong> מידע אינו זורם רק <em>לתוך</em> הזיכרון לטווח ארוך (אחסון), אלא גם <strong>החוצה ממנו בחזרה אל זיכרון העבודה</strong> לשם <strong>שליפה</strong> ושימוש בהווה!</li>
+</ul>
+<div class='table-wrap'><table><thead><tr><th>ממד השוואה</th><th>1. זיכרון חושי (איקוני)</th><th>2. זיכרון לטווח קצר / זיכרון עבודה</th><th>3. זיכרון לטווח ארוך (LTM)</th></tr></thead><tbody><tr><td><strong>תפקיד מרכזי</strong></td><td>שמירה ראשונית גולמית של גירוי חושי בצורתו המקורית.</td><td>החזקה פעילה ועיבוד "און-ליין" של מידע מהסביבה ומ-LTM.</td><td>אחסון קבוע של כל הידע, החוויות, המיומנויות והמושגים שלנו.</td></tr><tr><td><strong>קיבולת</strong></td><td><strong>גדולה מאוד</strong> (רוב שדה הראייה — למשל כל 12 הפריטים אצל ספרלינג).</td><td><strong>מוגבלת מאוד:</strong> 7±2 פריטים (מילר); 3–5 פריטים "טהורים" (קואן). ניתנת להרחבה באמצעות <strong>הקבצה</strong>.</td><td><strong>כמעט בלתי מוגבלת</strong>.</td></tr><tr><td><strong>משך זמן (עמידות)</strong></td><td><strong>קצר ביותר:</strong> פחות משנייה (כ<strong>חצי שנייה</strong> בזיכרון האיקוני).</td><td><strong>קצר:</strong> שניות ספורות בלי שינון (נמחק כמעט לגמרי אחרי 18 שניות); עד דקות עם שינון לשם תחזוקה.</td><td><strong>ממושך מאוד:</strong> שעות, ימים, שנים ואף לכל החיים.</td></tr><tr><td><strong>הערה של מדריך הלמידה</strong></td><td>נתמקד רק באיקוני (חזותי); אקואי לא נידון.</td><td>בתרשים 2 במדריך זיכרון העבודה כולל בתוכו את הזיכרון לטווח קצר.</td><td>כולל זיכרון תהליכי ומוצהר (אפיזודי וסמנטי).</td></tr></tbody></table></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>דגש ממדריך הלמידה (עמ' 76): מעמד מודל המאגרים המרובים בקורס</span></div><div class='callout-body'><p>מדריך הלמידה מציין שבקורסים מתקדמים בפסיכולוגיה קוגניטיבית נמתחו ביקורות על מודל המאגרים המרובים של אטקינסון ושיפרין והוצעו מודלים חלופיים, <strong>אך בקורס מבוא לפסיכולוגיה (10136) אנו מתמקדות במודל זה בלבד</strong> (עם ההתאמה החשובה של הכללת <strong>זיכרון העבודה</strong> בתוך השלב האמצעי, כפי שמופיע בתרשים 2 במדריך ובתרשים 7.2 בספר).</p></div></div>
+<hr class='divider'>
+<h2 id="sec-8">6.2 זיכרון המשמש לפרק זמן מצומצם</h2>
+<p>בתחילת הסעיף בספר (עמ' 322–323, תרשים 7.3) מוצגת תמונה עמוסה בפרטים (אישה עם מטרייה, ילד קטן בתחתית, איש במרכז למעלה). גם אחרי 10 שניות של התבוננות, ברגע שמסתירים את התמונה קשה מאוד לענות על פרטים מדויקים (למשל, לאיזה כיוון פונה ידית המטרייה). הדגמה זו מזכירה שחלק עצום מהמידע שאנו נחשפות אליו זמין לנו לפרק זמן קצר בלבד ואינו מתקבע בזיכרון לטווח ארוך. נבחן כעת את שלושת המנגנונים של הזיכרון לזמן קצר: <strong>זיכרון איקוני</strong>, <strong>זיכרון לטווח קצר</strong> ו<strong>זיכרון עבודה</strong>.</p>
+<hr class='divider'>
+<h3 id="sec-9">6.2.1 זיכרון חושי מסוג זיכרון איקוני (Iconic Memory)</h3>
+<p>נסי לרגע את הניסוי הקטן ממדריך הלמידה (עמ' 77): עצמי את עינייך, קרבי את כף ידך לפנים, פקחי את העיניים לרגע קצר ועצמי אותן שוב. לשבריר שנייה תחושי שאת עדיין "רואה" תמונה מטושטשת של כף היד אף שעינייך עצומות. ה"מבט החטוף הנוסף" הזה הוא פעולתו של <strong>הזיכרון האיקוני</strong>.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>זיכרון חושי וזיכרון איקוני | Sensory Memory &amp; Iconic Memory</span></div><div class='callout-body'><ul>
+<li><strong>זיכרון חושי (Sensory Memory):</strong> הזיכרון הראשוני של המידע הנקלט בחושינו. הוא שומר כמויות גדולות של מידע בצורתו המקורית, אך לפרק זמן קצר ביותר (פחות משנייה), וזרם המידע בו מתחלף בלי הרף — מידע "ישן" דועך או נדחק על-ידי מידע חדש.</li>
+<li><strong>זיכרון איקוני / תמונתי (Iconic Memory — אולריק נייסר, Neisser, 1967):</strong> מערכת הזיכרון החושית ב<strong>תחום החזותי</strong>, המאפשרת אחסון של <strong>כמויות גדולות של מידע</strong> (קיבולת גדולה) ל<strong>פרקי זמן קצרים ביותר — כחצי שנייה בלבד</strong> (עמידות נמוכה מאוד).</li>
+<li><strong>תזכורת לגבולות החומר (מדריך עמ' 77):</strong> לצד הזיכרון האיקוני (החזותי) קיים זיכרון חושי שמיעתי הנקרא <strong>זיכרון אקואי (Echoic Memory)</strong>, אך <strong>אנו לא דנות בו בפרק זה</strong> והוא אינו בחומר הבחינה.</li>
+</ul></div></div>
+<h4 id="sec-10">איך מוכיחים שלזיכרון האיקוני יש קיבולת גדולה <em>אבל</em> עמידות נמוכה מאוד?</h4>
+<p>הזיכרון האיקוני התגלה לראשונה בניסויים שבהם הוצגו תצוגות חזותיות ל-<strong>1/20 השנייה</strong> (50 אלפיות השנייה) בלבד. השאלה שהעסיקה את החוקרים הייתה: כשמבזיקים מול עינינו לוח עם 12 אותיות ומספרים ואנו מצליחות לומר רק 4 פריטים — האם <strong>קלטנו</strong> רק 4 פריטים (קיבולת קטנה), או ש<strong>קלטנו את כולם</strong> אבל הם נעלמו בזמן שאמרנו את 4 הראשונים (קיבולת גדולה ועמידות נמוכה)? את התעלומה פתר <strong>ג'ורג' ספרלינג</strong> באחד הניסויים המבריקים והמצוטטים ביותר בפסיכולוגיה!</p>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי חובה: ג'ורג' ספרלינג (George Sperling, 1960, 1963) — דיווח מלא מול דיווח חלקי</span></div><div class='callout-body'><p><strong>המערך הניסויי (ספר עמ' 323–324, מדריך שאלות 2–4, מצגת שקפים 6–7):</strong> ספרלינג הציג לנבדקים על מסך למשך <strong>1/20 שנייה</strong> (שבריר שנייה) מערך של <strong>12 פריטים</strong> — 3 שורות × 4 אותיות ומספרים:</p>
+<pre class='diagram-box'>7   1   V   F
+X   L   5   3
+B   4   W   7</pre>
+<p>המשתתפים חולקו לשני הליכים (מטלות):</p>
+<ol>
+<li><strong>הליך הדיווח המלא (Whole-Report Procedure):</strong> המשתתפים התבקשו לדווח על <strong>מספר גדול ככל האפשר של פריטים</strong> מתוך כל המערך (כל 12 הפריטים).<ul><li><strong>תוצאה:</strong> רובם הצליחו לדווח רק על כ-<strong>4 פריטים</strong> (4–5 פריטים בממוצע).</li></ul></li>
+<li><strong>הליך הדיווח החלקי (Partial-Report Procedure):</strong> המשתתפים התבקשו לדווח על <strong>שורה אחת בלבד</strong>. <strong>מיד לאחר סילוק התצוגה</strong> נשמע צליל שסימן איזו שורה לדווח: צליל <strong>גבוה</strong> = שורה עליונה, <strong>בינוני</strong> = שורה אמצעית, <strong>נמוך</strong> = שורה תחתונה.<ul><li><strong>תוצאה (השהיה של 0 שניות):</strong> רמת ההיזכרות הייתה <strong>גבוהה מאוד</strong> (כמעט כל 4 הפריטים בשורה — כלומר שווה ערך ל-9–10+ פריטים זמינים מכלל המערך!), <strong>בלי קשר לאיזו שורה התבקשה!</strong></li></ul></li>
+<li><strong>ניסוי ההמשך — השהיית הצליל (תרשים 7.4 בספר עמ' 324):</strong> ספרלינג השהה בהדרגה את הישמע הצליל מ-<strong>0 שניות</strong>, דרך <strong>0.15</strong>, <strong>0.3</strong>, <strong>0.5</strong> ועד <strong>1 שנייה</strong> לאחר היעלמות התצוגה.<ul><li><strong>תוצאה:</strong> ככל שמרווח ההשהיה גדל, מספר הפריטים שדווחו במדויק ירד בהתמדה — ובתוך חצי שנייה עד שנייה אחת צנח הביצוע לרמת הדיווח המלא (~4 פריטים)!</li></ul></li>
+</ol>
+<p><strong>שתי המסקנות הלוגיות שחובה לדעת לנמק במבחן (תשובה מלאה לשאלות 3 ו-4 במדריך):</strong></p>
+<ol>
+<li><strong>מסקנה על הקיבולת הגדולה (שאלה 3):</strong> מאחר שהמשתתפים בדיווח החלקי <strong>לא ידעו מראש</strong> איזו שורה יתבקשו לדווח (הצליל נשמע רק <em>אחרי</em> שהלוח נעלם!), והצליחו לדווח במדויק על <em>כל</em> אחת משלוש השורות — מוכח ש<strong>כמעט כל 12 הפריטים בתצוגה נקלטו ונשמרו בזיכרון האיקוני</strong>! כלומר, הקיבולת של הזיכרון האיקוני גדולה בהרבה ממה שנראה בדיווח המלא.</li>
+<li><strong>מסקנה על העמידות הנמוכה (שאלה 4):</strong> הפער בין ההצלחה בדיווח החלקי המיידי לבין הכישלון בדיווח המלא מראה שהמידע <strong>מתפוגג במהירות</strong>: עד שהנבדק בדיווח המלא מספיק לומר 4 פריטים, שאר הלוח כבר נמחק מהאיקון. ראיה ישירה וחותכת לכך היא <strong>השהיית הצליל</strong> — כשהאות הושהה מעבר לכחצי שנייה, היתרון של הדיווח החלקי נעלם כליל! כדי להפיק תועלת מה"הצצה הנוספת", המוח חייב להעביר מידע במהירות רבה מהאיקון למאגר עמיד יותר (זיכרון עבודה / STM).</li>
+</ol></div></div>
+<div class='table-wrap'><table><thead><tr><th>ממד השוואה</th><th>זיכרון איקוני (Iconic Memory)</th><th>זיכרון צילומי / דימוי צורני (Photographic / Eidetic Memory)</th></tr></thead><tbody><tr><td><strong>מהות התופעה</strong></td><td>מערכת הזיכרון החושי החזותי — "מבט חטוף" נוסף לשבריר שנייה אחרי היעלמות הגירוי.</td><td>יכולת נדירה לשמר דימוי חזותי מפורט ולשלוף פרטים מתמונה כאילו היא עדיין מול העיניים <strong>זמן רב</strong> לאחר שהוסרה.</td></tr><tr><td><strong>עמידות (משך זמן)</strong></td><td><strong>כחצי שנייה בלבד</strong> (עמידות נמוכה מאוד).</td><td><strong>זמן ממושך הרבה יותר</strong> (דקות ואף יותר).</td></tr><tr><td><strong>שכיחות באוכלוסייה</strong></td><td><strong>אוניברסלי</strong> — קיים אצל כל אדם בעל ראייה תקינה (כולל אותך!).</td><td><strong>נדיר מאוד:</strong> מוערך אצל כ-<strong>8% מהילדים</strong> לפני גיל ההתבגרות, ו<strong>כמעט לא קיים אצל מבוגרים</strong> (עד כה אין הסבר משכנע מדוע היכולת נעלמת עם הגיל — Crowder, 1992).</td></tr></tbody></table></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>מוקש נפוץ במבחן (שאלה 5 במדריך): "זיכרון צילומי" ≠ "זיכרון איקוני"!</span></div><div class='callout-body'><p>סטודנטיות רבות מתבלבלות כי "איקון" נשמע כמו "תמונה". זכרי את הכלל החד מהספר (עמ' 324–325): אם שואלים אותך על <strong>זיכרון צילומי</strong>, המונח הטכני הוא <strong>דימוי/זיכרון צורני (Eidetic Imagery/Memory)</strong> — תופעה נדירה הקיימת אצל כ-8% מהילדים וכמעט אינה קיימת אצל מבוגרים, ונמשכת זמן רב. <strong>זיכרון איקוני</strong> קיים אצל כולם ונמשך כחצי שנייה בלבד!</p></div></div>
+<hr class='divider'>
+<h3 id="sec-11">6.2.2 זיכרון לטווח קצר (Short-Term Memory — STM)</h3>
+<p>דמייני שאת מחפשת מספר טלפון חדש ומנסה להחזיק אותו בראש עד שאת מחייגת — ואם הקו תפוס ואת מוסחת לרגע, המספר "מתאדה" ואת נאלצת להציץ בו שוב. זוהי חוויית היום-יום של <strong>הזיכרון לטווח קצר</strong>.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>זיכרון לטווח קצר | Short-Term Memory (STM)</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 325, מצגת שקף 8):</strong> תהליכי זיכרון המתקשרים ל<strong>שימור התנסויות שהתרחשו לאחרונה</strong> ול<strong>שליפת מידע מהזיכרון לטווח ארוך</strong>. הספר (עמ' 325, בעקבות Shiffrin, 2003) מדגיש תובנה חשובה: <strong>הזיכרון לטווח קצר איננו "מקום פיזי" או קופסה שאליה הולכים זיכרונות</strong>, אלא <strong>מנגנון מובנה (תהליך)</strong> הממקד את משאבי הקשב הקוגניטיביים שלנו בקבוצה קטנה של ייצוגים מנטליים פעילים.</p></div></div>
+<h4 id="sec-12">מגבלות הקיבולת של ה-STM: מילר (7±2) מול קואן (3–5)</h4>
+<p>כדי למדוד את קיבולת הזיכרון לטווח קצר פיתחו חוקרים את <strong>מבחן טווח הזיכרון (Memory Span)</strong>: מציגים לנבדק פעם אחת רשימה של ספרות או אותיות אקראיות (למשל <code>8 1 7 3 4 9 4 2 8 5</code>), ומבקשים ממנו לחזור עליהן <strong>בסדר הופעתן המדויק</strong>.</p>
+<ul>
+<li><strong>"מספר הקסם" של ג'ורג' מילר (George Miller, 1956):</strong> במאמרו הקלאסי קבע מילר כי הקיבולת האופיינית של הזיכרון לטווח קצר האנושי היא <strong>7 ± 2 פריטים</strong> (כלומר בין 5 ל-9 פריטים) ברשימות אקראיות של ספרות, אותיות, מילים או כל פריט מוכר אחר.</li>
+<li><strong>העדכון המחקרי המאוחר — נלסון קואן (Nelson Cowan, 2001 — ספר עמ' 326, מצגת שקף 8):</strong> חוקרים מאוחרים יותר הראו שמבחני טווח הזיכרון <strong>מעריכים הערכת יתר</strong> את הקיבולת הטהורה של ה-STM, מפני שהנבדקים נעזרים תוך כדי המבחן גם במקורות מידע נוספים (כגון הקבצה ספונטנית וזיכרון לטווח ארוך). כאשר מנטרלים מקורות נוספים אלו, <strong>הקיבולת הטהורה של ה-STM עומדת על 3 עד 5 פריטים בלבד!</strong></li>
+</ul>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>מוקש מספרי במבחן: 7±2 או 3–5?</span></div><div class='callout-body'><p>שימי לב לניסוח השאלה (ראי גם שאלה 2 ב"בחנו את עצמכם", ספר עמ' 331, ושאלה 8 במדריך עמ' 78!):</p>
+<ul>
+<li>אם שואלים על <strong>"מספר הקסם" של ג'ורג' מילר (1956)</strong> ← התשובה היא <strong>7 ± 2</strong> (בין 5 ל-9 פריטים).</li>
+<li>אם שואלים על <strong>אומדן החוקרים כיום / התרומה הטהורה של ה-STM (קואן, 2001)</strong> ← התשובה היא <strong>3 עד 5 פריטים</strong>.</li>
+</ul>
+<p>בתשובה פתוחה תמיד צייני את <strong>שניהם</strong> והסבירי מדוע המספר ירד (מנטרלים אסטרטגיות ומקורות מידע נוספים)!</p></div></div>
+<p>אם הקיבולת של ה-STM כה זעירה (3–5 או 7±2 פריטים) והמידע נעלם ממנו תוך שניות, איך אנחנו מתפקדות כל כך ביעילות ביום-יום? הספר ומדריך הלמידה (שאלה 9) מציגים <strong>שתי אסטרטגיות מרכזיות</strong> המאפשרות להתגבר על מגבלות ה-STM ולהגדיל את קידוד המידע בו: <strong>שינון לשם תחזוקה</strong> ו<strong>ארגון במקבצים (הקבצה)</strong>.</p>
+<h4 id="sec-13">שיטה 1: שינון לשם תחזוקה (Maintenance Rehearsal)</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>שינון לשם תחזוקה | Maintenance Rehearsal</span></div><div class='callout-body'><p>חזרה חוזרת ונשנית (בלב או בקול רם) על פריטי מידע כדי <strong>לשמור עליהם במצב פעיל</strong> בזיכרון לטווח קצר ולמנוע את דעיכתם והיעלמותם (כמו לחזור שוב ושוב על מספר טלפון עד שמוצאים עט).</p></div></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי חובה: פיטרסון ופיטרסון (Peterson &amp; Peterson, 1959) — זיכרון לטווח קצר בלי שינון</span></div><div class='callout-body'><p><strong>מטרת הניסוי (ספר עמ' 326–327, תרשים 7.5, מצגת שקף 9):</strong> לבדוק כמה זמן שורד מידע ב-STM כאשר <strong>מונעים</strong> מהנבדק לבצע שינון לשם תחזוקה.</p>
+<p><strong>מהלך הניסוי:</strong></p>
+<ul>
+<li>השמיעו לנבדקים <strong>שלושה עיצורים</strong> בלבד (למשל <code>C, F, V</code> — הרבה מתחת לקיבולת של 7±2!).</li>
+<li>ביקשו מהם להיזכר בעיצורים לאחר מרווחי זמן קצרים של <strong>3, 6, 9, 12, 15 או 18 שניות</strong>.</li>
+<li><strong>מטלת ההסחה (Distractor Task):</strong> כדי למנוע שינון במהלך ההמתנה, הציגו מיד מספר תלת-ספרתי וביקשו מהנבדקים <strong>לספור ממנו לאחור בקפיצות של שלוש</strong> (למשל 167, 164, 161...) עד הישמע האות להיזכרות.</li>
+</ul>
+<p><strong>התוצאות (תרשים 7.5):</strong></p>
+<ul>
+<li>ככל שמרווח הזמן התארך, אחוז התגובות הנכונות צנח בתלילות!</li>
+<li>כבר אחרי <strong>3 שניות</strong> נצפה אובדן זיכרון ניכר, ואחרי <strong>18 שניות</strong> נמחק הזיכרון <strong>כמעט לחלוטין</strong> (פחות מ-10% הצלחה!).</li>
+</ul>
+<p><strong>המסקנות:</strong></p>
+<ol>
+<li>ללא שינון, מידע בזיכרון לטווח קצר מתפוגג במהירות עצומה (שניות ספורות).</li>
+<li>השכחה נגרמה הן מ<strong>חוסר האפשרות לשנן</strong> (דעיכה) והן מ<strong>ההפרעה</strong> של המידע המתחרה ממטלת ההסחה.</li>
+<li><em>יישום יומיומי (ספר עמ' 326):</em> זו הסיבה שאת שוכחת מיד שם של מכר חדש שהוצג לך במסיבה — שיחת ההמשך מתפקדת כמטלת הסחה המונעת ממך לשנן את השם!</li>
+</ol>
+<p><strong>תשובה לשאלת "חשיבה ביקורתית" מהספר (עמ' 331):</strong> <em>מדוע התבקשו המשתתפים לספור לאחור בקפיצות של שלוש ולא ברצף (167, 166, 165...)?</em> <strong>תשובה:</strong> ספירה לאחור ברצף של 1 היא פעולה אוטומטית וקלה מדי שאינה תופסת את כל משאבי הקשב והשינון — ולכן הנבדקים היו יכולים "להגניב" חזרות על שלושת העיצורים תוך כדי הספירה! ספירה בקפיצות של 3 דורשת מאמץ קוגניטיבי פעיל וחוסמת לחלוטין את היכולת לשנן.</p></div></div>
+<h4 id="sec-14">שיטה 2: ארגון במקבצים / הקבצה (Chunking)</h4>
+<p>שינון עוזר להאריך את <em>זמן השהייה</em> של מידע ב-STM, אך מה עושות כשכמות הפריטים גדולה מדי מלכתחילה? כאן נכנסת <strong>ההקבצה</strong>.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>מקבץ והקבצה | Chunk &amp; Chunking</span></div><div class='callout-body'><ul>
+<li><strong>מקבץ (Chunk — Anderson, 1996):</strong> יחידת מידע אחת <strong>בעלת משמעות</strong> (יכולה להיות ספרה בודדת, צירוף אותיות, תאריך, מילה ואף משפט שלם).</li>
+<li><strong>הקבצה / ארגון במקבצים (Chunking — Baddeley, 1994, מצגת שקף 10):</strong> תהליך עיצובם מחדש של פריטי מידע בודדים וקידודם מחדש ליחידות גדולות יותר על יסוד <strong>מכנה משותף</strong>, <strong>עיקרון מארגן</strong>, או על בסיס <strong>ידע המאוחסן בזיכרון לטווח ארוך</strong>.</li>
+</ul></div></div>
+<p><strong>איך הקבצה "מרמה" את מגבלת ה-7±2?</strong> הקיבולת של ה-STM מוגבלת למספר ה<strong>מקבצים</strong>, ולא למספר התווים הבודדים! לכן אם דוחסים יותר מידע לתוך כל מקבץ, כמות המידע הכוללת שאנו מחזיקות ב-STM גדלה דרמטית:</p>
+<ul>
+<li><strong>דוגמאות מהספר (עמ' 327–328):</strong><ul><li>הרצף <code>1-9-8-4</code> = 4 פריטים נפרדים, אך כתאריך או כשם ספרו של ג'ורג' אורוול <em>1984</em> הוא <strong>מקבץ אחד בלבד</strong>!</li><li>רצף בן <strong>20 ספרות</strong>: <code>19481956196719731982</code> — בלתי אפשרי לזכור כ-20 ספרות בודדות, אך קל להפליא כשמחלקים ל-<strong>5 מקבצים</strong> של שנות מלחמות ישראל (<code>1948</code>, <code>1956</code>, <code>1967</code>, <code>1973</code>, <code>1982</code>)!</li><li>גם כשאין משמעות או קוד קיים ב-LTM, ניתן להקבץ באמצעות <strong>קצב ומרווחי זמן קבועים</strong>: <code>181379256460</code> ← <code>181</code> (הפסקה) <code>379</code> (הפסקה) <code>256</code> (הפסקה) <code>460</code>.</li></ul></li>
+<li><strong>דוגמאות מהמצגת (שקף 10):</strong><ul><li>מספרי הטלפון של האוניברסיטה הפתוחה: <code>09-778-2222</code>, <code>09-778-1111</code> (3 מקבצים במקום 9 ספרות).</li><li>רצף של 14 אותיות אקראיות לכאורה: <code>ז, ח, ל, ש, ת, ה, ס, ע, ד, א, ו, מ, צ, ה</code> — הופך מיד ל-5 מילים מוכרות (5 מקבצים): <strong>זחל, שתה, סעד, או, מצה</strong>!</li></ul></li>
+</ul>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>חקר מקרה חובה: ס"פ (S.F.) — האצן שזכר 84 ספרות (Chase &amp; Ericsson, 1981; Ericsson &amp; Chase, 1982)</span></div><div class='callout-body'><p>סטודנט נחקר בשם <strong>ס"פ (S.F.)</strong> התאמן והגיע ליכולת מדהימה לזכור בעל-פה רצף אקראי של <strong>84 ספרות</strong>! האם קיבולת ה-STM הביולוגית שלו התרחבה פי 12? <strong>לא!</strong></p>
+<ul>
+<li><strong>הסוד שלו:</strong> ס"פ היה <strong>אצן נלהב למרחקים ארוכים</strong>, ולכן קודד את הספרות האקראיות למקבצים של <strong>תוצאות וזמני ריצה</strong> מתוך הידע האישי שלו בזיכרון לטווח ארוך! למשל, את הרצף <code>3,4,9,2,5,6,1,4,9,3,5</code> הוא קידד כ-3 מקבצים: <code>3:49.2</code> (קרוב לשיא העולם בריצת מייל), <code>56:14</code> (זמן ריצת 10 מיילים), <code>9:35</code> (זמן איטי לריצת 2 מיילים) — ובהמשך הוסיף גם גילים ותאריכים.</li>
+<li><strong>ההוכחה המכרעת (קבוצת הביקורת הפנימית!):</strong> כשבחנו את ס"פ על <strong>רצפי אותיות</strong>, טווח הזיכרון שלו היה <strong>ממוצע לחלוטין (כ-7 אותיות)</strong>! מדוע? משום שלא פיתח אסטרטגיות הקבצה לאותיות. ממצא זה מוכיח שהקבצה נשענת על <strong>גיוס ידע מאורגן מ-LTM</strong> ולא על "הגדלת גודל הקופסה" של ה-STM.</li>
+</ul></div></div>
+<hr class='divider'>
+<h3 id="sec-15">6.2.3 זיכרון עבודה (Working Memory — מודל אלן באדלי)</h3>
+<p>חישבי על הרגע שבו את מנסה לפתור בראש את התרגיל <strong>25 × 47</strong> (הדוגמה ממדריך הלמידה עמ' 78!), או לעקוב אחר משפט ארוך ומורכב בספר, או לזכור מספר טלפון <em>בזמן</em> שאת מחפשת דף ועט כדי לרשום אותו. במצבים כאלה אינך רק "מאחסנת" מידע באופן פסיבי — את <strong>מחזיקה מידע ומבצעת עליו פעולות קוגניטיביות בו-זמנית ("און-ליין")</strong>! מתוך ניתוח משימות יומיומיות אלה פיתח <strong>אלן באדלי ועמיתיו (Baddeley, 1986, 1992; Baddeley &amp; Andrade, 2000)</strong> את המושג הרחב והפעיל יותר: <strong>זיכרון עבודה</strong>.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>זיכרון עבודה | Working Memory</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 328–329, מדריך עמ' 78, מצגת שקף 11):</strong> <strong>משאב הזיכרון הפעיל</strong> שבו אנו משתמשות לביצוע מטלות קוגניטיביות מורכבות <strong>"און-ליין"</strong> — כגון פתרון בעיות, חישוב מנטלי, הסקת מסקנות והבנת שפה. הספר מדמה אותו ל<strong>זרקור (אור מנטלי חזק)</strong> המאיר לזמן קצר על ייצוגי הזיכרון הנדרשים כרגע ומתאם את הפעולות המבוצעות עליהם. <strong>הזיכרון הקלאסי לטווח קצר (STM) הוא למעשה רק רכיב אחד בתוך מערכת זיכרון העבודה!</strong></p></div></div>
+<p><strong>איך נראה זיכרון העבודה בפעולה בדוגמת המדריך <code>25 × 47</code> (עמ' 78)?</strong></p>
+<ol>
+<li>מאחסנות לזמן קצר את המספרים המקוריים (<code>25</code> ו-<code>47</code>);</li>
+<li>מפרקות באופן פעיל את התרגיל לתרגילים פשוטים יותר (<code>47 × 20</code> ועוד <code>47 × 5</code>);</li>
+<li>שולפות תוצאות של לוח הכפל מתוך <strong>הזיכרון לטווח ארוך</strong>;</li>
+<li>שומרות את תוצאות הביניים (<code>940</code> ו-<code>235</code>) בזיכרון העבודה ומחברות אותן עד לקבלת התוצאה הסופית (<code>1,175</code>).</li>
+</ol>
+<h4 id="sec-16">שלושת המרכיבים הקלאסיים של זיכרון העבודה לפי באדלי (ספר עמ' 329, שאלה 11 במדריך!)</h4>
+<p>הספר ומדריך הלמידה מציגים <strong>שלושה מרכיבים מרכזיים</strong> שחובה להכיר בשמם ובתפקידם:</p>
+<ol>
+<li><strong>הלולאה הפונולוגית (Phonological Loop):</strong><ul><li><strong>תפקיד:</strong> החזקה ועיבוד של <strong>מידע מילולי המבוסס על דיבור וצליל</strong>.</li><li><strong>הקשר ל-STM:</strong> רכיב זה חופף בעיקר לזיכרון הקלאסי לטווח קצר (שינון לשם תחזוקה).</li><li><strong>דוגמה מהספר:</strong> חזרה על מספר טלפון בראשנו ו"הקשבה" פנימית לצלילי הספרות.</li></ul></li>
+<li><strong>הלוח החזותי-מרחבי (Visuospatial Sketchpad):</strong><ul><li><strong>תפקיד:</strong> החזקה ועיבוד של <strong>דימויים חזותיים ומידע מרחבי</strong> (מיקום, צורה, תנועה במרחב).</li><li><strong>דוגמה מהספר:</strong> כששואלים אותך <em>כמה שולחנות יש בכיתה שלך</em> (או כמה חלונות יש בביתך), את יוצרת תמונה מנטלית של החדר בלוח החזותי-מרחבי ו"סופרת" מתוכה.</li></ul></li>
+<li><strong>מנגנון הבקרה המרכזי / המנהל המרכזי (Central Executive):</strong><ul><li><strong>תפקיד:</strong> "מנהל העבודה" של המערכת — אחראי על <strong>בקרת הקשב</strong>, על <strong>הקצאת משאבים מנטליים</strong>, ועל <strong>תיאום ושילוב המידע</strong> מהלולאה הפונולוגית, מהלוח החזותי-מרחבי ומהזיכרון לטווח ארוך.</li><li><strong>דוגמה מהספר:</strong> תיאור מילולי של תמונה מהזיכרון (משלב בין הלוח החזותי-מרחבי ללולאה הפונולוגית!).</li></ul></li>
+</ol>
+<div class='callout callout-deep-dive' data-callout='deep-dive' style='--c-bg:#f0f9ff;--c-border:#0284c7;--c-title:#075985;'><div class='callout-header'><span class='callout-icon'>🔗</span><span class='callout-badge'>העמקה וחיבור לקורס</span><span class='callout-title'>הרחבה עדכנית במודל באדלי: הרכיב הרביעי — החוצץ האפיזודי (Episodic Buffer)</span></div><div class='callout-body'><p>בגרסה מאוחרת יותר של המודל (Baddeley, 2000), הוסיף באדלי מרכיב רביעי הנקרא <strong>החוצץ האפיזודי (Episodic Buffer)</strong>.</p>
+<ul>
+<li><strong>מה תפקידו?</strong> מאגר זמני בעל קיבולת מוגבלת המשמש "שולחן איחוד" — הוא <strong>ממזג</strong> מידע מילולי (מהלולאה הפונולוגית), מידע חזותי-מרחבי (מהלוח החזותי-מרחבי) ומידע שנשלף מהזיכרון לטווח ארוך לכדי <strong>ייצוג אפיזודי אחיד ורציף על ציר הזמן</strong> (למשל, סצנה שלמה של סיפור שאת קוראת או שיחה שאת מנהלת).</li>
+<li><strong>שימי לב לבחינה ב-10136!</strong> שאלה 11 במדריך הלמידה ("תארו את <strong>שלושת</strong> המרכיבים של זיכרון עבודה") ושאלה 6 במבחן התרגול שבסוף הפרק בספר (עמ' 370) מתבססות על <strong>שלושת המרכיבים הקלאסיים</strong> המופיעים בעמ' 329 (לולאה פונולוגית, לוח חזותי-מרחבי ומנגנון הבקרה המרכזי). טוב להכיר את החוצץ האפיזודי כהרחבה, אך בשאלות הקורס הקפידי לציין תמיד בראש ובראשונה את <strong>שלושת המרכיבים שבספר</strong>!</li>
+</ul></div></div>
+<h4 id="sec-17">כיצד מודדים קיבולת של זיכרון עבודה? (שאלה 12 במדריך — טווח זיכרון העבודה)</h4>
+<p>בניגוד ל"טווח הזיכרון" של ה-STM (שרק בודק <em>אחסון</em> של רשימת ספרות), כדי למדוד <strong>טווח זיכרון עבודה (Working Memory Span)</strong> יש להעמיס על הנבדק <strong>עיבוד + אחסון בו-זמנית</strong>!</p>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>שני מחקרים על טווח זיכרון העבודה (ספר עמ' 329–330, טבלה 7.1)</span></div><div class='callout-body'><p><strong>1. מבחן טווח הקריאה של דנמן וקרפנטר (Daneman &amp; Carpenter, 1980 — טבלה 7.1):</strong></p>
+<ul>
+<li><strong>המטלה:</strong> המשתתפים קוראים בקול רם סדרת משפטים ארוכים (כלומר <strong>מעבדים שפה</strong>), ובו-זמנית עליהם לשמור בזיכרון ולחזור בסוף על <strong>המילה האחרונה בכל משפט</strong> (למשל: <em>סטודנטית, צלחת, בחייכם, בבירור, כעס</em>).</li>
+<li><strong>הסיווג:</strong> ממוצע על פני כמה סדרות משפטים — בעלי <strong>טווח גדול (High Span)</strong> זוכרים <strong>4 מילים או יותר</strong>; בעלי <strong>טווח קטן (Low Span)</strong> זוכרים <strong>2.5 מילים או פחות</strong>.</li>
+</ul>
+<p><strong>2. ניסוי מיפוי המבנה החברתי — פון הקר ודוטקה (von Hecker &amp; Dutke, 2004):</strong></p>
+<ul>
+<li><strong>מטרת הניסוי:</strong> לבדוק האם טווח זיכרון עבודה מנבא יכולת לשלב פיסות מידע נפרדות לייצוג מורכב אחד.</li>
+<li><strong>המטלה:</strong> קבוצת נבדקים בעלי טווח זיכרון עבודה גדול וקבוצה בעלת טווח קטן קיבלו סדרת נתונים על יחסים בין זוגות בקבוצה חברתית (למשל <em>"בין בוב לבין פול יש יחסים טובים"</em>, 7 שניות לכל זוג), והתבקשו לבסוף לצייר תרשים של מבנה הקבוצה והקליקות שבה (ציון מקסימלי: 60).</li>
+<li><strong>הממצא:</strong> בעלי קיבולת זיכרון עבודה <strong>גדולה</strong> ייצגו נכון <strong>48 צמדים</strong> בממוצע, לעומת <strong>38 צמדים</strong> בלבד בקרב בעלי קיבולת <strong>קטנה</strong>!</li>
+<li><strong>המסקנה:</strong> קיבולת זיכרון עבודה גבוהה מגבירה את היכולת <strong>לשלב ולארגן פיסות מידע נפרדות</strong> לייצוג מנטלי מורכב ומנבאת ביצועים גבוהים במגוון מטלות קוגניטיביות.</li>
+</ul></div></div>
+<p><strong>שמירת "ההווה הפסיכולוגי" (ספר עמ' 330–331):</strong> מעבר לפתרון תרגילים, זיכרון העבודה ממלא תפקיד קיומי מרתק — הוא יוצר את <strong>הרציפות של ההווה הפסיכולוגי שלנו</strong>. הוא קושר התרחשויות נפרדות לכדי סיפור מתמשך, מעדכן באופן שוטף מצב משתנה (למשל עקיבה אחר נושאים מתחלפים בשיחה), ומשמש <strong>צינור דו-כיווני</strong> למידע הנכנס לזיכרון לטווח ארוך והיוצא ממנו.</p>
+<h4 id="sec-18">טבלת השוואה מסכמת: זיכרון לטווח קצר (STM) מול זיכרון עבודה (Working Memory)</h4>
+<div class='table-wrap'><table><thead><tr><th>ממד השוואה</th><th>זיכרון לטווח קצר (STM)</th><th>זיכרון עבודה (Working Memory — באדלי)</th></tr></thead><tbody><tr><td><strong>תפיסה בסיסית</strong></td><td>מאגר/מנגנון זמני להחזקת קבוצה קטנה של פריטים במצב פעיל.</td><td><strong>משאב פעיל ("און-ליין")</strong> המשלב החזקה ועיבוד מידע בו-זמנית (כולל את ה-STM כרכיב בתוכו!).</td></tr><tr><td><strong>מבנה</strong></td><td>יחידה אחת פשוטה יחסית.</td><td><strong>מערכת רב-רכיבית:</strong> לולאה פונולוגית + לוח חזותי-מרחבי + מנגנון הבקרה המרכזי <em>(+ חוצץ אפיזודי כהרחבה)</em>.</td></tr><tr><td><strong>דוגמה אופיינית</strong></td><td>חזרה על מספר טלפון בראש עד לחיוגו.</td><td>פתרון תרגיל <code>25 × 47</code> בראש; הבנת משפט מורכב; הסקת מסקנות ומיפוי קליקות חברתיות.</td></tr><tr><td><strong>אופן המדידה</strong></td><td><strong>טווח הזיכרון (Memory Span):</strong> חזרה על רשימת ספרות/אותיות בסדר הופעתן (7±2 לפי מילר; 3–5 לפי קואן).</td><td><strong>טווח זיכרון העבודה (WM Span):</strong> מטלה כפולה של עיבוד + אחסון (למשל קריאת משפטים וזכירת המילה האחרונה — דנמן וקרפנטר).</td></tr></tbody></table></div>
+<hr class='divider'>
+<h2 id="sec-19">6.3 זיכרון לטווח ארוך (Long-Term Memory — LTM)</h2>
+<p>מהו הזיכרון המוקדם ביותר שלך מן הילדות? כמה שנים הוא נשמר אצלך? <strong>הזיכרון לטווח ארוך (LTM)</strong> הוא המחסן העצום, שקיבולתו כמעט אינה מוגבלת, שבו נשמר כל הידע שצברנו על העולם ועל עצמנו לאורך החיים: חוויות, אירועים, עובדות, מילים, רגשות, מיומנויות, רעיונות וכללים. במצגת (שקף 12) הוא מוגדר כ<strong>תהליכי זיכרון המתקשרים עם שימור מידע לצורך שליפה בכל מועד מאוחר יותר</strong>.</p>
+<p>נפתח בסיווג סוגי הזיכרונות לטווח ארוך על בסיס התוכן שלהם (6.3.1), ולאחר מכן נעמיק בשליפה, בהקשר, במטלות גלויות וחבויות, בשכחה, בשיפור הזיכרון (למידה עצמית חובה) ובעיוותי הזיכרון של עדי ראייה.</p>
+<hr class='divider'>
+<h3 id="sec-20">6.3.1 סוגי זיכרונות לטווח ארוך — סיווג על בסיס תוכן (תרשים 3 במדריך עמ' 80)</h3>
+<p>הזיכרון שלך לכך שפריז היא בירת צרפת, הזיכרון שלך מיום ההולדת האחרון שלך, והזיכרון שלך כיצד לרכוב על אופניים — כולם שייכים לזיכרון לטווח ארוך, אך כל אחד מהם משמר <strong>תוכן מסוג אחר לחלוטין</strong>. תרשים 3 במדריך הלמידה (עמ' 80) מציג את ההיררכיה הקלאסית שחובה לשלוט בה:</p>
+<pre class='diagram-box'>                   זיכרון לטווח ארוך (LTM)
+                   /                      \
+       זיכרון תהליכי / פרוצדורלי       זיכרון מוצהר / דקלרטיבי
+         (Procedural Memory)            (Declarative Memory)
+      &quot;איך לעשות&quot; — אוטומטי           עובדות ואירועים — ניתן לביטוי מילולי
+                                         /                   \
+                                 זיכרון אפיזודי           זיכרון סמנטי
+                                (Episodic Memory)       (Semantic Memory)
+                               אירועים אישיים בזמן      עובדות, מושגים ומילים
+                                  ובמקום ספציפי           גנריות ללא הקשר אירוע</pre>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>שלושת תתי-הסוגים המרכזיים של הזיכרון לטווח ארוך (מדריך עמ' 79–80, ספר עמ' 320, 333–334)</span></div><div class='callout-body'><ol>
+<li><strong>זיכרון תהליכי / פרוצדורלי (Procedural Memory):</strong> זיכרון הכולל ידע על <strong>"איך לעשות דברים"</strong> — מיומנויות ותהליכים (מוטוריים או מחשבתיים) שאנו מבצעות בצורה מהירה, יעילה ו<strong>אוטומטית בלי מחשבה מודעת</strong>. <em>דוגמאות:</em> אחיזת ספל קפה, כתיבה בעט, הליכה, רכיבה על אופניים, סיכום שיעור, ואפילו אופן המענה על מבחן רב-ברירה או להטוטנות!</li>
+<li><strong>זיכרון מוצהר / דקלרטיבי (Declarative Memory):</strong> זיכרון הכולל ידע על <strong>עובדות ואירועים</strong>, שאנו מסוגלות להצהיר עליו ולבטא אותו ב<strong>צורה מילולית</strong>. הפסיכולוג הקנדי <strong>אנדל טלווינג (Endel Tulving, 1972)</strong> היה הראשון שהבחין בין שני סוגיו:<ul><li><strong>זיכרון אפיזודי (Episodic Memory):</strong> זיכרון ל<strong>אירועים (אפיזודות) אישיים שחווינו באופן ספציפי</strong> — מה אירע, מתי התרחש, איפה, מי היה נוכח ואיך הרגשנו. <em>דוגמאות:</em> טקס הנישואין, הנשיקה הראשונה, הפעם שנפלנו מהאופניים ושברנו יד, מסיבת יום ההולדת האחרונה.</li><li><strong>זיכרון סמנטי (Semantic Memory):</strong> זיכרון גנרי ומוחלט ל<strong>עובדות, מילים, מושגים וכללים כלליים</strong> — ללא תלות בזכירת האירוע הספציפי שבו למדנו אותם. <em>דוגמאות:</em> "פריז היא בירת צרפת", "לציפור יש כנפיים", לוח הכפל, הנוסחה <code>E = mc²</code>, שמות מושגים מקורס מבוא לפסיכולוגיה.</li></ul></li>
+</ol></div></div>
+<h4 id="sec-21">השוואה מדויקת בין שלושת סוגי ה-LTM</h4>
+<div class='table-wrap'><table><thead><tr><th>ממד השוואה</th><th>זיכרון תהליכי (Procedural)</th><th>זיכרון אפיזודי (Episodic)</th><th>זיכרון סמנטי (Semantic)</th></tr></thead><tbody><tr><td><strong>שיוך היררכי</strong></td><td>ענף עצמאי (אינו מוצהר).</td><td>תת-סוג של <strong>זיכרון מוצהר</strong>.</td><td>תת-סוג של <strong>זיכרון מוצהר</strong>.</td></tr><tr><td><strong>סוג התוכן</strong></td><td><strong>"איך"</strong> — מיומנויות מוטוריות ומחשבתיות.</td><td><strong>"מתי ואיפה קרה לי"</strong> — אירועים אישיים אוטוביוגרפיים.</td><td><strong>"מה"</strong> — עובדות, מושגים, משמעויות מילים וידע כללי.</td></tr><tr><td><strong>ביטוי מילולי ומודעות</strong></td><td>אוטומטי; לעיתים קרובות קשה מאוד להסביר במילים איך מבצעים אותו!</td><td>ניתן לתיאור מילולי מודע.</td><td>ניתן לתיאור מילולי מודע.</td></tr><tr><td><strong>רמזי השליפה הדרושים</strong></td><td>גירוי המשימה עצמה (עלייה על אופניים, מקלדת).</td><td><strong>רמזים הקשריים של זמן, מקום ומעורבים</strong> — רגיש לבלבול בין אפיזודות דומות (למשל צחצוח שיניים לפני 10 מול 11 יום!).</td><td><strong>לא נדרש הקשר של זמן ומקום הלמידה</strong>; אך אם נתקעים בשליפה סמנטית, כדאי "להפוך אותה לאפיזודית" (להיזכר באיזה שיעור למדנו את העובדה — ספר עמ' 334!).</td></tr><tr><td><strong>עמידות בפגיעת אמנזיה</strong></td><td><strong>נשמר היטב</strong> גם באמנזיה קשה (כמו ניק א' ו-H.M.!).</td><td><strong>נפגע קשות</strong> ברכישת זיכרונות חדשים באמנזיה למאוחר.</td><td><strong>נפגע</strong> ברכישת עובדות חדשות באמנזיה למאוחר.</td></tr></tbody></table></div>
+<div class='callout callout-deep-dive' data-callout='deep-dive' style='--c-bg:#f0f9ff;--c-border:#0284c7;--c-title:#075985;'><div class='callout-header'><span class='callout-icon'>🔗</span><span class='callout-badge'>העמקה וחיבור לקורס</span><span class='callout-title'>הידור ידע (Knowledge Compilation — ג'ון אנדרסון, Anderson, 1987, 1996; ספר עמ' 320!)</span></div><div class='callout-body'><p>איך פעולה שבתחילה דורשת מאמץ מודע צעד-אחר-צעד הופכת ל<strong>זיכרון תהליכי אוטומטי</strong>? הספר פותח את עמ' 320 בדיון מרתק במושג <strong>הידור ידע (Knowledge Compilation)</strong> (מונח השאול ממדעי המחשב — העברת תכנית למצב "הרצה" אוטומטית):</p>
+<ul>
+<li><strong>התהליך:</strong> בתחילה, כשאת מחייגת מספר טלפון חדש (או לומדת לנהוג), את עוברת רשימה מודעת של <strong>עובדות מוצהרות</strong> ("דבר ראשון להקיש 2, אז 0, אחר-כך 7..."). לאחר אימון חוזר, הרצף "מהודר" ל<strong>יחידת פעולה תהליכית אחת מהירה ואוטומטית</strong> ללא התערבות מודעת.</li>
+<li><strong>המחיר (חסרונות ההידור):</strong></li>
+</ul>
+<ol>
+<li><strong>אובדן גישה מודעת וקושי ללמד אחרים:</strong> לעיתים אינך מסוגלת לומר מספר טלפון מוכר בלי לדמיין את עצמך מחייגת אותו על המקשים! מסיבה זו הורים שהם נהגים מעולים מתקשים לפעמים להסביר במילים לילדיהם איך לנהוג.</li>
+<li><strong>טעויות אוטומטיות ("גלישה"):</strong> קלדנית מיומנת בעברית המקלידה <code>ש-ל-ו</code> עלולה למצוא את אצבעה "גולשת" אוטומטית לאות <code>ם</code> (<code>שלום</code>) גם כשרצתה לכתוב <code>שלוש</code> או <code>שלובים</code>! זהו המתח הקלאסי של הזיכרון התהליכי: <strong>יעילות אדירה מול אפשרות לשגות</strong>.</li>
+</ol></div></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>מוקש נפוץ במבחן: האם זיכרון תהליכי הוא רק מוטורי (שרירים)?</span></div><div class='callout-body'><p><strong>לא!</strong> מדריך הלמידה (עמ' 79) מדגיש במפורש שהזיכרון התהליכי מסייע לנו לבצע <strong>תהליכים מוטוריים או מחשבתיים</strong> — ולכן גם <strong>איך לסכם שיעור</strong>, <strong>איך לפתור מבחן רב-ברירה</strong>, או <strong>איך לפתור תרגיל חילוק ארוך</strong> הם דוגמאות לזיכרון תהליכי! בנוסף, שימי לב להבחנה מ"מבחן לתרגול עצמי" (ספר עמ' 370, שאלה 2): אם נערה עונה על שאלות פוליטיקה תוך כדי שהיא מסובבת כדורים על אצבעותיה — שאלות הפוליטיקה הן <strong>זיכרון מוצהר (סמנטי)</strong> וסיבוב הכדורים הוא <strong>זיכרון תהליכי</strong>.</p></div></div>
+<hr class='divider'>
+<h3 id="sec-22">6.3.2 שליפה בעזרת רמזים: היזכרות (Recall) מול היכר (Recognition)</h3>
+<p>ככל שנקפיד יותר על סידור ה"ארון" בזמן הקידוד, כך יהיה קל יותר למצוא פריט בזמן השליפה. האתגר הגדול של הזיכרון לטווח ארוך הוא: איך אנחנו "מוצאות" פריט מידע אחד מדויק מתוך ים המידע שצברנו? המפתח הוא <strong>רמזי שליפה</strong>.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>רמזי שליפה, זמן החזקה, היזכרות והיכר | Retrieval Cues, Retention Interval, Recall &amp; Recognition</span></div><div class='callout-body'><ul>
+<li><strong>רמזי שליפה (Retrieval Cues — ספר עמ' 331–332, מצגת שקף 13):</strong> גירויים <strong>חיצוניים</strong> (כמו שאלה במבחן, ריח או פנים של מכרה) או <strong>פנימיים</strong> (מחשבה כמו "איפה פגשתי אותה?") העומדים לרשותנו כעזר בשליפת זיכרון. <strong>טיב הרמז קובע את קלות השליפה:</strong> קשה לענות על <em>"מה שם הקיסר הרומי היחיד שאני שוכחת?"</em>, אך קל מיד לענות על <em>"מי היה הקיסר לאחר קלאודיוס?"</em> (נרון!).</li>
+<li><strong>זמן החזקה (Retention Interval):</strong> פרק הזמן שבין קידוד המידע לבין רגע השליפה/המבחן, שבמהלכו עלינו לשמר את המידע בזיכרון.</li>
+<li><strong>היזכרות (Recall):</strong> <strong>שחזור</strong> של מידע שנחשפנו אליו בעבר מתוך הזיכרון, על סמך רמזים מועטים בלבד. <em>דוגמאות:</em> שאלה פתוחה במבחן (<em>"מהם עקרונות הגישה הפסיכודינמית?"</em> — מצגת שקף 13), בקשה מקורבן פשע לתאר מהזיכרון את פני התוקף, או השלמת הצמד <code>עכבר — ?</code>.</li>
+<li><strong>היכר (Recognition):</strong> <strong>ההבנה והזיהוי</strong> שכבר ראינו, שמענו או התנסינו בעבר בגירוי או מאורע מסוים המוצג כעת לפנינו. <em>דוגמאות:</em> שאלת רב-ברירה (<em>"מי מהבאים אבי הגישה הפסיכודינמית? פרויד / וונדט / ווטסון / סקינר"</em> — מצגת שקף 13), מסדר זיהוי או אלבום תמונות חשודים במשטרה, או זיהוי הצמד הנכון <code>עכבר — עץ</code>.</li>
+</ul></div></div>
+<h4 id="sec-23">מדוע הביצוע בהיכר טוב יותר (לרוב) מהביצוע בהיזכרות? (שאלה 16 במדריך!)</h4>
+<p>שני המבחנים (היזכרות והיכר) הם מבחנים של <strong>זיכרון גלוי</strong> ושניהם נשענים על חיפוש באמצעות רמזי שליפה, אך <strong>רמזי השליפה בהיכר מועילים, ישירים ופשוטים הרבה יותר</strong>:</p>
+<ul>
+<li><strong>בהיזכרות (<code>עכבר — ?</code>):</strong> השאלה שהמוח שואל היא <strong>"במה התנסיתי?"</strong> — הרמז לבדו צריך להוביל אותנו לאתר ולשחזר את הפריט מתוך אינסוף אפשרויות.</li>
+<li><strong>בהיכר (<code>עכבר — עץ</code>):</strong> הפריט עצמו כבר מוצג לנגד עינינו ועושה "חלק מהעבודה"! כל שעל המוח להכריע הוא שאלת כן/לא: <strong>"האם כבר התנסיתי בזה בעבר?"</strong></li>
+</ul>
+<p><strong>הניואנס החשוב מהספר (עמ' 333): מתי גם מבחן היכר (רב-ברירה) הופך לקשה?</strong> כשהמסיחים בשאלה אמריקאית הם מילים <em>חדשות</em> שלא הופיעו בלמידה (<code>תפוח—סירה</code> מול <code>תפוח—ספה</code> / <code>תפוח—סלט</code>), תחושת היכרות פשוטה מספיקה כדי לבחור נכון. אבל כשיוצרים מבחן היכר מתוחכם שבו <strong>המסיח הוא מילה אמיתית שראית בהקשר אחר</strong> (למשל <code>כובע—שעון</code> מול <code>כובע—עצם</code>, כש"שעון" אכן הופיעה ברשימה בצמד <code>אופניים—שעון</code>!), אי-אפשר לסמוך רק על תחושת "ראיתי את המילה הזו פעם" — חייבים לשלוף גם את <strong>ההקשר הספציפי</strong> שבו היא הופיעה! זהו בדיוק סוד הקושי של שאלות רב-ברירה מתקדמות במבחני 10136.</p>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון שאלות 17 ו-18 ממדריך הלמידה (עמ' 80, מצגת שקף 14): רמזי שליפה לזיכרון אפיזודי מול סמנטי</span></div><div class='callout-body'><ul>
+<li><strong>שאלה 17 (זיכרון אפיזודי משותף עם המשפחה):</strong> נניח שאת רוצה שאחותך תיזכר בטיול משפחתי גשום בצפון לפני שלוש שנים. <strong>איזה מידע תספקי ומה מאפיין את רמז השליפה?</strong> תספקי רמזים <strong>הקשריים, תחושתיים ונקודתיים</strong> של האירוע: <em>מתי</em> זה קרה (בחופשת פסח), <em>איפה</em> (ליד הנחל בגליל), <em>מי</em> היה שם (סבא והכלב), ופרטים חושיים/רגשיים ייחודיים (הבוץ על הנעליים, איך צחקנו כשהמטרייה נשברה). רמז שליפה לזיכרון אפיזודי מתמקד ב<strong>זמן, מקום ונסיבות ספציפיות</strong>.</li>
+<li><strong>שאלה 18 (זיכרון סמנטי משותף עם המשפחה):</strong> נניח שאת רוצה שבני המשפחה ייזכרו בעובדה כללית (למשל שמו של יסוד כימי, או מושג שלמדתם כמו "התניה קלאסית"). <strong>מה מאפיין את רמז השליפה?</strong> רמז <strong>מושגי, משמעותי וקטגוריאלי</strong> הקשור לתוכן העובדה (הגדרה, קטגוריה, אסוציאציה סמנטית — למשל "הניסוי של פבלוב עם הכלבים והפעמון"), שאינו תלוי בזמן ומקום. <em>בונוס מהספר (עמ' 334):</em> אם הם עדיין נתקעים, אפשר "לתרגם" את הזיכרון הסמנטי לאפיזודי ולתת רמז של האירוע שבו למדתם את העובדה ("דיברנו על זה בארוחת שישי שעברה")!</li>
+</ul></div></div>
+<hr class='divider'>
+<h3 id="sec-24">6.3.3 קידוד הכולל הקשר: ייחודיות הקידוד, אפקט המיקום הסדרתי ורמות העיבוד</h3>
+<p>מכירה את "הלם ההקשר" (ספר עמ' 334–335)? את פוגשת במסיבה של חבר אישה שפניה מוכרים לך מאוד, ואת בוהה בה במבוכה בלי להצליח לזהות אותה — עד שפתאום "נופל האסימון": זו הדוורית שלך (או השוטר שנתן לך דו"ח תנועה)! מדוע היה כל כך קשה לזהות אותה? כי פגשת אותה <strong>מחוץ להקשר</strong> שבו קודדת את דמותה! המסקנה העליונה של הספר (עמ' 331, 334): <strong>היכולת שלנו לזכור היא מרבית כשיש התאמה טובה בין נסיבות הקידוד לבין נסיבות השליפה</strong>.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>עקרון ייחודיות הקידוד | Encoding Specificity Principle</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 334, שאלה 19 במדריך):</strong> זיכרונות מתעוררים ונשלפים ביעילות המרבית כאשר <strong>הקשר השליפה תואם את הקשר הקידוד</strong> (סביבה פיזית, רמזים מילוליים סמוכים, ריח, מוזיקה, או מצב פנימי-רגשי). עיקרון זה מחבר ישירות בין <strong>קידוד</strong> ל<strong>שליפה</strong>: בזמן הקידוד אנו מקודדות לא רק את פריט המידע עצמו אלא גם את <em>ההקשר</em> שבו הוא הופיע, ולכן הקשר זהה ברגע השליפה משמש רמז שליפה עוצמתי; לעומת זאת, שינוי ההקשר פוגע קשות בשליפה.</p></div></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>חמישה מחקרים קלאסיים המוכיחים את עקרון ייחודיות הקידוד וזיכרון תלוי-הקשר (ספר עמ' 334–335)</span></div><div class='callout-body'><ol>
+<li><strong>טלווינג ותומסון (Tulving &amp; Thomson, 1973) — ההיפוך המדהים: היזכרות גוברת על היכר!</strong><ul><li><strong>שלב 1 (קידוד):</strong> המשתתפים למדו צמדי מילים כגון <strong><code>רכבת — שחור</code></strong> ונאמר להם לזכור רק את המילה השנייה (<code>שחור</code>).</li><li><strong>שלב 2:</strong> המשתתפים התבקשו להעלות 4 אסוציאציות חופשיות למילים כמו <strong><code>לבן</code></strong> (שביניהן הופיעה באופן טבעי המילה <code>שחור</code>).</li><li><strong>שלב 3 (מבחן היכר בהקשר שונה):</strong> המשתתפים התבקשו לסמן מתוך האסוציאציות שיצרו אילו מילים הופיעו בשלב 1 ← הם הצליחו לזהות נכון רק ב-<strong>54%</strong> מהמקרים!</li><li><strong>שלב 4 (מבחן היזכרות בהקשר תואם):</strong> הוצגה להם המילה הראשונה מהצמד המקורי (<code>רכבת — ?</code>) והם התבקשו להיזכר בשנייה ← הם הצליחו ב-<strong>61%</strong> מהמקרים!</li><li><strong>המסקנה העוצמתית:</strong> אף שבדרך-כלל היכר קל מהיזכרות, כאן <strong>ההיזכרות גברה על ההיכר</strong>! מדוע? כי "שחור" קודדה ב<strong>הקשר של "רכבת"</strong>, וכאשר ההקשר השתנה ל"לבן" (בהיכר) הנבדקים לא זיהו את הייצוג; כשחזר הקשר הקידוד המקורי ("רכבת"), השליפה זינקה!</li></ul></li>
+<li><strong>גודן ובאדלי (Godden &amp; Baddeley, 1975) — ניסוי הצוללנים (זיכרון תלוי-הקשר סביבתי):</strong><ul><li>צוללנים למדו רשימת מילים (שלא הייתה קשורה כלל לצלילה!) <strong>על החוף</strong> או <strong>מתחת למים</strong>, ולאחר מכן נבחנו על החוף או מתחת למים.</li><li><strong>ממצא:</strong> הביצוע היה טוב יותר בכ-<strong>50%</strong> כאשר הקשר הקידוד והקשר השליפה <strong>תאמו</strong> (חוף–חוף או מים–מים) לעומת מצב לא תואם (חוף–מים או מים–חוף)!</li></ul></li>
+<li><strong>באלץ' ולואיס (Balch &amp; Lewis, 1996) — קצב מוזיקת רקע:</strong> ביצועי זכירה השתפרו כאשר קצב מוזיקת הרקע בזמן השליפה היה זהה לקצב בזמן הקידוד.</li>
+<li><strong>שאב (Schab, 1990) — ניחוח שוקולד:</strong> ביצועי הזיכרון השתפרו משמעותית כאשר ריח שוקולד מילא את המעבדה גם בזמן הקידוד וגם בזמן השליפה.</li>
+<li><strong>רייצ'ל הרץ (Herz, 1997) — איזה ריח באמת עובד? תנאי המובחנות!</strong><ul><li>הרץ הציגה לנבדקים במעבדה שלושה ריחות שונים: <strong>(א) אוסמנתוס</strong> (ריח פרחים אסיאתי חדש ולא מוכר), <strong>(ב) מנתה</strong> (ריח מוכר אך חריג ולא מתאים למעבדה), ו<strong>(ג) ריח אורנים רענן</strong> (ריח מוכר ושגרתי המתאים למעבדה).</li><li><strong>ממצא (כעבור 48 שעות):</strong> יתרון לזיכרון תלוי-הקשר הופיע <strong>רק בריח אוסמנתוס ובריח מנתה</strong> — ולא בריח אורנים!</li><li><strong>מסקנה:</strong> הקשר סביבתי מסייע בקידוד ובשליפה רק אם הוא <strong>מובחן ומושך תשומת-לב</strong> באותה סביבה! (למשל, בחנות ממתקים גם ריח מנתה יאבד את מובחנותו ולא יפעל כרמז הקשרי ייחודי).</li></ul></li>
+</ol></div></div>
+<p><strong>מה לגבי הקשר פנימי — זיכרון תלוי-מצב (State-Dependent Memory)?</strong> אותו עקרון בדיוק של <strong>ייחודיות הקידוד</strong> פועל לא רק על הסביבה הפיזית החיצונית (<em>זיכרון תלוי-הקשר / Context-Dependent Memory</em>, כמו חוף מול מים), אלא גם על <strong>המצב הפנימי הפיזיולוגי או הרגשי</strong> של הלומדת (<em>זיכרון תלוי-מצב / State-Dependent Memory</em>): אם קידדנו מידע במצב רגשי או פיזיולוגי מסוים (למשל מצב רוח שמח/עצוב, ערנות או רמת קפאין), קל יותר לשלוף אותו כשחוזרים לאותו מצב פנימי, מפני שהמצב הפנימי עצמו מקודד כחלק מההקשר ומשמש רמז שליפה!</p>
+<hr class='divider'>
+<h4 id="sec-25">אפקט המיקום הסדרתי (Serial Position Effect) והסברו באמצעות מובחנות ההקשר</h4>
+<p>כשאת לומדת רשימת מילים אקראיות (למשל רשימת קניות של 15 פריטים, או רשימת מושגים ארוכה), אילו פריטים תזכרי הכי טוב ואילו תשכחי?</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>עקומת ואפקט המיקום הסדרתי | Serial Position Effect &amp; Curve</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 336–338, תרשים 7.6, שאלות 21–23 במדריך):</strong> דפוס אוניברסלי בצורת האות <strong>U</strong> שלפיו בעת למידת רשימת פריטים, אנו זוכרות בצורה טובה במיוחד את:</p>
+<ol>
+<li><strong>הפריטים הראשונים ברשימה — אפקט הראשונות (Primacy Effect)</strong>;</li>
+<li><strong>הפריטים האחרונים ברשימה — אפקט האחרונות (Recency Effect)</strong>;</li>
+</ol>
+<p>ואילו זכירת <strong>הפריטים שבאמצע הרשימה</strong> חלשה ונמוכה משמעותית.</p>
+<p>האפקט כללי ומופיע באורכי רשימה שונים (6, 10 ו-15 מילים — <strong>Jahnke, 1965</strong>) הן במטלת <strong>היזכרות לפי סדר (Serial Recall)</strong> והן במטלת <strong>היזכרות חופשית (Free Recall)</strong>! <em>דוגמה מרתקת מהחיים (קוריאט ופישהוף — Koriat &amp; Fischhoff, 1974):</em> כששואלים אנשים <em>"איזה יום היום?"</em>, תשובתם בתחילת השבוע או בסופו <strong>מהירה כמעט בשנייה שלמה</strong> לעומת אמצע השבוע!</p></div></div>
+<p><strong>איך מסביר ספר הקורס את אפקט הראשונות והאחרונות? — מובחנות ההקשר (Contextual Distinctiveness)!</strong> שימי לב היטב! שאלה 22 במדריך הלמידה ומצגת המפגש (שקף 16) מבקשים במפורש להסביר את אפקט המיקום הסדרתי באמצעות <strong>מובחנות ההקשר (Contextual Distinctiveness — Neath et al., 2006)</strong> ולהראות כיצד הסבר זה <strong>מחבר בין קידוד לשליפה</strong>:</p>
+<ul>
+<li><strong>מטפורת פסי הרכבת (תרשים 7.7 בספר עמ' 337):</strong> דמייני שאת עומדת על מסילת רכבת ומביטה אל האופק. אף שהמרחק האמיתי בין פסי הרוחב שווה, הפסים הקרובים אלייך נראים נפרדים, גדולים ומובחנים מאוד — ואילו הפסים הרחוקים נראים צפופים, מטושטשים ומתלכדים זה עם זה.</li>
+<li><strong>הסבר אפקט האחרונות (Recency):</strong> הפריטים האחרונים ברשימה (או הסרט האחרון שראית מתוך עשרת הסרטים האחרונים) "קרובים" ביותר להקשר הנוכחי שלך ברגע השליפה, ולכן הם <strong>מובחנים באופן אוטומטי</strong> מן השאר וקל לשלוף אותם.</li>
+<li><strong>הסבר אפקט הראשונות (Primacy):</strong> בכל פעם שאנו מתחילות פעילות חדשה (כמו רשימה חדשה), אנו פותחות <strong>הקשר חדש ונקי</strong> (ללא פריטים קודמים שמתחרים בו) — ולכן גם הפריטים הראשונים <strong>מובחנים מאוד בהקשרם</strong>. הספר מתאר ראשונות ואחרונות כ<strong>שתי נקודות מבט על אותם פסי רכבת — אחת מכל קצה!</strong></li>
+<li><strong>למה האמצע נשכח?</strong> הפריטים באמצע מוקפים משני צדדיהם בפריטים דומים באותו הקשר, ולכן הם <strong>מאבדים מובחנות ומיטשטשים זה בזה</strong> (בדיוק כמו פסי הרכבת הרחוקים).</li>
+<li><strong>החיבור בין קידוד לשליפה (שאלה 22 במדריך):</strong> מובחנות ההקשר שנוצרת <strong>בזמן הקידוד</strong> (האם הפריט נבדל משאר הפריטים או נבלע בתוכם) היא שקובעת <strong>בזמן השליפה</strong> עד כמה רמזי ההקשר יאפשרו להפריד את הפריט מן הפריטים המתחרים ולשלוף אותו!</li>
+</ul>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי חובה: ניית' וקראודר (Neath &amp; Crowder, 1990) — פסי רכבת בזמן! (ספר עמ' 337–338)</span></div><div class='callout-body'><p><strong>הרעיון הגאוני:</strong> כדי שפסי רכבת רחוקים ייראו מרווחים באותה מידה כמו הפסים הקרובים, יש להגדיל בפועל את המרחק ביניהם (חלק ב' בתרשים 7.7). החוקרים יישמו עיקרון זה על <strong>זמן</strong> בזיכרון:</p>
+<ul>
+<li>המשתתפים למדו רשימות אותיות, ובין האותיות קראו בקול רם ספרות אקראיות כדי לייצר <strong>תחושת מרווח זמן (המשתנה הבלתי תלוי)</strong>:<ul><li><strong>מצב ריווח רגיל:</strong> כל צמד אותיות הופרד ב-2 ספרות קבועות.</li><li><strong>מצב ריווח יחסי:</strong> הצמד הראשון הופרד ב-<strong>4 ספרות</strong> (הפרדה פסיכולוגית גדולה יותר לפריטים הרחוקים יותר מרגע השליפה!), והצמד האחרון ב-<strong>0 ספרות</strong>.</li></ul></li>
+<li><strong>הממצא:</strong> הגדלת ההפרדה הפסיכולוגית בין הפריטים המוקדמים הפכה אותם ל<strong>מובחנים יותר</strong> ושיפרה משמעותית את זכירתם!</li>
+<li><strong>יישום ללמידה (שאלה 23 במדריך, מצגת שקף 16, ספר עמ' 350):</strong> כדי לנצח את "צניחת האמצע" — <strong>חלקי את חומר הלימוד ליחידות קצרות ומובחנות</strong> (כך יהיו לך הרבה "התחלות" ו"סופים" ומעט "אמצע"!), הקשיבי בריכוז מיוחד באמצע הרצאות, ושני את סדר החזרה על הפרקים לפני הבחינה!</li>
+</ul></div></div>
+<hr class='divider'>
+<h4 id="sec-26">מודל רמות העיבוד (Levels-of-Processing Theory — ספר עמ' 338)</h4>
+<p>בעמוד 338 בספר (בפתח סעיף "תהליכי קידוד ושליפה") מציג הספר תיאוריה רבת-השפעה שמתחברת באופן ישיר גם לקידוד משמעותי וגם לשינון המעמיק שנלמד בסעיף 6.3.6: <strong>מודל רמות העיבוד</strong> של <strong>פרגוס קרייק ורוברט לוקהארט (Craik &amp; Lockhart, 1972; Lockhart &amp; Craik, 1990)</strong>.</p>
+<div class='callout callout-deep-dive' data-callout='deep-dive' style='--c-bg:#f0f9ff;--c-border:#0284c7;--c-title:#075985;'><div class='callout-header'><span class='callout-icon'>🔗</span><span class='callout-badge'>העמקה וחיבור לקורס</span><span class='callout-title'>מודל רמות העיבוד (Craik &amp; Lockhart, 1972; ספר עמ' 338) — וגבולות החומר!</span></div><div class='callout-body'><p><strong>העיקרון המרכזי:</strong> סוג העיבוד והקשב שאנו מפנות למידע בזמן הקידוד קובע את עמידותו בזיכרון. <strong>ככל שרמת העיבוד עמוקה יותר</strong> — כלומר כוללת יותר ניתוח, פרשנות, השוואה, משמעות והעמקה — <strong>גדול יותר הסיכוי שהמידע יישמר היטב בזיכרון!</strong></p>
+<p><strong>הדגמה מהספר על המילה "אפרסק" (ומבחן תרגול שאלה 9 על "מיסיסיפי", עמ' 370):</strong></p>
+<div class='table-wrap'><table><thead><tr><th>רמת עיבוד</th><th>סוג השיפוט בזמן הקידוד</th><th>דוגמה על "אפרסק" (עמ' 338)</th><th>דוגמה על "מיסיסיפי" (עמ' 370)</th><th>איכות הזכירה הצפויה</th></tr></thead><tbody><tr><td><strong>1. רמה שטחית (צורנית / פיזית)</strong></td><td>התייחסות למראה החיצוני של האותיות.</td><td><em>"האם המילה כתובה באותיות עבות?"</em></td><td><em>"כמה פעמים מופיעה האות י'?"</em> / <em>"מה האות הראשונה?"</em></td><td><strong>נמוכה ביותר</strong></td></tr><tr><td><strong>2. רמה בינונית (פונולוגית / צלילית)</strong></td><td>התייחסות לצליל, הברות וחריזה.</td><td><em>"האם היא מתחרזת עם מפסק?"</em></td><td><em>"כמה הברות יש במילה?"</em></td><td><strong>בינונית</strong></td></tr><tr><td><strong>3. רמה עמוקה (סמנטית / משמעותית)</strong></td><td>התייחסות למשמעות, קטגוריה והקשר לידע קודם.</td><td><em>"האם המילה מייצגת סוג של פרי?"</em></td><td><em>"האם זהו שם של נהר?"</em></td><td><strong>גבוהה ביותר!</strong></td></tr></tbody></table></div>
+<p><strong>הביקורת על המודל (ספר עמ' 338):</strong> החוקרים לא תמיד מצליחים להגדיר באופן אובייקטיבי ובלתי-תלוי <em>מדוע</em> תהליך אחד נחשב "שטחי" ואחר "עמוק" (מעגליות: אומרים שהוא עמוק כי זוכרים אותו טוב, וזוכרים אותו טוב כי הוא עמוק). <strong>הערת גבולות חומר חשובה:</strong> עמ' 338 מופיע בטווח הקריאה של הספר, ורעיון ה<strong>קידוד העמוק</strong> חוזר גם בסעיף 6.3.6 ובשאלה 9 בתרגול הספר; עם זאת, המשך הסעיף ב<strong>עמ' 339–340</strong> (מודל התאמת העיבוד / Transfer-Appropriate Processing) <strong>ירד ואינו נכלל בהפניות מדריך הלמידה</strong>.</p></div></div>
+<hr class='divider'>
+<h3 id="sec-27">6.3.4 מטלות זיכרון גלוי ומטלות זיכרון חבוי, והטרמה (מדריך עמ' 81–83, מצגת שקפים 17–19)</h3>
+<p>הפעילי רגע חושים חדים — זהו אחד הסעיפים האהובים ביותר על כותבי הבחינות ב-10136, מפני שצוות הקורס כתב בו <strong>הבהרה מתודולוגית מיוחדת במדריך הלמידה</strong> (עמ' 81):</p>
+<ul>
+<li>במקומות רבים מדברים באופן כללי על <strong>"זיכרון גלוי"</strong> (פועל במודע) מול <strong>"זיכרון חבוי"</strong> (פועל בלא מודעות).</li>
+<li>אולם מאחר שמושג ה<strong>"מודעות"</strong> עצמו מעורפל וקשה להבחין תמיד בין זיכרון גלוי לחבוי, <strong>בקורס זה איננו מתמקדות בהבחנה עמומה בין "סוגי זיכרון" גלוי וחבוי, אלא בהבחנה המדויקת בין מטלות זיכרון</strong>: מטלות <strong>קידוד</strong> גלויות מול חבויות, ומטלות <strong>שליפה</strong> גלויות מול חבויות!</li>
+</ul>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>מטלות זיכרון גלוי מול מטלות זיכרון חבוי (מדריך עמ' 81, מצגת שקף 17)</span></div><div class='callout-body'><ul>
+<li><strong>מטלות זיכרון גלוי (Explicit Memory Tasks):</strong> מטלות הדורשות <strong>מאמץ מודע ומפורש</strong> של שימוש בזיכרון (להכניס לזיכרון או להוציא ממנו).</li>
+<li><strong>מטלות זיכרון חבוי (Implicit Memory Tasks):</strong> מטלות ש<strong>אינן כרוכות במאמץ מודע</strong> של שימוש בזיכרון — המשתתפים אינם מתבקשים לזכור או להיזכר, והזיכרון נחשף באופן <strong>עקיף (Indirect)</strong>.</li>
+</ul></div></div>
+<h4 id="sec-28">א. מטלות קידוד: למידה מכוונת מול למידה מקרית (סעיף 6.3.4.1)</h4>
+<div class='table-wrap'><table><thead><tr><th>סוג מטלת הקידוד</th><th>הגדרה מדויקת</th><th>דוגמה ממדריך הלמידה (עמ' 81)</th><th>יתרון מחקרי</th></tr></thead><tbody><tr><td><strong>למידה מכוונת (Intentional Learning)</strong> <em>(קידוד גלוי)</em></td><td>הלומד <strong>מודע</strong> למטרה הנדרשת ממנו (לזכור) ומפעיל מאמץ מודע כדי לקודד את המידע.</td><td>מבקשים מנבדקים ללמוד ולזכור רשימת מילים או תמונות לקראת מבחן.</td><td>בודקת אסטרטגיות קידוד מודעות ומאמץ מכוון.</td></tr><tr><td><strong>למידה מקרית (Incidental Learning)</strong> <em>(קידוד חבוי)</em></td><td>תהליך קידוד זיכרון המתרחש <strong>בלא מאמץ מודע ובלי כוונה לזכור</strong>, תוך כדי ביצוע מטלה כביכול לא קשורה (<strong>מטלת הסחה</strong>).</td><td>מבקשים מנבדקים לסמן מתוך רשימת מילים אילו מילים הן שמות עצם, או לדרג את מידת הנעימות של כל מילה/תמונה — בלי לומר להם שייבחנו עליהן!</td><td><strong>מדמה טוב יותר את החיים האמיתיים</strong>, שבהם רוב המידע נכנס לזיכרוננו בלי כוונת קידוד מיוחדת!</td></tr></tbody></table></div>
+<h4 id="sec-29">ב. מטלות שליפה: גלויות מול 4 מטלות שליפה חבויות (סעיף 6.3.4.2, מצגת שקף 18)</h4>
+<p>איך בודקים מה נכנס לזיכרון של נבדקים (בין אם למדו בלמידה מכוונת ובין אם בלמידה מקרית)?</p>
+<ul>
+<li><strong>מטלות שליפה גלויות (ישירות):</strong> שואלים ישירות מה הם זוכרים — למשל <strong>היזכרות</strong> (לכתוב על דף ריק את המילים מהרשימה) או <strong>היכר</strong> (לסמן אילו מילים הופיעו ברשימה). כאן יש חיבור ישיר ל<strong>שאלה 24 במדריך</strong>: <em>היזכרות והיכר הן שתיהן מטלות של זיכרון גלוי</em>, כי בשתיהן המשתתף מפעיל מאמץ מודע ומפורש לשלוף את שלמד (לעומת המטלות החבויות העקיפות)!</li>
+<li><strong>ארבע מטלות שליפה חבויות (מבחנים עקיפים למילים — על דוגמת המילה "סופגנייה"):</strong></li>
+</ul>
+<div class='table-wrap'><table><thead><tr><th>שם מטלת השליפה החבויה</th><th>מה מציגים למשתתף ומה מבקשים ממנו?</th><th>דוגמה למילה "סופגנייה" (מדריך עמ' 82)</th><th>כיצד מסיקים שהמילה בזיכרון?</th></tr></thead><tbody><tr><td><strong>1. השלמה למילה (Word Fragment Completion)</strong></td><td>מציגים חלק מאותיות המילה עם רווחים חסרים ומבקשים להשלים במילה המתאימה הראשונה העולה על הדעת.</td><td><code>ס ו _ _ נ _ _ _</code> <em>(ניתן להשלים גם ל"סובלנות" או "סולנים"!)</em></td><td>הנבדקים משלימים ל"סופגנייה" בשיעור <strong>גבוה מהשכיחות הצפויה</strong> ללא חשיפה מוקדמת!</td></tr><tr><td><strong>2. השלמת גזע המילה (Word Stem Completion)</strong></td><td>מציגים את תחילת המילה (הגזע) ומבקשים להשלים במילה הראשונה העולה על הדעת.</td><td><code>ס ו פ _ _ _ _ _</code> <em>(ניתן להשלים גם ל"סופרות" או "סופרים"!)</em></td><td>שיעור ההשלמות ל"סופגנייה" גבוה משמעותית מקבוצת ביקורת שלא נחשפה אליה.</td></tr><tr><td><strong>3. זיהוי מילה (Word Identification)</strong></td><td>מבזיקים מילים על צג המחשב במהירות רבה כך שאי-אפשר לראותן בבירור, ומבקשים לנחש מהי המילה.</td><td>הבזק מהיר מאוד של המילה <code>סופגנייה</code></td><td>מזהים את המילה שנחשפו אליה קודם <strong>נכון יותר ומהר יותר</strong> ממילים חדשות.</td></tr><tr><td><strong>4. אנגרמות (Anagrams)</strong></td><td>מציגים מילה שאותיותיה עורבבו (שׂיכול אותיות) ומבקשים לומר את המילה הראשונה המורכבת מאותיות אלה.</td><td><code>ניהויסגפ</code> ← <code>סופגנייה</code></td><td>פותרים את האנגרמה מהר יותר ומדווחים על המילה שנחשפו אליה קודם.</td></tr></tbody></table></div>
+<p><strong>תשובה לשאלה 25 במדריך (עמ' 82): במה עדיף השימוש בדרכי מבחן עקיפות (חבויות) על פני דיווח מפורש (גלוי)?</strong></p>
+<ol>
+<li>הן מאפשרות לחוקרים ללמוד על ידע האצור בזיכרון <strong>גם כשהאדם אינו מודע לכך שהוא זוכר</strong> ואינו מסוגל לשלוף אותו במבחן גלוי (כפי שנראה גם אצל חולי אמנזיה בסעיף 6.4!).</li>
+<li>הן עוקפות <strong>הטיות של דיווח עצמי</strong> (כגון רצון לרצות את החוקר או חשש לטעות בניחוש מפורש), ומגלות בעקיפין את ארגון הידע הפנימי בזיכרון.</li>
+</ol>
+<h4 id="sec-30">ג. הטרמה (Priming — סעיף 6.3.4.3, מדריך עמ' 82–83, מצגת שקף 19)</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>הטרמה | Priming</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (מדריך עמ' 82–83, מצגת שקף 19):</strong> דוגמה בולטת לבדיקת תהליכי זיכרון חבוי בצורה עקיפה — <strong>היתרון שבחשיפה קודמת לגירוי (מילה או מצב)</strong> על עיבוד וזיהוי גירויים עוקבים. <strong>שני סוגי הטרמה במדריך (על דוגמת המילה המטרימה "רופא"):</strong></p>
+<ol>
+<li><strong>הטרמת חזרה (Repetition Priming):</strong> נבדקים שנחשפו קודם למילה <strong>"רופא"</strong> מזהים בקלות ובמהירות רבה יותר את אותה המילה (<strong>"רופא"</strong>) כאשר היא מופיעה בפעם השנייה (למשל במטלת זיהוי מילה בהבזק).</li>
+<li><strong>הטרמה סמנטית ואסוציאטיבית (Semantic &amp; Associative Priming):</strong> נבדקים שנחשפו למילה <strong>"רופא"</strong> מזהים מהר ובקלות רבה יותר מילים <strong>הקשורות אליה במשמעות ובאסוציאציה</strong> (כגון <strong>"אחות"</strong> או <strong>"אמבולנס"</strong>) לעומת מילים לא קשורות (כגון <strong>"כיסא"</strong>)!</li>
+</ol></div></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>שלוש נקודות קריטיות על הטרמה ממדריך הלמידה (עמ' 83) שאוהבים לשאול במבחן!</span></div><div class='callout-body'><ol>
+<li><strong>מה הטרמה מלמדת על מבנה הזיכרון?</strong> ההטרמה הסמנטית והאסוציאטיבית ("רופא" ← "אחות") מאפשרת לנו ללמוד <strong>בעקיפין</strong> (בלי דיווח מפורש של הנבדקים) כי המידע בזיכרון לטווח ארוך מאורגן ב<strong>מבנים ורשתות המייצגים קשרים סמנטיים ואסוציאטיביים</strong>.</li>
+<li><strong>כמה זמן נמשכת השפעת ההטרמה?</strong> הפריט המטרים אינו מול עינינו עוד, ובכל זאת השפעתו יכולה להימשך <strong>משניות אחדות ועד ימים ולעיתים אף שנים</strong>!</li>
+<li><strong>הטרמה כתופעה עצמאית:</strong> מדריך הלמידה (עמ' 83) מדגיש במפורש כי <strong>לא קל לאפיין את ההטרמה</strong> בעזרת החלוקה הקלאסית ל"קידוד, אחסון ושליפה" — ולכן <strong>אנו רואות בה תופעת זיכרון עצמאית</strong>!</li>
+</ol>
+<p><em>(דוגמה ממבחן התרגול בספר עמ' 370, שאלה 1: תמיר חולף בבוקר על פני מוכר תפוזים, ומאוחר יותר כשאמו שואלת איזה חטיף הוא רוצה הוא עונה "תפוז — סתם, זה מה שעלה לי בראש" ← זהו שימוש ב<strong>זיכרון חבוי / הטרמה</strong>!)</em></p></div></div>
+<hr class='divider'>
+<h3 id="sec-31">6.3.5 שִכחה (Forgetting): עקומת אבינגהאוס והפרעות בזיכרון</h3>
+<p>למה קורה שאנחנו פוגשות מישהי שהכרנו לפני שבוע וזוכרות ש<em>ידענו</em> את שמה, אך מול פניה משתררת שתיקה מביכה? לפני שצוללות להסברים, נעצור ב<strong>שאלה למחשבה 2</strong> ממדריך הלמידה — אחת השאלות הקונספטואליות הכי חשובות בפרק!</p>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון וניתוח שאלה למחשבה 2 (מדריך עמ' 83 ו-86): האם שכחה היא בעיית קידוד, אחסון או שליפה?</span></div><div class='callout-body'><p><strong>השאלה:</strong> למדנו שהזיכרון מורכב משלושה תהליכים מנטליים: קידוד, אחסון ושליפה. האם <strong>שכחה</strong> היא שאלה של קידוד? של אחסון? של שליפה?</p>
+<p><strong>התשובה המדויקת (חובה לשלוט בנימוק!):</strong></p>
+<ol>
+<li><strong>שכחה אינה שאלה של קידוד!</strong> מדוע? משום ששכחה מייצגת מצב שבו איננו מצליחות להגיע לידע <strong>שהיה נגיש בעבר</strong>. מכיוון שהידע כבר היה נגיש לנו בעבר, ברור שהוא <strong>כבר קודד בעבר</strong> באופן שאִפשר את שליפתו (ואם מידע מעולם לא קודד מלכתחילה — למשל כי לא הקשבנו כלל — הוא כלל לא נכנס לזיכרון ולכן אינו יכול "להישכח"!).</li>
+<li><strong>שכחה יכולה להיות שאלה של אחסון:</strong> ייתכן שהמידע שאוחסן בעבר פשוט <strong>דעך או "נמחק"</strong> מזיכרוננו עם הזמן ואינו קיים עוד.</li>
+<li><strong>שכחה יכולה להיות שאלה של שליפה:</strong> ייתכן שהמידע <strong>ממשיך להיות מאוחסן</strong> בזיכרוננו, אך הוא <strong>אינו נגיש</strong> ברגע הנתון (בגלל חוסר התאמה בהקשר, היעדר רמזי שליפה מתאימים או הפרעה של זיכרונות מתחרים) — ולכן בפועל הוא אינו זמין לנו ונחווה כשכחה!</li>
+</ol></div></div>
+<h4 id="sec-32">הרמן אבינגהאוס מכמת שכחה (1885 — ספר עמ' 341–343, שאלות 26–28 במדריך, מצגת שקף 20)</h4>
+<p>המחקר המדעי המסודר הראשון על זיכרון ושכחה פורסם בשנת <strong>1885</strong> בידי הפסיכולוג הגרמני <strong>הרמן אבינגהאוס (Hermann Ebbinghaus)</strong> — אותו אבינגהאוס שפגשנו בפרק 1 עם האמירה <em>"לפסיכולוגיה עבר ממושך אבל היסטוריה קצרה"</em>. באופן מדהים, אבינגהאוס ערך את כל ניסוייו <strong>על עצמו בלבד</strong> (היה גם החוקר וגם הנחקר היחיד!), ובכל זאת המסקנות שהגיע אליהן תקפות עד היום!</p>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ניסוי חובה: עקומת השכחה של הרמן אבינגהאוס (Ebbinghaus, 1885; ספר עמ' 342–343, תרשים 7.9)</span></div><div class='callout-body'><p><strong>המתודולוגיה המבריקה של אבינגהאוס (תשובות לשאלות 26–28 במדריך):</strong></p>
+<ol>
+<li><strong>מדוע השתמש בהברות תפל (Nonsense Syllables — שאלה 26)?</strong><br>אבינגהאוס יצר יחידות חסרות משמעות בנות 3 אותיות — שני עיצורים וביניהם תנועה (דוגמת <strong>"שוס"</strong> או <strong>"ליק"</strong>) — במקום מילים בעלות משמעות (כמו "שור"). <strong>הסיבה:</strong> כדי להגיע למדידה <strong>"טהורה"</strong> של הזיכרון, שאינה מושפעת ("נגועה") מלמידה קודמת או מאסוציאציות קיימות שהאדם מביא עמו למטלה!</li>
+<li><strong>תהליך הלמידה:</strong> אבינגהאוס שינן רשימות של הברות תפל באמצעות <strong>למידה בעזרת שינון (Rote Learning)</strong> — חזרה מכנית שוב ושוב — עד שהגיע ל<strong>ביצוע הקריטריון (Criterion Performance)</strong>: חזרה מושלמת על כל הפריטים בסדר הנכון ללא שגיאה. לאחר מכן הסיט את תשומת לבו בלמידת רשימות רבות נוספות.</li>
+<li><strong>איזה מדד שימש לכימות השכחה (שאלה 27)? — מדד החיסכון (Savings Score)!</strong><br>לאחר פרקי זמן שונים (שעות ועד 30 יום), אבינגהאוס בדק <strong>כמה צעדים (חזרות) נדרשו לו ללמוד מחדש (Relearn)</strong> את הרשימה המקורית עד לביצוע הקריטריון, והשווה למספר הצעדים בלמידה הראשונה:<br><code>ציון החיסכון (%) = (צעדים בלמידה הראשונה − צעדים בלמידה מחדש) ÷ צעדים בלמידה הראשונה × 100</code><ul><li><em>דוגמה מהספר (עמ' 342):</em> אם נדרשו <strong>12 צעדים</strong> בלמידה הראשונה ו-<strong>9 צעדים</strong> בלמידה מחדש כעבור ימים אחדים ← נחסכו 3 צעדים ← <code>3 ÷ 12 = 0.25</code>, כלומר <strong>25% חיסכון</strong>! <em>(זכרי את החיבור לפרק למידה: "חיסכון" מופיע גם בלמידה מחדש של תגובה מותנית!)</em></li></ul></li>
+<li><strong>הממצא — עקומת השכחה (תרשים 7.9, עמ' 343) והגורם המסביר שכחה (שאלה 28):</strong><ul><li><strong>צורת העקומה:</strong> <strong>צניחה מהירה ותלולה מאוד מיד לאחר הלמידה</strong> (השכחה הגדולה ביותר מתרחשת כבר בין <strong>יום 1 ליום 2</strong> — ראי שאלה 10 במבחן התרגול בספר עמ' 370!), ולאחר מכן קצב אובדן הזיכרון מואט מאוד ומגיע ל<strong>ישורת (פלטו)</strong> לאורך 30 יום.</li><li><strong>הגורם המסביר שכחה בעקומה (שאלה 28):</strong> <strong>חלוף הזמן</strong> (דעיכה עם הזמן בהיעדר חזרה וביסוס).</li><li><strong>הערה חשובה על הפרעה אצל אבינגהאוס (ספר עמ' 344):</strong> אבינגהאוס היה גם הראשון שתיעד ניסויית <strong>הפרעות</strong> — לאחר שלמד עשרות רשימות של הברות תפל, שכח כ-<strong>65%</strong> מההברות החדשות שלמד! כעבור 50 שנה שיחזר <strong>בנטון אנדרווד (Underwood, 1948, 1949)</strong> את התופעה בקרב סטודנטים באוניברסיטת נורת'ווסטרן והראה שפריטים מרשימות מוקדמות הפריעו להיזכרות ברשימות המאוחרות יותר!</li></ul></li>
+</ol>
+<p><strong>טיפ ללמידה מהמצגת (שקף 20) ומהספר (עמ' 341–342):</strong> למידה טובה ומשמעותית דורשת <strong>ביסוס של החומר באמצעות למידה חוזרת ומפוזרת</strong> לאורך הסמסטר — <strong>לא לדחוס</strong> כמות גדולה של חומר ימים ספורים לפני הבחינה, כי עובדות דחוסות נעלמות במהירות מסחררת לפי עקומת אבינגהאוס!</p></div></div>
+<hr class='divider'>
+<h4 id="sec-33">הפרעות בזיכרון: הפרעה למאוחר מול הפרעה למוקדם (ספר עמ' 343–344, תרשים 7.10, שאלות 29–31 במדריך, שקף 21)</h4>
+<p>חלוף הזמן אינו ההסבר היחיד לשכחה. אנחנו לא לומדות כל פרט בבידוד — לפניו למדנו המון פרטים דומים, ואחריו נלמד עוד המון פרטים דומים. <strong>הפרעה (Interference)</strong> מתרחשת כאשר זיכרונות שונים מתחרים ביניהם על אותם רמזי שליפה (למשל בספר עמ' 343: ללמוד תחילה <code>תפוח—סירה</code>, <code>כובע—עצם</code>, ואחר-כך <code>תפוח—חלוק</code>, <code>כובע—מעגל</code> — אותו רמז ראשון מוביל לשתי תשובות מתחרות!).</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>שני סוגי ההפרעה בזיכרון | Proactive vs. Retroactive Interference</span></div><div class='callout-body'><ol>
+<li><strong>הפרעה למאוחר / פרואקטיבית (Proactive Interference):</strong> מצב שבו <strong>מידע שנלמד קודם (ישן)</strong> מפריע לרכישת / קידוד / זכירת <strong>מידע שנלמד עכשיו (חדש / מאוחר)</strong>.<ul><li><em>זרימת ההפרעה:</em> <strong>ישן (מוקדם) ──מפריע──► חדש (מאוחר)</strong>.</li><li><em>דוגמאות (ספר עמ' 344, מצגת שקף 21):</em> החלפת סיסמה במחשב אך את ממשיכה להקיש בטעות את הסיסמה הישנה; עברת דירה ואת לא מצליחה לזכור את מספר הטלפון החדש כי המספר הישן עולה לך כל הזמן בראש!</li></ul></li>
+<li><strong>הפרעה למוקדם / רטרואקטיבית (Retroactive Interference):</strong> מצב שבו <strong>מידע שנלמד עכשיו (חדש)</strong> מפריע לשליפת / זכירת <strong>מידע שנלמד קודם (ישן / מוקדם)</strong>.<ul><li><em>זרימת ההפרעה:</em> <strong>חדש (מאוחר) ──מפריע──► ישן (מוקדם)</strong>.</li><li><em>דוגמאות (ספר עמ' 344, מצגת שקף 21):</em> אחרי שהתרגלת למספר הטלפון בדירתך החדשה, את כבר לא מצליחה להיזכר במספר הטלפון הישן שבו השתמשת שנים רבות! או שלמידת מושגי פרק 7 מקשה עלייך לשלוף מושגים שלמדת אתמול בפרק 6!</li></ul></li>
+</ol></div></div>
+<div class='table-wrap'><table><thead><tr><th>ממד השוואה</th><th>הפרעה למאוחר (Proactive Interference)</th><th>הפרעה למוקדם (Retroactive Interference)</th></tr></thead><tbody><tr><td><strong>מה מפריע למה?</strong></td><td><strong>ישן</strong> מפריע ל<strong>חדש</strong> (למאוחר).</td><td><strong>חדש</strong> מפריע ל<strong>ישן</strong> (למוקדם).</td></tr><tr><td><strong>מה אנו שוכחות / מתקשות לזכור?</strong></td><td>את המידע <strong>החדש</strong> (המאוחר).</td><td>את המידע <strong>הישן</strong> (המוקדם).</td></tr><tr><td><strong>באיזה תהליך זיכרון הקושי? (שאלה 31 במדריך! — קריטי!)</strong></td><td>קושי בתהליך <strong>הקידוד</strong> של המידע החדש! <em>(מה שלמדנו בעבר מקשה עלינו לקודד מידע חדש — תרשים 7.10)</em></td><td>קושי בתהליך <strong>השליפה</strong> של המידע הישן! <em>(מה שאנו לומדים עכשיו מקשה עלינו לשלוף מידע ישן — תרשים 7.10)</em></td></tr><tr><td><strong>דוגמה קלאסית (שקף 21)</strong></td><td>שיניתי סיסמה במחשב, אבל אני ממשיכה להקיש את הסיסמה הישנה.</td><td>אני זוכרת את מספר הטלפון בדירתי כיום, אך לא מצליחה לזכור את המספר הקודם.</td></tr></tbody></table></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>המוקש הקבוע של פרק 06: כלל אצבע שלא מתבלבל לעולם בין "למאוחר" ל"למוקדם" + הקשר לשאלה 31!</span></div><div class='callout-body'><ol>
+<li><strong>טריק הזיכרון למונחים בעברית:</strong> האות <strong>לְ-</strong> בשם ההפרעה אומרת <strong>לְמִי נגרמת ההפרעה (מי הנפגע!)</strong>:<ul><li>הפרעה <strong>למאוחר</strong> = ה<strong>מאוחר (החדש)</strong> הוא זה שנפגע (הישן מפריע לו)! באנגלית: <strong>Pro</strong>active = מפריע <strong>קדימה</strong> (מהעבר אל ההווה).</li><li>הפרעה <strong>למוקדם</strong> = ה<strong>מוקדם (הישן)</strong> הוא זה שנפגע (החדש מפריע לו)! באנגלית: <strong>Retro</strong>active = מפריע <strong>אחורה</strong> (מההווה אל העבר).</li></ul></li>
+<li><strong>שימי לב לשאלה 31 במדריך (עמ' 83) ולכיתוב של תרשים 7.10 (עמ' 344):</strong> שאלת מבחן קלאסית שואלת איזו הפרעה קשורה ל<strong>קידוד</strong> ואיזו ל<strong>שליפה</strong>:<ul><li><strong>הפרעה למאוחר ← קושי בקידוד</strong> (מידע ישן מפריע לקודד מידע חדש).</li><li><strong>הפרעה למוקדם ← קושי בשליפה</strong> (מידע חדש מפריע לשלוף מידע ישן שכבר קודד בעבר!).</li></ul></li>
+</ol></div></div>
+<hr class='divider'>
+<h3 id="sec-34">6.3.6 שיפור הזיכרון למידע לא מובנה (למידה עצמית — חובה לבחינה!) ומיומנויות הכנה למבחנים (עמ' 350)</h3>
+<p><strong>תזכורת אדומה:</strong> סעיף 6.3.6 (ספר עמ' 344–346, מדריך עמ' 84, 86) מסומן במצגת (שקף 3) כ<strong>למידה עצמית</strong>, אך הוא <strong>חלק בלתי נפרד מחומר הבחינה</strong>, ולצדו עמ' <strong>350</strong> ("כיצד להתכונן לבחינות") הוא העמוד היחיד מתוך טווח עמ' 347–358 שכן נדרש! נלמד אותם כאן לעומק מלא.</p>
+<h4 id="sec-35">מדוע קשה לזכור מידע לא מובנה? (שאלה 32 במדריך, ספר עמ' 344–345)</h4>
+<p><strong>מידע לא מובנה / שרירותי (Unstructured / Arbitrary Information)</strong> הוא אוסף פריטים חסר משמעות משותפת, קשר לוגי או ארגון פנימי — למשל רשימת צמדי מילים שרירותיים (<code>עכבר—עץ</code>), או בקשות אקראיות של לקוחות בחנות כלי עבודה (<em>"האישה בחולצה הירוקה מחפשת מזמרה וצינור השקיה; האיש בחולצה הכחולה רוצה פלאייר, שישה ברגים בקוטר 6 מ"מ ומגרד צבע"</em> — ספר עמ' 345).</p>
+<ul>
+<li><strong>מדוע קשה לזכור אותו יותר ממידע מובנה?</strong> כי אין קשרים משמעותיים קיימים בין הפריטים לבין עצמם או לידע השמור בזיכרון לטווח ארוך, ולכן חסרים <strong>רמזי שליפה</strong> יעילים! הפתרון הוא להקטין את השרירותיות באמצעות שתי אסטרטגיות קידוד: <strong>שינון מעמיק</strong> ו<strong>נמוניות</strong>.</li>
+</ul>
+<h4 id="sec-36">א. שינון מעמיק (Elaborative Rehearsal — ספר עמ' 345, שאלה 33 במדריך)</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>שינון מעמיק | Elaborative Rehearsal</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 345):</strong> אסטרטגיה כללית לשיפור הקידוד, שבה בזמן שאנו משננות מידע כדי לקבע אותו בזיכרון לטווח ארוך, איננו חוזרות עליו מכנית (כמו בשינון לשם תחזוקה), אלא <strong>מעמיקות בחומר ומעשירות את הקידוד</strong> על-ידי המצאת <strong>קשרים בעלי משמעות</strong>, סיפור קטן או <strong>דימוי חזותי</strong> המקטינים את השרירותיות של החיבור בין הפריטים.</p></div></div>
+<ul>
+<li><strong>כוחו של הדימוי החזותי — אלן פייביו (Paivio, 1995; ספר עמ' 345):</strong> כדי לזכור את הצמד השרירותי <code>עכבר—עץ</code>, דמייני בעיני רוחך <em>עכבר המטפס במהירות על עץ בחיפוש אחר גבינה</em>. הדימוי החזותי משפר משמעותית את ההיזכרות משום שהוא מספק למוח <strong>קידוד כפול</strong> — הן <strong>קוד מילולי</strong> והן <strong>קוד חזותי</strong> (שני מסלולי גישה בשליפה!).</li>
+<li><strong>איך שינון מעמיק מציל אותנו מ"אפקט הבא בתור" (Next-in-Line Effect — Bond et al., 1991; ספר עמ' 345)?</strong></li>
+</ul>
+<p>כשאת יושבת במעגל היכרות וכל אחד אומר את שמו, לעיתים קרובות אינך זוכרת כלל את שמו של האדם שדיבר <em>מיד לפנייך</em>! הסיבה היא ש<strong>תשומת הלב שלך מוסטת</strong> להכנת הדברים שאת עומדת לומר כשמגיע תורך. כדי להתגבר על האפקט, ממליץ הספר להפנות קשב פעיל לאדם שלפנייך ולהשתמש בשינון מעמיק (<em>"יעקב — אני חייבת לעקוב אחר דבריו"</em>).</p>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>פתרון וניתוח שאלה למחשבה 3 (מדריך עמ' 84 ו-86): הרשימה של רונית — יתרון וגם חיסרון!</span></div><div class='callout-body'><p><strong>השאלה:</strong> רונית התבקשה לזכור את הרשימה הלא-מובנה הבאה: <strong>נוצה, ספר, כובע, שמש, ספינה</strong>. הציעי לה שיטה המבוססת על שינון מעמיק.</p>
+<p><strong>התשובה המלאה (כולל אזהרת החיסרון מתשובה 3 במדריך!):</strong></p>
+<ul>
+<li><strong>הפתרון באמצעות שינון מעמיק:</strong> רונית תקשר בין המילים ב<strong>סיפור בעל משמעות ובדימוי חזותי חי</strong> — למשל: <em>"סופר הכותב <strong>ספר</strong> באמצעות <strong>נוצה</strong>; הוא כותב על <strong>ספינה</strong> המפליגה ביום <strong>שמש</strong>, ועליה רב-חובל החובש <strong>כובע</strong>."</em></li>
+<li><strong>מדוע זה עוזר?</strong> החיבור בין המילים הופך למשמעותי ולא שרירותי, הדימוי החזותי מעשיר את ההקשר, ושינון המידע המועשר יוצר <strong>קידוד עמוק יותר</strong> המעלה את הסבירות לשליפה.</li>
+<li><strong>שימי לב לחיסרון הייחודי שמופיע במדריך (עמ' 86 — פוטנציאל גבוה לשאלת מבחן!):</strong> לשינון מעמיק כזה יש חיסרון — <strong>חדירת מילים שגויות (Intrusions)</strong>! במבחן היזכרות רונית עלולה לשלוף בטעות ולהוסיף לרשימה מילים שהיו בסיפור אך <strong>לא היו ברשימה המקורית</strong> — למשל את המילה <strong>"רב-חובל"</strong> או <strong>"סופר"</strong>!</li>
+</ul></div></div>
+<h4 id="sec-37">ב. נמוניות (Mnemonics — ספר עמ' 346, שאלות 34–35 במדריך)</h4>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>נמוניות | Mnemonics</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 346, שאלה 34 במדריך):</strong> אסטרטגיות וטכניקות מנטליות לקידוד סדרה ארוכה של עובדות שרירותיות באמצעות <strong>קישורן למידע מוכר שכבר קודד בזיכרון</strong>.</p>
+<ul>
+<li><em>מקור השם:</em> מהמילה היוונית <em>mnemonikos</em> ("שייך לזיכרון"; Mnemosyne היא אלת הזיכרון במיתולוגיה היוונית; האות m אינה נהגית).</li>
+<li><strong>מדוע נמוניות הן סוג של שינון מעמיק (שאלה 34 במדריך)?</strong> מפני שהן מעשירות את המידע השרירותי בקשרים משמעותיים, בדימויים חזותיים וב<strong>רמזי שליפה מוכנים מראש</strong>, המארגנים את המידע והופכים את הקידוד לעמוק ומסודר הרבה יותר.</li>
+</ul></div></div>
+<p>הספר (עמ' 346) ומדריך הלמידה (שאלה 35) מציגים <strong>שתי טכניקות נמוניות חובה</strong> לזכירת רשימות לפי סדר — שימי לב היטב להגדרה <strong>המדויקת מתוך ספר הקורס</strong> של טכניקת מילות המפתח!</p>
+<ol>
+<li><strong>טכניקת המקומות (Method of Loci — <em>loci</em> = צורת הרבים של <em>locus</em>, "מקום" בלטינית):</strong><ul><li><strong>איך היא פועלת?</strong> מקשרים כל פריט ברשימה שאנו רוצות לזכור (לפי הסדר) ל<strong>רצף קבוע של מקומות ונקודות ציון מוכרות</strong> — למשל המסלול שלך מהבית לעבודה או החדרים בבית (שיטה שבה השתמשו נואמים ביוון העתיקה לזכירת סעיפי נאום ארוך!).</li><li><strong>דוגמה מהספר:</strong> לזכירת רשימת קניות — מדמיינות שהנחנו כל מצרך בתחנה אחרת לאורך המסלול מהבית לעבודה. בזמן השליפה, אנו "צועדות" בדמיוננו לאורך המסלול ו"אוספות" את הפריט מכל תחנה!</li></ul></li>
+<li><strong>טכניקת מילות המפתח (Peg-Words Method — ספר עמ' 346!):</strong><ul><li><strong>איך היא פועלת?</strong> בדומה לטכניקת המקומות, מקשרים את פריטי הרשימה לסדרה קבועה של רמזים מוכנים מראש — <strong>אלא שבמקום מקומות, הרמזים הם סדרת חרוזים קבועה של מספרים ומילים</strong> ("מתלים" — Pegs)!</li><li><strong>הדוגמה הרשמית מהספר (עמ' 346):</strong> לומדים מראש את החרוזים: <strong><code>אחת — מבט</code></strong>, <strong><code>שתיים — שעתיים</code></strong>, <strong><code>שלוש — תירוש</code></strong> וכן הלאה. לאחר מכן, אם צריך לזכור את סדר שליטי האימפריה הרומית, יוצרים דימוי המחבר כל קיסר למילת החרוז המתאימה למספרו:</li><li>(1) ל<strong>אוגוסטוס</strong> היה <strong>מבט</strong> מפחיד;</li><li>(2) <strong>טיבריוס</strong> איחר ב<strong>שעתיים</strong>;</li><li>(3) <strong>קליגולה</strong> שתה <strong>תירוש</strong>!</li><li><em>(ראי גם שאלה 11 במבחן התרגול בספר עמ' 370: נפתלי שלומד את סדר כוכבי הלכת ומדמיין את מרקורי כמחבת ואת נוגה כנעליים משתמש ב<strong>שיטת מילות המפתח</strong>!)</em></li></ul></li>
+</ol>
+<div class='table-wrap'><table><thead><tr><th>ממד השוואה (תשובה לשאלה 35 במדריך!)</th><th>טכניקת המקומות (Method of Loci)</th><th>טכניקת מילות המפתח (Peg-Words Method)</th></tr></thead><tbody><tr><td><strong>מה משותף לשתיהן?</strong></td><td>שתיהן <strong>נמוניות</strong> המבוססות על <strong>שינון מעמיק</strong>, <strong>דימוי חזותי חי</strong> וקישור מידע לא-מובנה למבנה מוכר מראש המספק <strong>רמזי שליפה מוכנים לפי סדר</strong>!</td><td><em>(כנ"ל)</em></td></tr><tr><td><strong>במה הן נבדלות?</strong></td><td>נשענת על <strong>סדרה של מקומות ונקודות ציון מרחביות</strong> מוכרות (מסלול מוכר).</td><td>נשענת על <strong>סדרה של רמזים מילוליים — חרוזים קבועים של מספרים ומילים</strong> ("אחת–מבט", "שתיים–שעתיים", "שלוש–תירוש").</td></tr></tbody></table></div>
+<div class='callout callout-exam-focus' data-callout='exam-focus' style='--c-bg:#fff7ed;--c-border:#ea580c;--c-title:#9a3412;'><div class='callout-header'><span class='callout-icon'>⚠️</span><span class='callout-badge'>שימי לב למבחן — מוקש נפוץ</span><span class='callout-title'>מוקש תרגום ענק שנחסך ממך! מהי "טכניקת מילות המפתח" בספר הקורס?</span></div><div class='callout-body'><p>בסיכומים חיצוניים באינטרנט מתבלבלים לפעמים בין <em>Keyword Method</em> (ללימוד שפות זרות) לבין המונח שבספר הקורס שלנו! <strong>בספר הקורס של 10136 (עמ' 346)</strong>, המונח העברי <strong>"טכניקת מילות המפתח"</strong> הוא התרגום של <strong>Peg-Words Method</strong> — כלומר קישור פריטים לפי סדר ל<strong>חרוזים של מספרים ומילים</strong> ("אחת–מבט", "שתיים–שעתיים", "שלוש–תירוש", או מרקורי–מחבת / נוגה–נעליים)! היצמדי תמיד להגדרה הרשמית של הספר!</p></div></div>
+<hr class='divider'>
+<h4 id="sec-38">מיומנויות למידה חובה: כיצד יכול המחקר על הזיכרון לסייע לך להתכונן לבחינות? (ספר עמ' 350, מדריך עמ' 84)</h4>
+<div class='callout callout-study-guide' data-callout='study-guide' style='--c-bg:#f1f5f9;--c-border:#334155;--c-title:#1e293b;'><div class='callout-header'><span class='callout-icon'>🧭</span><span class='callout-badge'>ממדריך הלמידה</span><span class='callout-title'>ארבעת היישומים המעשיים מהספר (עמ' 350 — חשיבה ביקורתית בחיינו, נכלל בבחינה!)</span></div><div class='callout-body'><ol>
+<li><strong>ייחודיות הקידוד (Encoding Specificity):</strong> בלמידה אקדמית, ה"הקשר" הוא פעמים רבות <strong>"הקשר של מידע אחר"</strong>. אם תלמדי את החומר תמיד באותו סדר ובאותה מסגרת, תתקשי לשלוף אותו כשהמרצה ישאל שאלה מזווית חדשה! <strong>מה לעשות?</strong> שני הקשרים כבר בזמן הלימוד — סדרי מחדש את הסיכומים, שאלי שאלות המשלבות בין פרקים שונים וחברי נושאים בדרך חדשה. ואם נתקעת במבחן — הפיקי רמזי שליפה שמחזירים אותך להקשר ההרצאה המקורי (<em>"למדנו את זה באותו שיעור שבו דיברנו על STM..."</em>).</li>
+<li><strong>אפקט המיקום הסדרתי (Serial Position Effect):</strong> מחקרים מצאו שסטודנטים <strong>טועים יותר בשאלות על חומר שנלמד באמצע ההרצאה</strong> לעומת תחילתה או סופה (<strong>Holen &amp; Oaster, 1976; Jensen, 1962</strong>)! <strong>מה לעשות?</strong> הפני קשב מכוון באמצע השיעור, הקדישי מאמץ מיוחד לפרקים שבאמצע הקורס (כמו פרק הזיכרון הזה!), וודאי שאינך לומדת תמיד באותו סדר (סדרי את הרשימות בסדר חדש!). <em>(ומה יכול לעשות מרצה? לעשות הפסקות קצרות, להחליף אמצעי הוראה או להציג סיכומי ביניים כדי לשבור הרצאה ארוכה ליחידות מובחנות!)</em></li>
+<li><strong>שינון מעמיק ונמוניות:</strong> כשחומר נראה "בלתי מובנה" (כגון תפקידי מבנים במוח), הבני אותו בעצמך דרך דימויים חזותיים, סיפורים או ראשי תיבות (כמו הנמוניה שבה השתמש אחד ממחברי הספר בימי לימודיו: היפותלמוס ונטרו-מדיאלי = הו"מ = "הוא מורעב" — תוך הערה משעשעת שהמחקר הראה בהמשך שההסבר ההוא לא היה מדויק).</li>
+<li><strong>מטה-זיכרון (Metamemory — תחושות ידיעה, ביישום לבחינה בעמ' 350):</strong> לבני אדם יש בדרך-כלל <strong>אינטואיציה טובה למדי לגבי מה הם יודעים ומה אינם יודעים</strong> (תחושות ידיעה). <strong>מה לעשות במבחן?</strong> בזמן דוחק, סרקי במהירות את כל גיליון המבחן כדי לזהות אילו שאלות מעוררות תחושת ידיעה חזקה ולחלק נכון את הזמן (ובמבחנים שבהם מורידים נקודות על ניחוש שגוי — הקשיבי לאינטואיציות המטה-זיכרון שלך והימנעי מלענות כשאת חשה שכנראה תטעי). <em>(שימי לב: עמ' 347–349 על תיאוריית המטה-זיכרון ירדו; רק היישום הפרקטי הזה מעמ' 350 נכלל בחומר!)</em></li>
+</ol></div></div>
+<hr class='divider'>
+<h3 id="sec-39">6.3.7 הזיכרון המתעתע של עדי ראייה (אליזבת לופטוס — ספר עמ' 359–361, מדריך עמ' 84, שקף 22)</h3>
+<p>באולם בית המשפט נשבעים עדים <em>"לומר את האמת, את כל האמת ורק את האמת"</em>. אך גם עד ראייה כנה לחלוטין עלול לטעות באופן דרמטי! מדוע? מפני ש<strong>הזיכרון אינו הקלטה מדויקת אלא תהליך בונה מחדש (Reconstructive Memory)</strong>: בחיי היום-יום בדרך-כלל אין צורך לזכור כל פרט מדויק — שחזור תמצית האירוע מספיק ויעיל מאוד. עיוותי הזיכרון הם תוצרי לוואי של מנגנון שפועל היטב ברוב המצבים (בדיוק כמו אשליות תפיסה בפרק 4!) — <strong>אך בבית משפט, שבו נדרש דיוק מוחלט, העיוותים הללו עלולים להוביל להרשעת חפים מפשע!</strong></p>
+<p>החוקרת המובילה בעולם בתחום זיכרון עדי ראייה היא <strong>אליזבת לופטוס (Elizabeth Loftus, 1979, 2005; Wells &amp; Loftus, 2003)</strong>, שהוכיחה כיצד מידע המגיע <em>לאחר</em> האירוע משתלב בזיכרון ומעוות אותו.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>אפקט המידע המטעה | Misinformation Effect</span></div><div class='callout-body'><p><strong>הגדרה מדויקת (ספר עמ' 360, מצגת שקף 22, שאלה 37 במדריך):</strong> תופעה שבה <strong>חשיפה למידע כוזב או מטעה לאחר התרחשות האירוע המקורי</strong> משתלבת בייצוג הזיכרון, <strong>מעוותת את זיכרון האירוע המקורי</strong> ופוגעת בדיוק השליפה — עד כדי כך שעצם ניסוח השאלה יכול לשנות את מה שהעד "זוכר" שראה!</p></div></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>שלושת ניסויי החובה בזיכרון עדי ראייה (ספר עמ' 359–361, שאלות 36–38 במדריך, שקף 22)</span></div><div class='callout-body'><p><strong>1. ניסוי התאונה, המהירות והזכוכית השבורה — לופטוס ופאלמר (Loftus &amp; Palmer, 1974):</strong></p>
+<ul>
+<li><strong>מהלך הניסוי:</strong> משתתפים צפו בסרטון המתאר התנגשות בין כלי רכב ונשאלו על מהירות המכוניות בשני ניסוחים שונים (המשתנה הבלתי תלוי: פועל אחד בלבד בשאלה!):<ul><li><strong>קבוצה 1:</strong> <em>"מה הייתה מהירות הנסיעה של המכוניות כשהן <strong>התנגשו</strong> (smashed/hit)?"</em> ← אומדן מהירות ממוצע: <strong>יותר מ-65 קמ"ש</strong>!</li><li><strong>קבוצה 2:</strong> <em>"מה הייתה מהירות הנסיעה של המכוניות כש<strong>נוצר ביניהן מגע</strong> (contacted)?"</em> ← אומדן מהירות ממוצע: <strong>50 קמ"ש</strong> בלבד!</li></ul></li>
+<li><strong>מבחן ההמשך כעבור שבוע (ההוכחה שהזיכרון עצמו השתנה!):</strong> נשאלו כל המשתתפים: <strong><em>"האם ראיתם זכוכית שבורה?"</em></strong> (בסרטון <strong>לא הייתה</strong> שום זכוכית שבורה!).<ul><li><strong>תוצאה:</strong> <strong>שליש (~33%)</strong> מהמשתתפים בקבוצת "התנגשו" השיבו בביטחון שראו זכוכית שבורה, לעומת <strong>14%</strong> בלבד בקבוצת "נוצר ביניהן מגע"!</li></ul></li>
+<li><strong>המסקנה (שאלה 36 במדריך):</strong> עצם מילה אחת בשאלת החוקר יצרה עיוות בזיכרון והשתילה "זיכרון שווא" של זכוכיות שבורות — ולכן <strong>אי-אפשר לסמוך אוטומטית על עדות של עדי ראייה</strong>, משום שלאחר האירוע הם חשופים לשיחות, שאלות מנחות ודיווחי תקשורת המעוותים את זיכרונם המקורי!</li>
+</ul>
+<p><strong>2. ניסוי תמרור "עצור" מול "תן זכות קדימה" — לופטוס ועמיתיה (Loftus et al., 1978):</strong></p>
+<ul>
+<li>המשתתפים צפו בשקופיות של תאונת דרכים שבהן הופיע בבירור <strong>תמרור "עצור"</strong>.</li>
+<li>לאחר מכן נשאלה מחצית אחת שאלה תואמת (<em>"...כשעצרה בתמרור 'עצור'?"</em>) והמחצית השנייה שאלה מטעה (<em>"...כשעצרה בתמרור 'תן זכות קדימה'?"</em>).</li>
+<li><strong>מבחן ההיכר (בחירה בין 2 שקופיות — עצור מול תן זכות קדימה):</strong> <strong>75%</strong> מקבוצת "עצור" זיהו נכון את השקופית המקורית, לעומת <strong>41% בלבד</strong> מקבוצת המידע המטעה (פחות מניחוש אקראי של 50%!)!</li>
+</ul>
+<p><strong>3. ניסוי הגניבה ממשרד והאזהרה המפורשת — לינדזי (Lindsay, 1990; Lindsay et al., 2004 — תשובה לשאלה 38 במדריך!):</strong></p>
+<ul>
+<li><strong>מהלך הניסוי:</strong> המשתתפים צפו בשקופיות של גניבה ממשרד בליווי פסקול של אישה המתארת את האירוע. מיד אחר-כך שמעו את <strong>אותה האישה</strong> מתארת שוב את האירוע, אך הפעם עם <strong>מידע מטעה</strong> (למשל, בשקופית הופיע השבועון <em>Glamour</em>, ובפסקול החוזר הוזכר <em>Vogue</em>).</li>
+<li><strong>ההתערבות הניסויית אחרי 48 שעות:</strong> לפני מבחן הזיכרון <strong>הודיעו החוקרים למשתתפים במפורש</strong> כי במבחן הזיכרון <em>אין אף לא שאלה אחת שהתשובה הנכונה עליה נכללה בפסקול שלאחר האירוע</em>!</li>
+<li><strong>מדוע אמרו החוקרים זאת לנבדקים? (שאלה 38 במדריך — קריטי למבחן!):</strong> כדי לבדוק <strong>ממה נובע אפקט המידע המטעה</strong> — האם העדים מדווחים על המידע המטעה רק מפני שהם <em>מאמינים/סומכים</em> שהוא נכון (ואז האזהרה תגרום להם לדחות אותו בקלות), או שמא הם <strong>באמת לא מצליחים להבחין בזיכרונם בין שני מקורות המידע</strong> (בלבול מקור: האם ראיתי <em>Vogue</em> בשקופית המקורית או רק שמעתי זאת בפסקול שאחרי)?</li>
+<li><strong>הממצא:</strong> <strong>למרות האזהרה המפורשת</strong>, המשתתפים המשיכו לזכור פעמים רבות את המידע המטעה מהפסקול ולא את השקופית המקורית — הוכחה ל<strong>קושי להבחין בין מקורות הזיכרון</strong>!</li>
+<li><strong>הסייג המחקרי (Lindsay et al., 2004):</strong> למידע מטעה יש השפעה חזקה הרבה יותר כאשר <strong>מקורו דומה למקור האירוע עצמו</strong> (אותו קול אישה); כאשר המקורות <strong>אינם דומים</strong>, קל יותר להתחקות אחר המקור ולהימנע מהטעיה!</li>
+</ul></div></div>
+<hr class='divider'>
+<h2 id="sec-40">6.4 היבטים ביולוגיים של הזיכרון: היכן הֶאנגרָם?</h2>
+<p>כשאת זוכרת פתאום מספר שרירותי שביקשו ממך לזכור בתחילת הפרק (המספר <strong>46</strong> בספר עמ' 362!), פירוש הדבר שברגע הקידוד התרחש <strong>שינוי פיזי ממשי במוח</strong> שלך, שהחזיק מעמד עד עכשיו. בסעיף זה (ספר עמ' 361–368, מדריך עמ' 85, מצגת שקף 23) נעבור לרמת הניתוח הביולוגית ונשאל: <strong>היכן במוח מאוחסנים הזיכרונות?</strong></p>
+<hr class='divider'>
+<h3 id="sec-41">6.4.1 החיפוש אחר האנגרם: שלוש גישות מחקריות בחיבור לפרק 3 (טבלה 1 במדריך!)</h3>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>אנגרם ודיסוציאציה | Engram &amp; Dissociation</span></div><div class='callout-body'><ul>
+<li><strong>אנגרם (Engram — שאלה 39 במדריך, ספר עמ' 362):</strong> <strong>הייצוג הפיזי של הזיכרון במוח</strong> (עקבת הזיכרון הביולוגית בתאי העצב ובקשרים ביניהם). המונח נקשר לחיפוש החלוצי של קרל לאשלי.</li>
+<li><strong>דיסוציאציה (Dissociation — הערת שוליים בספר עמ' 364):</strong> מצב שבו נצפה <strong>ליקוי בתפקוד קוגניטיבי מסוים</strong> (למשל זיכרון מוצהר/גלוי) אך <strong>לא נצפה ליקוי בתפקוד קוגניטיבי אחר</strong> (למשל זיכרון תהליכי/חבוי). ממצא של דיסוציאציה מאפשר לחוקרים להסיק שמדובר ב<strong>שתי מערכות זיכרון נפרדות הנתמכות על-ידי אזורים שונים במוח</strong>!</li>
+</ul></div></div>
+<h4 id="sec-42">רקע אנטומי קצר (תרשים 7.15 בספר עמ' 362–363 — עם הערת ההרגעה מהמדריך!)</h4>
+<p>הספר מציג ארבעה מבני מוח עיקריים המעורבים בזיכרון (ועוד תחנות ביניים כמו התלמוס, מסד המוח הקדמי והקורטקס הקדם-מצחי):</p>
+<ul>
+<li><strong>המוחון (Cerebellum):</strong> חיוני ל<strong>זיכרון תהליכי</strong>, לזיכרון הנרכש על-ידי שינון ולתגובות של התניה קלאסית.</li>
+<li><strong>הסטריאטום (Striatum):</strong> מערך מבנים במוח הקדמי המשמש בסיס ליצירת <strong>הרגלים</strong> ולקשרי גירוי–תגובה.</li>
+<li><strong>קליפת המוח (Cerebral Cortex):</strong> אחראית ל<strong>זיכרונות חושיים</strong> ולקשרים בין תחושות.</li>
+<li><strong>ההיפוקמפוס (Hippocampus) והאמיגדלה (Amygdala):</strong> אחראים במידה רבה על <strong>הזיכרון המוצהר</strong> (עובדות, תאריכים, שמות) ועל <strong>זיכרונות בעלי משמעות רגשית</strong> (ובפרט ההיפוקמפוס חיוני לתהליך <strong>הגיבוש — Consolidation</strong> של זיכרונות מוצהרים חדשים לזיכרון לטווח ארוך!).</li>
+</ul>
+<p><em>(שימי לב להנחיה המרגיעה בטבלה 1 במדריך הלמידה עמ' 85 ובשקף 23: <strong>"אין צורך לציין או לזכור מיקומים ספציפיים"</strong> — העיקר הוא להבין את <strong>השיטה לחקר המוח</strong>, את <strong>סוג הזיכרון שנחקר</strong> ואת <strong>המסקנה העקרונית</strong> לגבי השאלה "היכן האנגרם?"!)</em></p>
+<hr class='divider'>
+<h4 id="sec-43">שלוש הגישות המחקריות העיקריות (שאלה 40 וטבלה 1 במדריך עמ' 85)</h4>
+<h4 id="sec-44">1. מחקרי קרל לאשלי (Karl Lashley, 1929, 1950) — הסרת חלקי קורטקס מחולדות במבוכים</h4>
+<ul>
+<li><strong>השיטה לחקר המוח (מפרק 3):</strong> <strong>פגע ממוקד / יצירת פגיעה מוחית יזומה (הסרת רקמות) בבעלי חיים</strong> (Lesioning / Ablation).</li>
+<li><strong>מהלך המחקר:</strong> לאשלי אימן חולדות לנווט במבוכים, הסיר בניתוח חלקים בגדלים ובמיקומים שונים מקליפת המוח (הקורטקס) שלהן, ובדק מחדש אם הן זוכרות את המבוך.</li>
+<li><strong>הממצא והמסקנה:</strong> חומרת הליקוי בזיכרון עמדה ב<strong>יחס ישר לכמות (גודל) הרקמה שהוסרה</strong>, אך <strong>לא הושפעה מהמקום</strong> שממנו הוסרה הרקמה! לאשלי הסיק שהאנגרם <strong>אינו ממוקם בנקודה אחת מוגדרת, אלא מפוזר (מבוזר) על פני קליפת המוח כולה</strong>.</li>
+<li><strong>ההסבר המודרני (ספר עמ' 362):</strong> מדוע לאשלי לא מצא נקודה אחת? כי התמצאות במבוך היא מטלה מורכבת המערבת במקביל סוגי זיכרון רבים (מרחבי, חזותי, ריחות ותנועתי). מדעני המוח כיום סבורים ש<strong>זיכרון של מערכות מידע מורכבות מפוזר ברשתות עצביות רבות, אף שסוגי ידע נבדלים מעובדים בנפרד באזורים תחומים של המוח</strong>.</li>
+</ul>
+<h4 id="sec-45">2. מחקרי אמנזיה / שיכחון — "ניסויים טבעיים" (ניק א', H.M., גושן-גוטשטיין וק"ו)</h4>
+<ul>
+<li><strong>השיטה לחקר המוח (מפרק 3):</strong> <strong>חקר פגיעות מוחיות קיימות / תיאורי מקרה קליניים ("ניסוי טבעי")</strong> באנשים שעברו פציעה, מחלה או ניתוח מוח.</li>
+</ul>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>שיכחון (אמנזיה): שיכחון למאוחר מול שיכחון למוקדם | Amnesia: Anterograde vs. Retrograde</span></div><div class='callout-body'><ul>
+<li><strong>שיכחון / אמנזיה (Amnesia):</strong> פגיעה או חוסר תפקוד של הזיכרון לאורך זמן ממושך (לרוב עקב פגיעה מוחית).</li>
+<li><strong>שיכחון למאוחר (Anterograde Amnesia):</strong> חוסר יכולת ליצור ולגבש <strong>זיכרונות גלויים/מוצהרים חדשים</strong> לאירועים המתרחשים <strong>לאחר</strong> הפגיעה המוחית!</li>
+<li><strong>שיכחון למוקדם (Retrograde Amnesia):</strong> חסימת הנגישות לזיכרונות שנוצרו <strong>לפני</strong> רגע הפגיעה המוחית (למשל, אדם המקבל מכה חזקה בראש בתאונת דרכים ושוכח את האירועים שהובילו לתאונה).</li>
+</ul>
+<p><em>(שימי לב לכלל האצבע הזהה להפרעות: שיכחון <strong>למאוחר</strong> = פגיעה בזיכרונות המאוחרים/החדשים שאחרי הפציעה; שיכחון <strong>למוקדם</strong> = פגיעה בזיכרונות המוקדמים/הישנים שלפני הפציעה!)</em></p></div></div>
+<div class='callout callout-experiment' data-callout='experiment' style='--c-bg:#f5f0ff;--c-border:#7c3aed;--c-title:#5b21b6;'><div class='callout-header'><span class='callout-icon'>🔬</span><span class='callout-badge'>ניסוי / מחקר חובה</span><span class='callout-title'>ארבעת מקרי ומחקרי החובה באמנזיה (ספר עמ' 363–365)</span></div><div class='callout-body'><ol>
+<li><strong>המקרה של ניק א' (Nick A., 1960 — המקרה המרכזי בספר עמ' 363–364 וטבלה 1 במדריך!):</strong><ul><li><strong>הפגיעה:</strong> טכנאי מכ"ם צעיר בחיל האוויר האמריקני ששותפו לחדר הניף חרב סיף קטנה שחדרה בטעות לנחיר הימני של ניק וחתכה את צדו השמאלי של מוחו.</li><li><strong>התוצאה — שיכחון למאוחר חמור:</strong> ניק איבד את היכולת ליצור זיכרונות גלויים חדשים — שכח משפטים ראשונים אחרי קריאת כמה פסקאות ולא זכר עלילת תכנית טלוויזיה אלא אם שינן אותה באופן פעיל במהלך הפרסומות!</li><li><strong>הדיסוציאציה המדהימה:</strong> <strong>הזיכרון התהליכי של ניק נשמר!</strong> הוא עדיין זכר <em>כיצד</em> לערבב, לבחוש ולאפות מרכיבי מתכון, אף ששכח מיד מהם המרכיבים עצמם (הידע המוצהר)!</li></ul></li>
+<li><strong>המקרה הקלאסי של H.M. (הנרי מולייסון — "ניק א' ודומיו"):</strong><ul><li>לצד ניק א', המקרה המפורסם ביותר בתולדות חקר הזיכרון הוא <strong>H.M.</strong>, שעבר כריתה דו-צדדית של חלקים מאונת הרקה התיכונה (ובמרכזם <strong>ההיפוקמפוס</strong>) לטיפול באפילפסיה קשה.</li><li>H.M. פיתח <strong>שיכחון למאוחר קשה</strong>: זיכרונו לטווח קצר פעל וזיכרונות ילדות ישנים נותרו, אך הוא לא הצליח להעביר ולבצע <strong>גיבוש (Consolidation)</strong> של עובדות ואירועים מוצהרים חדשים לזיכרון לטווח ארוך! לעומת זאת, הוא הצליח ללמוד ולהשתפר ב<strong>מיומנויות תהליכיות</strong> (כגון ציור בראי) אף שלא זכר שאי-פעם ביצע את המטלה! הדבר ביסס את תפקידו החיוני של <strong>ההיפוקמפוס</strong> בגיבוש זיכרון מוצהר חדש (ולא באחסון הסופי של זיכרון תהליכי או זיכרונות ישנים שכבר התגבשו בקורטקס).</li></ul></li>
+<li><strong>מחקר הדיסוציאציה בין זיכרון גלוי לחבוי — גושן-גוטשטיין ועמיתיה (Goshen-Gottstein et al., 2000; ספר עמ' 364):</strong><ul><li><strong>המשתתפים:</strong> 15 חולי אמנזיה מול 12 נבדקי ביקורת.</li><li><strong>שלב הקידוד:</strong> הוצגו צמדי מילים כמו <strong><code>ארנק — רוטב</code></strong> והנבדקים יצרו מהם משפט בעל משמעות (<em>"מילאתי את הארנק ברוטב"</em>).</li><li><strong>מבחן הזיכרון הגלוי (היכר):</strong> התבקשו לציין האם ראו בעבר את צמד המילים ← ביצוע חולי האמנזיה היה <strong>חלש מאוד</strong> לעומת הביקורת.</li><li><strong>מבחן הזיכרון החבוי (עקיף):</strong> התבקשו להכריע האם שני הגירויים בכל צמד הם מילים תקניות באנגלית (צמדים מקוריים, צמדים מעורבבים או מילות תפל) ← <strong>ביצוע חולי האמנזיה לא נפל כלל מקבוצת הביקורת!</strong> החשיפה הקודמת שיפרה את תפקודם באופן חבוי אף שלא זכרו אותה במודע!</li></ul></li>
+<li><strong>סייג המקרה של ק"ו (K.W. — Rajaram &amp; Coslett, 2000; ספר עמ' 364):</strong><ul><li>לקה בשיכחון מפגיעה באונת הרקה התיכונה: הציג <strong>זיכרון תפיסתי חבוי תקין</strong>, אך <strong>לא הציג זיכרון מושגי חבוי</strong> (קושי ברכישת קשרים מושגיים חדשים בין מילים) — מרמז שבלי זיכרון גלוי לא ניתן לקודד כל סוג של קשרים חדשים!</li></ul></li>
+</ol></div></div>
+<h4 id="sec-46">3. מחקרי הדמיה מוחית באנשים בריאים (PET ו-fMRI — ספר עמ' 365–367)</h4>
+<ul>
+<li><strong>השיטה לחקר המוח (מפרק 3):</strong> <strong>הדמיה מוחית תפקודית — PET (טומוגרפיית פליטת פוזיטרונים) ו-fMRI (הדמיית תהודה מגנטית תפקודית)</strong> המאפשרות לחקור תהליכי זיכרון ב<strong>אנשים בריאים ללא פגיעה מוחית</strong> בזמן אמת!</li>
+<li><strong>שלושת ממצאי המפתח בספר:</strong></li>
+</ul>
+<ol>
+<li><strong>סריקות PET — חביב ועמיתיו (Habib et al., 2003 — תרשים 7.16, עמ' 365–366):</strong> נמצאה א-סימטריה אנטומית ברורה בין קידוד לשליפה של <strong>מידע אפיזודי</strong>: <strong>קידוד</strong> אפיזודי הפעיל בעיקר את <strong>הקורטקס הקדם-מצחי השמאלי</strong>, ואילו <strong>שליפה</strong> אפיזודית הפעילה בעיקר את <strong>הקורטקס הקדם-מצחי הימני</strong>!</li>
+<li><strong>סריקות fMRI — רנגנת' ועמיתיו (Ranganath et al., 2005 — עמ' 365):</strong> בחנו את המעבר מ<strong>זיכרון עבודה</strong> ל<strong>זיכרון לטווח ארוך</strong>: משתתפים החזיקו בראשם שרטוטי צורות למשך 7–13 שניות (128 צעדים) בזמן סריקת fMRI, ולאחר מכן עברו <strong>מבחן פתע</strong> של זיכרון לטווח ארוך. <strong>ממצא:</strong> ככל שהפעילות ב<strong>קורטקס הקדם-מצחי ובהיפוקמפוס</strong> הייתה חזקה יותר בזמן ההחזקה בזיכרון העבודה, כך הצליחו המשתתפים לזהות את השרטוט במבחן הפתע — המוח "ניבא" אילו זיכרונות ייוולדו לטווח ארוך!<ul><li><em>תשובה לשאלת "חשיבה ביקורתית" (ספר עמ' 367): מדוע היה חשוב שמבחן ה-LTM יהיה <strong>מבחן פתע</strong>?</em> כדי שהמשתתפים לא ידעו מראש שייבחנו לטווח ארוך ולא יפעילו אסטרטגיות שינון מיוחדות — כך ניתן היה למדוד ישירות את הפעילות הטבעית של מעבר מידע מזיכרון העבודה לזיכרון לטווח ארוך!</li></ul></li>
+<li><strong>סריקות fMRI ממוקדות בהיפוקמפוס — זיינה ועמיתיו (Zeineh et al., 2003 — תרשים 7.17, עמ' 366–367):</strong> משתתפים למדו קשרי פנים–שמות במכשיר MRI. תת-אזורים מסוימים בהיפוקמפוס (קרן אמון CA23 והרכס המשונן DG) פעלו בזמן <strong>הקידוד הראשוני</strong>, ואילו תת-אזור אחר (הסוביקולום) פעל ספציפית בזמן <strong>השליפה</strong>! הדבר ממחיש שההבחנות התיאורטיות של הפסיכולוגים הקוגניטיביים (קידוד מול שליפה) מקבילות להתמחויות ביולוגיות ממשיות במוח!</li>
+</ol>
+<hr class='divider'>
+<h4 id="sec-47">טבלת העל המסכמת: פתרון מלא לטבלה 1 ממדריך הלמידה (עמ' 85, מצגת שקף 23)</h4>
+<div class='table-wrap'><table><thead><tr><th>סוג המחקר</th><th>השיטה לחקר המוח (מפרק 3, עמ' 119–123)</th><th>המסקנות העיקריות</th><th>איזה סוג זיכרון נחקר והאם אפשר להסיק על מיקומו?</th></tr></thead><tbody><tr><td><strong>1. קרל לאשלי (Lashley)</strong> — הסרת חלקים מקליפת המוח של חולדות ובדיקת התמצאות במבוכים</td><td><strong>פגע ממוקד / הסרת רקמה מוחית יזומה בבעלי חיים</strong> (Lesioning)</td><td>חומרת הליקוי בזיכרון הייתה ביחס ישר ל<strong>כמות</strong> הרקמה שהוסרה ולא ל<strong>מיקומה</strong>. האנגרם <strong>מפוזר</strong> על פני קליפת המוח ולא בנקודה אחת.</td><td>נחקר זיכרון מורכב של התמצאות במבוך (שילוב מרחבי, חזותי, ריח ותנועה). <strong>אי-אפשר להסיק על מיקום נקודתי יחיד</strong> — זיכרונות מורכבים מבוזרים ברשתות נרחבות.</td></tr><tr><td><strong>2. אמנזיה: המקרה של ניק א' (ודומיו — כולל H.M., גושן-גוטשטיין וק"ו)</strong></td><td><strong>חקר פגיעות מוחיות קיימות / ניתוח מקרה קליני ("ניסוי טבעי")</strong></td><td>פגיעה מוחית עלולה לגרום ל<strong>דיסוציאציה</strong>: אובדן רכישת זיכרון מוצהר/גלוי חדש (שיכחון למאוחר) לצד שימור זיכרון תהליכי וחבוי.</td><td>נחקרו <strong>זיכרון מוצהר/גלוי מול תהליכי/חבוי</strong>. <strong>כן — ניתן להסיק על הפרדה מערכתית:</strong> סוגי זיכרון שונים מיוצגים ב<strong>אזורים ומערכות נפרדות במוח</strong> (מבלי לשנן מיקומים אנטומיים זעירים).</td></tr><tr><td><strong>3. מחקרי הדמיה מוחית</strong> (חביב, רנגנת', זיינה)</td><td><strong>הדמיה מוחית תפקודית באנשים בריאים — PET ו-fMRI</strong></td><td>תהליכי <strong>קידוד</strong> ותהליכי <strong>שליפה</strong> (וכן מעבר מ-WM ל-LTM) מפעילים דפוסי פעילות ורשתות אזורים מובחנות במוח בזמן אמת.</td><td>נחקרו <strong>זיכרון אפיזודי, זיכרון עבודה ורכישת קשרים חדשים (פנים–שמות)</strong>. <strong>כן — ניתן למפות התמחות של אזורים ותהליכים שונים</strong> (למשל הבחנה ברורה בין אזורי קידוד לאזורי שליפה!).</td></tr></tbody></table></div>
+<hr class='divider'>
+<h3 id="sec-48">6.4.2 מחלת האלצהיימר (ספר עמ' 368 — שאלות 41–43 במדריך)</h3>
+<p>בסעיף <em>"הפסיכולוגיה בחיינו"</em> בסוף הפרק (עמ' 368) מדגים הספר כיצד הבנת הביולוגיה של הזיכרון הופכת לכלי רפואי מציל-איכות-חיים בהתמודדות עם <strong>מחלת האלצהיימר (Alzheimer's Disease)</strong>.</p>
+<div class='callout callout-definition' data-callout='definition' style='--c-bg:#eef4ff;--c-border:#2563eb;--c-title:#1e40af;'><div class='callout-header'><span class='callout-icon'>📘</span><span class='callout-badge'>הגדרה מדויקת למבחן</span><span class='callout-title'>מחלת האלצהיימר | Alzheimer's Disease (ספר עמ' 368, שאלות 41–43 במדריך)</span></div><div class='callout-body'><ol>
+<li><strong>מהי המחלה ושכיחותה (שאלה 41):</strong> מצב ביולוגי ניווני שבו <strong>תפקוד הזיכרון הולך ומתמוטט</strong> בהדרגה. כ-<strong>5%</strong> מהאמריקנים בגילי 65–74 לוקים בה; לאחר גיל 65 הסיכון <strong>מוכפל כל 5 שנים</strong>, ומעל גיל 85 שכיחותה מגיעה לכ-<strong>50%</strong>!</li>
+<li><strong>הסימפטומים וההידרדרות ההדרגתית (שאלה 41):</strong><ul><li><em>שלב ראשוני:</em> המחלה מתונה — התסמין הניכר היחיד עשוי להיות <strong>ליקוי בזיכרון</strong>.</li><li><em>שלב ביניים:</em> הידרדרות קבועה ו<strong>שינויים באישיות</strong> — אפתיה, חוסר ספונטניות והימנעות מיחסים בין-אישיים.</li><li><em>שלב מתקדם:</em> החולים עלולים להיעשות <strong>אילמים</strong>, לאבד את כושר הריכוז, ואף <strong>לשכוח את שם בן/בת הזוג ואת שמות ילדיהם</strong>.</li></ul></li>
+<li><strong>הסיבה הביולוגית למחלה (שאלה 42):</strong><ul><li>הפסיכיאטר הגרמני <strong>אלואיס אלצהיימר (Alois Alzheimer, 1906)</strong> גילה בנתיחת מוחות של חולים שמתו מהמחלה <strong>סבך לא רגיל של רקמת עצב</strong> ומשקעים דביקים הנקראים <strong>רובד / פלאק (Plaques)</strong> — אך בזמנו לא יכול היה לקבוע אם הם ה<em>גורם</em> למחלה או ה<em>תוצר</em> שלה (<em>זכרי מפרק 2: מתאם אינו מעיד בהכרח על סיבתיות!</em>).</li><li>מחקרים מאוחרים יותר (Esler &amp; Wolfe, 2001; Hardy &amp; Selkoe, 2002) הראו ש<strong>הרובד עצמו הוא הגורם להידרדרות</strong>: הוא נוצר מחלבון בשם <strong>עמילואיד בתא-פפטיד (Aβ — Amyloid Beta-Peptide)</strong>. במוח תקין Aβ הוא תוצר לוואי רגיל שמתמוסס בנוזל שבין התאים בלי להזיק; אך במחלת אלצהיימר הוא מצטבר כ<strong>רובד (פלאק) דביק</strong> במרווחים שבין תאי העצב, <strong>מונע תקשורת ביניהם</strong> וגורם לתאי המוח <strong>להשמיד את עצמם</strong> (Marx, 2001)!</li></ul></li>
+<li><strong>כיצד הבנת הבסיס הביולוגי תורמת לאבחון ולריפוי (שאלה 43):</strong><ul><li><strong>אבחון מוקדם באדם חי:</strong> בעבר ניתן היה לאבחן אלצהיימר בוודאות רק לאחר המוות, וקשה היה להבדיל בינה לבין שינויי זיכרון נורמליים של הזדקנות. הבנת תפקיד ה-Aβ אפשרה לפתח <strong>סמן רדיואקטיבי הנצמד לרובד Aβ</strong> וניתן לזיהוי ב<strong>סריקת PET</strong> במוחו של אדם חי (Helmuth, 2002a)!</li><li><strong>טיפול מוקדם וממוקד:</strong> אבחון מוקדם מאפשר התערבות מוקדמת לצמצום הנזק, וממקד את פיתוח התרופות בשני כיוונים מרכזיים (Travis, 2005): <strong>(א)</strong> הפרעה לתהליכים הביוכימיים ה<strong>יוצרים</strong> את ה-Aβ מלכתחילה, ו<strong>(ב)</strong> פיתוח שיטות ל<strong>הריסת ופירוק רובד ה-Aβ</strong> שכבר נוצר!</li></ul></li>
+</ol></div></div>
+<hr class='divider'>
+<h2 id="sec-49">סיכום אינטגרטיבי לפני התרגול: מפת-על של פרק 06</h2>
+<p>לפני שתעברי לשאלות הרב-ברירה ולשאלות הפתוחות, בדקי את עצמך בעל-פה ובלי להציץ על 8 שאלות המפתח של פרק 06:</p>
+<ol>
+<li>מהם שלושת תהליכי הזיכרון (קידוד, אחסון, שליפה), כיצד הם מתבטאים בדוגמת "רוני כהן", ואיך הם מקיימים אינטראקציה ("אל קפונה")?</li>
+<li>כיצד זורם המידע במודל המאגרים המרובים (אטקינסון ושיפרין), ומהם המאפיינים של כל מאגר?</li>
+<li>איך ניסוי <strong>ספרלינג</strong> (דיווח מלא מול דיווח חלקי והשהיית הצליל) מוכיח הן את ה<strong>קיבולת הגדולה</strong> והן את ה<strong>עמידות הנמוכה</strong> של הזיכרון האיקוני, ומה ההבדל בינו לבין זיכרון צילומי/צורני?</li>
+<li>מה ההבדל בין קיבולת ה-STM אצל <strong>מילר (7±2)</strong> מול <strong>קואן (3–5)</strong>, איך פועלות <strong>שינון לתחזוקה</strong> (פיטרסון ופיטרסון) ו<strong>הקבצה</strong> (ס"פ), ומה מבדיל בין STM לבין <strong>זיכרון העבודה</strong> של באדלי (3 המרכיבים + טווח זיכרון עבודה)?</li>
+<li>איך מסווגים את ה-LTM לפי תוכן (תהליכי מול מוצהר: אפיזודי וסמנטי; הידור ידע), למה <strong>היכר</strong> קל לרוב מ<strong>היזכרות</strong>, ואיך <strong>ייחודיות הקידוד</strong> (טלווינג ותומסון, הצוללנים, הרץ) ו<strong>מובחנות ההקשר</strong> (אפקט המיקום הסדרתי — פסי רכבת) מסבירים זכירה ושליפה?</li>
+<li>מדוע הקורס מתמקד ב<strong>מטלות</strong> גלויות וחבויות (למידה מכוונת מול מקרית; 4 מטלות שליפה עקיפות; הטרמת חזרה מול סמנטית/אסוציאטיבית)?</li>
+<li>מדוע <strong>שכחה</strong> אינה בעיית קידוד אלא אחסון או שליפה, מה הראה <strong>אבינגהאוס</strong> (הברות תפל, מדד החיסכון, עקומת השכחה), מה ההבדל בין <strong>הפרעה למאוחר</strong> (קידוד) ל<strong>הפרעה למוקדם</strong> (שליפה), ואיך <strong>שינון מעמיק ונמוניות</strong> (מקומות ומילות מפתח — למידה עצמית!) משפרים זיכרון למידע לא מובנה?</li>
+<li>מה הוכיחו <strong>לופטוס</strong> ו<strong>לינדזי</strong> על זיכרון עדי ראייה ו<strong>אפקט המידע המטעה</strong>, ומה מלמדות שלוש הגישות לחקר <strong>האנגרם</strong> (לאשלי, אמנזיה — ניק א'/H.M./גושן-גוטשטיין, ו-PET/fMRI) וכן חקר <strong>מחלת האלצהיימר (Aβ)</strong>?</li>
+</ol>
+<hr class='divider'>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TAB 2: FLASHCARDS -->
+  <section class="tab-panel" id="tab-flashcards">
+    <div class="fc-wrap">
+      <div class="fc-stats">
+        <span class="stat-pill" id="fcPos">כרטיסייה 1 / 1</span>
+        <span class="stat-pill" style="color:var(--success)" id="fcKnownCount">יודעת: 0</span>
+        <span class="stat-pill" style="color:var(--warn)" id="fcReviewCount">לחזרה: 0</span>
+      </div>
+      <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
+        <button class="chip active" id="fcModeAll">כל המושגים</button>
+        <button class="chip" id="fcModeReview">רק לחזרה</button>
+        <button class="chip" id="fcShuffleBtn">🔀 ערבבי</button>
+        <button class="chip" id="fcResetBtn">↺ איפוס</button>
+      </div>
+      <div class="fc-stage" id="fcStage">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-face fc-front">
+            <div class="fc-term-he" id="fcHe"></div>
+            <div class="fc-term-en" id="fcEn"></div>
+            <div class="fc-hint">👆 לחצי להפיכת הכרטיסייה</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-def" id="fcDef"></div>
+            <div class="fc-cue" id="fcCue"></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row fc-actions">
+        <button class="btn btn-success" id="fcKnownBtn">✓ יודעת מצוין</button>
+        <button class="btn btn-warn" id="fcReviewBtn">↻ לחזור שוב</button>
+        <button class="btn" id="fcPrevBtn">→ הקודמת</button>
+        <button class="btn" id="fcNextBtn">הבאה ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: QUIZ -->
+  <section class="tab-panel" id="tab-quiz">
+    <div class="quiz-header">
+      <strong id="quizScoreText">ענית על 0 מתוך 14 שאלות</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-warn" id="retryWrongBtn">🔁 תרגלי טעויות</button>
+        <button class="btn" id="resetQuizBtn">↺ אתחלי בוחן</button>
+      </div>
+    </div>
+    <div id="quizList"></div>
+  </section>
+
+  <!-- TAB 4: OPEN QUESTIONS -->
+  <section class="tab-panel" id="tab-open">
+    <div id="openList"></div>
+  </section>
+</main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-nav" role="tablist" aria-label="ניווט בין לשוניות">
+  <button class="mnav-btn active" data-tab="study"><span class="mnav-ico">📖</span><span>לימוד</span></button>
+  <button class="mnav-btn" data-tab="flashcards"><span class="mnav-ico">🃏</span><span>כרטיסיות (35)</span></button>
+  <button class="mnav-btn" data-tab="quiz"><span class="mnav-ico">✅</span><span>בוחן (14)</span></button>
+  <button class="mnav-btn" data-tab="open"><span class="mnav-ico">✍️</span><span>פתוחות (4)</span></button>
+</nav>
+
+<script>
+// Immediately hide the JS-blocked banner since JS is active
+const jsWarn = document.getElementById("jsWarning");
+if (jsWarn) jsWarn.remove();
+
+const DATA = {"chapterNum": "06", "title": "זיכרון", "toc": [{"id": "sec-1", "level": 2, "text": "מבוא ומפת הפרק: איך המוח שומר עולם שלם — ולמה לפעמים הוא משקר לנו?"}, {"id": "sec-2", "level": 2, "text": "6.1 מהו זיכרון? תהליכי הזיכרון ומודל המאגרים המרובים"}, {"id": "sec-3", "level": 3, "text": "6.1.1 סקירה כללית של תהליכי הזיכרון: קידוד, אחסון ושליפה"}, {"id": "sec-7", "level": 3, "text": "6.1.2 מודל המאגרים המרובים של הזיכרון (Atkinson & Shiffrin, 1968)"}, {"id": "sec-8", "level": 2, "text": "6.2 זיכרון המשמש לפרק זמן מצומצם"}, {"id": "sec-9", "level": 3, "text": "6.2.1 זיכרון חושי מסוג זיכרון איקוני (Iconic Memory)"}, {"id": "sec-11", "level": 3, "text": "6.2.2 זיכרון לטווח קצר (Short-Term Memory — STM)"}, {"id": "sec-15", "level": 3, "text": "6.2.3 זיכרון עבודה (Working Memory — מודל אלן באדלי)"}, {"id": "sec-19", "level": 2, "text": "6.3 זיכרון לטווח ארוך (Long-Term Memory — LTM)"}, {"id": "sec-20", "level": 3, "text": "6.3.1 סוגי זיכרונות לטווח ארוך — סיווג על בסיס תוכן (תרשים 3 במדריך עמ' 80)"}, {"id": "sec-22", "level": 3, "text": "6.3.2 שליפה בעזרת רמזים: היזכרות (Recall) מול היכר (Recognition)"}, {"id": "sec-24", "level": 3, "text": "6.3.3 קידוד הכולל הקשר: ייחודיות הקידוד, אפקט המיקום הסדרתי ורמות העיבוד"}, {"id": "sec-27", "level": 3, "text": "6.3.4 מטלות זיכרון גלוי ומטלות זיכרון חבוי, והטרמה (מדריך עמ' 81–83, מצגת שקפים 17–19)"}, {"id": "sec-31", "level": 3, "text": "6.3.5 שִכחה (Forgetting): עקומת אבינגהאוס והפרעות בזיכרון"}, {"id": "sec-34", "level": 3, "text": "6.3.6 שיפור הזיכרון למידע לא מובנה (למידה עצמית — חובה לבחינה!) ומיומנויות הכנה למבחנים (עמ' 350)"}, {"id": "sec-39", "level": 3, "text": "6.3.7 הזיכרון המתעתע של עדי ראייה (אליזבת לופטוס — ספר עמ' 359–361, מדריך עמ' 84, שקף 22)"}, {"id": "sec-40", "level": 2, "text": "6.4 היבטים ביולוגיים של הזיכרון: היכן הֶאנגרָם?"}, {"id": "sec-41", "level": 3, "text": "6.4.1 החיפוש אחר האנגרם: שלוש גישות מחקריות בחיבור לפרק 3 (טבלה 1 במדריך!)"}, {"id": "sec-48", "level": 3, "text": "6.4.2 מחלת האלצהיימר (ספר עמ' 368 — שאלות 41–43 במדריך)"}, {"id": "sec-49", "level": 2, "text": "סיכום אינטגרטיבי לפני התרגול: מפת-על של פרק 06"}], "glossary": [{"he": "זיכרון", "en": "Memory", "def": "תהליך של עיבוד מידע (בהקבלה למחשב) המשלב קידוד, אחסון ושליפה של מידע", "cue": "3 תהליכים: קידוד, אחסון, שליפה"}, {"he": "קידוד", "en": "Encoding", "def": "העיבוד הראשוני של מידע המביא להיווצרות ייצוג מנטלי חדש בזיכרון או קישור חדש בין ייצוגים", "cue": "\"מכניס פנימה\"; דורש גם שליפת ידע קיים (\"אל קפונה\")"}, {"he": "ייצוג מנטלי", "en": "Mental Representation", "def": "שימור מנטלי של מאפיינים חשובים מהתנסויות העבר המאפשר להציגן שוב (re-present) בתודעה", "cue": "משול לציור/תיאור מתנה שאינה בידנו"}, {"he": "אחסון", "en": "Storage", "def": "שמירת החומר המקודד בזיכרון לאורך זמן (מלווה בשינויים מבניים במוח)", "cue": "\"שומר עד שצריכים\"; שכחה אפשרית כאן"}, {"he": "שליפה", "en": "Retrieval", "def": "הוצאת המידע המאוחסן מהזיכרון בעת הצורך, לעיתים בתוך שבריר שנייה בעזרת רמזים", "cue": "\"מוציא החוצה\"; דוגמת רוני כהן באוטובוס"}, {"he": "מודל המאגרים המרובים", "en": "Multi-Store Model of Memory", "def": "מודל אטקינסון ושיפרין (1968): המידע עובר מזיכרון חושי ← זיכרון עבודה (כולל STM) ⇄ זיכרון לטווח ארוך", "cue": "תרשים 2 במדריך; חץ דו-כיווני ל-LTM"}, {"he": "זיכרון חושי איקוני", "en": "Iconic Sensory Memory", "def": "זיכרון חושי חזותי (נייסר, ספרלינג) בעל קיבולת גדולה מאוד ועמידות נמוכה ביותר (~חצי שנייה)", "cue": "דיווח חלקי מול מלא (ספרלינג); אקואי לא בחומר!"}, {"he": "דיווח מלא מול דיווח חלקי", "en": "Whole vs. Partial Report", "def": "הליכי ניסוי ספרלינג (לוח 12 פריטים ל-1/20 שנייה + צליל לשורה) שהוכיחו קיבולת גדולה ודעיכה מהירה של האיקון", "cue": "השהיית צליל >0.5 שנ' ← צניחה לרמת דיווח מלא"}, {"he": "זיכרון צילומי / צורני", "en": "Photographic / Eidetic Memory", "def": "יכולת נדירה לשמר דימוי חזותי מפורט זמן רב (~8% מהילדים, כמעט אין מבוגרים) — שונה מזיכרון איקוני!", "cue": "מוקש שאלה 5: לא להתבלבל עם איקוני!"}, {"he": "זיכרון לטווח קצר", "en": "Short-Term Memory (STM)", "def": "מנגנון מובנה (לא \"מקום\") הממקד קשב בקבוצה קטנה של ייצוגים: 7±2 פריטים (מילר) או 3–5 טהורים (קואן)", "cue": "דועך תוך 18 שניות ללא שינון (פיטרסון ופיטרסון)"}, {"he": "שינון לשם תחזוקה", "en": "Maintenance Rehearsal", "def": "חזרה חוזרת ונשנית על מידע כדי לשמור אותו פעיל ב-STM ולמנוע את דעיכתו", "cue": "חסום ע\"י מטלת הסחה (ספירה לאחור בקפיצות של 3)"}, {"he": "הקבצה / ארגון במקבצים", "en": "Chunking", "def": "עיצוב מחדש של פריטים בודדים ליחידות בעלות משמעות (מקבצים) על בסיס עיקרון מארגן או ידע מ-LTM", "cue": "דוגמת 19481956... וחקר מקרה ס\"פ (84 ספרות)"}, {"he": "זיכרון עבודה", "en": "Working Memory", "def": "מודל אלן באדלי: משאב פעיל \"און-ליין\" להחזקה ועיבוד מידע בו-זמנית (כולל ה-STM בתוכו); שומר \"הווה פסיכולוגי\"", "cue": "דוגמת 25×47; נמדד ע\"י טווח זיכרון עבודה (דנמן וקרפנטר)"}, {"he": "לולאה פונולוגית", "en": "Phonological Loop", "def": "מרכיב בזיכרון העבודה להחזקה ועיבוד של מידע מילולי מבוסס דיבור וצליל", "cue": "חופף בעיקר ל-STM הקלאסי (שינון מספר טלפון בראש)"}, {"he": "לוח חזותי-מרחבי", "en": "Visuospatial Sketchpad", "def": "מרכיב בזיכרון העבודה להחזקה ועיבוד של דימויים חזותיים ומידע מרחבי", "cue": "דוגמת ספירת שולחנות בכיתה מהדמיון"}, {"he": "מנגנון הבקרה המרכזי", "en": "Central Executive", "def": "המנהל המרכזי בזיכרון העבודה: מווסת קשב, מקצה משאבים ומתאם בין הלולאה, הלוח החזותי ו-LTM", "cue": "(הרחבה מאוחרת: החוצץ האפיזודי — Episodic Buffer)"}, {"he": "זיכרון לטווח ארוך", "en": "Long-Term Memory (LTM)", "def": "מחסן הידע והחוויות שלנו על העולם ועל עצמנו בעל קיבולת כמעט בלתי מוגבלת ומשך שימור עד כל החיים", "cue": "מחולק לתהליכי ולמוצהר (אפיזודי + סמנטי)"}, {"he": "זיכרון תהליכי / פרוצדורלי", "en": "Procedural Memory", "def": "זיכרון ל\"איך לעשות\" מיומנויות ותהליכים (מוטוריים או מחשבתיים) בצורה אוטומטית; עמיד באמנזיה", "cue": "רכיבה, הקלדה, סיכום שיעור; קשור להידור ידע"}, {"he": "הידור ידע", "en": "Knowledge Compilation", "def": "מעבר מרשימת עובדות מוצהרות מודעת ליחידת פעולה תהליכית אוטומטית (אנדרסון) — יעיל אך עלול לגרום לטעויות", "cue": "קשה ללמד נהיגה; הקלדת \"שלום\" במקום \"שלוש\""}, {"he": "זיכרון מוצהר / דקלרטיבי", "en": "Declarative Memory", "def": "זיכרון לעובדות ואירועים שניתן לבטאם בצורה מילולית; מחולק (טלווינג) לאפיזודי ולסמנטי", "cue": "נפגע ברכישה חדשה בשיכחון למאוחר"}, {"he": "זיכרון אפיזודי", "en": "Episodic Memory", "def": "זיכרון מוצהר לאירועים אישיים ספציפיים שנחוו (מה, מתי, איפה, מי היה, איך הרגשנו)", "cue": "דורש רמזי זמן ומקום; יום נישואין, נפילה מאופניים"}, {"he": "זיכרון סמנטי", "en": "Semantic Memory", "def": "זיכרון מוצהר גנרי לעובדות, מילים ומושגים ללא צורך בזכירת אירוע הלמידה", "cue": "\"פריז בירת צרפת\", E = mc², מושגי 10136"}, {"he": "רמזי שליפה", "en": "Retrieval Cues", "def": "גירויים חיצוניים או פנימיים המסייעים לאתר ולשלוף מידע מהזיכרון לטווח ארוך", "cue": "טיב הרמז קובע קלות שליפה (הקיסר אחרי קלאודיוס ← נרון)"}, {"he": "היזכרות מול היכר", "en": "Recall vs. Recognition", "def": "היזכרות = שחזור ממעט רמזים (שאלה פתוחה); היכר = זיהוי גירוי מוצג כרמז חזק (רב-ברירה)", "cue": "לרוב היכר > היזכרות (מתהפך אצל טלווינג ותומסון!)"}, {"he": "עקרון ייחודיות הקידוד", "en": "Encoding Specificity Principle", "def": "השליפה יעילה ביותר כאשר הקשר השליפה (פיזי, ריח, קצב, מצב פנימי) תואם את הקשר הקידוד", "cue": "טלווינג ותומסון (61%>54%), צוללנים (50%+), הרץ (מובחנות ריח)"}, {"he": "אפקט המיקום הסדרתי", "en": "Serial Position Effect", "def": "זכירה טובה של הפריטים הראשונים (ראשונות) והאחרונים (אחרונות) ברשימה, וזכירה חלשה של האמצע", "cue": "מוסבר ע\"י מובחנות ההקשר (פסי רכבת — ניית' וקראודר)"}, {"he": "מודל רמות העיבוד", "en": "Levels-of-Processing Theory", "def": "מודל קרייק ולוקהארט (עמ' 338): ככל שהעיבוד בקידוד עמוק יותר (סמנטי/משמעותי מול צורני/צלילי), הזיכרון טוב יותר", "cue": "דוגמת \"אפרסק\" / \"מיסיסיפי\"; עמ' 339–340 ירדו!"}, {"he": "למידה מכוונת מול מקרית", "en": "Intentional vs. Incidental Learning", "def": "קידוד גלוי (מאמץ מודע לזכור) מול קידוד חבוי (בלא כוונה לזכור, תוך מטלת הסחה — מדמה יומיום)", "cue": "סעיף 6.3.4: הקורס מתמקד בסוג המטלה!"}, {"he": "מטלות שליפה חבויות", "en": "Implicit Retrieval Tasks", "def": "מבחנים עקיפים ללא בקשה להיזכר: השלמה למילה, השלמת גזע מילה, זיהוי מילה בהבזק ואנגרמות", "cue": "דוגמת \"סופגנייה\"; מודדות זיכרון גם ללא מודעות"}, {"he": "הטרמה", "en": "Priming", "def": "היתרון שבחשיפה קודמת לגירוי במטלת זיכרון חבוי: הטרמת חזרה (\"רופא\"←\"רופא\") וסמנטית/אסוציאטיבית (\"רופא\"←\"אחות\")", "cue": "תופעת זיכרון עצמאית; חושפת רשתות סמנטיות"}, {"he": "עקומת השכחה ומדד החיסכון", "en": "Ebbinghaus Forgetting Curve & Savings", "def": "אבינגהאוס (הברות תפל, שינון מכני): שכחה מהירה מיד אחרי למידה ואז ישורת; נמדד באחוז הצעדים שנחסכו בלמידה מחדש", "cue": "שיא השכחה בין יום 1 ליום 2; לא לדחוס חומר!"}, {"he": "הפרעה למאוחר מול הפרעה למוקדם", "en": "Proactive vs. Retroactive Interference", "def": "למאוחר = ישן מפריע לקידוד חדש (סיסמה ישנה); למוקדם = חדש מפריע לשליפת ישן (טלפון ישן)", "cue": "כלל אצבע: לְמִי מפריעים! למאוחר=קידוד, למוקדם=שליפה"}, {"he": "שינון מעמיק ונמוניות", "en": "Elaborative Rehearsal & Mnemonics", "def": "סעיף 6.3.6 (למידה עצמית חובה!): העשרת מידע לא-מובנה במשמעות ודימוי חזותי; טכניקת המקומות (מסלול) ומילות המפתח (חרוזי מספר–מילה)", "cue": "דוגמת רונית (חיסרון: מילים שגויות!); \"אחת–מבט\" (Peg-Words)"}, {"he": "אפקט המידע המטעה", "en": "Misinformation Effect", "def": "לופטוס (1974, 1978) ולינדזי (1990): מידע כוזב לאחר האירוע מעוות זיכרון עדי ראייה ויוצר בלבול מקור גם אחרי אזהרה", "cue": "\"התנגשו\" מול \"מגע\" (זכוכית שבורה); תמרור עצור; Glamour/Vogue"}, {"he": "אנגרם, אמנזיה ודיסוציאציה", "en": "Engram, Amnesia & Dissociation", "def": "אנגרם = ייצוג פיזי של זיכרון במוח; שיכחון למאוחר (חדש) מול למוקדם (ישן); דיסוציאציה מוכיחה מערכות נפרדות", "cue": "לאשלי (מבוזר), ניק א'/H.M. (תהליכי שמור), PET/fMRI, אלצהיימר (Aβ)"}], "mcqs": [{"id": "1", "topic": "תהליכי הזיכרון והאינטראקציה ביניהם", "question": "נדב שומע את המשפט \"הוא אמין בדיוק כמו פינוקיו\" ומבין מיד שמדובר באדם שקרן. לפי ספר הקורס (עמ' 321), מה ממחישה דוגמה זו לגבי היחס בין שלושת תהליכי הזיכרון (קידוד, אחסון ושליפה)?", "options": {"A": "קידוד, אחסון ושליפה מתרחשים תמיד בזה אחר זה בלי שום קשר או השפעה הדדית ביניהם.", "B": "כדי לקודד משמעות של משפט חדש, עלינו לשלוף תחילה מהזיכרון לטווח ארוך ידע מילולי, דקדוקי ותרבותי קיים — כלומר קיימת אינטראקציה מורכבת בין שלושת התהליכים.", "C": "הבנת משפטים אירוניים מתבצעת אך ורק בזיכרון החושי האיקוני ללא מעורבות של זיכרון לטווח ארוך.", "D": "שליפת ידע תרבותי מתרחשת רק כאשר נכשל תהליך האחסון בזיכרון העבודה."}, "correct": "B", "explanation": "לפי הספר (עמ' 321, דוגמת \"אל קפונה\"), אף שקל להגדיר קידוד, אחסון ושליפה בנפרד, בפועל הם מקיימים אינטראקציה מורכבת: כדי לקודד משפט חדש עלינו לשלוף קודם מידע מהזיכרון לטווח ארוך (משמעות מילים, דקדוק וידע תרבותי על פינוקיו/אל קפונה).", "why_not": {"A": "ההפך המוחלט — הספר מביא את הדוגמה בדיוק כדי להראות שהם שלובים זה בזה ואינם מנותקים.", "C": "הזיכרון האיקוני שומר מידע חזותי גולמי לחצי שנייה בלבד ואינו מפענח משמעות תרבותית של משפטים.", "D": "שליפת ידע תרבותי היא חלק שוטף ותקין מקידוד משמעות, לא תוצאה של כישלון באחסון."}}, {"id": "2", "topic": "זיכרון חושי איקוני — ניסוי ספרלינג", "question": "בניסוי הדיווח החלקי של ג'ורג' ספרלינג (1960), הנבדקים צפו בלוח בן 12 אותיות ומספרים לשבריר שנייה, וצליל שנשמע מיד לאחר סילוק התצוגה סימן להם על איזו שורה לדווח. כיצד הוכיח ספרלינג את שני המאפיינים המרכזיים של הזיכרון האיקוני (קיבולת גדולה ועמידות נמוכה)?", "options": {"A": "ההצלחה בדיווח המלא (4 פריטים) הוכיחה קיבולת גדולה, ואילו הכישלון בדיווח החלקי הוכיח עמידות נמוכה.", "B": "ההצלחה לדווח במדויק על כל שורה שנבחרה באקראי מיד לאחר ההבזק הוכיחה שרוב התצוגה נקלטה (קיבולת גדולה), והצניחה החדה בביצוע כשהצליל הושהה מעבר לחצי שנייה הוכיחה שהמידע מתפוגג במהירות (עמידות נמוכה).", "C": "הנבדקים הצליחו לזכור את הלוח למשך 18 שניות כל עוד מנעו מהם לשנן אותו, מה שהוכיח עמידות נמוכה.", "D": "הנבדקים זכרו רק 8% מהפריטים בלוח, בדומה לשכיחות הזיכרון הצורני בקרב ילדים."}, "correct": "B", "explanation": "מכיוון שהנבדקים לא ידעו מראש איזו שורה תסומן בצליל, הצלחתם הגבוהה בכל שורה בדיווח חלקי מיידי מוכיחה שכל המערך בן 12 הפריטים נקלט בזיכרון האיקוני (קיבולת גדולה). השהיית הצליל לכיוון חצי שנייה ושנייה גרמה לצניחת הביצוע לרמת הדיווח המלא — הוכחה חותכת לעמידות הנמוכה.", "why_not": {"A": "הפוך! בדיווח מלא זכרו רק כ-4 פריטים, ודווקא הדיווח החלקי המיידי הוא שהוכיח קיבולת גדולה.", "C": "משך של 18 שניות עם מטלת הסחה שייך לניסוי פיטרסון ופיטרסון על הזיכרון לטווח קצר (STM), לא לספרלינג.", "D": "הנתון 8% מתייחס לאחוז הילדים בעלי זיכרון צורני (צילומי), ואינו תוצאת ניסוי ספרלינג."}}, {"id": "3", "topic": "זיכרון לטווח קצר — קיבולת וניסוי פיטרסון ופיטרסון", "question": "בניסוי של פיטרסון ופיטרסון (1959) התבקשו נבדקים לזכור שלושה עיצורים (כגון C, F, V), ובמרווח הזמן עד ההיזכרות (3 עד 18 שניות) התבקשו לספור לאחור בקפיצות של שלוש ממספר תלת-ספרתי. מהי הסיבה העיקרית לכך שהחוקרים בחרו בספירה לאחור בקפיצות של שלוש ולא בספירה פשוטה של 1 (167, 166, 165...)?", "options": {"A": "כדי למדוד את קיבולת הזיכרון האיקוני של הנבדקים תחת עומס שמיעתי.", "B": "כדי לבדוק האם \"מספר הקסם\" של מילר (7±2) חל גם על מספרים תלת-ספרתיים.", "C": "כדי לעודד את הנבדקים להשתמש באסטרטגיית ההקבצה (Chunking) על הספרות.", "D": "משום שספירה פשוטה של 1 היא אוטומטית מדי ומאפשרת לנבדקים להמשיך בשינון לשם תחזוקה במקביל, בעוד ספירה בקפיצות של 3 תופסת קשב ומונעת שינון."}, "correct": "D", "explanation": "זוהי שאלת \"חשיבה ביקורתית\" שבספר (עמ' 331)! מטרת מטלת ההסחה אצל פיטרסון ופיטרסון הייתה למנוע שינון לשם תחזוקה כדי לראות כמה מהר המידע דועך ב-STM (כמעט לחלוטין תוך 18 שניות). ספירה ברצף של 1 קלה ואוטומטית מדי ולא הייתה חוסמת שינון.", "why_not": {"A": "הניסוי בודק זיכרון לטווח קצר (STM) ולא זיכרון חושי איקוני (שדועך בחצי שנייה).", "B": "בניסוי נבדקו 3 עיצורים בלבד — מתחת לקיבולת של מילר (7±2) וגם של קואן (3–5) — כדי לבודד משך זמן ולא קיבולת.", "C": "המטלה נועדה למנוע שינון ולהסיח דעת, לא לעודד הקבצה."}}, {"id": "4", "topic": "ארגון במקבצים (הקבצה) — המקרה של ס\"פ", "question": "האצן ס\"פ (Chase & Ericsson, 1981) הצליח לזכור בעל-פה רצף אקראי של 84 ספרות באמצעות קידודן כזמני ריצה ותאריכים, אך כאשר נבחן על רצף אותיות אקראיות — ביצועיו היו ממוצעים בלבד (כ-7 אותיות). מה מוכיח הפער בין זכירת הספרות לזכירת האותיות אצל ס\"פ?", "options": {"A": "של-ס\"פ היה זיכרון צילומי (דימוי צורני) המוגבל לספרות בלבד.", "B": "שהקבצה אינה מגדילה את \"גודל הקופסה\" הביולוגי הגולמי של ה-STM, אלא מגייסת ידע מאורגן מן הזיכרון לטווח ארוך כדי לדחוס יותר מידע לתוך כל מקבץ.", "C": "שאותיות מעובדות בלוח החזותי-מרחבי בעוד ספרות מעובדות במוחון בלבד.", "D": "שקיבולת הזיכרון לטווח ארוך של ס\"פ מוגבלת ל-7 פריטים בלבד."}, "correct": "B", "explanation": "אילו קיבולת ה-STM הבסיסית של ס\"פ הייתה גדולה פי 12 משל אדם ממוצע, הוא היה מצטיין גם באותיות. העובדה שזכירת האותיות נותרה ממוצעת מוכיחה שיכולתו נבעה מאסטרטגיית הקבצה ממוקדת-תחום (גיוס ידע קיים של זמני ריצה מ-LTM).", "why_not": {"A": "זיכרון צורני הוא דימוי חזותי נדיר הקיים בעיקר אצל ילדים (~8%), לא אסטרטגיית הקבצה סמנטית של זמני ריצה.", "C": "אין חלוקה כזו; אותיות וספרות שתיהן מעובדות מילולית בלולאה הפונולוגית, והמוחון קשור לזיכרון תהליכי.", "D": "קיבולת הזיכרון לטווח ארוך כמעט בלתי מוגבלת; המגבלה של ~7 פריטים שייכת ל-STM."}}, {"id": "5", "topic": "זיכרון עבודה (אלן באדלי) ומדידתו", "question": "שירה מנסה להסביר בטלפון לחברתה איך להגיע לביתה: היא יוצרת בראשה מפה של הרחובות כדי לדמיין את הפניות, בוחרת במקביל מילים מתאימות לתיאור המסלול, ומווסתת את הקשב שלה בין שתי הפעולות למרות רעש ברקע. כיצד משתקפים שלושת המרכיבים הקלאסיים של זיכרון העבודה (לפי באדלי בספר עמ' 329) בפעולתה של שירה?", "options": {"A": "המפה בראש = הלולאה הפונולוגית; התיאור המילולי = הלוח החזותי-מרחבי; ויסות הקשב = הזיכרון האיקוני.", "B": "כל שלוש הפעולות מבוצעות על-ידי הזיכרון התהליכי בלבד ללא מעורבות זיכרון עבודה.", "C": "המפה בראש = הלוח החזותי-מרחבי; ניסוח הדיבור והמידע המילולי = הלולאה הפונולוגית; ויסות הקשב ותיאום בין המרכיבים = מנגנון הבקרה המרכזי (המנהל המרכזי).", "D": "יצירת המפה = מנגנון הבקרה המרכזי; שתי הפעולות האחרות = טווח זיכרון קצר של קואן."}, "correct": "C", "explanation": "במודל של באדלי (עמ' 329), הלוח החזותי-מרחבי אחראי לדימויים חזותיים ומרחביים (מפת הרחובות), הלולאה הפונולוגית אחראית למידע מבוסס דיבור ומילים, ומנגנון הבקרה המרכזי מווסת קשב ומתאם בין השניים (בדיוק כמו דוגמת תיאור תמונה מהזיכרון בספר!).", "why_not": {"A": "הסדר בין הלולאה הפונולוגית ללוח החזותי-מרחבי הפוך, והזיכרון האיקוני כלל אינו מרכיב של זיכרון העבודה.", "B": "תיאור מסלול באופן מודע \"און-ליין\" תוך תיאום דימוי ושפה הוא דוגמה קלאסית לזיכרון עבודה פעיל, לא פעולה תהליכית אוטומטית.", "D": "יצירת דימוי מרחבי שייכת ללוח החזותי-מרחבי, לא למנגנון הבקרה המרכזי."}}, {"id": "6", "topic": "סוגי זיכרון לטווח ארוך והידור ידע", "question": "תמר היא פסנתרנית מקצועית המנגנת יצירה מורכבת בצורה שוטפת ואוטומטית בלי לחשוב על כל תו, אך כשהיא מנסה להסביר לתלמידה מתחילה במילים בדיוק איך לנגן קטע מסוים — היא מתקשה מאוד. במקביל היא זוכרת היטב את התאריך שבו הופיעה לראשונה בקונצרט ואת שמו של מלחין היצירה. אילו מושגים מתארים בהתאמה את הקושי להסביר את הנגינה, את זיכרון הקונצרט הראשון, ואת שם המלחין?", "options": {"A": "הידור ידע בזיכרון תהליכי; זיכרון אפיזודי; זיכרון סמנטי.", "B": "זיכרון סמנטי; זיכרון תהליכי; זיכרון אפיזודי.", "C": "הטרמה סמנטית; זיכרון מוצהר; שיכחון למוקדם.", "D": "זיכרון אפיזודי; זיכרון סמנטי; הידור ידע."}, "correct": "A", "explanation": "לפי אנדרסון (ספר עמ' 320), הידור ידע (Knowledge Compilation) הופך מיומנות לזיכרון תהליכי אוטומטי שאין אליו גישה מודעת מילולית ולכן קשה ללמדו לאחרים. זיכרון האירוע האישי של הקונצרט הראשון הוא זיכרון אפיזודי, וזכירת עובדה כללית (שם המלחין) היא זיכרון סמנטי.", "why_not": {"B": "נגינה אוטומטית היא זיכרון תהליכי (לא סמנטי), והקונצרט הראשון הוא אירוע אישי (אפיזודי, לא תהליכי).", "C": "אין כאן מטלת זיכרון חבוי של הטרמה ואין פגיעה מוחית של אמנזיה.", "D": "הסדר שגוי — הנגינה היא תהליכית/הידור ידע, לא אפיזודית."}}, {"id": "7", "topic": "שליפה בעזרת רמזים — היכר מול היזכרות וניסוי טלווינג ותומסון", "question": "בדרך-כלל הביצוע במבחן היכר (כגון שאלות רב-ברירה) טוב יותר מהביצוע במבחן היזכרות (שאלות פתוחות). ואולם בניסוי הקלאסי של טלווינג ותומסון (1973), נבדקים שלמדו את הצמד \"רכבת–שחור\" הצליחו טוב יותר במבחן היזכרות עם הרמז \"רכבת\" (61%) מאשר במבחן היכר שבו המילה \"שחור\" הופיעה כאסוציאציה ל\"לבן\" (54%). מה הסביר את ההיפוך המפתיע הזה?", "options": {"A": "הנבדקים סבלו מהפרעה למוקדם בגלל שלמדו יותר מ-7 צמדי מילים.", "B": "מבחן ההיזכרות נערך בזיכרון האיקוני מיד לאחר ההצגה, בעוד מבחן ההיכר נערך אחרי 48 שעות.", "C": "המילה \"שחור\" היא הברת תפל ולכן לא ניתן לזהותה במבחן היכר.", "D": "עקרון ייחודיות הקידוד — המילה \"שחור\" קודדה בהקשר של \"רכבת\", ולכן שינוי ההקשר ל\"לבן\" במבחן ההיכר פגע בזיהוי, בעוד החזרת הקשר הקידוד (\"רכבת\") סייעה לשליפה בהיזכרות."}, "correct": "D", "explanation": "ניסוי טלווינג ותומסון (1973, ספר עמ' 334–335) הוכיח את עוצמת עקרון ייחודיות הקידוד: אפילו היתרון הטבעי של היכר על פני היזכרות מתהפך כאשר הקשר השליפה במבחן ההיכר שונה מהקשר הקידוד, ואילו מבחן ההיזכרות משחזר את ההקשר המקורי!", "why_not": {"A": "ההסבר אינו הפרעה למוקדם ולא מגבלת STM, אלא התאמה מול אי-התאמה בהקשר הקידוד והשליפה.", "B": "לא מדובר בזיכרון איקוני (חצי שנייה) אלא בניסוי זיכרון לטווח ארוך בעל שלושה שלבים עוקבים.", "C": "\"שחור\" היא מילה בעלת משמעות מלאה, לא הברת תפל."}}, {"id": "8", "topic": "זיכרון תלוי-הקשר ותנאי המובחנות (הרץ, 1997)", "question": "בניסויים של רייצ'ל הרץ (Herz, 1997) נבחנו נבדקים על רשימת מילים 48 שעות לאחר הקידוד בסביבת מעבדה שבה פוזר אחד משלושה ריחות: אוסמנתוס (ריח חדש ולא מוכר), מנתה (ריח מוכר אך חריג למעבדה), או ריח אורנים רענן (ריח מוכר ושגרתי המתאים למעבדה). איזה ממצא התקבל ומה המסקנה ממנו?", "options": {"A": "רק ריח האורנים שיפר את הזיכרון, מפני שריח שגרתי ומוכר אינו מסיח את דעת הלומד בזמן הקידוד.", "B": "רק ריח האוסמנתוס וריח המנתה שיפרו את הזיכרון כשהיו זהים בקידוד ובשליפה — הוכחה שריח מספק הקשר יעיל לזיכרון רק כאשר הוא מובחן ומושך תשומת-לב בסביבה הנתונה.", "C": "אף אחד מהריחות לא השפיע לאחר 48 שעות, משום שזיכרון תלוי-הקשר פועל רק במרווח של דקות ספורות.", "D": "כל שלושת הריחות שיפרו את הזיכרון באותה מידה בדיוק, בדומה לניסוי הצוללנים של גודן ובאדלי."}, "correct": "B", "explanation": "הרץ (1997, ספר עמ' 335) הראתה שזיכרון תלוי-הקשר באמצעות ריח פעל לאחר 48 שעות רק עבור הריחות המובחנים והחריגים למעבדה (אוסמנתוס ומנתה) ולא עבור ריח האורנים השגרתי. מכאן שהמובחנות בסביבה היא תנאי חיוני (ובחנות ממתקים גם מנתה תאבד ממובחנותה).", "why_not": {"A": "ההפך בדיוק — ריח האורנים היה שגרתי מדי ולא נרשם כמרכיב מובחן בהקשר הקידוד.", "C": "המחקר הוכיח במפורש השפעה מובהקת גם כעבור 48 שעות!", "D": "הייתה הבחנה ברורה בין שני הריחות המובחנים לבין ריח האורנים השגרתי."}}, {"id": "9", "topic": "אפקט המיקום הסדרתי ומובחנות ההקשר", "question": "בניסוי של ניית' וקראודר (Neath & Crowder, 1990) למדו נבדקים רשימות אותיות, ובין האותיות קראו בקול רם ספרות אקראיות. במצב \"הריווח היחסי\" הופרדו הצמדים הראשונים ב-4 ספרות והאחרונים ב-0 ספרות (בדומה להגדלת המרחק בין פסי רכבת רחוקים). מה הייתה מטרת הניסוי ומה הוא הדגים?", "options": {"A": "לבדוק האם קריאת ספרות מבטלת את הזיכרון האיקוני באמצעות הטרמה שלילית.", "B": "להוכיח שאפקט האחרונות נגרם רק ממודל רמות העיבוד של קרייק ולוקהארט.", "C": "להדגים שהגדלת ההפרדה הפסיכולוגית (מובחנות ההקשר) בין הפריטים המוקדמים משפרת את זכירתם — ובכך לחזק את ההסבר של אפקט המיקום הסדרתי באמצעות מובחנות ההקשר.", "D": "להוכיח שאפקט הראשונות קיים רק במטלות היזכרות לפי סדר ולא בהיזכרות חופשית."}, "correct": "C", "explanation": "ניית' וקראודר (ספר עמ' 337–338, תרשים 7.7) ניצלו את ההקבלה בין מרחב לזמן (פסי הרכבת): הגדלת המרווח הפסיכולוגי בין פריטים מוקדמים הפכה אותם למובחנים יותר בהקשרם ושיפרה את שליפתם — תמיכה חזקה בהסבר של מובחנות ההקשר לאפקט המיקום הסדרתי!", "why_not": {"A": "הספרות לא נועדו לבדוק זיכרון איקוני אלא להפעיל תחושת מרווח זמן (משתנה בלתי תלוי) ברשימת LTM/מיקום סדרתי.", "B": "הניסוי עוסק במובחנות ההקשר, לא במודל רמות העיבוד.", "D": "תרשים 7.6 (Jahnke, 1965) מראה במפורש שאפקט הראשונות והאחרונות מופיעים הן בהיזכרות לפי סדר והן בהיזכרות חופשית!"}}, {"id": "10", "topic": "מטלות זיכרון גלוי וחבוי והטרמה", "question": "בניסוי מעבדה מתבקשים משתתפים לסמן מתוך רשימת מילים אילו מילים הן שמות עצם (ללא שום הנחיה לזכור אותן; בין המילים מופיעה המילה \"רופא\"). בהמשך הם מבצעים משימה שנייה שבה מבזיקים מילים לשבריר שנייה והם מתבקשים לנחש מהי המילה; מתגלה שהם מזהים את המילה \"אחות\" מהר יותר מאשר את המילה \"כיסא\". כיצד יוגדרו בהתאמה מטלת הקידוד, מטלת השליפה והתופעה שנצפתה?", "options": {"A": "קידוד בלמידה מקרית (חבוי); מטלת שליפה חבויה מסוג זיהוי מילה; הטרמה סמנטית/אסוציאטיבית.", "B": "קידוד בלמידה מכוונת (גלוי); מטלת שליפה גלויה מסוג היכר; הטרמת חזרה.", "C": "קידוד בלמידה מקרית (חבוי); מטלת שליפה חבויה מסוג השלמת גזע מילה; אפקט המידע המטעה.", "D": "שינון לשם תחזוקה; מטלת היזכרות חופשית; הטרמת חזרה."}, "correct": "A", "explanation": "סימון שמות עצם בלי כוונה לזכור הוא קידוד בתהליך למידה מקרית (מטלת הסחה — 6.3.4.1). ניחוש מילה המובזקת על המסך הוא מטלת שליפה חבויה מסוג זיהוי מילה (6.3.4.2). זיהוי מהיר יותר של \"אחות\" בעקבות חשיפה ל\"רופא\" הוא הטרמה סמנטית/אסוציאטיבית (6.3.4.3), המלמדת בעקיפין שהזיכרון מאורגן בקשרים סמנטיים.", "why_not": {"B": "לא ניתנה הנחיה לזכור (לכן למידה מקרית, לא מכוונת), זיהוי בהבזק הוא מטלה חבויה (לא היכר גלוי), ו\"רופא\" ← \"אחות\" היא הטרמה סמנטית (לא הטרמת חזרה של אותה מילה).", "C": "המטלה היא זיהוי מילה בהבזק (לא השלמת גזע מילה כמו סופ___), ואין כאן מידע מטעה של עדי ראייה.", "D": "אין כאן חזרה מכנית (שינון) ואין בקשה מפורשת להיזכרות חופשית."}}, {"id": "11", "topic": "שכחה — עקומת אבינגהאוס והפרעות בזיכרון", "question": "רועי למד לפני חודש שפת תכנות חדשה (פייתון), והשבוע החל ללמוד שפת תכנות שנייה (ג'אווה). כאשר הוא מנסה להיזכר בפקודות של פייתון (השפה הישנה), קופצות לו לראש הפקודות של ג'אווה (השפה החדשה) והוא מתקשה להיזכר בפייתון. באיזו הפרעה מדובר, ובאיזה תהליך זיכרון מתבטא הקושי על-פי מדריך הלמידה (שאלה 31) ותרשים 7.10?", "options": {"A": "הפרעה למאוחר (פרואקטיבית) — קושי בתהליך הקידוד.", "B": "הפרעה למאוחר (פרואקטיבית) — קושי בתהליך השליפה.", "C": "הפרעה למוקדם (רטרואקטיבית) — קושי בתהליך הקידוד.", "D": "הפרעה למוקדם (רטרואקטיבית) — קושי בתהליך השליפה."}, "correct": "D", "explanation": "המידע החדש (ג'אווה) מפריע לזכור את המידע הישן/המוקדם (פייתון) ← זוהי **הפרעה למוקדם (רטרואקטיבית)**. לפי תרשים 7.10 (עמ' 344) ושאלה 31 במדריך (עמ' 83), הפרעה למוקדם קשורה לקושי ב**שליפת** המידע הישן (ואילו הפרעה למאוחר קשורה לקושי ב**קידוד** המידע החדש!).", "why_not": {"A": "הפרעה למאוחר מתרחשת כשמידע ישן מפריע לקידוד מידע חדש — כאן המצב הפוך (החדש מפריע לישן)!", "B": "הן סוג ההפרעה שגוי — כאן הנפגע הוא המידע המוקדם (פייתון), לא המאוחר.", "C": "פייתון כבר קודדה לפני חודש! הקושי בהפרעה למוקדם הוא בשליפת המידע הישן, לא בקידודו."}}, {"id": "12", "topic": "שיפור הזיכרון למידע לא מובנה (למידה עצמית — סעיף 6.3.6)", "question": "כדי לזכור לפי הסדר את רשימת 10 המכות, גיל שינן מראש סדרת חרוזים קבועה של מספרים ומילים (\"אחת – מבט\", \"שתיים – שעתיים\", \"שלוש – תירוש\"...) ויצר דימוי חזותי המחבר כל מכה למילת החרוז שלה. באיזו טכניקה משתמש גיל לפי ספר הקורס (עמ' 346), ובמה היא נבדלת מטכניקת המקומות?", "options": {"A": "בשינון לשם תחזוקה; היא נבדלת מטכניקת המקומות בכך שאינה משתמשת בדימוי חזותי.", "B": "בטכניקת מילות המפתח (Peg-Words Method); שתיהן נמוניות המבוססות על שינון מעמיק ודימוי חזותי, אך טכניקת מילות המפתח נשענת על רמזים מילוליים של חרוזי מספר–מילה בעוד טכניקת המקומות נשענת על נקודות ציון לאורך מסלול מרחבי מוכר.", "C": "בטכניקת המקומות (Method of Loci); היא נבדלת ממילות המפתח בכך שהיא מיועדת רק לשפות זרות.", "D": "באפקט הבא בתור; היא נבדלת מטכניקת המקומות בכך שהיא מונעת לחלוטין חדירת מילים שגויות."}, "correct": "B", "explanation": "לפי ספר הקורס (עמ' 346) ושאלה 35 במדריך, קישור פריטי רשימה לרמזים קבועים של חרוזי מספר–מילה (\"אחת–מבט\", \"שתיים–שעתיים\", \"שלוש–תירוש\") הוא **טכניקת מילות המפתח (Peg-Words Method)**. המשותף לה ולטכניקת המקומות הוא היותן נמוניות של שינון מעמיק עם דימוי חזותי ורמזי שליפה לפי סדר; ההבדל הוא בסוג הרמזים המוכנים מראש (חרוזי מספר–מילה מול מקומות במסלול מוכר).", "why_not": {"A": "זהו שינון מעמיק (נמוניה), לא שינון מכני לשם תחזוקה, והוא בהחלט נשען על דימוי חזותי!", "C": "תיאור השאלה הוא בדיוק טכניקת מילות המפתח (לא טכניקת המקומות), וטכניקת המקומות מיועדת לזכירת רשימות ונאומים ולא רק שפות.", "D": "\"אפקט הבא בתור\" הוא קושי בזכירת דברי האדם שדיבר לפנינו במעגל, לא טכניקה נמונית."}}, {"id": "13", "topic": "זיכרון עדי ראייה — אפקט המידע המטעה וניסוי לינדזי", "question": "בניסוי הגניבה ממשרד (Lindsay, 1990; ספר עמ' 360–361), צפו משתתפים בשקופיות בליווי פסקול של אישה, ומיד לאחר מכן שמעו את אותה האישה מספרת את האירוע שוב עם מידע מטעה (למשל השבועון Vogue במקום Glamour). כעבור 48 שעות הזהירו החוקרים מפורשות את הנבדקים שאף תשובה נכונה במבחן לא הופיעה בפסקול השני — ובכל זאת רבים מהם דיווחו על המידע המטעה. מה הוכיח ממצא זה?", "options": {"A": "שהנבדקים שיקרו בכוונה כדי לרצות את החוקרים אף שזכרו היטב את השקופית המקורית.", "B": "שמידע מטעה משפיע רק כאשר הוא מועבר על-ידי קול שונה לחלוטין מקול הקריין המקורי.", "C": "שהעדים אכן סובלים מקושי אמיתי להבחין בין מקורות המידע בזיכרון (האם המידע בא מהאירוע המקורי או מהמידע שלאחריו), ולא רק מנטייה מודעת לסמוך על הפסקול השני.", "D": "שהאזהרה המפורשת ביטלה לחלוטין את אפקט המידע המטעה והחזירה את הדיוק ל-100%."}, "correct": "C", "explanation": "זוהי תשובה מדויקת לשאלה 38 במדריך! החוקרים הזהירו את הנבדקים מפורשות כדי לבדוק אם אפקט המידע המטעה נובע רק מאמון מודע בפסקול השני. העובדה שהנבדקים עדיין זכרו את המידע המטעה למרות האזהרה הוכיחה שהם **לא הצליחו להבחין בזיכרונם בין מקור האירוע המקורי למקור המידע שלאחריו** (ובמיוחד כשהמקורות דומים — Lindsay et al., 2004).", "why_not": {"A": "האזהרה ההוגנת ניטרלה את הצורך לרצות או לסמוך על הפסקול השני — ועדיין הייתה טעות אמיתית בזיכרון.", "B": "ההפך בדיוק! לינדזי ועמיתיו (2004) הראו שלמידע מטעה יש השפעה חזקה *יותר* כשהמקור שלו *דומה* למקור האירוע המקורי!", "D": "הממצא הדרמטי היה שהאזהרה *לא* ביטלה את האפקט!"}}, {"id": "14", "topic": "היבטים ביולוגיים של הזיכרון — אמנזיה, דיסוציאציה ואלצהיימר", "question": "בניסוי של גושן-גוטשטיין ועמיתיה (2000; ספר עמ' 364), חולי שיכחון (אמנזיה) יצרו משפטים מצמדי מילים (כגון \"ארנק–רוטב\"). במבחן זיכרון גלוי ביצועיהם היו חלשים מאוד לעומת קבוצת הביקורת, אך במבחן זיכרון חבוי (הכרעה האם שני הגירויים הם מילים תקניות באנגלית) ביצועיהם לא נפלו כלל מקבוצת הביקורת. מה מדגים ממצא זה, ומה הקשר שלו למקרים כמו ניק א' ו-H.M.?", "options": {"A": "הוא מדגים **דיסוציאציה** — ליקוי בזיכרון הגלוי/המוצהר לצד שימור הזיכרון החבוי (ובמקרה של ניק א' ו-H.M., שימור הזיכרון התהליכי) — המצביעה על כך שסוגי זיכרון שונים נשענים על מערכות ואזורים נפרדים במוח.", "B": "הוא מאשש את מסקנתו המוקדמת של קרל לאשלי כי כל סוגי הזיכרון מבוצעים באותה מערכת אחידה בקורטקס ואי-אפשר להפריד ביניהם.", "C": "הוא מוכיח ששיכחון למאוחר נובע מהצטברות רובד של עמילואיד בתא-פפטיד (Aβ) במוחון בלבד.", "D": "הוא מוכיח שפגיעה מוחית בשיכחון פוגעת אך ורק בזיכרון האיקוני ובקורטקס הקדם-מצחי הימני."}, "correct": "A", "explanation": "ליקוי סלקטיבי בתפקוד קוגניטיבי אחד (זיכרון גלוי/מוצהר) לצד תפקוד תקין בתפקוד אחר (זיכרון חבוי אצל גושן-גוטשטיין, או זיכרון תהליכי אצל ניק א' ו-H.M.) נקרא **דיסוציאציה** (הערת שוליים עמ' 364), והוא ראיה חזקה לקיום מערכות זיכרון נפרדות במוח.", "why_not": {"B": "להפך — הדיסוציאציה מראה שהפרדה תפקודית-אנטומית *כן* קיימת בין סוגי זיכרון שונים, בשונה ממסקנתו הראשונית של לאשלי.", "C": "עמילואיד בתא-פפטיד (Aβ) הוא הגורם הביולוגי למחלת האלצהיימר (עמ' 368), לא ההסבר לשיכחון בעקבות פציעה כמו אצל ניק א' או ניתוח כמו אצל H.M.", "D": "שיכחון למאוחר פוגע ביצירת זיכרון מוצהר חדש לטווח ארוך (לא בזיכרון איקוני!), והקורטקס הקדם-מצחי הימני נמצא בסריקות PET (חביב, 2003) כפעיל בשליפה אפיזודית באנשים בריאים."}}], "openQs": [{"id": "1", "type": "שאלת ניתוח ויישום מושגי (בסגנון שאלה למחשבה 2 ושאלות 29–31 במדריך)", "topic": "מהות השכחה והבחנה בין הפרעה למאוחר להפרעה למוקדם", "question": "א. הזיכרון מורכב משלושה תהליכים: קידוד, אחסון ושליפה. הסבירי מדוע **שכחה** *אינה* שאלה של קידוד, וכיצד היא יכולה להיות שאלה של **אחסון** או של **שליפה**. ב. יעל עברה לפני שבועיים ממקום עבודה ותיק לחברה חדשה. בתחילה, בכל פעם שניסתה להיכנס לחשבון המחשב בעבודה החדשה היא הקישה שוב ושוב את הסיסמה הישנה ולא הצליחה לזכור את החדשה. כעבור חודש, לאחר ששלטה היטב בסיסמה החדשה, ביקשו ממנה להתחבר פעם אחרונה למערכת הישנה — והיא לא הצליחה בשום אופן להיזכר בסיסמה הישנה. זהי והסבירי אילו שני סוגי הפרעה בזיכרון עברה יעל בשני השלבים, וצייני לגבי כל הפרעה באיזה תהליך זיכרון (קידוד או שליפה) נעוץ הקושי.", "rubric": ["חלק א' — נימוק מדויק מדוע שכחה אינה קידוד: שכחה היא חוסר יכולת להגיע למידע שהיה נגיש בעבר (ולכן כבר קודד; מידע שלא קודד כלל לא יכול להישכח).", "חלק א' — הסבר שכחה כאחסון (המידע דעך/\"נמחק\" עם הזמן) וכשליפה (המידע עדיין מאוחסן אך אינו נגיש בגלל היעדר רמזי שליפה או הפרעה).", "חלק ב' — זיהוי השלב הראשון כ**הפרעה למאוחר (פרואקטיבית)**: מידע ישן (סיסמה ישנה) מפריע למידע חדש (סיסמה חדשה) + קישור לקושי ב**קידוד** המידע החדש.", "חלק ב' — זיהוי השלב השני כ**הפרעה למוקדם (רטרואקטיבית)**: מידע חדש (סיסמה חדשה) מפריע למידע ישן (סיסמה ישנה) + קישור לקושי ב**שליפת** המידע הישן."], "modelAnswerHtml": "<p><strong>א. שכחה במונחי קידוד, אחסון ושליפה (תשובה 2 במדריך):<\/strong><\/p>\n<ul>\n<li><strong>מדוע שכחה אינה שאלה של קידוד?<\/strong> שכחה מוגדרת כמצב שבו איננו מצליחות לגשת לידע <em>שהיה נגיש בעבר<\/em>. עצם העובדה שהידע היה נגיש בעבר מעידה שהוא <strong>כבר קודד בעבר<\/strong> באופן שאפשר את שליפתו. אם מידע מעולם לא קודד מלכתחילה, הוא לא נכנס לזיכרון ולכן אינו יכול להישכח.<\/li>\n<li><strong>שכחה כשאלה של אחסון:<\/strong> ייתכן שהייצוג שאוחסן בעבר דעך או \"נמחק\" מזיכרוננו עם חלוף הזמן ואינו קיים עוד במאגר.<\/li>\n<li><strong>שכחה כשאלה של שליפה:<\/strong> ייתכן שהמידע ממשיך להיות מאוחסן בזיכרון, אך הוא אינו נגיש לנו ברגע הנתון בשל היעדר רמזי שליפה מתאימים, שינוי הקשר או הפרעה של מידע מתחרה — ולכן בפועל הוא אינו זמין ונחווה כשכחה.<\/li>\n<\/ul>\n<p><strong>ב. ניתוח שתי ההפרעות שעברה יעל (ספר עמ' 343–344, תרשים 7.10, שאלות 29–31):<\/strong><\/p>\n<ol>\n<li><strong>השלב הראשון — הפרעה למאוחר (Proactive Interference):<\/strong><ul><li><em>הגדרה ויישום:<\/em> מתרחשת כאשר מידע שנלמד בעבר (הסיסמה הישנה) מפריע לרכישת מידע חדש (הסיסמה החדשה בעבודה החדשה). הסיסמה הישנה עולה שוב ושוב ומפריעה ליעל לזכור את החדשה.<\/li><li><em>תהליך הזיכרון שנפגע:<\/em> <strong>קושי בקידוד<\/strong> המידע החדש.<\/li><\/ul><\/li>\n<li><strong>השלב השני — הפרעה למוקדם (Retroactive Interference):<\/strong><ul><li><em>הגדרה ויישום:<\/em> מתרחשת כאשר רכישת מידע חדש (ההתרגלות לסיסמה החדשה) מפריעה לזכור מידע שנלמד קודם לכן (הסיסמה הישנה שהייתה מוכרת לה היטב).<\/li><li><em>תהליך הזיכרון שנפגע:<\/em> <strong>קושי בשליפה<\/strong> של המידע הישן.<\/li><\/ul><\/li>\n<\/ol>"}, {"id": "2", "type": "שאלת ניתוח ניסוי והשוואה (בסגנון שאלות 2–5 ו-10–12 במדריך)", "topic": "הזיכרון האיקוני (ספרלינג) והשוואת STM לזיכרון עבודה (באדלי)", "question": "א. תארי בקצרה את שני ההליכים בניסויו של ג'ורג' ספרלינג (דיווח מלא ודיווח חלקי), והסבירי כיצד מסיקים מממצאי הניסוי (כולל השהיית הצליל) הן על **הקיבולת הגדולה** והן על **העמידות הנמוכה** של הזיכרון האיקוני. מה ההבדל בין זיכרון איקוני לזיכרון צילומי (צורני)? ב. הסבירי במה נבדל **זיכרון העבודה** (לפי אלן באדלי) מ**הזיכרון לטווח קצר** במובנו הקלאסי, תארי את **שלושת מרכיביו הקלאסיים** שבספר, והסבירי כיצד בודקים את קיבולת זיכרון העבודה (טווח זיכרון עבודה).", "rubric": ["תיאור מדויק של מערך ספרלינג: לוח 12 פריטים (3×4) ל-1/20 שנייה; דיווח מלא (לדווח על הכול ← ~4 פריטים) מול דיווח חלקי (צליל גבוה/בינוני/נמוך לשורה אחת ← הצלחה גבוהה).", "הסקה מדויקת לקיבולת גדולה (לא ידעו מראש איזו שורה תתבקש ובכל זאת הצליחו בכולן) ולעמידות נמוכה (הפער מהדיווח המלא והצניחה החדה עם השהיית הצליל עד חצי שנייה/שנייה).", "הבדל מזיכרון צילומי/צורני: איקוני הוא אוניברסלי ונמשך ~חצי שנייה; צורני נדיר (~8% מהילדים, כמעט אין מבוגרים) ונמשך זמן רב.", "הבחנה בין STM לזיכרון עבודה: STM כמאגר זמני/מיקוד מצומצם לעומת זיכרון עבודה כמשאב פעיל \"און-ליין\" המאחסן ומעבד מידע בו-זמנית (כולל ה-STM בתוכו).", "פירוט מדויק של 3 המרכיבים: לולאה פונולוגית, לוח חזותי-מרחבי, מנגנון הבקרה המרכזי.", "הסבר מדידת טווח זיכרון עבודה: מטלה המשלבת עיבוד ואחסון בו-זמנית (כגון מבחן טווח הקריאה של דנמן וקרפנטר — קריאת משפטים וזכירת המילה האחרונה)."], "modelAnswerHtml": "<p><strong>א. ניסוי ספרלינג והזיכרון האיקוני:<\/strong><\/p>\n<ul>\n<li><strong>שני ההליכים:<\/strong> ספרלינג הציג לנבדקים לוח של 3 שורות × 4 אותיות ומספרים (12 פריטים) למשך 1/20 שנייה. בהליך <strong>הדיווח המלא<\/strong> התבקשו הנבדקים לדווח על כמה שיותר פריטים מכל הלוח (וזכרו רק כ-4 פריטים). בהליך <strong>הדיווח החלקי<\/strong> נשמע מיד לאחר סילוק התצוגה צליל גבוה, בינוני או נמוך שסימן איזו שורה אחת לדווח — והנבדקים דיווחו במדויק על כמעט כל השורה, בלי קשר לשורה שסומנה.<\/li>\n<li><strong>הסקה לקיבולת גדולה:<\/strong> מאחר שהמשתתפים לא ידעו מראש איזו שורה תתבקש והצליחו לדווח על כל שורה שנבחרה, מוכח שכמעט כל 12 הפריטים נקלטו ונשמרו בזיכרון האיקוני.<\/li>\n<li><strong>הסקה לעמידות נמוכה:<\/strong> הפער מול הדיווח המלא רמז שהמידע דועך בזמן הדיווח, והוכחה ישירה לכך התקבלה כשספרלינג <strong>השהה את הצליל<\/strong> מ-0 שניות לעד שנייה אחת: הביצוע ירד בהתמדה וכעבור כחצי שנייה עד שנייה נעלם יתרון הדיווח החלקי.<\/li>\n<li><strong>הבדל מזיכרון צילומי (דימוי צורני):<\/strong> זיכרון איקוני קיים אצל כל אדם ונמשך כחצי שנייה בלבד. זיכרון צילומי/צורני הוא יכולת נדירה לשמר תמונה מפורטת זמן רב לאחר היעלמותה, המופיעה אצל כ-8% מהילדים וכמעט אינה קיימת אצל מבוגרים.<\/li>\n<\/ul>\n<p><strong>ב. זיכרון עבודה (באדלי) מול STM ומדידתו:<\/strong><\/p>\n<ul>\n<li><strong>ההבדל:<\/strong> בעוד הזיכרון לטווח קצר נתפס בעיקר כמנגנון לשימור זמני של קבוצה קטנה של פריטים (7±2 לפי מילר; 3–5 לפי קואן), <strong>זיכרון העבודה<\/strong> הוא מושג רחב יותר המתאר <strong>משאב פעיל (\"און-ליין\")<\/strong> המאפשר לא רק להחזיק מידע אלא גם <strong>לעבד אותו ולבצע עליו פעולות קוגניטיביות בו-זמנית<\/strong> (כגון חישוב <code>25×47<\/code> בראש, הבנת שפה או הסקת מסקנות). ה-STM כלול כחלק ממנו.<\/li>\n<li><strong>שלושת מרכיביו הקלאסיים (ספר עמ' 329):<\/strong><\/li>\n<\/ul>\n<ol>\n<li><strong>הלולאה הפונולוגית:<\/strong> מחזיקה ומעבדת מידע מילולי מבוסס דיבור (חופפת בעיקר ל-STM הקלאסי).<\/li>\n<li><strong>הלוח החזותי-מרחבי:<\/strong> מחזיק ומעבד דימויים חזותיים ומידע מרחבי (כגון אומדן מספר השולחנות בכיתה מהדמיון).<\/li>\n<li><strong>מנגנון הבקרה המרכזי (המנהל המרכזי):<\/strong> מווסת את הקשב, מקצה משאבים ומתאם בין הלולאה הפונולוגית, הלוח החזותי-מרחבי והזיכרון לטווח ארוך. <em>(כהרחבה מאוחרת הוסיף באדלי גם את החוצץ האפיזודי).<\/em><\/li>\n<\/ol>\n<ul>\n<li><strong>בדיקת הקיבולת (טווח זיכרון עבודה):<\/strong> נמדדת במטלות הדורשות <strong>עיבוד ואחסון במקביל<\/strong>, כגון מבחן טווח הקריאה של <strong>דנמן וקרפנטר (1980)<\/strong> — קריאת סדרת משפטים בקול רם תוך זכירת המילה האחרונה בכל משפט (טווח גדול: 4+ מילים; טווח קטן: 2.5 מילים או פחות).<\/li>\n<\/ul>"}, {"id": "3", "type": "שאלת יישום למידה עצמית ומיומנויות בחינה (סעיפים 6.3.3, 6.3.6 ועמ' 350)", "topic": "ייחודיות הקידוד, אפקט המיקום הסדרתי, שינון מעמיק ונמוניות", "question": "עמית מתכונן למבחן ענק בהיסטוריה ומרגיש שהחומר (שמות מלכים, תאריכים ומונחים) \"לא מובנה\" ונשכח לו — במיוחד החלקים שהוא קורא באמצע כל מפגש למידה. א. הסבירי את **אפקט המיקום הסדרתי** באמצעות **מובחנות ההקשר**, וכיצד הסבר זה מחבר בין קידוד לשליפה. ב. הציעי לעמית ארבע המלצות מבוססות-מחקר לשיפור הלמידה והזכירה לקראת הבחינה, המתבססות על: (1) **ייחודיות הקידוד** (עמ' 350), (2) **אפקט המיקום הסדרתי** (עמ' 350 ושקף 16), (3) **שינון מעמיק** (כולל ציון חיסרון אפשרי אחד שלו, לפי תשובה 3 במדריך!), ו-(4) אחת מ**שתי הנמוניות** שנלמדו בסעיף 6.3.6 (**טכניקת המקומות** או **טכניקת מילות המפתח**) תוך השוואה קצרה ביניהן.", "rubric": ["חלק א': הגדרת אפקט המיקום הסדרתי (ראשונות + אחרונות גבוהים, אמצע נמוך) + הסבר מלא דרך מובחנות ההקשר (פסי רכבת: קצוות מובחנים, אמצע מיטשטש) + חיבור בין מובחנות בקידוד ליכולת ההפרדה בשליפה.", "חלק ב' (1): יישום ייחודיות הקידוד ללמידה אקדמית — גיוון הקשרים בזמן הלמידה (סידור מחדש של סיכומים, שילוב נושאים) וייצור רמזי שליפה להקשר הלמידה בזמן הבחינה.", "חלק ב' (2): יישום אפקט המיקום הסדרתי — חלוקת החומר ליחידות קטנות ומובחנות, הקדשת קשב מיוחד לאמצע, ושינוי סדר הלמידה.", "חלק ב' (3): יישום שינון מעמיק (סיפור משמעותי + דימוי חזותי — קידוד עמוק) + ציון החיסרון מתשובה 3 במדריך (חשש לשליפת מילים שגויות מהסיפור שלא היו ברשימה המקורית).", "חלק ב' (4): יישום מדויק של טכניקת המקומות (מסלול מוכר) או טכניקת מילות המפתח (חרוזי מספר–מילה, Peg-Words!) + נקודת דמיון ונקודת שוני בין השתיים."], "modelAnswerHtml": "<p><strong>א. אפקט המיקום הסדרתי דרך מובחנות ההקשר:<\/strong> <strong>אפקט המיקום הסדרתי<\/strong> הוא הדפוס שלפיו בלמידת רשימה זוכרים טוב יותר את הפריטים הראשונים (<strong>אפקט הראשונות<\/strong>) ואת הפריטים האחרונים (<strong>אפקט האחרונות<\/strong>) ופחות טוב את האמצע. הסבר <strong>מובחנות ההקשר<\/strong> מדמה את הזיכרונות לפסי רכבת: הפריטים האחרונים קרובים ביותר להקשר הנוכחי ולכן מובחנים אוטומטית (אחרונות), והפריטים הראשונים פותחים הקשר חדש ונקי ולכן גם הם מובחנים מאוד (ראשונות); לעומתם, פריטי האמצע מוקפים בפריטים דומים ומיטשטשים זה בזה. הסבר זה <strong>מחבר בין קידוד לשליפה<\/strong>, משום שמידת המובחנות הנוצרת <em>בזמן הקידוד<\/em> היא שקובעת <em>בזמן השליפה<\/em> עד כמה ניתן לבודד את הפריט מן הפריטים המתחרים ולשלוף אותו.<\/p>\n<p><strong>ב. ארבע המלצות מבוססות-מחקר לעמית:<\/strong><\/p>\n<ol>\n<li><strong>ייחודיות הקידוד (עמ' 350):<\/strong> מאחר שהקשר בלמידה אקדמית הוא \"הקשר של מידע אחר\", על עמית <strong>לגוון הקשרים כבר בזמן הלמידה<\/strong> — לסדר מחדש את הסיכומים, לשלב שאלות המחברות בין תקופות שונות ולבחון את עצמו מזוויות חדשות. אם ייתקע במבחן, ינסה לשחזר רמזי שליפה מההקשר שבו למד את הנושא.<\/li>\n<li><strong>התמודדות עם אפקט המיקום הסדרתי (עמ' 350, שקף 16):<\/strong> כדי לצמצם את \"צניחת האמצע\", כדאי לעמית <strong>לחלק את החומר ליחידות לימוד קצרות ומובחנות<\/strong>, להקדיש קשב מיוחד וזמן חזרה נוסף לחומר שבאמצע ההרצאה/הפרק, ו<strong>לשנות את סדר החזרה<\/strong> על הפרקים בכל סיבוב למידה.<\/li>\n<li><strong>שינון מעמיק (סעיף 6.3.6) + חסרונו:<\/strong> במקום לשנן מכנית, עמית יקשור שמות ומונחים לא-מובנים ל<strong>סיפור בעל משמעות ולדימוי חזותי חי<\/strong> (המספק קוד מילולי וחזותי גם יחד ומעמיק את הקידוד). <em>חיסרון שיש להיזהר ממנו (תשובה 3 במדריך):<\/em> במבחן היזכרות עמית עלול לשלוף בטעות פרטים שהמציא לצורך הסיפור אך לא הופיעו בחומר המקורי!<\/li>\n<li><strong>נמוניות והשוואה בין שתי השיטות (שאלה 35 במדריך):<\/strong> כדי לזכור רשימת מלכים לפי סדר, עמית יכול להשתמש ב<strong>טכניקת מילות המפתח (Peg-Words Method)<\/strong> — ללמוד מראש חרוזי מספר–מילה (\"אחת–מבט\", \"שתיים–שעתיים\", \"שלוש–תירוש\") ולקשר בדימוי חי כל מלך למילת החרוז של מספרו (למשל \"למלך הראשון היה מבט מפחיד\").<ul><li><em>המשותף לטכניקת המקומות ולמילות המפתח:<\/em> שתיהן נמוניות (סוג של שינון מעמיק) המבוססות על דימוי חזותי וקישור מידע לא-מובנה למבנה מוכר המספק רמזי שליפה לפי סדר.<\/li><li><em>השונה:<\/em> טכניקת המקומות נשענת על <strong>נקודות ציון מרחביות במסלול מוכר<\/strong>, ואילו טכניקת מילות המפתח נשענת על <strong>סדרת רמזים מילוליים של חרוזי מספר–מילה<\/strong>.<\/li><\/ul><\/li>\n<\/ol>"}, {"id": "4", "type": "שאלת אינטגרציה מחקרית וביולוגית (סעיפים 6.3.7 ו-6.4 + חיבור לפרק 3)", "topic": "אפקט המידע המטעה וחקר האנגרם במוח", "question": "א. מדוע אי-אפשר לסמוך אוטומטית על עדותו של עד ראייה כנה בבית המשפט? הסבירי באמצעות **אפקט המידע המטעה**, והדגימי בעזרת שני מחקרים: ניסוי התאונה של **לופטוס ופאלמר (1974)** וניסוי הגניבה ממשרד עם האזהרה המפורשת (**לינדזי, 1990**). ב. שאלת היסוד בהיבטים הביולוגיים של הזיכרון היא **\"היכן האנגרם?\"**. הגדירי מהו אנגרם, וסכמי את **שלוש הגישות המחקריות** העיקריות בטבלה 1 במדריך (מחקר **לאשלי**, מחקרי **אמנזיה — ניק א'/H.M. וגושן-גוטשטיין**, ומחקרי **הדמיה מוחית — PET/fMRI**): לכל גישה צייני באיזו **שיטה לחקר המוח מפרק 3** נעשה שימוש ומהי **המסקנה העיקרית** שלה לגבי מיקום האנגרם וארגון הזיכרון במוח.", "rubric": ["חלק א': הסבר שהזיכרון הוא תהליך בונה מחדש (לא מצלמת וידאו) והגדרה מדויקת של אפקט המידע המטעה.", "חלק א': תיאור מדויק של לופטוס ופאלמר (1974) — \"התנגשו\" (>65 קמ\"ש, 1/3 זכוכית שבורה אחרי שבוע) מול \"מגע\" (50 קמ\"ש, 14% זכוכית שבורה).", "חלק א': תיאור ניסוי לינדזי (1990) — הגניבה ממשרד, האזהרה המפורשת שהפסקול השני אינו מכיל תשובות נכונות, והמסקנה (בלבול מקור — העדים אינם מצליחים להפריד בזיכרונם בין האירוע המקורי למידע שאחריו).", "חלק ב': הגדרת אנגרם (הייצוג הפיזי של הזיכרון במוח).", "חלק ב': פירוט שלוש הגישות עם שיטת חקר המוח מפרק 3 והמסקנה העיקרית: (1) לאשלי — פגע ממוקד/הסרת קורטקס בחולדות ← מבוזר ותלוי בכמות ולא במיקום; (2) אמנזיה — חקר פגיעות קיימות/ניסוי טבעי ← דיסוציאציה בין מוצהר/גלוי שנפגע לתהליכי/חבוי שנשמר (מערכות נפרדות); (3) הדמיה מוחית — PET/fMRI באנשים בריאים ← מיפוי רשתות והתמחות אנטומית נפרדת לקידוד מול שליפה."], "modelAnswerHtml": "<p><strong>א. זיכרון עדי ראייה ואפקט המידע המטעה:<\/strong> הזיכרון האנושי אינו מצלמת וידאו אלא <strong>תהליך משחזר<\/strong> הרגיש להטיות. <strong>אפקט המידע המטעה<\/strong> מתאר מצב שבו מידע כוזב הנחשף לאחר האירוע משתלב בזיכרון ומעוות את זיכרון האירוע המקורי — גם כשהעד כנה לחלוטין.<\/p>\n<ol>\n<li><strong>לופטוס ופאלמר (1974):<\/strong> נבדקים צפו בסרטון של תאונת דרכים. מי שנשאלו <em>\"מה הייתה מהירות המכוניות כשהן <strong>התנגשו<\/strong>?\"<\/em> העריכו מהירות גבוהה יותר (<strong>&gt;65 קמ\"ש<\/strong>) ממי שנשאלו <em>\"כש<strong>נוצר ביניהן מגע<\/strong>?\"<\/em> (<strong>50 קמ\"ש<\/strong>). כעבור שבוע, <strong>שליש<\/strong> מקבוצת \"התנגשו\" דיווחו שראו <strong>זכוכית שבורה<\/strong> (שלא הייתה כלל בסרטון!), לעומת <strong>14%<\/strong> בלבד בקבוצת \"מגע\" — הוכחה שניסוח מילה אחת עיוות את הזיכרון עצמו.<\/li>\n<li><strong>ניסוי הגניבה ממשרד והאזהרה המפורשת (לינדזי, 1990):<\/strong> נבדקים צפו בשקופיות ושמעו פסקול חוזר של אותה אישה שכלל מידע מטעה (<em>Vogue<\/em> במקום <em>Glamour<\/em>). כעבור 48 שעות <strong>הזהירו החוקרים מפורשות<\/strong> שאף תשובה נכונה במבחן לא הופיעה בפסקול השני — כדי לבדוק אם העדים פשוט סומכים על הפסקול. למרות האזהרה, רבים המשיכו לזכור את המידע המטעה — הוכחה ל<strong>קושי אמיתי להבחין בין מקורות הזיכרון<\/strong> (מקור האירוע מול מקור המידע שלאחריו).<\/li>\n<\/ol>\n<p><strong>ב. היכן האנגרם? שלוש הגישות המחקריות בחיבור לפרק 3:<\/strong> <strong>אנגרם (Engram)<\/strong> הוא הייצוג הפיזי של הזיכרון במוח. שלוש גישות מחקריות השיבו על שאלת מיקומו:<\/p>\n<ol>\n<li><strong>קרל לאשלי (1929, 1950):<\/strong> השתמש בשיטת <strong>פגע ממוקד (הסרת רקמה מוחית יזומה בבעלי חיים)<\/strong> בקליפת המוח של חולדות שאומנו במבוכים. מצא שחומרת הליקוי הייתה תלויה ב<strong>כמות<\/strong> הרקמה שהוסרה ולא ב<strong>מיקומה<\/strong> ← הסיק שהאנגרם <strong>מפוזר<\/strong> על פני הקורטקס (וכיום מבינים שמבוך מערב סוגי זיכרון רבים המבוזרים ברשתות נרחבות).<\/li>\n<li><strong>מחקרי אמנזיה (ניק א', H.M., גושן-גוטשטיין):<\/strong> השתמשו בשיטת <strong>חקר פגיעות מוחיות קיימות / תיאורי מקרה קליניים (\"ניסוי טבעי\")<\/strong>. נמצאה <strong>דיסוציאציה<\/strong> ברורה: פגיעה מוחית (ובפרט באונת הרקה/היפוקמפוס) גורמת ל<strong>שיכחון למאוחר<\/strong> — אובדן יכולת גיבוש ורכישת זיכרון מוצהר/גלוי חדש — תוך <strong>שימור הזיכרון התהליכי והחבוי<\/strong>. מכאן הסיקו ש<strong>סוגי זיכרון שונים מיוצגים במערכות ואזורים נפרדים במוח<\/strong>.<\/li>\n<li><strong>מחקרי הדמיה מוחית (חביב, רנגנת', זיינה):<\/strong> השתמשו ב<strong>הדמיה מוחית תפקודית (PET ו-fMRI) באנשים בריאים<\/strong>. המחקרים הראו התמחות אנטומית ממשית של תהליכי זיכרון: למשל, <strong>קידוד<\/strong> אפיזודי מפעיל בעיקר את הקורטקס הקדם-מצחי השמאלי בעוד <strong>שליפה<\/strong> אפיזודית מפעילה את הימני (PET), ובתוך ההיפוקמפוס תת-אזורים שונים מתמחים בקידוד מול שליפה (fMRI).<\/li>\n<\/ol>"}]};
+const STORE_KEY = "openu_psych_ch" + DATA.chapterNum + "_v2";
+const HEB_L = { A: "א'", B: "ב'", C: "ג'", D: "ד'" };
+
+let state = {
+  doneSecs: {},
+  fcStatus: {},
+  quizAnswers: {},
+  openDrafts: {},
+  theme: "light",
+  fontScale: 1
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved) state = Object.assign(state, saved);
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// Collapse TOC by default on small mobile screens so content starts immediately
+if (window.innerWidth <= 820) {
+  const det = document.getElementById("tocDetails");
+  if (det) det.open = false;
+}
+
+// Add subtle scroll hint above wide tables on mobile
+document.querySelectorAll("#studyContent .table-wrap").forEach(tw => {
+  const hint = document.createElement("div");
+  hint.className = "scroll-hint";
+  hint.textContent = "↔️ החליקי לצד לצפייה בכל עמודות הטבלה";
+  tw.parentNode.insertBefore(hint, tw);
+});
+
+// Theme & Font
+function applyPrefs() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.style.setProperty("--font-scale", state.fontScale);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyPrefs();
+  saveState();
+});
+document.getElementById("fontDownBtn").addEventListener("click", () => {
+  state.fontScale = Math.max(0.84, +(state.fontScale - 0.08).toFixed(2));
+  applyPrefs();
+  saveState();
+});
+document.getElementById("fontUpBtn").addEventListener("click", () => {
+  state.fontScale = Math.min(1.36, +(state.fontScale + 0.08).toFixed(2));
+  applyPrefs();
+  saveState();
+});
+
+// Synchronized Tabs (desktop topbar + mobile bottom nav)
+function switchTab(tabName) {
+  document.querySelectorAll("[data-tab]").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".tab-panel").forEach(p => {
+    p.classList.toggle("active", p.id === "tab-" + tabName);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll("[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+// TAB 1: TOC & Progress & Filtering
+function renderToc() {
+  const ul = document.getElementById("tocList");
+  ul.innerHTML = "";
+  DATA.toc.forEach(item => {
+    const li = document.createElement("li");
+    li.className = "toc-item lvl" + item.level + (state.doneSecs[item.id] ? " done" : "");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!state.doneSecs[item.id];
+    cb.addEventListener("change", () => {
+      state.doneSecs[item.id] = cb.checked;
+      li.classList.toggle("done", cb.checked);
+      updateProgress();
+      saveState();
+    });
+    const a = document.createElement("a");
+    a.href = "#" + item.id;
+    a.textContent = item.text;
+    a.addEventListener("click", () => {
+      if (window.innerWidth <= 820) {
+        const det = document.getElementById("tocDetails");
+        if (det) det.open = false;
+      }
+    });
+    li.appendChild(cb);
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = DATA.toc.length || 1;
+  const done = DATA.toc.filter(t => state.doneSecs[t.id]).length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById("progPct").textContent = pct + "% (" + done + "/" + total + ")";
+  document.getElementById("progFill").style.width = pct + "%";
+}
+
+let activeCalloutFilter = "all";
+document.querySelectorAll("#filterChips .chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    activeCalloutFilter = chip.dataset.filter;
+    document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    filterStudy();
+  });
+});
+document.getElementById("studySearch").addEventListener("input", filterStudy);
+
+function filterStudy() {
+  const q = document.getElementById("studySearch").value.trim().toLowerCase();
+  const children = Array.from(document.getElementById("studyContent").children);
+  children.forEach(el => {
+    const ctype = el.getAttribute("data-callout");
+    let show = true;
+    if (activeCalloutFilter !== "all") {
+      show = (ctype === activeCalloutFilter);
+    }
+    if (show && q) {
+      show = el.textContent.toLowerCase().includes(q);
+    }
+    el.classList.toggle("hidden-by-filter", !show);
+  });
+}
+
+// TAB 2: Flashcards
+let fcOrder = DATA.glossary.map((_, i) => i);
+let fcMode = "all";
+let fcIndex = 0;
+
+function getVisibleFcIndices() {
+  if (fcMode === "review") {
+    const list = fcOrder.filter(idx => state.fcStatus[idx] !== "known");
+    return list.length ? list : fcOrder;
+  }
+  return fcOrder;
+}
+
+function renderFc() {
+  const list = getVisibleFcIndices();
+  if (fcIndex >= list.length) fcIndex = 0;
+  if (fcIndex < 0) fcIndex = list.length - 1;
+  const term = DATA.glossary[list[fcIndex]];
+  document.getElementById("fcCard").classList.remove("flipped");
+  document.getElementById("fcHe").textContent = term.he;
+  document.getElementById("fcEn").textContent = term.en;
+  document.getElementById("fcDef").textContent = term.def;
+  document.getElementById("fcCue").textContent = term.cue ? ("מילת מפתח למבחן: " + term.cue) : "";
+  document.getElementById("fcPos").textContent = "כרטיסייה " + (fcIndex + 1) + " / " + list.length;
+  const known = DATA.glossary.filter((_, i) => state.fcStatus[i] === "known").length;
+  const rev = DATA.glossary.length - known;
+  document.getElementById("fcKnownCount").textContent = "יודעת: " + known;
+  document.getElementById("fcReviewCount").textContent = "לחזרה: " + rev;
+}
+document.getElementById("fcStage").addEventListener("click", () => {
+  document.getElementById("fcCard").classList.toggle("flipped");
+});
+document.getElementById("fcNextBtn").addEventListener("click", () => { fcIndex++; renderFc(); });
+document.getElementById("fcPrevBtn").addEventListener("click", () => { fcIndex--; renderFc(); });
+document.getElementById("fcKnownBtn").addEventListener("click", () => {
+  const list = getVisibleFcIndices();
+  state.fcStatus[list[fcIndex]] = "known";
+  saveState();
+  fcIndex++;
+  renderFc();
+});
+document.getElementById("fcReviewBtn").addEventListener("click", () => {
+  const list = getVisibleFcIndices();
+  state.fcStatus[list[fcIndex]] = "review";
+  saveState();
+  fcIndex++;
+  renderFc();
+});
+document.getElementById("fcModeAll").addEventListener("click", () => {
+  fcMode = "all"; fcIndex = 0;
+  document.getElementById("fcModeAll").classList.add("active");
+  document.getElementById("fcModeReview").classList.remove("active");
+  renderFc();
+});
+document.getElementById("fcModeReview").addEventListener("click", () => {
+  fcMode = "review"; fcIndex = 0;
+  document.getElementById("fcModeReview").classList.add("active");
+  document.getElementById("fcModeAll").classList.remove("active");
+  renderFc();
+});
+document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+  for (let i = fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+  }
+  fcIndex = 0;
+  renderFc();
+});
+document.getElementById("fcResetBtn").addEventListener("click", () => {
+  state.fcStatus = {};
+  saveState();
+  fcIndex = 0;
+  renderFc();
+});
+
+// TAB 3: MCQ Quiz
+function renderQuiz() {
+  const container = document.getElementById("quizList");
+  container.innerHTML = "";
+  let answered = 0, correctCount = 0;
+  DATA.mcqs.forEach(q => {
+    const ans = state.quizAnswers[q.id];
+    if (ans) {
+      answered++;
+      if (ans === q.correct) correctCount++;
+    }
+  });
+  document.getElementById("quizScoreText").textContent =
+    "ענית על " + answered + "/" + DATA.mcqs.length + " • נכונות: " + correctCount +
+    (answered ? (" (" + Math.round((correctCount / answered) * 100) + "%)") : "");
+
+  DATA.mcqs.forEach(q => {
+    const chosen = state.quizAnswers[q.id];
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    const metaEl = document.createElement("div");
+    metaEl.className = "quiz-meta";
+    metaEl.textContent = "שאלה " + q.id + " • " + q.topic;
+    const qEl = document.createElement("p");
+    qEl.className = "quiz-q";
+    qEl.textContent = q.question;
+    card.appendChild(metaEl);
+    card.appendChild(qEl);
+
+    ["A", "B", "C", "D"].forEach(L => {
+      if (!q.options[L]) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      if (chosen) {
+        btn.disabled = true;
+        if (L === q.correct) btn.classList.add("correct");
+        else if (L === chosen) btn.classList.add("wrong");
+      }
+      btn.innerHTML = "<strong>" + HEB_L[L] + ".</strong> " + q.options[L];
+      btn.addEventListener("click", () => {
+        state.quizAnswers[q.id] = L;
+        saveState();
+        renderQuiz();
+      });
+      card.appendChild(btn);
+    });
+
+    if (chosen) {
+      const ok = chosen === q.correct;
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (ok ? "is-ok" : "is-bad");
+      const wn = ["A", "B", "C", "D"].filter(L => q.why_not && q.why_not[L]).map(L =>
+        "<li><strong>למה " + HEB_L[L] + " שגויה?</strong> " + q.why_not[L] + "</li>"
+      ).join("");
+      fb.innerHTML =
+        "<p><strong>" + (ok ? "✅ תשובה נכונה!" : ("❌ לא מדויק — התשובה הנכונה היא " + HEB_L[q.correct])) + "</strong></p>" +
+        "<p><strong>נימוק:</strong> " + q.explanation + "</p>" +
+        (wn ? ("<ul>" + wn + "</ul>") : "");
+      card.appendChild(fb);
+    }
+    container.appendChild(card);
+  });
+}
+document.getElementById("retryWrongBtn").addEventListener("click", () => {
+  const wrongIds = DATA.mcqs.filter(q => state.quizAnswers[q.id] && state.quizAnswers[q.id] !== q.correct).map(q => q.id);
+  if (!wrongIds.length) {
+    alert("אין כרגע שאלות שטעית בהן!");
+    return;
+  }
+  wrongIds.forEach(id => delete state.quizAnswers[id]);
+  saveState();
+  renderQuiz();
+});
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  state.quizAnswers = {};
+  saveState();
+  renderQuiz();
+});
+
+// TAB 4: Open Questions
+function renderOpenQs() {
+  const container = document.getElementById("openList");
+  container.innerHTML = "";
+  DATA.openQs.forEach(oq => {
+    const card = document.createElement("div");
+    card.className = "open-card";
+    const metaEl = document.createElement("div");
+    metaEl.className = "quiz-meta";
+    metaEl.textContent = "שאלה פתוחה " + oq.id + " • " + oq.type + " • " + oq.topic;
+    const qEl = document.createElement("p");
+    qEl.className = "quiz-q";
+    qEl.textContent = oq.question;
+    const ta = document.createElement("textarea");
+    ta.className = "open-textarea";
+    ta.placeholder = "כתבי כאן את הטיוטה שלך לפני בדיקה מול המחוון (נשמר אוטומטית)...";
+    ta.value = state.openDrafts[oq.id] || "";
+    ta.addEventListener("input", () => {
+      state.openDrafts[oq.id] = ta.value;
+      saveState();
+    });
+
+    const btnRow = document.createElement("div");
+    btnRow.className = "btn-row";
+    btnRow.style.justifyContent = "flex-start";
+    btnRow.style.marginTop = "4px";
+
+    const rubricBox = document.createElement("div");
+    rubricBox.className = "reveal-box rubric-panel";
+    rubricBox.innerHTML = "<strong>מחוון בודק — בדקי שכללת את כל הנקודות:</strong><div style='margin-top:8px;'>" +
+      oq.rubric.map(r => "<label class='rubric-check'><input type='checkbox'> <span>" + r + "</span></label>").join("") +
+      "</div>";
+
+    const modelBox = document.createElement("div");
+    modelBox.className = "reveal-box model-panel";
+    modelBox.innerHTML = "<strong>תשובה מופתית מלאה:</strong><div style='margin-top:8px;'>" + oq.modelAnswerHtml + "</div>";
+
+    const rubBtn = document.createElement("button");
+    rubBtn.type = "button";
+    rubBtn.className = "btn btn-warn";
+    rubBtn.textContent = "📋 מחוון בודק";
+    rubBtn.addEventListener("click", () => rubricBox.classList.toggle("open"));
+
+    const modBtn = document.createElement("button");
+    modBtn.type = "button";
+    modBtn.className = "btn btn-success";
+    modBtn.textContent = "✨ תשובה מופתית";
+    modBtn.addEventListener("click", () => modelBox.classList.toggle("open"));
+
+    btnRow.appendChild(rubBtn);
+    btnRow.appendChild(modBtn);
+    card.appendChild(metaEl);
+    card.appendChild(qEl);
+    card.appendChild(ta);
+    card.appendChild(btnRow);
+    card.appendChild(rubricBox);
+    card.appendChild(modelBox);
+    container.appendChild(card);
+  });
+}
+
+// Init
+applyPrefs();
+renderToc();
+renderFc();
+renderQuiz();
+renderOpenQs();
+
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
+</script>
+</body>
+</html>
